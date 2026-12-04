@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e293b" />
+  <title>Exam Marks Entry</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html,
+    body {
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+
+    /* Hide number spinners if any browser renders them */
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .safe-bottom {
+      padding-bottom: max(0.875rem, env(safe-area-inset-bottom));
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-100 text-slate-900 min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- App Container (Mobile-First Centered Shell) -->
+  <div id="app"
+    class="max-w-lg mx-auto min-h-screen bg-slate-50 shadow-sm sm:border-x sm:border-slate-200 flex flex-col relative">
+
+    <!-- Demo Mode Banner (Shown automatically only when WEB_APP_URL is not yet configured) -->
+    <div id="demoBanner"
+      class="hidden bg-indigo-600 text-white text-xs px-4 py-2 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="inline-flex h-2 w-2 rounded-full bg-amber-300 shrink-0"></span>
+        <span class="truncate"><strong>Preview Mode</strong> · Demo PIN: <code
+            class="bg-indigo-800/80 px-1.5 py-0.5 rounded font-mono">1234</code></span>
+      </div>
+      <span class="text-indigo-200 shrink-0 text-[11px]">Paste Web App URL to go live</span>
+    </div>
+
+    <!-- Global Toast Notification -->
+    <div id="toastContainer"
+      class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none hidden">
+      <div id="toastInner"
+        class="pointer-events-auto rounded-xl px-4 py-3 shadow-lg border flex items-start gap-3 text-sm font-medium animate-fade-up">
+        <span id="toastIcon" class="shrink-0 mt-0.5"></span>
+        <span id="toastMessage" class="flex-1 leading-snug"></span>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 1: TEACHER LOGIN                                   -->
+    <!-- ========================================================= -->
+    <section id="screen-login" class="flex-1 flex flex-col justify-between px-5 py-8">
+      <div class="my-auto w-full">
+        <!-- Header Brand -->
+        <div class="text-center mb-7">
+          <div
+            class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-slate-900 text-white shadow-md mb-3">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <h1 class="text-2xl font-bold tracking-tight text-slate-900">Exam Marks Entry</h1>
+          <p class="text-sm text-slate-500 mt-1">Sign in with your assigned name and 4-digit PIN</p>
+        </div>
+
+        <!-- Login Card -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 space-y-5">
+          <!-- Error Banner -->
+          <div id="loginError"
+            class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-3 text-sm text-rose-700 flex items-start gap-2.5"
+            role="alert">
+            <svg class="w-5 h-5 text-rose-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+            </svg>
+            <div class="flex-1">
+              <p id="loginErrorText"></p>
+              <button id="retryTeachersBtn" type="button"
+                class="hidden mt-1.5 text-xs font-semibold underline text-rose-800 hover:text-rose-900">
+                Retry loading teachers
+              </button>
+            </div>
+          </div>
+
+          <form id="loginForm" class="space-y-4" novalidate>
+            <!-- Searchable Teacher Dropdown -->
+            <div>
+              <label for="teacherSearchInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Teacher Name
+              </label>
+              <div class="relative" id="teacherCombobox">
+                <div class="relative flex items-center">
+                  <svg class="w-5 h-5 text-slate-400 absolute left-3.5 pointer-events-none" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+                  </svg>
+                  <input id="teacherSearchInput" type="text" autocomplete="off" placeholder="Loading teacher list..."
+                    disabled aria-expanded="false" aria-autocomplete="list" aria-controls="teacherDropdownList"
+                    class="w-full min-h-[50px] pl-11 pr-10 py-2.5 rounded-xl border border-slate-300 bg-white text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 disabled:bg-slate-100 disabled:text-slate-500 transition" />
+                  <button id="clearTeacherBtn" type="button" aria-label="Clear selected teacher"
+                    class="hidden absolute right-9 p-1 text-slate-400 hover:text-slate-600">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </button>
+                  <button id="toggleDropdownBtn" type="button" aria-label="Toggle teacher list"
+                    class="absolute right-2.5 p-1.5 text-slate-400 hover:text-slate-600">
+                    <svg id="dropdownChevron" class="w-5 h-5 transition-transform" fill="none" stroke="currentColor"
+                      stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Dropdown Options Panel -->
+                <ul id="teacherDropdownList" role="listbox"
+                  class="hidden absolute z-30 left-0 right-0 mt-1.5 max-h-60 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-lg divide-y divide-slate-100">
+                </ul>
+              </div>
+              <p id="teacherHelperText" class="text-xs text-slate-500 mt-1.5">
+                Tap to select or type to search your exact name from the sheet.
+              </p>
+            </div>
+
+            <!-- 4-Digit PIN Input -->
+            <div>
+              <label for="pinInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                4-Digit PIN
+              </label>
+              <div class="relative flex items-center">
+                <svg class="w-5 h-5 text-slate-400 absolute left-3.5 pointer-events-none" fill="none"
+                  stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                <input id="pinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4"
+                  autocomplete="one-time-code" placeholder="••••"
+                  class="w-full min-h-[50px] pl-11 pr-12 py-2.5 rounded-xl border border-slate-300 bg-white text-xl font-bold tracking-[0.45em] text-slate-900 placeholder:text-slate-400 placeholder:tracking-[0.35em] focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+                <button id="togglePinVisibilityBtn" type="button" aria-label="Show or hide PIN"
+                  class="absolute right-2.5 p-2 text-slate-400 hover:text-slate-600 rounded-lg">
+                  <svg id="pinEyeIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Submit Login Button -->
+            <button id="loginSubmitBtn" type="submit"
+              class="w-full min-h-[52px] rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-semibold text-base shadow-sm flex items-center justify-center gap-2 transition disabled:opacity-60 disabled:cursor-not-allowed">
+              <span id="loginBtnLabel">Sign In</span>
+              <svg id="loginSpinner" class="hidden w-5 h-5 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <footer class="text-center text-xs text-slate-400 pt-6">
+        Direct Google Sheets Sync · Drafts auto-save offline
+      </footer>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 2: CLASS & SUBJECT SELECTION                       -->
+    <!-- ========================================================= -->
+    <section id="screen-dashboard" class="hidden flex-1 flex flex-col">
+      <!-- Sticky Top Bar -->
+      <header class="sticky top-0 z-20 bg-slate-900 text-white px-4 py-3.5 shadow-sm">
+        <div class="flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold" id="dashExamTitle">Exam Marks
+              Portal</p>
+            <h2 class="text-base font-bold truncate" id="dashTeacherName">Teacher</h2>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="refreshDataBtn" type="button" title="Refresh from Google Sheet"
+              class="min-h-[40px] min-w-[40px] px-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center gap-1.5 text-xs font-medium transition">
+              <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span class="hidden sm:inline">Refresh</span>
+            </button>
+            <button id="logoutBtn" type="button"
+              class="min-h-[40px] px-3 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white text-xs font-semibold transition">
+              Logout
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Assignments List -->
+      <main class="flex-1 px-4 py-5 space-y-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Your Assigned Subjects</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Select a subject to enter or update marks</p>
+          </div>
+          <span id="dashCountBadge"
+            class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
+            0 subjects
+          </span>
+        </div>
+
+        <!-- Class Groups Container -->
+        <div id="assignmentsContainer" class="space-y-4"></div>
+
+        <!-- Empty State -->
+        <div id="noAssignmentsState" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center">
+          <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+          </div>
+          <h4 class="font-semibold text-slate-800">No subjects assigned</h4>
+          <p class="text-sm text-slate-500 mt-1">Your name was not found in Row 5 (Columns C–M) of any class tab.</p>
+        </div>
+      </main>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 3: MARKS ENTRY                                     -->
+    <!-- ========================================================= -->
+    <section id="screen-marks" class="hidden flex-1 flex flex-col">
+      <!-- Sticky Top Bar -->
+      <header class="sticky top-0 z-20 bg-slate-900 text-white shadow-sm">
+        <div class="px-3 py-3 flex items-center gap-2.5">
+          <button id="backToDashBtn" type="button" aria-label="Back to subjects"
+            class="min-h-[42px] min-w-[42px] rounded-xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-100 shrink-0 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <h2 id="entryClassSubject" class="text-base font-bold truncate">10th · English</h2>
+            </div>
+            <p id="entrySubtitle" class="text-xs text-slate-400 truncate">Spring, 2026 · Col C</p>
+          </div>
+          <div class="shrink-0">
+            <span id="entryMaxMarksBadge"
+              class="inline-flex items-center px-3 py-1.5 rounded-xl bg-indigo-500 text-white text-xs font-bold tracking-wide shadow-sm">
+              Max: 45
+            </span>
+          </div>
+        </div>
+
+        <!-- Live Stats & Auto-Save Strip -->
+        <div class="bg-slate-800/90 px-4 py-2 flex items-center justify-between text-xs border-t border-slate-700/80">
+          <div class="flex items-center gap-3 text-slate-200">
+            <span>Entered: <strong id="statEntered" class="text-white">0/0</strong></span>
+            <span class="text-slate-600">|</span>
+            <span>Absent: <strong id="statAbsent" class="text-amber-300">0</strong></span>
+          </div>
+          <div id="autoSaveBadge" class="flex items-center gap-1.5 text-emerald-300 font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span id="autoSaveText">Synced</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Draft Restored Banner -->
+      <div id="draftNoticeBanner"
+        class="hidden bg-amber-50 border-b border-amber-200 px-4 py-2.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0 text-xs text-amber-900">
+          <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="draftNoticeText" class="truncate font-medium">Unsaved draft loaded from device</span>
+        </div>
+        <button id="discardDraftBtn" type="button"
+          class="text-xs font-semibold text-amber-800 hover:text-amber-950 underline shrink-0">
+          Discard
+        </button>
+      </div>
+
+      <!-- Student Filter Search -->
+      <div class="px-4 pt-3.5 pb-2 bg-slate-50">
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none"
+            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+          </svg>
+          <input id="studentFilterInput" type="search" placeholder="Filter by Roll No. or Student Name..."
+            class="w-full min-h-[42px] pl-10 pr-4 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+        </div>
+      </div>
+
+      <!-- Column Labels -->
+      <div
+        class="px-4 py-1.5 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+        <span>Roll No. &amp; Student</span>
+        <div class="flex items-center gap-2 pr-0.5">
+          <span class="w-[84px] text-center">Marks</span>
+          <span class="w-[54px] text-center">Absent</span>
+        </div>
+      </div>
+
+      <!-- Student Rows List -->
+      <main id="studentListContainer" class="flex-1 px-4 pb-32 space-y-2.5"></main>
+
+      <!-- Sticky Bottom Submit Bar -->
+      <div
+        class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-lg z-20 bg-white/95 backdrop-blur border-t border-slate-200 px-4 pt-3 safe-bottom shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
+        <!-- Validation Warning Bar -->
+        <div id="validationSummaryBar"
+          class="hidden mb-2.5 rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 flex items-center justify-between gap-2 text-xs text-rose-700 font-medium">
+          <span id="validationSummaryText">1 invalid mark found</span>
+          <button id="jumpToErrorBtn" type="button" class="font-bold underline text-rose-800 shrink-0">
+            Show
+          </button>
+        </div>
+
+        <button id="openConfirmModalBtn" type="button"
+          class="w-full min-h-[52px] rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-base shadow-sm flex items-center justify-center gap-2 transition disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          <span id="submitBarLabel">Submit Result</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CONFIRMATION MODAL                                        -->
+    <!-- ========================================================= -->
+    <div id="confirmModal"
+      class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-[2px] p-0 sm:p-4"
+      role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden animate-fade-up">
+        <!-- Modal Header -->
+        <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3">
+          <div>
+            <h3 id="confirmModalTitle" class="text-lg font-bold text-slate-900">Confirm Marks Submission</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Please verify the summary before saving to Google Sheets.</p>
+          </div>
+          <button id="closeModalXBtn" type="button" aria-label="Close modal"
+            class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Summary Details -->
+        <div class="px-5 py-4 space-y-3">
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 divide-y divide-slate-200/70 text-sm">
+            <div class="px-3.5 py-2.5 flex justify-between gap-3">
+              <span class="text-slate-500">Class</span>
+              <span id="modalClass" class="font-bold text-slate-900">—</span>
+            </div>
+            <div class="px-3.5 py-2.5 flex justify-between gap-3">
+              <span class="text-slate-500">Subject</span>
+              <span id="modalSubject" class="font-bold text-slate-900">—</span>
+            </div>
+            <div class="px-3.5 py-2.5 flex justify-between gap-3">
+              <span class="text-slate-500">Teacher Name</span>
+              <span id="modalTeacher" class="font-semibold text-slate-900 text-right">—</span>
+            </div>
+            <div class="px-3.5 py-2.5 flex justify-between gap-3">
+              <span class="text-slate-500">Students Entered</span>
+              <span id="modalEnteredCount" class="font-bold text-emerald-700">—</span>
+            </div>
+          </div>
+
+          <!-- Breakdown Chips -->
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="rounded-xl bg-emerald-50 border border-emerald-100 py-2 px-1">
+              <div id="modalNumericCount" class="text-base font-bold text-emerald-700">0</div>
+              <div class="text-emerald-700/80 font-medium">Marks</div>
+            </div>
+            <div class="rounded-xl bg-amber-50 border border-amber-100 py-2 px-1">
+              <div id="modalAbsentCount" class="text-base font-bold text-amber-700">0</div>
+              <div class="text-amber-700/80 font-medium">Absent (A)</div>
+            </div>
+            <div class="rounded-xl bg-slate-100 border border-slate-200 py-2 px-1">
+              <div id="modalBlankCount" class="text-base font-bold text-slate-700">0</div>
+              <div class="text-slate-600 font-medium">Blank</div>
+            </div>
+          </div>
+
+          <!-- Blank Students Warning -->
+          <div id="modalBlankWarning"
+            class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-900 flex items-start gap-2">
+            <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+            </svg>
+            <span id="modalBlankWarningText"></span>
+          </div>
+
+          <!-- Submit Error Inside Modal -->
+          <div id="modalSubmitError"
+            class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium">
+          </div>
+        </div>
+
+        <!-- Modal Actions -->
+        <div class="px-5 pb-5 pt-2 safe-bottom flex gap-2.5">
+          <button id="cancelModalBtn" type="button"
+            class="flex-1 min-h-[48px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+            Cancel
+          </button>
+          <button id="confirmSubmitBtn" type="button"
+            class="flex-[1.5] min-h-[48px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition disabled:opacity-60">
+            <span id="confirmSubmitLabel">Confirm &amp; Save</span>
+            <svg id="confirmSubmitSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none"
+              viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // CONFIGURATION: Paste your deployed Google Apps Script Web App URL below
+      // =========================================================================
+      const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxK1DbPELW57Fa-KjXbhLkMEQLnFG4nmswYilI2VRB5Ugeq8rp7beA40u2DPaUGTMYxCA/exec';
+
+      const DRAFT_KEY_PREFIX = 'school_marks_draft_v1::';
+      const SESSION_KEY = 'school_marks_session_v1';
+
+      const isDemoMode =
+        !WEB_APP_URL ||
+        !/^https?:\/\//i.test(WEB_APP_URL) ||
+        new URLSearchParams(window.location.search).get('demo') === '1';
+
+      // =========================================================================
+      // DEMO DATA (Used ONLY when WEB_APP_URL is not configured yet)
+      // Matches the exact structure of Spreadsheet 1YdnLeWDBV7Ql13JW1qnPYzZZ6gpj9vu76ULrAki8TNo
+      // =========================================================================
+      const DEMO_TEACHERS = [
+        'Afsar Ali',
+        'Aziz Ul Haq',
+        'Farman Ullah',
+        'Fazal Ghaffar',
+        'Ghayas Uddin',
+        'Ghulam Sher',
+        'M. Nazir',
+        'Shahid'
+      ];
+
+      function buildDemoStudents(classPrefix, seedOffset) {
+        const names = [
+          'Muhammad Bilal',
+          'Usman Ghani',
+          'Hamza Tariq',
+          'Salman Khan',
+          'Zain Ul Abideen',
+          'Kamran Yousaf',
+          'Fawad Ahmad',
+          'Taimoor Shah',
+          'Imran Afridi',
+          'Danish Raza'
+        ];
+        return names.map(function (name, idx) {
+          let existing = '';
+          if (idx === 0) existing = String(36 + (seedOffset % 7));
+          if (idx === 1) existing = String(29 + (seedOffset % 10));
+          if (idx === 2) existing = 'A';
+          return {
+            rowNumber: 7 + idx,
+            rollNo: String(classPrefix * 100 + idx + 1),
+            name: name,
+            mark: existing
+          };
+        });
+      }
+
+      const DEMO_ASSIGNMENTS_BY_TEACHER = {
+        'Fazal Ghaffar': [
+          {
+            className: '10th',
+            examTitle: 'Spring, 2026',
+            subjects: [
+              { subjectName: 'English', colIndex: 3, colLetter: 'C', maxMarks: 45, students: buildDemoStudents(10, 1) },
+              { subjectName: 'Urdu', colIndex: 11, colLetter: 'K', maxMarks: 45, students: buildDemoStudents(10, 3) }
+            ]
+          },
+          {
+            className: '9th',
+            examTitle: 'Spring, 2026',
+            subjects: [
+              { subjectName: 'English', colIndex: 3, colLetter: 'C', maxMarks: 45, students: buildDemoStudents(9, 2) }
+            ]
+          },
+          {
+            className: '8th-A',
+            examTitle: 'Spring, 2026',
+            subjects: [
+              { subjectName: 'Pashto', colIndex: 4, colLetter: 'D', maxMarks: 45, students: buildDemoStudents(8, 4) }
+            ]
+          }
+        ],
+        'Ghulam Sher': [
+          {
+            className: '10th',
+            examTitle: 'Spring, 2026',
+            subjects: [
+              { subjectName: 'Math', colIndex: 5, colLetter: 'E', maxMarks: 45, students: buildDemoStudents(10, 2) }
+            ]
+          },
+          {
+            className: '9th',
+            examTitle: 'Spring, 2026',
+            subjects: [
+              { subjectName: 'Math', colIndex: 5, colLetter: 'E', maxMarks: 45, students: buildDemoStudents(9, 5) }
+            ]
+          }
+        ]
+      };
+
+      function getDemoAssignments(teacherName) {
+        if (!DEMO_ASSIGNMENTS_BY_TEACHER[teacherName]) {
+          DEMO_ASSIGNMENTS_BY_TEACHER[teacherName] = [
+            {
+              className: '8th-B',
+              examTitle: 'Spring, 2026',
+              subjects: [
+                { subjectName: 'Science', colIndex: 9, colLetter: 'I', maxMarks: 45, students: buildDemoStudents(8, 1) }
+              ]
+            },
+            {
+              className: '7th-A',
+              examTitle: 'Spring, 2026',
+              subjects: [
+                { subjectName: 'Islam', colIndex: 8, colLetter: 'H', maxMarks: 45, students: buildDemoStudents(7, 3) },
+                { subjectName: 'Comp', colIndex: 12, colLetter: 'L', maxMarks: 45, students: buildDemoStudents(7, 2) }
+              ]
+            }
+          ];
+        }
+        return JSON.parse(JSON.stringify(DEMO_ASSIGNMENTS_BY_TEACHER[teacherName]));
+      }
+
+      // =========================================================================
+      // APPLICATION STATE
+      // =========================================================================
+      const state = {
+        teachers: [],
+        selectedTeacher: '',
+        dropdownOpen: false,
+        session: null, // { teacherName, pin, examTitle, assignments }
+        activeClassIdx: null,
+        activeSubjectIdx: null,
+        workingMarks: {}, // { [rowNumber]: string }
+        validationErrors: {}, // { [rowNumber]: string }
+        filterQuery: ''
+      };
+
+      // =========================================================================
+      // DOM REFERENCES
+      // =========================================================================
+      const el = {
+        demoBanner: document.getElementById('demoBanner'),
+        toastContainer: document.getElementById('toastContainer'),
+        toastInner: document.getElementById('toastInner'),
+        toastIcon: document.getElementById('toastIcon'),
+        toastMessage: document.getElementById('toastMessage'),
+
+        // Screens
+        screenLogin: document.getElementById('screen-login'),
+        screenDashboard: document.getElementById('screen-dashboard'),
+        screenMarks: document.getElementById('screen-marks'),
+
+        // Login
+        loginForm: document.getElementById('loginForm'),
+        loginError: document.getElementById('loginError'),
+        loginErrorText: document.getElementById('loginErrorText'),
+        retryTeachersBtn: document.getElementById('retryTeachersBtn'),
+        teacherCombobox: document.getElementById('teacherCombobox'),
+        teacherSearchInput: document.getElementById('teacherSearchInput'),
+        clearTeacherBtn: document.getElementById('clearTeacherBtn'),
+        toggleDropdownBtn: document.getElementById('toggleDropdownBtn'),
+        dropdownChevron: document.getElementById('dropdownChevron'),
+        teacherDropdownList: document.getElementById('teacherDropdownList'),
+        pinInput: document.getElementById('pinInput'),
+        togglePinVisibilityBtn: document.getElementById('togglePinVisibilityBtn'),
+        loginSubmitBtn: document.getElementById('loginSubmitBtn'),
+        loginBtnLabel: document.getElementById('loginBtnLabel'),
+        loginSpinner: document.getElementById('loginSpinner'),
+
+        // Dashboard
+        dashExamTitle: document.getElementById('dashExamTitle'),
+        dashTeacherName: document.getElementById('dashTeacherName'),
+        dashCountBadge: document.getElementById('dashCountBadge'),
+        assignmentsContainer: document.getElementById('assignmentsContainer'),
+        noAssignmentsState: document.getElementById('noAssignmentsState'),
+        refreshDataBtn: document.getElementById('refreshDataBtn'),
+        refreshIcon: document.getElementById('refreshIcon'),
+        logoutBtn: document.getElementById('logoutBtn'),
+
+        // Marks Entry
+        backToDashBtn: document.getElementById('backToDashBtn'),
+        entryClassSubject: document.getElementById('entryClassSubject'),
+        entrySubtitle: document.getElementById('entrySubtitle'),
+        entryMaxMarksBadge: document.getElementById('entryMaxMarksBadge'),
+        statEntered: document.getElementById('statEntered'),
+        statAbsent: document.getElementById('statAbsent'),
+        autoSaveBadge: document.getElementById('autoSaveBadge'),
+        autoSaveText: document.getElementById('autoSaveText'),
+        draftNoticeBanner: document.getElementById('draftNoticeBanner'),
+        draftNoticeText: document.getElementById('draftNoticeText'),
+        discardDraftBtn: document.getElementById('discardDraftBtn'),
+        studentFilterInput: document.getElementById('studentFilterInput'),
+        studentListContainer: document.getElementById('studentListContainer'),
+        validationSummaryBar: document.getElementById('validationSummaryBar'),
+        validationSummaryText: document.getElementById('validationSummaryText'),
+        jumpToErrorBtn: document.getElementById('jumpToErrorBtn'),
+        openConfirmModalBtn: document.getElementById('openConfirmModalBtn'),
+        submitBarLabel: document.getElementById('submitBarLabel'),
+
+        // Confirmation Modal
+        confirmModal: document.getElementById('confirmModal'),
+        closeModalXBtn: document.getElementById('closeModalXBtn'),
+        cancelModalBtn: document.getElementById('cancelModalBtn'),
+        modalClass: document.getElementById('modalClass'),
+        modalSubject: document.getElementById('modalSubject'),
+        modalTeacher: document.getElementById('modalTeacher'),
+        modalEnteredCount: document.getElementById('modalEnteredCount'),
+        modalNumericCount: document.getElementById('modalNumericCount'),
+        modalAbsentCount: document.getElementById('modalAbsentCount'),
+        modalBlankCount: document.getElementById('modalBlankCount'),
+        modalBlankWarning: document.getElementById('modalBlankWarning'),
+        modalBlankWarningText: document.getElementById('modalBlankWarningText'),
+        modalSubmitError: document.getElementById('modalSubmitError'),
+        confirmSubmitBtn: document.getElementById('confirmSubmitBtn'),
+        confirmSubmitLabel: document.getElementById('confirmSubmitLabel'),
+        confirmSubmitSpinner: document.getElementById('confirmSubmitSpinner')
+      };
+
+      // =========================================================================
+      // UTILITIES
+      // =========================================================================
+      function escapeHtml(str) {
+        return String(str === null || str === undefined ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      let toastTimer = null;
+      function showToast(message, type) {
+        type = type || 'success';
+        clearTimeout(toastTimer);
+
+        el.toastInner.className = 'pointer-events-auto rounded-xl px-4 py-3 shadow-lg border flex items-start gap-3 text-sm font-medium animate-fade-up ';
+        if (type === 'error') {
+          el.toastInner.className += 'bg-rose-600 text-white border-rose-700';
+          el.toastIcon.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+        } else if (type === 'info') {
+          el.toastInner.className += 'bg-slate-900 text-white border-slate-700';
+          el.toastIcon.innerHTML = '<svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+        } else {
+          el.toastInner.className += 'bg-emerald-600 text-white border-emerald-700';
+          el.toastIcon.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+        }
+
+        el.toastMessage.textContent = message;
+        el.toastContainer.classList.remove('hidden');
+
+        toastTimer = setTimeout(function () {
+          el.toastContainer.classList.add('hidden');
+        }, 3800);
+      }
+
+      function showScreen(name) {
+        el.screenLogin.classList.add('hidden');
+        el.screenDashboard.classList.add('hidden');
+        el.screenMarks.classList.add('hidden');
+
+        if (name === 'login') el.screenLogin.classList.remove('hidden');
+        if (name === 'dashboard') el.screenDashboard.classList.remove('hidden');
+        if (name === 'marks') el.screenMarks.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function getDraftKey(teacherName, className, colIndex) {
+        return DRAFT_KEY_PREFIX + teacherName + '::' + className + '::' + colIndex;
+      }
+
+      function loadDraft(teacherName, className, colIndex) {
+        try {
+          const raw = localStorage.getItem(getDraftKey(teacherName, className, colIndex));
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveDraft(teacherName, className, colIndex, marksMap) {
+        try {
+          localStorage.setItem(
+            getDraftKey(teacherName, className, colIndex),
+            JSON.stringify({
+              updatedAt: new Date().toISOString(),
+              marks: marksMap
+            })
+          );
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function clearDraft(teacherName, className, colIndex) {
+        try {
+          localStorage.removeItem(getDraftKey(teacherName, className, colIndex));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function hasDraftDiff(students, draftMarks) {
+        if (!draftMarks) return false;
+        return students.some(function (st) {
+          const sheetVal = String(st.mark === null || st.mark === undefined ? '' : st.mark).trim();
+          const draftVal = String(draftMarks[st.rowNumber] === undefined ? sheetVal : draftMarks[st.rowNumber]).trim();
+          return sheetVal !== draftVal;
+        });
+      }
+
+      function validateSingleMark(value, maxMarks) {
+        const trimmed = String(value === null || value === undefined ? '' : value).trim();
+        if (trimmed === '') return { valid: true, normalized: '' };
+        if (trimmed.toUpperCase() === 'A') return { valid: true, normalized: 'A' };
+
+        if (!/^\d+(\.\d+)?$/.test(trimmed)) {
+          return { valid: false, error: 'Numbers only or A' };
+        }
+        const num = Number(trimmed);
+        if (isNaN(num) || num < 0) {
+          return { valid: false, error: 'Min is 0' };
+        }
+        if (num > maxMarks) {
+          return { valid: false, error: 'Max is ' + maxMarks };
+        }
+        return { valid: true, normalized: trimmed };
+      }
+
+      function getActiveClassAndSubject() {
+        if (!state.session || state.activeClassIdx === null || state.activeSubjectIdx === null) {
+          return null;
+        }
+        const cls = state.session.assignments[state.activeClassIdx];
+        if (!cls) return null;
+        const subj = cls.subjects[state.activeSubjectIdx];
+        if (!subj) return null;
+        return { cls: cls, subj: subj };
+      }
+
+      // =========================================================================
+      // API LAYER (Live Google Apps Script + Preview Mode)
+      // =========================================================================
+      async function apiGetTeachers() {
+        if (isDemoMode) {
+          await new Promise(function (r) { setTimeout(r, 250); });
+          return { ok: true, teachers: DEMO_TEACHERS.slice() };
+        }
+        const url = WEB_APP_URL + (WEB_APP_URL.indexOf('?') === -1 ? '?' : '&') + 'action=getTeachers';
+        const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return await res.json();
+      }
+
+      async function apiLogin(teacherName, pin) {
+        if (isDemoMode) {
+          await new Promise(function (r) { setTimeout(r, 320); });
+          if (DEMO_TEACHERS.indexOf(teacherName) === -1) {
+            return { ok: false, error: 'Teacher name not found in Teacher_Auth.' };
+          }
+          if (pin !== '1234') {
+            return { ok: false, error: 'Incorrect PIN. In Preview Mode, use demo PIN 1234.' };
+          }
+          return {
+            ok: true,
+            teacherName: teacherName,
+            examTitle: 'Spring, 2026',
+            assignments: getDemoAssignments(teacherName)
+          };
+        }
+
+        const qs = new URLSearchParams({
+          action: 'login',
+          teacher: teacherName,
+          pin: pin
+        });
+        const url = WEB_APP_URL + (WEB_APP_URL.indexOf('?') === -1 ? '?' : '&') + qs.toString();
+        const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return await res.json();
+      }
+
+      async function apiSubmitMarks(payload) {
+        if (isDemoMode) {
+          await new Promise(function (r) { setTimeout(r, 450); });
+          // Update in-memory demo store
+          const teacherData = DEMO_ASSIGNMENTS_BY_TEACHER[payload.teacherName] || [];
+          teacherData.forEach(function (cls) {
+            if (cls.className === payload.className) {
+              cls.subjects.forEach(function (subj) {
+                if (subj.colIndex === payload.colIndex) {
+                  const byRow = {};
+                  payload.marks.forEach(function (m) { byRow[m.rowNumber] = m.value; });
+                  subj.students.forEach(function (st) {
+                    if (Object.prototype.hasOwnProperty.call(byRow, st.rowNumber)) {
+                      st.mark = byRow[st.rowNumber];
+                    }
+                  });
+                }
+              });
+            }
+          });
+          let numericCount = 0;
+          let absentCount = 0;
+          let blankCount = 0;
+          payload.marks.forEach(function (m) {
+            if (m.value === '') blankCount++;
+            else if (m.value === 'A') absentCount++;
+            else numericCount++;
+          });
+          return {
+            ok: true,
+            enteredCount: numericCount + absentCount,
+            numericCount: numericCount,
+            absentCount: absentCount,
+            blankCount: blankCount,
+            savedAt: new Date().toISOString()
+          };
+        }
+
+        // text/plain avoids CORS preflight OPTIONS request on Google Apps Script Web Apps
+        const res = await fetch(WEB_APP_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return await res.json();
+      }
+
+      // =========================================================================
+      // SCREEN 1: LOGIN & SEARCHABLE TEACHER DROPDOWN
+      // =========================================================================
+      function setLoginError(msg, showRetry) {
+        if (!msg) {
+          el.loginError.classList.add('hidden');
+          el.retryTeachersBtn.classList.add('hidden');
+          return;
+        }
+        el.loginErrorText.textContent = msg;
+        el.loginError.classList.remove('hidden');
+        if (showRetry) {
+          el.retryTeachersBtn.classList.remove('hidden');
+        } else {
+          el.retryTeachersBtn.classList.add('hidden');
+        }
+      }
+
+      function renderTeacherDropdown(query) {
+        const q = String(query || '').trim().toLowerCase();
+        const filtered = state.teachers.filter(function (name) {
+          return name.toLowerCase().indexOf(q) !== -1;
+        });
+
+        if (filtered.length === 0) {
+          el.teacherDropdownList.innerHTML =
+            '<li class="px-4 py-3 text-sm text-slate-400 text-center">No matching teacher found</li>';
+          return;
+        }
+
+        el.teacherDropdownList.innerHTML = filtered
+          .map(function (name) {
+            const isSelected = name === state.selectedTeacher;
+            return (
+              '<li role="option" aria-selected="' + isSelected + '" data-teacher="' + escapeHtml(name) + '" ' +
+              'class="px-4 py-3 text-sm cursor-pointer flex items-center justify-between transition ' +
+              (isSelected
+                ? 'bg-indigo-50 text-indigo-900 font-semibold'
+                : 'text-slate-800 hover:bg-slate-50 active:bg-slate-100') +
+              '">' +
+              '<span>' + escapeHtml(name) + '</span>' +
+              (isSelected
+                ? '<svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>'
+                : '') +
+              '</li>'
+            );
+          })
+          .join('');
+      }
+
+      function openTeacherDropdown() {
+        if (state.teachers.length === 0) return;
+        state.dropdownOpen = true;
+        renderTeacherDropdown(el.teacherSearchInput.value === state.selectedTeacher ? '' : el.teacherSearchInput.value);
+        el.teacherDropdownList.classList.remove('hidden');
+        el.teacherSearchInput.setAttribute('aria-expanded', 'true');
+        el.dropdownChevron.classList.add('rotate-180');
+      }
+
+      function closeTeacherDropdown() {
+        state.dropdownOpen = false;
+        el.teacherDropdownList.classList.add('hidden');
+        el.teacherSearchInput.setAttribute('aria-expanded', 'false');
+        el.dropdownChevron.classList.remove('rotate-180');
+      }
+
+      function selectTeacher(name) {
+        state.selectedTeacher = name;
+        el.teacherSearchInput.value = name;
+        el.clearTeacherBtn.classList.remove('hidden');
+        closeTeacherDropdown();
+        setLoginError('');
+        el.pinInput.focus();
+      }
+
+      async function loadTeachersList() {
+        setLoginError('');
+        el.teacherSearchInput.disabled = true;
+        el.teacherSearchInput.placeholder = 'Loading teacher list...';
+
+        try {
+          const data = await apiGetTeachers();
+          if (!data.ok) {
+            setLoginError(data.error || 'Could not load teacher names.', true);
+            el.teacherSearchInput.placeholder = 'Unable to load teachers';
+            return;
+          }
+          state.teachers = Array.isArray(data.teachers) ? data.teachers : [];
+          el.teacherSearchInput.disabled = false;
+          el.teacherSearchInput.placeholder = 'Search or select your name...';
+          renderTeacherDropdown('');
+        } catch (err) {
+          setLoginError('Network error while loading teachers. Check your internet or Web App URL.', true);
+          el.teacherSearchInput.placeholder = 'Connection failed';
+        }
+      }
+
+      el.teacherSearchInput.addEventListener('focus', function () {
+        openTeacherDropdown();
+      });
+
+      el.teacherSearchInput.addEventListener('input', function () {
+        const val = el.teacherSearchInput.value;
+        if (val !== state.selectedTeacher) {
+          state.selectedTeacher = '';
+        }
+        el.clearTeacherBtn.classList.toggle('hidden', val.length === 0);
+        state.dropdownOpen = true;
+        renderTeacherDropdown(val);
+        el.teacherDropdownList.classList.remove('hidden');
+        el.teacherSearchInput.setAttribute('aria-expanded', 'true');
+        el.dropdownChevron.classList.add('rotate-180');
+      });
+
+      el.toggleDropdownBtn.addEventListener('click', function () {
+        if (el.teacherSearchInput.disabled) return;
+        if (state.dropdownOpen) {
+          closeTeacherDropdown();
+        } else {
+          el.teacherSearchInput.focus();
+          openTeacherDropdown();
+        }
+      });
+
+      el.clearTeacherBtn.addEventListener('click', function () {
+        state.selectedTeacher = '';
+        el.teacherSearchInput.value = '';
+        el.clearTeacherBtn.classList.add('hidden');
+        el.teacherSearchInput.focus();
+        openTeacherDropdown();
+      });
+
+      el.teacherDropdownList.addEventListener('click', function (e) {
+        const item = e.target.closest('li[data-teacher]');
+        if (!item) return;
+        selectTeacher(item.getAttribute('data-teacher'));
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!el.teacherCombobox.contains(e.target)) {
+          closeTeacherDropdown();
+        }
+      });
+
+      el.pinInput.addEventListener('input', function () {
+        el.pinInput.value = el.pinInput.value.replace(/\D/g, '').slice(0, 4);
+      });
+
+      el.togglePinVisibilityBtn.addEventListener('click', function () {
+        const isHidden = el.pinInput.type === 'password';
+        el.pinInput.type = isHidden ? 'text' : 'password';
+      });
+
+      el.retryTeachersBtn.addEventListener('click', loadTeachersList);
+
+      el.loginForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        setLoginError('');
+
+        // Allow exact match even if teacher typed full name without clicking option
+        const typedName = el.teacherSearchInput.value.trim();
+        let chosenTeacher = state.selectedTeacher;
+        if (!chosenTeacher && typedName) {
+          const exact = state.teachers.find(function (t) {
+            return t.toLowerCase() === typedName.toLowerCase();
+          });
+          if (exact) {
+            chosenTeacher = exact;
+            state.selectedTeacher = exact;
+            el.teacherSearchInput.value = exact;
+          }
+        }
+
+        if (!chosenTeacher) {
+          setLoginError('Please select your name from the teacher dropdown.');
+          el.teacherSearchInput.focus();
+          openTeacherDropdown();
+          return;
+        }
+
+        const pin = el.pinInput.value.trim();
+        if (!/^\d{4}$/.test(pin)) {
+          setLoginError('Please enter your 4-digit PIN.');
+          el.pinInput.focus();
+          return;
+        }
+
+        el.loginSubmitBtn.disabled = true;
+        el.loginBtnLabel.textContent = 'Signing in...';
+        el.loginSpinner.classList.remove('hidden');
+
+        try {
+          const res = await apiLogin(chosenTeacher, pin);
+          if (!res.ok) {
+            setLoginError(res.error || 'Login failed. Please verify your PIN.');
+            return;
+          }
+
+          state.session = {
+            teacherName: res.teacherName,
+            pin: pin,
+            examTitle: res.examTitle || 'Exam Marks Entry',
+            assignments: Array.isArray(res.assignments) ? res.assignments : []
+          };
+
+          try {
+            sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+              teacherName: res.teacherName,
+              pin: pin
+            }));
+          } catch (err) {
+            // Ignore sessionStorage restrictions
+          }
+
+          renderDashboard();
+          showScreen('dashboard');
+        } catch (err) {
+          setLoginError('Could not connect to Google Sheet. Please check your internet connection and try again.');
+        } finally {
+          el.loginSubmitBtn.disabled = false;
+          el.loginBtnLabel.textContent = 'Sign In';
+          el.loginSpinner.classList.add('hidden');
+        }
+      });
+
+      // =========================================================================
+      // SCREEN 2: CLASS & SUBJECT SELECTION
+      // =========================================================================
+      function renderDashboard() {
+        if (!state.session) return;
+
+        el.dashTeacherName.textContent = state.session.teacherName;
+        el.dashExamTitle.textContent = state.session.examTitle || 'Exam Marks Portal';
+
+        const assignments = state.session.assignments || [];
+        let totalSubjects = 0;
+        assignments.forEach(function (c) {
+          totalSubjects += (c.subjects ? c.subjects.length : 0);
+        });
+
+        el.dashCountBadge.textContent =
+          totalSubjects + (totalSubjects === 1 ? ' subject' : ' subjects');
+
+        if (totalSubjects === 0) {
+          el.assignmentsContainer.innerHTML = '';
+          el.noAssignmentsState.classList.remove('hidden');
+          return;
+        }
+
+        el.noAssignmentsState.classList.add('hidden');
+
+        el.assignmentsContainer.innerHTML = assignments
+          .map(function (cls, classIdx) {
+            const subjectCardsHtml = cls.subjects
+              .map(function (subj, subjIdx) {
+                const draft = loadDraft(state.session.teacherName, cls.className, subj.colIndex);
+                const hasDraft = draft && hasDraftDiff(subj.students, draft.marks);
+
+                const totalStudents = subj.students.length;
+                let enteredCount = 0;
+                subj.students.forEach(function (st) {
+                  const val = hasDraft && draft.marks[st.rowNumber] !== undefined
+                    ? String(draft.marks[st.rowNumber]).trim()
+                    : String(st.mark || '').trim();
+                  if (val !== '') enteredCount++;
+                });
+
+                const pct = totalStudents > 0 ? Math.round((enteredCount / totalStudents) * 100) : 0;
+                const isComplete = totalStudents > 0 && enteredCount === totalStudents;
+
+                return (
+                  '<button type="button" data-class-idx="' + classIdx + '" data-subj-idx="' + subjIdx + '" ' +
+                  'class="subject-card w-full text-left p-4 bg-white hover:bg-slate-50 active:bg-slate-100 rounded-xl border border-slate-200/90 shadow-xs transition flex items-center justify-between gap-3">' +
+                  '<div class="min-w-0 flex-1">' +
+                  '<div class="flex items-center gap-2 flex-wrap">' +
+                  '<span class="font-bold text-slate-900 text-base">' + escapeHtml(subj.subjectName) + '</span>' +
+                  '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700">Max: ' + escapeHtml(subj.maxMarks) + '</span>' +
+                  (hasDraft
+                    ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-100 text-amber-800"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Draft</span>'
+                    : '') +
+                  '</div>' +
+                  '<div class="mt-2.5 flex items-center gap-2.5">' +
+                  '<div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">' +
+                  '<div class="h-full rounded-full transition-all ' + (isComplete ? 'bg-emerald-500' : 'bg-indigo-500') + '" style="width:' + pct + '%"></div>' +
+                  '</div>' +
+                  '<span class="text-xs font-medium ' + (isComplete ? 'text-emerald-700' : 'text-slate-500') + ' shrink-0">' +
+                  enteredCount + '/' + totalStudents + ' entered' +
+                  '</span>' +
+                  '</div>' +
+                  '</div>' +
+                  '<svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">' +
+                  '<path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />' +
+                  '</svg>' +
+                  '</button>'
+                );
+              })
+              .join('');
+
+            return (
+              '<div class="space-y-2">' +
+              '<div class="flex items-center justify-between px-1">' +
+              '<div class="flex items-center gap-2">' +
+              '<span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">' +
+              'Class ' + escapeHtml(cls.className) +
+              '</span>' +
+              '<span class="text-xs text-slate-500">' +
+              (cls.subjects[0] ? cls.subjects[0].students.length + ' students' : '') +
+              '</span>' +
+              '</div>' +
+              '</div>' +
+              '<div class="space-y-2">' + subjectCardsHtml + '</div>' +
+              '</div>'
+            );
+          })
+          .join('');
+      }
+
+      el.assignmentsContainer.addEventListener('click', function (e) {
+        const card = e.target.closest('.subject-card');
+        if (!card) return;
+        const classIdx = parseInt(card.getAttribute('data-class-idx'), 10);
+        const subjIdx = parseInt(card.getAttribute('data-subj-idx'), 10);
+        openMarksEntry(classIdx, subjIdx);
+      });
+
+      el.refreshDataBtn.addEventListener('click', async function () {
+        if (!state.session) return;
+        el.refreshIcon.classList.add('animate-spin');
+        el.refreshDataBtn.disabled = true;
+        try {
+          const res = await apiLogin(state.session.teacherName, state.session.pin);
+          if (!res.ok) {
+            showToast(res.error || 'Could not refresh sheet data.', 'error');
+            return;
+          }
+          state.session.examTitle = res.examTitle || state.session.examTitle;
+          state.session.assignments = Array.isArray(res.assignments) ? res.assignments : [];
+          renderDashboard();
+          showToast('Latest data loaded from Google Sheet.', 'info');
+        } catch (err) {
+          showToast('Offline or connection error. Drafts remain safely saved.', 'error');
+        } finally {
+          el.refreshIcon.classList.remove('animate-spin');
+          el.refreshDataBtn.disabled = false;
+        }
+      });
+
+      el.logoutBtn.addEventListener('click', function () {
+        state.session = null;
+        state.activeClassIdx = null;
+        state.activeSubjectIdx = null;
+        el.pinInput.value = '';
+        try {
+          sessionStorage.removeItem(SESSION_KEY);
+        } catch (e) {
+          // Ignore
+        }
+        showScreen('login');
+      });
+
+      // =========================================================================
+      // SCREEN 3: MARKS ENTRY + AUTO-SAVE + VALIDATION
+      // =========================================================================
+      function openMarksEntry(classIdx, subjIdx) {
+        state.activeClassIdx = classIdx;
+        state.activeSubjectIdx = subjIdx;
+        state.filterQuery = '';
+        el.studentFilterInput.value = '';
+
+        const active = getActiveClassAndSubject();
+        if (!active) return;
+
+        const cls = active.cls;
+        const subj = active.subj;
+
+        el.entryClassSubject.textContent = cls.className + ' · ' + subj.subjectName;
+        el.entrySubtitle.textContent =
+          (cls.examTitle || state.session.examTitle || 'Exam') + ' · Col ' + subj.colLetter;
+        el.entryMaxMarksBadge.textContent = 'Max: ' + subj.maxMarks;
+
+        // Build workingMarks starting from sheet values, then overlay any localStorage draft
+        const draft = loadDraft(state.session.teacherName, cls.className, subj.colIndex);
+        const working = {};
+        const errors = {};
+
+        subj.students.forEach(function (st) {
+          let val = String(st.mark === null || st.mark === undefined ? '' : st.mark).trim();
+          if (draft && draft.marks && Object.prototype.hasOwnProperty.call(draft.marks, st.rowNumber)) {
+            val = String(draft.marks[st.rowNumber] === null || draft.marks[st.rowNumber] === undefined ? '' : draft.marks[st.rowNumber]).trim();
+          }
+          working[st.rowNumber] = val;
+          const check = validateSingleMark(val, subj.maxMarks);
+          if (!check.valid) {
+            errors[st.rowNumber] = check.error;
+          }
+        });
+
+        state.workingMarks = working;
+        state.validationErrors = errors;
+
+        const draftActive = draft && hasDraftDiff(subj.students, draft.marks);
+        if (draftActive) {
+          const timeLabel = draft.updatedAt
+            ? new Date(draft.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            : '';
+          el.draftNoticeText.textContent = 'Unsaved draft restored' + (timeLabel ? ' (' + timeLabel + ')' : '');
+          el.draftNoticeBanner.classList.remove('hidden');
+          setAutoSaveIndicator('draft');
+        } else {
+          el.draftNoticeBanner.classList.add('hidden');
+          setAutoSaveIndicator('synced');
+        }
+
+        renderStudentRows();
+        updateEntryStatsAndFooter();
+        showScreen('marks');
+      }
+
+      function setAutoSaveIndicator(mode) {
+        if (mode === 'draft') {
+          el.autoSaveBadge.className = 'flex items-center gap-1.5 text-amber-300 font-medium';
+          el.autoSaveBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>Draft saved</span>';
+        } else {
+          el.autoSaveBadge.className = 'flex items-center gap-1.5 text-emerald-300 font-medium';
+          el.autoSaveBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>Synced</span>';
+        }
+      }
+
+      function renderStudentRows() {
+        const active = getActiveClassAndSubject();
+        if (!active) return;
+        const subj = active.subj;
+        const q = state.filterQuery.trim().toLowerCase();
+
+        const visibleStudents = subj.students.filter(function (st) {
+          if (!q) return true;
+          return (
+            String(st.rollNo).toLowerCase().indexOf(q) !== -1 ||
+            String(st.name).toLowerCase().indexOf(q) !== -1
+          );
+        });
+
+        if (visibleStudents.length === 0) {
+          el.studentListContainer.innerHTML =
+            '<div class="bg-white rounded-xl border border-slate-200 p-6 text-center text-sm text-slate-500">No students match "' +
+            escapeHtml(state.filterQuery) + '".</div>';
+          return;
+        }
+
+        el.studentListContainer.innerHTML = visibleStudents
+          .map(function (st) {
+            const val = state.workingMarks[st.rowNumber] !== undefined ? state.workingMarks[st.rowNumber] : '';
+            const isAbsent = val.toUpperCase() === 'A';
+            const errMsg = state.validationErrors[st.rowNumber] || '';
+
+            const inputClasses = isAbsent
+              ? 'border-amber-300 bg-amber-50 text-amber-800'
+              : errMsg
+                ? 'border-rose-500 bg-rose-50 text-rose-800 ring-1 ring-rose-400'
+                : val !== ''
+                  ? 'border-emerald-300 bg-emerald-50/40 text-slate-900'
+                  : 'border-slate-300 bg-white text-slate-900';
+
+            const absentBtnClasses = isAbsent
+              ? 'bg-amber-500 text-white border-amber-600 shadow-xs'
+              : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-amber-50 hover:text-amber-800 hover:border-amber-200';
+
+            return (
+              '<div data-row-card="' + st.rowNumber + '" class="bg-white rounded-xl border ' +
+              (errMsg ? 'border-rose-300' : 'border-slate-200/90') +
+              ' px-3 py-2.5 shadow-2xs transition">' +
+              '<div class="flex items-center justify-between gap-2.5">' +
+              '<div class="min-w-0 flex-1">' +
+              '<div class="flex items-center gap-2">' +
+              '<span class="inline-flex items-center justify-center min-w-[34px] px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-bold font-mono shrink-0">' +
+              escapeHtml(st.rollNo || '—') +
+              '</span>' +
+              '<span class="font-semibold text-sm text-slate-900 truncate">' + escapeHtml(st.name) + '</span>' +
+              '</div>' +
+              '<p data-row-error="' + st.rowNumber + '" class="' + (errMsg ? '' : 'hidden ') + 'text-[11px] font-semibold text-rose-600 mt-1 pl-1">' +
+              escapeHtml(errMsg) +
+              '</p>' +
+              '</div>' +
+              '<div class="flex items-center gap-2 shrink-0">' +
+              '<input ' +
+              'type="text" ' +
+              'inputmode="numeric" ' +
+              'pattern="[0-9]*" ' +
+              'autocomplete="off" ' +
+              'data-mark-input="' + st.rowNumber + '" ' +
+              'aria-label="Marks for ' + escapeHtml(st.name) + '" ' +
+              'value="' + escapeHtml(val) + '" ' +
+              (isAbsent ? 'readonly ' : '') +
+              'placeholder="0–' + escapeHtml(subj.maxMarks) + '" ' +
+              'class="mark-input w-[84px] min-h-[46px] px-2 rounded-xl border text-center text-lg font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition ' + inputClasses + '"' +
+              '/>' +
+              '<button ' +
+              'type="button" ' +
+              'data-absent-btn="' + st.rowNumber + '" ' +
+              'aria-pressed="' + isAbsent + '" ' +
+              'aria-label="Mark ' + escapeHtml(st.name) + ' as Absent" ' +
+              'class="absent-btn w-[54px] min-h-[46px] rounded-xl border text-sm font-bold flex flex-col items-center justify-center leading-none transition active:scale-95 ' + absentBtnClasses + '"' +
+              '>' +
+              '<span>A</span>' +
+              '<span class="text-[9px] font-semibold opacity-80 mt-0.5">' + (isAbsent ? 'ABS' : 'Abs') + '</span>' +
+              '</button>' +
+              '</div>' +
+              '</div>' +
+              '</div>'
+            );
+          })
+          .join('');
+      }
+
+      function updateRowVisual(rowNumber) {
+        const active = getActiveClassAndSubject();
+        if (!active) return;
+
+        const card = el.studentListContainer.querySelector('[data-row-card="' + rowNumber + '"]');
+        const input = el.studentListContainer.querySelector('[data-mark-input="' + rowNumber + '"]');
+        const absBtn = el.studentListContainer.querySelector('[data-absent-btn="' + rowNumber + '"]');
+        const errEl = el.studentListContainer.querySelector('[data-row-error="' + rowNumber + '"]');
+        if (!card || !input || !absBtn || !errEl) return;
+
+        const val = state.workingMarks[rowNumber] !== undefined ? state.workingMarks[rowNumber] : '';
+        const isAbsent = val.toUpperCase() === 'A';
+        const errMsg = state.validationErrors[rowNumber] || '';
+
+        card.className = 'bg-white rounded-xl border ' + (errMsg ? 'border-rose-300' : 'border-slate-200/90') + ' px-3 py-2.5 shadow-2xs transition';
+
+        input.readOnly = isAbsent;
+        if (input.value !== val) {
+          input.value = val;
+        }
+        input.className =
+          'mark-input w-[84px] min-h-[46px] px-2 rounded-xl border text-center text-lg font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition ' +
+          (isAbsent
+            ? 'border-amber-300 bg-amber-50 text-amber-800'
+            : errMsg
+              ? 'border-rose-500 bg-rose-50 text-rose-800 ring-1 ring-rose-400'
+              : val !== ''
+                ? 'border-emerald-300 bg-emerald-50/40 text-slate-900'
+                : 'border-slate-300 bg-white text-slate-900');
+
+        absBtn.setAttribute('aria-pressed', String(isAbsent));
+        absBtn.className =
+          'absent-btn w-[54px] min-h-[46px] rounded-xl border text-sm font-bold flex flex-col items-center justify-center leading-none transition active:scale-95 ' +
+          (isAbsent
+            ? 'bg-amber-500 text-white border-amber-600 shadow-xs'
+            : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-amber-50 hover:text-amber-800 hover:border-amber-200');
+        absBtn.innerHTML = '<span>A</span><span class="text-[9px] font-semibold opacity-80 mt-0.5">' + (isAbsent ? 'ABS' : 'Abs') + '</span>';
+
+        if (errMsg) {
+          errEl.textContent = errMsg;
+          errEl.classList.remove('hidden');
+        } else {
+          errEl.textContent = '';
+          errEl.classList.add('hidden');
+        }
+      }
+
+      function computeEntrySummary() {
+        const active = getActiveClassAndSubject();
+        if (!active) return { total: 0, entered: 0, numeric: 0, absent: 0, blank: 0, errors: 0 };
+
+        const students = active.subj.students;
+        let numeric = 0;
+        let absent = 0;
+        let blank = 0;
+
+        students.forEach(function (st) {
+          const val = String(state.workingMarks[st.rowNumber] || '').trim();
+          if (val === '') {
+            blank++;
+          } else if (val.toUpperCase() === 'A') {
+            absent++;
+          } else {
+            numeric++;
+          }
+        });
+
+        const errorRows = Object.keys(state.validationErrors);
+        return {
+          total: students.length,
+          entered: numeric + absent,
+          numeric: numeric,
+          absent: absent,
+          blank: blank,
+          errors: errorRows.length,
+          firstErrorRow: errorRows.length > 0 ? errorRows[0] : null
+        };
+      }
+
+      function updateEntryStatsAndFooter() {
+        const summary = computeEntrySummary();
+
+        el.statEntered.textContent = summary.entered + '/' + summary.total;
+        el.statAbsent.textContent = String(summary.absent);
+        el.submitBarLabel.textContent = 'Submit Result (' + summary.entered + '/' + summary.total + ')';
+
+        if (summary.errors > 0) {
+          el.validationSummaryText.textContent =
+            summary.errors + (summary.errors === 1 ? ' mark exceeds Max Marks or is invalid' : ' marks exceed Max Marks or are invalid');
+          el.validationSummaryBar.classList.remove('hidden');
+          el.openConfirmModalBtn.disabled = true;
+        } else {
+          el.validationSummaryBar.classList.add('hidden');
+          el.openConfirmModalBtn.disabled = false;
+        }
+      }
+
+      function persistWorkingDraft() {
+        const active = getActiveClassAndSubject();
+        if (!active) return;
+
+        if (hasDraftDiff(active.subj.students, state.workingMarks)) {
+          saveDraft(state.session.teacherName, active.cls.className, active.subj.colIndex, state.workingMarks);
+          setAutoSaveIndicator('draft');
+        } else {
+          clearDraft(state.session.teacherName, active.cls.className, active.subj.colIndex);
+          el.draftNoticeBanner.classList.add('hidden');
+          setAutoSaveIndicator('synced');
+        }
+      }
+
+      // Handle numeric marks typing
+      el.studentListContainer.addEventListener('input', function (e) {
+        const input = e.target.closest('.mark-input');
+        if (!input || input.readOnly) return;
+
+        const active = getActiveClassAndSubject();
+        if (!active) return;
+
+        const rowNum = parseInt(input.getAttribute('data-mark-input'), 10);
+
+        // Keep only digits and at most one decimal point
+        let cleaned = input.value.replace(/[^0-9.]/g, '');
+        const dotIdx = cleaned.indexOf('.');
+        if (dotIdx !== -1) {
+          cleaned = cleaned.slice(0, dotIdx + 1) + cleaned.slice(dotIdx + 1).replace(/\./g, '');
+        }
+        if (input.value !== cleaned) {
+          input.value = cleaned;
+        }
+
+        state.workingMarks[rowNum] = cleaned;
+        const check = validateSingleMark(cleaned, active.subj.maxMarks);
+        if (check.valid) {
+          delete state.validationErrors[rowNum];
+        } else {
+          state.validationErrors[rowNum] = check.error;
+        }
+
+        updateRowVisual(rowNum);
+        persistWorkingDraft();
+        updateEntryStatsAndFooter();
+      });
+
+      // Enter key jumps to the next student input for rapid entry
+      el.studentListContainer.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        const input = e.target.closest('.mark-input');
+        if (!input) return;
+        e.preventDefault();
+
+        const inputs = Array.prototype.slice.call(el.studentListContainer.querySelectorAll('.mark-input:not([readonly])'));
+        const idx = inputs.indexOf(input);
+        if (idx !== -1 && idx + 1 < inputs.length) {
+          inputs[idx + 1].focus();
+          inputs[idx + 1].select();
+        } else {
+          input.blur();
+        }
+      });
+
+      // Handle Absent (A) toggle button
+      el.studentListContainer.addEventListener('click', function (e) {
+        const btn = e.target.closest('.absent-btn');
+        if (!btn) return;
+
+        const active = getActiveClassAndSubject();
+        if (!active) return;
+
+        const rowNum = parseInt(btn.getAttribute('data-absent-btn'), 10);
+        const currentVal = String(state.workingMarks[rowNum] || '').trim().toUpperCase();
+
+        if (currentVal === 'A') {
+          // Turn Absent OFF and focus numeric field
+          state.workingMarks[rowNum] = '';
+          delete state.validationErrors[rowNum];
+          updateRowVisual(rowNum);
+          const input = el.studentListContainer.querySelector('[data-mark-input="' + rowNum + '"]');
+          if (input) input.focus();
+        } else {
+          // Turn Absent ON
+          state.workingMarks[rowNum] = 'A';
+          delete state.validationErrors[rowNum];
+          updateRowVisual(rowNum);
+        }
+
+        persistWorkingDraft();
+        updateEntryStatsAndFooter();
+      });
+
+      el.studentFilterInput.addEventListener('input', function () {
+        state.filterQuery = el.studentFilterInput.value;
+        renderStudentRows();
+      });
+
+      el.discardDraftBtn.addEventListener('click', function () {
+        const active = getActiveClassAndSubject();
+        if (!active) return;
+
+        clearDraft(state.session.teacherName, active.cls.className, active.subj.colIndex);
+        state.workingMarks = {};
+        state.validationErrors = {};
+        active.subj.students.forEach(function (st) {
+          state.workingMarks[st.rowNumber] = String(st.mark === null || st.mark === undefined ? '' : st.mark).trim();
+        });
+        el.draftNoticeBanner.classList.add('hidden');
+        setAutoSaveIndicator('synced');
+        renderStudentRows();
+        updateEntryStatsAndFooter();
+        showToast('Draft discarded. Reverted to Google Sheet values.', 'info');
+      });
+
+      el.jumpToErrorBtn.addEventListener('click', function () {
+        const summary = computeEntrySummary();
+        if (!summary.firstErrorRow) return;
+        // Clear filter if the erroneous row is hidden
+        if (state.filterQuery) {
+          state.filterQuery = '';
+          el.studentFilterInput.value = '';
+          renderStudentRows();
+        }
+        const targetInput = el.studentListContainer.querySelector('[data-mark-input="' + summary.firstErrorRow + '"]');
+        if (targetInput) {
+          targetInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          targetInput.focus();
+          targetInput.select();
+        }
+      });
+
+      el.backToDashBtn.addEventListener('click', function () {
+        renderDashboard();
+        showScreen('dashboard');
+      });
+
+      // =========================================================================
+      // CONFIRMATION MODAL & SUBMISSION TO Code.gs
+      // =========================================================================
+      function openConfirmModal() {
+        const active = getActiveClassAndSubject();
+        if (!active) return;
+
+        const summary = computeEntrySummary();
+        if (summary.errors > 0) {
+          el.jumpToErrorBtn.click();
+          return;
+        }
+
+        el.modalClass.textContent = active.cls.className;
+        el.modalSubject.textContent = active.subj.subjectName + ' (Max: ' + active.subj.maxMarks + ')';
+        el.modalTeacher.textContent = state.session.teacherName;
+        el.modalEnteredCount.textContent = summary.entered + ' of ' + summary.total + ' students';
+
+        el.modalNumericCount.textContent = String(summary.numeric);
+        el.modalAbsentCount.textContent = String(summary.absent);
+        el.modalBlankCount.textContent = String(summary.blank);
+
+        if (summary.blank > 0) {
+          el.modalBlankWarningText.textContent =
+            summary.blank + (summary.blank === 1 ? ' student has no mark entered' : ' students have no marks entered') +
+            ' and will remain blank in the sheet.';
+          el.modalBlankWarning.classList.remove('hidden');
+        } else {
+          el.modalBlankWarning.classList.add('hidden');
+        }
+
+        el.modalSubmitError.classList.add('hidden');
+        el.modalSubmitError.textContent = '';
+        el.confirmModal.classList.remove('hidden');
+      }
+
+      function closeConfirmModal() {
+        if (el.confirmSubmitBtn.disabled) return;
+        el.confirmModal.classList.add('hidden');
+      }
+
+      el.openConfirmModalBtn.addEventListener('click', openConfirmModal);
+      el.closeModalXBtn.addEventListener('click', closeConfirmModal);
+      el.cancelModalBtn.addEventListener('click', closeConfirmModal);
+      el.confirmModal.addEventListener('click', function (e) {
+        if (e.target === el.confirmModal) closeConfirmModal();
+      });
+
+      el.confirmSubmitBtn.addEventListener('click', async function () {
+        const active = getActiveClassAndSubject();
+        if (!active) return;
+
+        const cls = active.cls;
+        const subj = active.subj;
+
+        const marksPayload = subj.students.map(function (st) {
+          const val = String(state.workingMarks[st.rowNumber] || '').trim();
+          return {
+            rowNumber: st.rowNumber,
+            rollNo: st.rollNo,
+            value: val.toUpperCase() === 'A' ? 'A' : val
+          };
+        });
+
+        el.confirmSubmitBtn.disabled = true;
+        el.cancelModalBtn.disabled = true;
+        el.confirmSubmitLabel.textContent = 'Saving to Sheet...';
+        el.confirmSubmitSpinner.classList.remove('hidden');
+        el.modalSubmitError.classList.add('hidden');
+
+        try {
+          const res = await apiSubmitMarks({
+            teacherName: state.session.teacherName,
+            pin: state.session.pin,
+            className: cls.className,
+            colIndex: subj.colIndex,
+            subjectName: subj.subjectName,
+            marks: marksPayload
+          });
+
+          if (!res.ok) {
+            el.modalSubmitError.textContent = res.error || 'Failed to save marks. Your draft is still saved locally.';
+            el.modalSubmitError.classList.remove('hidden');
+            return;
+          }
+
+          // Update local sheet snapshot to match saved marks and clear draft
+          marksPayload.forEach(function (item) {
+            const st = subj.students.find(function (s) { return s.rowNumber === item.rowNumber; });
+            if (st) st.mark = item.value;
+          });
+          clearDraft(state.session.teacherName, cls.className, subj.colIndex);
+          el.draftNoticeBanner.classList.add('hidden');
+          setAutoSaveIndicator('synced');
+
+          el.confirmModal.classList.add('hidden');
+          showToast(
+            'Saved ' + (res.enteredCount !== undefined ? res.enteredCount : marksPayload.length) +
+            ' marks for ' + cls.className + ' · ' + subj.subjectName + '!',
+            'success'
+          );
+
+          renderDashboard();
+          showScreen('dashboard');
+        } catch (err) {
+          el.modalSubmitError.textContent =
+            'Network error while submitting. Your marks are safely auto-saved on this phone—please retry when online.';
+          el.modalSubmitError.classList.remove('hidden');
+        } finally {
+          el.confirmSubmitBtn.disabled = false;
+          el.cancelModalBtn.disabled = false;
+          el.confirmSubmitLabel.textContent = 'Confirm & Save';
+          el.confirmSubmitSpinner.classList.add('hidden');
+        }
+      });
+
+      // =========================================================================
+      // INITIALIZATION
+      // =========================================================================
+      async function init() {
+        if (isDemoMode) {
+          el.demoBanner.classList.remove('hidden');
+        }
+
+        await loadTeachersList();
+
+        // Restore active session if teacher refreshed the page
+        try {
+          const savedSessionRaw = sessionStorage.getItem(SESSION_KEY);
+          if (savedSessionRaw) {
+            const saved = JSON.parse(savedSessionRaw);
+            if (saved && saved.teacherName && saved.pin) {
+              const res = await apiLogin(saved.teacherName, saved.pin);
+              if (res.ok) {
+                state.session = {
+                  teacherName: res.teacherName,
+                  pin: saved.pin,
+                  examTitle: res.examTitle || 'Exam Marks Entry',
+                  assignments: Array.isArray(res.assignments) ? res.assignments : []
+                };
+                renderDashboard();
+                showScreen('dashboard');
+                return;
+              }
+            }
+          }
+        } catch (e) {
+          // Fall back to login screen cleanly
+        }
+
+        showScreen('login');
+      }
+
+      init();
+    })();
+  </script>
+</body>
+
+</html>
