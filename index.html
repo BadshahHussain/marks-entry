@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#1e293b" />
   <title>Exam Marks Entry</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" defer></script>
   <script>
     tailwind.config = {
       theme: {
@@ -30,13 +32,6 @@
     .safe-bottom {
       padding-bottom: max(0.875rem, env(safe-area-inset-bottom));
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
     @keyframes fadeSlideUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -55,9 +50,8 @@
     <div id="demoBanner" class="hidden bg-indigo-600 text-white text-xs px-4 py-2 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
         <span class="inline-flex h-2 w-2 rounded-full bg-amber-300 shrink-0"></span>
-        <span class="truncate"><strong>Preview Mode</strong> · Demo PIN: <code class="bg-indigo-800/80 px-1.5 py-0.5 rounded font-mono">1234</code></span>
+        <span class="truncate"><strong>Preview Mode</strong> · PINs: <code class="bg-indigo-800/80 px-1 py-0.5 rounded font-mono">1001</code> Admin · <code class="bg-indigo-800/80 px-1 py-0.5 rounded font-mono">1003</code> Class Teacher</span>
       </div>
-      <span class="text-indigo-200 shrink-0 text-[11px]">Roles: Teacher / Class Teacher / Admin</span>
     </div>
 
     <!-- Global Toast Notification -->
@@ -79,12 +73,12 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
           </div>
+          <p id="loginSchoolName" class="hidden text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1"></p>
           <h1 class="text-2xl font-bold tracking-tight text-slate-900">Exam Marks Entry</h1>
           <p class="text-sm text-slate-500 mt-1">Sign in with your assigned name and 4-digit PIN</p>
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 space-y-5">
-          <!-- Error Banner -->
           <div id="loginError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-3 text-sm text-rose-700 flex items-start gap-2.5" role="alert">
             <svg class="w-5 h-5 text-rose-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
@@ -98,7 +92,6 @@
           </div>
 
           <form id="loginForm" class="space-y-4" novalidate>
-            <!-- Searchable User/Teacher Dropdown -->
             <div>
               <label for="teacherSearchInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
                 Teacher / User Name
@@ -119,22 +112,12 @@
                     aria-controls="teacherDropdownList"
                     class="w-full min-h-[50px] pl-11 pr-10 py-2.5 rounded-xl border border-slate-300 bg-white text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 disabled:bg-slate-100 disabled:text-slate-500 transition"
                   />
-                  <button
-                    id="clearTeacherBtn"
-                    type="button"
-                    aria-label="Clear selected user"
-                    class="hidden absolute right-9 p-1 text-slate-400 hover:text-slate-600"
-                  >
+                  <button id="clearTeacherBtn" type="button" aria-label="Clear selected user" class="hidden absolute right-9 p-1 text-slate-400 hover:text-slate-600">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                   </button>
-                  <button
-                    id="toggleDropdownBtn"
-                    type="button"
-                    aria-label="Toggle user list"
-                    class="absolute right-2.5 p-1.5 text-slate-400 hover:text-slate-600"
-                  >
+                  <button id="toggleDropdownBtn" type="button" aria-label="Toggle user list" class="absolute right-2.5 p-1.5 text-slate-400 hover:text-slate-600">
                     <svg id="dropdownChevron" class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                     </svg>
@@ -152,7 +135,6 @@
               </p>
             </div>
 
-            <!-- 4-Digit PIN Input -->
             <div>
               <label for="pinInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
                 4-Digit PIN
@@ -171,12 +153,7 @@
                   placeholder="••••"
                   class="w-full min-h-[50px] pl-11 pr-12 py-2.5 rounded-xl border border-slate-300 bg-white text-xl font-bold tracking-[0.45em] text-slate-900 placeholder:text-slate-400 placeholder:tracking-[0.35em] focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
                 />
-                <button
-                  id="togglePinVisibilityBtn"
-                  type="button"
-                  aria-label="Show or hide PIN"
-                  class="absolute right-2.5 p-2 text-slate-400 hover:text-slate-600 rounded-lg"
-                >
+                <button id="togglePinVisibilityBtn" type="button" aria-label="Show or hide PIN" class="absolute right-2.5 p-2 text-slate-400 hover:text-slate-600 rounded-lg">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                     <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -206,7 +183,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- SCREEN 2: CLASS & SUBJECT SELECTION                       -->
+    <!-- SCREEN 2: ROLE-AWARE DASHBOARD                            -->
     <!-- ========================================================= -->
     <section id="screen-dashboard" class="hidden flex-1 flex flex-col">
       <header class="sticky top-0 z-20 bg-slate-900 text-white px-4 py-3.5 shadow-sm">
@@ -244,28 +221,63 @@
       </header>
 
       <main class="flex-1 px-4 py-4 space-y-4">
-        <!-- Admin / Headmaster Quick Action Bar -->
-        <div id="adminControlsBar" class="hidden">
-          <button
-            id="openUsersMgmtBtn"
-            type="button"
-            class="w-full p-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-sm flex items-center justify-between gap-3 transition active:scale-[0.99]"
+        <!-- Admin / Headmaster Quick-Actions Hub -->
+        <div id="adminControlsBar" class="hidden space-y-2">
+          <div class="grid grid-cols-2 gap-2">
+            <button id="openUsersMgmtBtn" type="button" class="p-3 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-xs text-left flex items-center gap-2.5 transition active:scale-[0.98]">
+              <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="font-bold text-xs leading-tight">Users &amp; PINs</div>
+                <div class="text-[10px] text-indigo-100 mt-0.5 truncate">Roles &amp; access</div>
+              </div>
+            </button>
+
+            <button id="openBasicDataBtn" type="button" class="p-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 shadow-2xs text-left flex items-center gap-2.5 transition active:scale-[0.98]">
+              <div class="w-9 h-9 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="font-bold text-xs text-slate-900 leading-tight">School Info</div>
+                <div class="text-[10px] text-slate-500 mt-0.5 truncate">Basic_Data &amp; PDF</div>
+              </div>
+            </button>
+
+            <button id="openManageClassesBtn" type="button" class="p-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 shadow-2xs text-left flex items-center gap-2.5 transition active:scale-[0.98]">
+              <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="font-bold text-xs text-slate-900 leading-tight">Classes</div>
+                <div class="text-[10px] text-slate-500 mt-0.5 truncate">Add / rename / del</div>
+              </div>
+            </button>
+
+            <button id="openBulkMaxMarksBtn" type="button" class="p-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 shadow-2xs text-left flex items-center gap-2.5 transition active:scale-[0.98]">
+              <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="font-bold text-xs text-slate-900 leading-tight">Bulk Max Marks</div>
+                <div class="text-[10px] text-slate-500 mt-0.5 truncate">Set all at once</div>
+              </div>
+            </button>
+          </div>
+
+          <a
+            id="openGoogleSheetLink"
+            href="https://docs.google.com/spreadsheets/d/1YdnLeWDBV7Ql13JW1qnPYzZZ6gpj9vu76ULrAki8TNo/edit"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 flex items-center justify-between gap-2 text-xs font-bold transition"
           >
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-              </div>
-              <div class="text-left min-w-0">
-                <div class="font-bold text-sm leading-tight">Manage Users, Roles &amp; PINs</div>
-                <div class="text-[11px] text-indigo-100 mt-0.5 truncate">Add users, assign Class Teachers &amp; reset PINs</div>
-              </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              <span>Open Live Google Spreadsheet</span>
             </div>
-            <svg class="w-5 h-5 text-indigo-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
+            <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
         </div>
 
         <div class="flex items-center justify-between gap-2">
@@ -278,11 +290,17 @@
           </span>
         </div>
 
-        <!-- Class Filter Pills (shown when user has access to 3+ classes, e.g. Admin / Headmaster) -->
-        <div id="classFilterTabs" class="hidden -mx-4 px-4 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+        <!-- Wrapped Class Filter Pills (All classes clearly visible without hidden overflow!) -->
+        <div id="classFilterBox" class="hidden bg-white rounded-xl border border-slate-200/90 p-2.5 space-y-1.5">
+          <div class="flex items-center justify-between px-0.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Filter by Class</span>
+            <span id="classFilterCount" class="text-[11px] text-slate-400 font-medium"></span>
+          </div>
+          <div id="classFilterTabs" class="flex flex-wrap gap-1.5"></div>
+        </div>
 
         <!-- Class Groups Container -->
-        <div id="assignmentsContainer" class="space-y-4"></div>
+        <div id="assignmentsContainer" class="space-y-4 pb-6"></div>
 
         <!-- Empty State -->
         <div id="noAssignmentsState" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center">
@@ -303,12 +321,7 @@
     <section id="screen-marks" class="hidden flex-1 flex flex-col">
       <header class="sticky top-0 z-20 bg-slate-900 text-white shadow-sm">
         <div class="px-3 py-3 flex items-center gap-2.5">
-          <button
-            id="backToDashBtn"
-            type="button"
-            aria-label="Back to subjects"
-            class="min-h-[42px] min-w-[42px] rounded-xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-100 shrink-0 transition"
-          >
+          <button id="backToDashBtn" type="button" aria-label="Back to subjects" class="min-h-[42px] min-w-[42px] rounded-xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-100 shrink-0 transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
             </svg>
@@ -318,24 +331,21 @@
             <p id="entrySubtitle" class="text-xs text-slate-400 truncate">Spring, 2026 · Col C</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
+            <!-- Tappable Max Marks Pill (opens Max Marks / Subject Settings modal for authorized roles) -->
             <button
-              id="entrySettingsBtn"
+              id="entryMaxMarksBtn"
               type="button"
-              title="Edit Max Marks & Assigned Teacher"
-              class="hidden min-h-[36px] min-w-[36px] rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center transition"
+              title="Tap to edit Max Marks"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold tracking-wide shadow-sm transition"
             >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <span id="entryMaxMarksBadge">Max: 45</span>
+              <svg id="entryMaxEditIcon" class="w-3.5 h-3.5 opacity-90" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
               </svg>
             </button>
-            <span id="entryMaxMarksBadge" class="inline-flex items-center px-3 py-1.5 rounded-xl bg-indigo-500 text-white text-xs font-bold tracking-wide shadow-sm">
-              Max: 45
-            </span>
           </div>
         </div>
 
-        <!-- Live Stats & Auto-Save Strip -->
         <div class="bg-slate-800/90 px-4 py-2 flex items-center justify-between text-xs border-t border-slate-700/80">
           <div class="flex items-center gap-3 text-slate-200">
             <span>Entered: <strong id="statEntered" class="text-white">0/0</strong></span>
@@ -366,7 +376,7 @@
         </button>
       </div>
 
-      <!-- Draft Restored Banner (Marks Entry Mode) -->
+      <!-- Draft Restored Banner -->
       <div id="draftNoticeBanner" class="hidden bg-amber-50 border-b border-amber-200 px-4 py-2.5 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2 min-w-0 text-xs text-amber-900">
           <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -374,9 +384,7 @@
           </svg>
           <span id="draftNoticeText" class="truncate font-medium">Unsaved draft loaded from device</span>
         </div>
-        <button id="discardDraftBtn" type="button" class="text-xs font-semibold text-amber-800 hover:text-amber-950 underline shrink-0">
-          Discard
-        </button>
+        <button id="discardDraftBtn" type="button" class="text-xs font-semibold text-amber-800 hover:text-amber-950 underline shrink-0">Discard</button>
       </div>
 
       <!-- Student Filter Search -->
@@ -402,9 +410,10 @@
           <span class="w-[54px] text-center">Absent</span>
         </div>
       </div>
-      <div id="editStudentsColHeader" class="hidden px-4 py-1.5 flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-wider text-indigo-700">
-        <span class="w-[78px] text-center">Roll No.</span>
+      <div id="editStudentsColHeader" class="hidden px-4 py-1.5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-indigo-700">
+        <span class="w-[70px] text-center">Roll No.</span>
         <span class="flex-1">Student Name (Cols A &amp; B)</span>
+        <span class="w-[40px] text-center">Del</span>
       </div>
 
       <!-- Student Rows List -->
@@ -432,18 +441,10 @@
       <!-- Sticky Bottom Action Bar: Edit Students Mode -->
       <div id="studentsSaveFooter" class="hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-lg z-20 bg-white/95 backdrop-blur border-t border-indigo-200 px-4 pt-3 safe-bottom shadow-[0_-4px_16px_rgba(15,23,42,0.08)]">
         <div class="flex gap-2.5">
-          <button
-            id="cancelStudentEditBtn"
-            type="button"
-            class="flex-1 min-h-[50px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition"
-          >
-            Cancel
+          <button id="cancelStudentEditBtn" type="button" class="flex-1 min-h-[50px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+            Done / Back
           </button>
-          <button
-            id="saveStudentsBtn"
-            type="button"
-            class="flex-[1.7] min-h-[50px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition disabled:opacity-50"
-          >
+          <button id="saveStudentsBtn" type="button" class="flex-[1.7] min-h-[50px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition disabled:opacity-50">
             <span id="saveStudentsLabel">Save Student List</span>
             <svg id="saveStudentsSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -460,26 +461,17 @@
     <section id="screen-users" class="hidden flex-1 flex flex-col">
       <header class="sticky top-0 z-20 bg-slate-900 text-white px-3 py-3 shadow-sm flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <button
-            id="backFromUsersBtn"
-            type="button"
-            aria-label="Back to dashboard"
-            class="min-h-[42px] min-w-[42px] rounded-xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-100 shrink-0 transition"
-          >
+          <button id="backFromUsersBtn" type="button" aria-label="Back to dashboard" class="min-h-[42px] min-w-[42px] rounded-xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-100 shrink-0 transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
             </svg>
           </button>
           <div class="min-w-0">
             <h2 class="text-base font-bold truncate">Users, Roles &amp; PINs</h2>
-            <p class="text-xs text-slate-400 truncate">Synced with UsersManagement tab</p>
+            <p class="text-xs text-slate-400 truncate">Unique 4-digit PINs · UsersManagement</p>
           </div>
         </div>
-        <button
-          id="openAddUserBtn"
-          type="button"
-          class="min-h-[40px] px-3 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-bold flex items-center gap-1 shrink-0 transition"
-        >
+        <button id="openAddUserBtn" type="button" class="min-h-[40px] px-3 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-bold flex items-center gap-1 shrink-0 transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
           </svg>
@@ -495,7 +487,7 @@
           <input
             id="usersFilterInput"
             type="search"
-            placeholder="Search by name, role, or class..."
+            placeholder="Search by name, role, class, or PIN..."
             class="w-full min-h-[42px] pl-10 pr-4 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
           />
         </div>
@@ -511,59 +503,34 @@
     <!-- ========================================================= -->
     <!-- MODAL 1: CONFIRM MARKS SUBMISSION                         -->
     <!-- ========================================================= -->
-    <div id="confirmModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-[2px] p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div id="confirmModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-[2px] p-0 sm:p-4" role="dialog" aria-modal="true">
       <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden animate-fade-up">
         <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3">
           <div>
-            <h3 id="confirmModalTitle" class="text-lg font-bold text-slate-900">Confirm Marks Submission</h3>
+            <h3 class="text-lg font-bold text-slate-900">Confirm Marks Submission</h3>
             <p class="text-xs text-slate-500 mt-0.5">Please verify the summary before saving to Google Sheets.</p>
           </div>
           <button id="closeModalXBtn" type="button" aria-label="Close modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
 
         <div class="px-5 py-4 space-y-3">
           <div class="rounded-xl bg-slate-50 border border-slate-200/80 divide-y divide-slate-200/70 text-sm">
-            <div class="px-3.5 py-2.5 flex justify-between gap-3">
-              <span class="text-slate-500">Class</span>
-              <span id="modalClass" class="font-bold text-slate-900">—</span>
-            </div>
-            <div class="px-3.5 py-2.5 flex justify-between gap-3">
-              <span class="text-slate-500">Subject</span>
-              <span id="modalSubject" class="font-bold text-slate-900">—</span>
-            </div>
-            <div class="px-3.5 py-2.5 flex justify-between gap-3">
-              <span class="text-slate-500">Submitted By</span>
-              <span id="modalTeacher" class="font-semibold text-slate-900 text-right">—</span>
-            </div>
-            <div class="px-3.5 py-2.5 flex justify-between gap-3">
-              <span class="text-slate-500">Students Entered</span>
-              <span id="modalEnteredCount" class="font-bold text-emerald-700">—</span>
-            </div>
+            <div class="px-3.5 py-2.5 flex justify-between gap-3"><span class="text-slate-500">Class</span><span id="modalClass" class="font-bold text-slate-900">—</span></div>
+            <div class="px-3.5 py-2.5 flex justify-between gap-3"><span class="text-slate-500">Subject</span><span id="modalSubject" class="font-bold text-slate-900">—</span></div>
+            <div class="px-3.5 py-2.5 flex justify-between gap-3"><span class="text-slate-500">Submitted By</span><span id="modalTeacher" class="font-semibold text-slate-900 text-right">—</span></div>
+            <div class="px-3.5 py-2.5 flex justify-between gap-3"><span class="text-slate-500">Students Entered</span><span id="modalEnteredCount" class="font-bold text-emerald-700">—</span></div>
           </div>
 
           <div class="grid grid-cols-3 gap-2 text-center text-xs">
-            <div class="rounded-xl bg-emerald-50 border border-emerald-100 py-2 px-1">
-              <div id="modalNumericCount" class="text-base font-bold text-emerald-700">0</div>
-              <div class="text-emerald-700/80 font-medium">Marks</div>
-            </div>
-            <div class="rounded-xl bg-amber-50 border border-amber-100 py-2 px-1">
-              <div id="modalAbsentCount" class="text-base font-bold text-amber-700">0</div>
-              <div class="text-amber-700/80 font-medium">Absent (A)</div>
-            </div>
-            <div class="rounded-xl bg-slate-100 border border-slate-200 py-2 px-1">
-              <div id="modalBlankCount" class="text-base font-bold text-slate-700">0</div>
-              <div class="text-slate-600 font-medium">Blank</div>
-            </div>
+            <div class="rounded-xl bg-emerald-50 border border-emerald-100 py-2 px-1"><div id="modalNumericCount" class="text-base font-bold text-emerald-700">0</div><div class="text-emerald-700/80 font-medium">Marks</div></div>
+            <div class="rounded-xl bg-amber-50 border border-amber-100 py-2 px-1"><div id="modalAbsentCount" class="text-base font-bold text-amber-700">0</div><div class="text-amber-700/80 font-medium">Absent (A)</div></div>
+            <div class="rounded-xl bg-slate-100 border border-slate-200 py-2 px-1"><div id="modalBlankCount" class="text-base font-bold text-slate-700">0</div><div class="text-slate-600 font-medium">Blank</div></div>
           </div>
 
           <div id="modalBlankWarning" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-900 flex items-start gap-2">
-            <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
-            </svg>
+            <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
             <span id="modalBlankWarningText"></span>
           </div>
 
@@ -571,34 +538,27 @@
         </div>
 
         <div class="px-5 pb-5 pt-2 safe-bottom flex gap-2.5">
-          <button id="cancelModalBtn" type="button" class="flex-1 min-h-[48px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
-            Cancel
-          </button>
+          <button id="cancelModalBtn" type="button" class="flex-1 min-h-[48px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">Cancel</button>
           <button id="confirmSubmitBtn" type="button" class="flex-[1.5] min-h-[48px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition disabled:opacity-60">
             <span id="confirmSubmitLabel">Confirm &amp; Save</span>
-            <svg id="confirmSubmitSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-            </svg>
+            <svg id="confirmSubmitSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
           </button>
         </div>
       </div>
     </div>
 
     <!-- ========================================================= -->
-    <!-- MODAL 2: SUBJECT SETTINGS (ADMIN / HEADMASTER ONLY)       -->
+    <!-- MODAL 2: SUBJECT MAX MARKS / SETTINGS (ROLE-SCOPED)       -->
     <!-- ========================================================= -->
     <div id="subjectSettingsModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-[2px] p-0 sm:p-4" role="dialog" aria-modal="true">
       <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden animate-fade-up">
         <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3">
           <div>
-            <h3 class="text-lg font-bold text-slate-900">Subject Settings</h3>
+            <h3 id="settingsModalTitle" class="text-lg font-bold text-slate-900">Edit Max Marks</h3>
             <p id="settingsModalSubtitle" class="text-xs text-slate-500 mt-0.5">10th · English (Col C)</p>
           </div>
           <button id="closeSettingsModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
 
@@ -614,7 +574,7 @@
             />
           </div>
 
-          <div>
+          <div id="settingsTeacherGroup" class="hidden">
             <label for="settingsTeacherInput" class="block text-sm font-semibold text-slate-700 mb-1">Assigned Subject Teacher (Row 5)</label>
             <input
               id="settingsTeacherInput"
@@ -630,15 +590,10 @@
           <div id="settingsModalError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
 
           <div class="pt-1 pb-2 safe-bottom flex gap-2.5">
-            <button id="cancelSettingsBtn" type="button" class="flex-1 min-h-[46px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm">
-              Cancel
-            </button>
+            <button id="cancelSettingsBtn" type="button" class="flex-1 min-h-[46px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm">Cancel</button>
             <button id="saveSettingsBtn" type="submit" class="flex-[1.5] min-h-[46px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-60">
-              <span id="saveSettingsLabel">Save Settings</span>
-              <svg id="saveSettingsSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-              </svg>
+              <span id="saveSettingsLabel">Save Changes</span>
+              <svg id="saveSettingsSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
             </button>
           </div>
         </form>
@@ -646,62 +601,191 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- MODAL 3: ADD / EDIT USER (ADMIN / HEADMASTER ONLY)        -->
+    <!-- MODAL 3: BULK MAX MARKS (ADMIN / HEADMASTER ONLY)         -->
+    <!-- ========================================================= -->
+    <div id="bulkMaxModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-[2px] p-0 sm:p-4" role="dialog" aria-modal="true">
+      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden animate-fade-up">
+        <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Bulk Max Marks</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Set one Max Marks value across all subjects in one click.</p>
+          </div>
+          <button id="closeBulkMaxBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <form id="bulkMaxForm" class="px-5 py-4 space-y-4">
+          <div>
+            <label for="bulkMaxScope" class="block text-sm font-semibold text-slate-700 mb-1">Apply To</label>
+            <select id="bulkMaxScope" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
+
+          <div>
+            <label for="bulkMaxInput" class="block text-sm font-semibold text-slate-700 mb-1">Max Marks (Row 4, Columns C–M)</label>
+            <input
+              id="bulkMaxInput"
+              type="text"
+              inputmode="numeric"
+              required
+              placeholder="e.g. 50 or 100"
+              class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 text-lg font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+            <p class="text-[11px] text-slate-500 mt-1">Updates Row 4 for all active subjects. Column N4 Total formula stays untouched.</p>
+          </div>
+
+          <div id="bulkMaxError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
+
+          <div class="pt-1 pb-2 safe-bottom flex gap-2.5">
+            <button id="cancelBulkMaxBtn" type="button" class="flex-1 min-h-[46px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm">Cancel</button>
+            <button id="saveBulkMaxBtn" type="submit" class="flex-[1.5] min-h-[46px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-60">
+              <span id="saveBulkMaxLabel">Apply Max Marks</span>
+              <svg id="saveBulkMaxSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 4: SCHOOL & EXAM INFO (Basic_Data — ADMIN/HM ONLY)  -->
+    <!-- ========================================================= -->
+    <div id="basicDataModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-[2px] p-0 sm:p-4" role="dialog" aria-modal="true">
+      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden animate-fade-up max-h-[92vh] flex flex-col">
+        <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3 shrink-0">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">School &amp; Exam Info</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Saved to the <strong>Basic_Data</strong> sheet &amp; printed on Result PDFs.</p>
+          </div>
+          <button id="closeBasicDataBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <form id="basicDataForm" class="px-5 py-4 space-y-3.5 overflow-y-auto">
+          <div>
+            <label for="bdSchoolName" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">School Name</label>
+            <input id="bdSchoolName" type="text" placeholder="e.g. Govt. High School ..." class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="bdSchoolAddress" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">School Address / District</label>
+            <input id="bdSchoolAddress" type="text" placeholder="e.g. Tehsil ..., District ..." class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="bdEmisCode" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">EMIS / School Code</label>
+              <input id="bdEmisCode" type="text" placeholder="e.g. 12345" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="bdPassPct" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Pass %</label>
+              <input id="bdPassPct" type="text" inputmode="numeric" placeholder="33" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+          <div>
+            <label for="bdExamName" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Exam Name</label>
+            <input id="bdExamName" type="text" placeholder="e.g. Final Term Examination" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="bdSession" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Academic Session</label>
+              <input id="bdSession" type="text" placeholder="e.g. 2025–2026" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="bdResultDate" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Result Date</label>
+              <input id="bdResultDate" type="date" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+          <div>
+            <label for="bdHeadmaster" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Headmaster / Principal Name</label>
+            <input id="bdHeadmaster" type="text" placeholder="Printed on PDF signature block" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <div id="basicDataError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
+
+          <div class="pt-1 pb-2 safe-bottom flex gap-2.5">
+            <button id="cancelBasicDataBtn" type="button" class="flex-1 min-h-[46px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm">Cancel</button>
+            <button id="saveBasicDataBtn" type="submit" class="flex-[1.5] min-h-[46px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-60">
+              <span id="saveBasicDataLabel">Save Info</span>
+              <svg id="saveBasicDataSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 5: MANAGE CLASS TABS (ADD / RENAME / DELETE)        -->
+    <!-- ========================================================= -->
+    <div id="manageClassesModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-[2px] p-0 sm:p-4" role="dialog" aria-modal="true">
+      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden animate-fade-up max-h-[92vh] flex flex-col">
+        <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3 shrink-0">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Manage Class Tabs</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Add, rename, or remove class sheets directly in Google Sheets.</p>
+          </div>
+          <button id="closeManageClassesBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="px-5 py-4 space-y-4 overflow-y-auto">
+          <!-- Add New Class Form -->
+          <form id="addClassForm" class="rounded-xl bg-indigo-50/70 border border-indigo-200 p-3 space-y-2.5">
+            <div class="text-xs font-bold text-indigo-900">Add New Class Tab</div>
+            <div class="flex gap-2">
+              <input id="newClassNameInput" type="text" required placeholder="e.g. 5th-A" class="flex-1 min-h-[42px] px-3 rounded-lg border border-indigo-200 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <select id="newClassTemplateSelect" title="Copy layout from" class="w-[115px] min-h-[42px] px-2 rounded-lg border border-indigo-200 bg-white text-xs font-semibold text-slate-700"></select>
+            </div>
+            <button id="addClassSubmitBtn" type="submit" class="w-full min-h-[40px] rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 disabled:opacity-60">
+              <span id="addClassLabel">+ Create Class Tab</span>
+            </button>
+          </form>
+
+          <div id="manageClassesError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
+
+          <!-- Existing Class Tabs List -->
+          <div class="space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Existing Class Tabs</div>
+            <div id="manageClassesList" class="space-y-2 pb-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 6: ADD / EDIT USER (NO DELETE BUTTON INSIDE)        -->
     <!-- ========================================================= -->
     <div id="userEditorModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-[2px] p-0 sm:p-4" role="dialog" aria-modal="true">
       <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden animate-fade-up max-h-[92vh] flex flex-col">
         <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3 shrink-0">
           <div>
             <h3 id="userModalTitle" class="text-lg font-bold text-slate-900">Edit User</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Changes save directly to the UsersManagement sheet.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Every user must have a unique 4-digit PIN.</p>
           </div>
           <button id="closeUserModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
 
         <form id="userEditorForm" class="px-5 py-4 space-y-4 overflow-y-auto">
           <div>
             <label for="userEditName" class="block text-sm font-semibold text-slate-700 mb-1">User / Teacher Name</label>
-            <input
-              id="userEditName"
-              type="text"
-              required
-              placeholder="e.g. Fazal Ghaffar"
-              class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            />
+            <input id="userEditName" type="text" required placeholder="e.g. Fazal Ghaffar" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
 
           <div>
-            <label for="userEditPin" class="block text-sm font-semibold text-slate-700 mb-1">4-Digit PIN</label>
+            <label for="userEditPin" class="block text-sm font-semibold text-slate-700 mb-1">Unique 4-Digit PIN</label>
             <div class="flex gap-2">
-              <input
-                id="userEditPin"
-                type="text"
-                inputmode="numeric"
-                maxlength="4"
-                required
-                placeholder="1234"
-                class="flex-1 min-h-[46px] px-3.5 rounded-xl border border-slate-300 text-base font-bold font-mono tracking-[0.25em] text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              />
-              <button
-                id="generateRandomPinBtn"
-                type="button"
-                class="px-3.5 min-h-[46px] rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 shrink-0"
-              >
-                Random PIN
+              <input id="userEditPin" type="text" inputmode="numeric" maxlength="4" required placeholder="1234" class="flex-1 min-h-[46px] px-3.5 rounded-xl border border-slate-300 text-base font-bold font-mono tracking-[0.25em] text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button id="generateRandomPinBtn" type="button" class="px-3.5 min-h-[46px] rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 shrink-0">
+                Unique PIN
               </button>
             </div>
           </div>
 
           <div>
             <label for="userEditRole" class="block text-sm font-semibold text-slate-700 mb-1">Role</label>
-            <select
-              id="userEditRole"
-              class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            >
+            <select id="userEditRole" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="Teacher">Teacher (Own subjects only)</option>
               <option value="Class Teacher">Class Teacher (All subjects + edit students in assigned class)</option>
               <option value="Headmaster">Headmaster (Full access to all classes &amp; users)</option>
@@ -709,7 +793,6 @@
             </select>
           </div>
 
-          <!-- Assigned Class picker (visible only when Role === 'Class Teacher') -->
           <div id="assignedClassGroup" class="hidden">
             <label class="block text-sm font-semibold text-slate-700 mb-1.5">Assigned Class(es)</label>
             <div id="assignedClassCheckboxes" class="grid grid-cols-4 gap-2"></div>
@@ -718,28 +801,45 @@
 
           <div id="userModalError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
 
-          <div class="pt-1 pb-2 safe-bottom space-y-2.5">
-            <div class="flex gap-2.5">
-              <button id="cancelUserModalBtn" type="button" class="flex-1 min-h-[46px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm">
-                Cancel
-              </button>
-              <button id="saveUserSubmitBtn" type="submit" class="flex-[1.5] min-h-[46px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-60">
-                <span id="saveUserLabel">Save User</span>
-                <svg id="saveUserSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-                </svg>
-              </button>
-            </div>
-            <button
-              id="deleteUserBtn"
-              type="button"
-              class="hidden w-full min-h-[42px] rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs transition"
-            >
-              Delete This User
+          <div class="pt-1 pb-2 safe-bottom flex gap-2.5">
+            <button id="cancelUserModalBtn" type="button" class="flex-1 min-h-[46px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm">Cancel</button>
+            <button id="saveUserSubmitBtn" type="submit" class="flex-[1.5] min-h-[46px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-60">
+              <span id="saveUserLabel">Save User</span>
+              <svg id="saveUserSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
             </button>
           </div>
         </form>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 7: DEDICATED DELETE CONFIRMATION DIALOG             -->
+    <!-- (Used for Delete Student, Delete User, and Delete Class)  -->
+    <!-- ========================================================= -->
+    <div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/65 backdrop-blur-[2px] p-0 sm:p-4" role="dialog" aria-modal="true">
+      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden animate-fade-up">
+        <div class="px-5 pt-5 pb-3 border-b border-rose-100 flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 id="deleteModalTitle" class="text-base font-bold text-slate-900">Confirm Deletion</h3>
+            <p id="deleteModalMessage" class="text-xs text-slate-600 mt-1 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div class="px-5 py-3 space-y-2.5">
+          <div id="deleteModalDetails" class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-700 space-y-1"></div>
+          <div id="deleteModalError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
+        </div>
+
+        <div class="px-5 pb-5 pt-2 safe-bottom flex gap-2.5">
+          <button id="cancelDeleteBtn" type="button" class="flex-1 min-h-[46px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm">Cancel</button>
+          <button id="confirmDeleteBtn" type="button" class="flex-[1.4] min-h-[46px] rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-60">
+            <span id="confirmDeleteLabel">Yes, Delete</span>
+            <svg id="confirmDeleteSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -753,6 +853,7 @@
       // CONFIGURATION: Deployed Google Apps Script Web App URL
       // =========================================================================
       const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxK1DbPELW57Fa-KjXbhLkMEQLnFG4nmswYilI2VRB5Ugeq8rp7beA40u2DPaUGTMYxCA/exec';
+      const SPREADSHEET_URL = 'https://docs.google.com/spreadsheets/d/1YdnLeWDBV7Ql13JW1qnPYzZZ6gpj9vu76ULrAki8TNo/edit';
 
       const DRAFT_KEY_PREFIX = 'school_marks_draft_v1::';
       const SESSION_KEY = 'school_marks_session_v2';
@@ -766,77 +867,94 @@
       // =========================================================================
       // DEMO DATA (Used ONLY when ?demo=1 or WEB_APP_URL is unset)
       // =========================================================================
+      let DEMO_BASIC_DATA = {
+        schoolName: 'Govt. High School Model Campus',
+        schoolAddress: 'Peshawar, Khyber Pakhtunkhwa',
+        emisCode: '41205',
+        examName: 'Final Term Examination',
+        academicSession: '2025–2026',
+        resultDate: '2026-04-15',
+        headmasterName: 'M. Tariq Khan',
+        passPercentage: 33
+      };
+
       let DEMO_USERS = [
-        { rowNumber: 2, userName: 'Admin', pin: '1234', role: 'Admin', assignedClass: '' },
-        { rowNumber: 3, userName: 'Headmaster', pin: '1234', role: 'Headmaster', assignedClass: '' },
-        { rowNumber: 4, userName: 'Fazal Ghaffar', pin: '1234', role: 'Class Teacher', assignedClass: '10th' },
-        { rowNumber: 5, userName: 'Ghulam Sher', pin: '1234', role: 'Teacher', assignedClass: '' },
-        { rowNumber: 6, userName: 'M. Nazir', pin: '1234', role: 'Class Teacher', assignedClass: '9th' },
-        { rowNumber: 7, userName: 'Afsar Ali', pin: '1234', role: 'Teacher', assignedClass: '' }
+        { rowNumber: 2, userName: 'Admin', pin: '1001', role: 'Admin', assignedClass: '' },
+        { rowNumber: 3, userName: 'Headmaster', pin: '1002', role: 'Headmaster', assignedClass: '' },
+        { rowNumber: 4, userName: 'Fazal Ghaffar', pin: '1003', role: 'Class Teacher', assignedClass: '7th-B' },
+        { rowNumber: 5, userName: 'Ghulam Sher', pin: '1004', role: 'Teacher', assignedClass: '' },
+        { rowNumber: 6, userName: 'M. Nazir', pin: '1005', role: 'Class Teacher', assignedClass: '6th-B' },
+        { rowNumber: 7, userName: 'Afsar Ali', pin: '1006', role: 'Teacher', assignedClass: '' }
       ];
 
-      function buildDemoStudents(classPrefix, count) {
+      function buildDemoStudents(count, includeBlankTail) {
         const pool = [
-          'Muhammad Bilal', 'Usman Ghani', 'Hamza Tariq', 'Salman Khan',
-          'Zain Ul Abideen', 'Kamran Yousaf', 'Fawad Ahmad', 'Taimoor Shah',
-          'Imran Afridi', 'Danish Raza', 'Saadullah', 'Waqas Ahmad',
-          'Adnan Khan', 'Yasir Shah', 'Haris Iqbal'
+          'Anas Khan', 'Hammad Khan', 'Sohail Khan', 'Muhammad Huzaifa',
+          'Farhan Khan', 'Arman Ali', 'Ayan Ali', 'Muhammad Faris',
+          'Inayat Ullah', 'Saqib Khan'
         ];
         const out = [];
         for (let i = 0; i < count; i++) {
-          let mark = '';
-          if (i === 0) mark = '38';
-          if (i === 1) mark = '31';
-          if (i === 2) mark = 'A';
           out.push({
             rowNumber: 7 + i,
-            rollNo: String(classPrefix * 100 + i + 1),
+            rollNo: String(i + 1),
             name: pool[i % pool.length],
-            mark: mark
+            mark: i === 0 ? '48' : i === 1 ? '39' : i === 2 ? 'A' : ''
           });
+        }
+        if (includeBlankTail) {
+          out.push({ rowNumber: 7 + count, rollNo: String(count + 1), name: '', mark: '' });
+          out.push({ rowNumber: 7 + count + 1, rollNo: String(count + 2), name: '', mark: '' });
         }
         return out;
       }
 
-      const DEMO_SHEETS = [
-        {
-          className: '10th',
-          examTitle: 'Spring, 2026',
-          subjects: [
-            { subjectName: 'English', colIndex: 3, colLetter: 'C', maxMarks: 45, assignedTeacher: 'Fazal Ghaffar', students: buildDemoStudents(10, 12) },
-            { subjectName: 'Math', colIndex: 5, colLetter: 'E', maxMarks: 45, assignedTeacher: 'Ghulam Sher', students: buildDemoStudents(10, 12) },
-            { subjectName: 'Science', colIndex: 9, colLetter: 'I', maxMarks: 45, assignedTeacher: 'Afsar Ali', students: buildDemoStudents(10, 12) }
-          ]
-        },
-        {
-          className: '9th',
-          examTitle: 'Spring, 2026',
-          subjects: [
-            { subjectName: 'English', colIndex: 3, colLetter: 'C', maxMarks: 45, assignedTeacher: 'Fazal Ghaffar', students: buildDemoStudents(9, 8) },
-            { subjectName: 'Urdu', colIndex: 11, colLetter: 'K', maxMarks: 45, assignedTeacher: 'M. Nazir', students: buildDemoStudents(9, 8) }
-          ]
-        },
-        {
-          className: '8th-A',
-          examTitle: 'Spring, 2026',
-          subjects: [
-            { subjectName: 'Math', colIndex: 5, colLetter: 'E', maxMarks: 45, assignedTeacher: 'Ghulam Sher', students: buildDemoStudents(8, 6) }
-          ]
-        }
+      let DEMO_SHEETS = [
+        { className: '10th', examTitle: 'Final Term 2026', subjects: [
+          { subjectName: 'English', colIndex: 3, colLetter: 'C', maxMarks: 55, assignedTeacher: 'Fazal Ghaffar', students: buildDemoStudents(6, false) },
+          { subjectName: 'Math', colIndex: 5, colLetter: 'E', maxMarks: 55, assignedTeacher: 'Ghulam Sher', students: buildDemoStudents(6, false) }
+        ]},
+        { className: '9th', examTitle: 'Final Term 2026', subjects: [
+          { subjectName: 'English', colIndex: 3, colLetter: 'C', maxMarks: 55, assignedTeacher: 'Fazal Ghaffar', students: buildDemoStudents(5, false) }
+        ]},
+        { className: '8th-B', examTitle: 'Final Term 2026', subjects: [
+          { subjectName: 'Science', colIndex: 9, colLetter: 'I', maxMarks: 55, assignedTeacher: 'Afsar Ali', students: buildDemoStudents(5, false) }
+        ]},
+        { className: '8th-A', examTitle: 'Final Term 2026', subjects: [
+          { subjectName: 'Math', colIndex: 5, colLetter: 'E', maxMarks: 55, assignedTeacher: 'Ghulam Sher', students: buildDemoStudents(5, false) }
+        ]},
+        { className: '7th-B', examTitle: 'Final Term 2026', subjects: [
+          { subjectName: 'English', colIndex: 3, colLetter: 'C', maxMarks: 55, assignedTeacher: 'Fazal Ghaffar', students: buildDemoStudents(6, true) },
+          { subjectName: 'Math', colIndex: 5, colLetter: 'E', maxMarks: 55, assignedTeacher: 'Ghulam Sher', students: buildDemoStudents(6, true) },
+          { subjectName: 'Urdu', colIndex: 11, colLetter: 'K', maxMarks: 55, assignedTeacher: 'M. Nazir', students: buildDemoStudents(6, true) }
+        ]},
+        { className: '7th-A', examTitle: 'Final Term 2026', subjects: [
+          { subjectName: 'Urdu', colIndex: 11, colLetter: 'K', maxMarks: 55, assignedTeacher: 'M. Nazir', students: buildDemoStudents(5, false) }
+        ]},
+        { className: '6th-B', examTitle: 'Final Term 2026', subjects: [
+          { subjectName: 'Urdu', colIndex: 11, colLetter: 'K', maxMarks: 55, assignedTeacher: 'M. Nazir', students: buildDemoStudents(5, false) }
+        ]},
+        { className: '6th-A', examTitle: 'Final Term 2026', subjects: [
+          { subjectName: 'English', colIndex: 3, colLetter: 'C', maxMarks: 55, assignedTeacher: 'Fazal Ghaffar', students: buildDemoStudents(5, false) }
+        ]}
       ];
 
       function buildDemoAssignmentsForUser(user) {
         const isAdmin = user.role === 'Admin' || user.role === 'Headmaster';
         const assignedClasses = String(user.assignedClass || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
         const result = [];
-
         DEMO_SHEETS.forEach(function (cls) {
           const isClassTeacherHere = user.role === 'Class Teacher' && assignedClasses.indexOf(cls.className) !== -1;
           const canSeeAll = isAdmin || isClassTeacherHere;
           const matchedSubjects = cls.subjects
             .filter(function (s) { return canSeeAll || s.assignedTeacher === user.userName; })
             .map(function (s) {
-              return JSON.parse(JSON.stringify(Object.assign({}, s, { isOwnSubject: s.assignedTeacher === user.userName })));
+              const isOwn = s.assignedTeacher === user.userName;
+              return JSON.parse(JSON.stringify(Object.assign({}, s, {
+                isOwnSubject: isOwn,
+                canEditMaxMarks: isAdmin || isClassTeacherHere || isOwn,
+                canEditAssignedTeacher: isAdmin
+              })));
             });
           if (matchedSubjects.length > 0) {
             result.push({
@@ -845,6 +963,7 @@
               isClassTeacherHere: isClassTeacherHere,
               canEditStudents: isAdmin || isClassTeacherHere,
               canEditSubjectSettings: isAdmin,
+              canExportPdf: isAdmin || isClassTeacherHere,
               subjects: matchedSubjects
             });
           }
@@ -859,7 +978,7 @@
         teachers: [],
         selectedTeacher: '',
         dropdownOpen: false,
-        session: null, // { teacherName, pin, role, assignedClass, isAdmin, examTitle, classTabs, allTeacherNames, assignments }
+        session: null,
         selectedClassFilter: 'ALL',
         activeClassIdx: null,
         activeSubjectIdx: null,
@@ -867,18 +986,17 @@
         validationErrors: {},
         filterQuery: '',
 
-        // Toggleable Student Edit Mode state
+        // Toggleable Edit Students Mode
         editStudentsMode: false,
-        studentEdits: {}, // { [rowNumber]: { rollNo, name } }
-        newStudentsDraft: [], // [{ tempId, rollNo, name }]
+        studentEdits: {},
+        newStudentsDraft: [],
 
-        // Admin Subject Settings Modal target
-        settingsTarget: null, // { classIdx, subjIdx }
-
-        // Admin Users Management state
+        // Modals
+        settingsTarget: null,
         usersList: [],
         usersFilter: '',
-        editingUserOriginalName: ''
+        editingUserOriginalName: '',
+        pendingDeleteAction: null
       };
 
       // =========================================================================
@@ -897,6 +1015,7 @@
         screenUsers: document.getElementById('screen-users'),
 
         // Login
+        loginSchoolName: document.getElementById('loginSchoolName'),
         loginForm: document.getElementById('loginForm'),
         loginError: document.getElementById('loginError'),
         loginErrorText: document.getElementById('loginErrorText'),
@@ -922,6 +1041,12 @@
         dashCountBadge: document.getElementById('dashCountBadge'),
         adminControlsBar: document.getElementById('adminControlsBar'),
         openUsersMgmtBtn: document.getElementById('openUsersMgmtBtn'),
+        openBasicDataBtn: document.getElementById('openBasicDataBtn'),
+        openManageClassesBtn: document.getElementById('openManageClassesBtn'),
+        openBulkMaxMarksBtn: document.getElementById('openBulkMaxMarksBtn'),
+        openGoogleSheetLink: document.getElementById('openGoogleSheetLink'),
+        classFilterBox: document.getElementById('classFilterBox'),
+        classFilterCount: document.getElementById('classFilterCount'),
         classFilterTabs: document.getElementById('classFilterTabs'),
         assignmentsContainer: document.getElementById('assignmentsContainer'),
         noAssignmentsState: document.getElementById('noAssignmentsState'),
@@ -933,8 +1058,9 @@
         backToDashBtn: document.getElementById('backToDashBtn'),
         entryClassSubject: document.getElementById('entryClassSubject'),
         entrySubtitle: document.getElementById('entrySubtitle'),
-        entrySettingsBtn: document.getElementById('entrySettingsBtn'),
+        entryMaxMarksBtn: document.getElementById('entryMaxMarksBtn'),
         entryMaxMarksBadge: document.getElementById('entryMaxMarksBadge'),
+        entryMaxEditIcon: document.getElementById('entryMaxEditIcon'),
         statEntered: document.getElementById('statEntered'),
         statAbsent: document.getElementById('statAbsent'),
         autoSaveBadge: document.getElementById('autoSaveBadge'),
@@ -961,14 +1087,14 @@
         saveStudentsLabel: document.getElementById('saveStudentsLabel'),
         saveStudentsSpinner: document.getElementById('saveStudentsSpinner'),
 
-        // Users Management Screen
+        // Users Management
         backFromUsersBtn: document.getElementById('backFromUsersBtn'),
         openAddUserBtn: document.getElementById('openAddUserBtn'),
         usersFilterInput: document.getElementById('usersFilterInput'),
         usersLoadingState: document.getElementById('usersLoadingState'),
         usersListContainer: document.getElementById('usersListContainer'),
 
-        // Confirm Marks Modal
+        // Modal 1: Confirm Marks
         confirmModal: document.getElementById('confirmModal'),
         closeModalXBtn: document.getElementById('closeModalXBtn'),
         cancelModalBtn: document.getElementById('cancelModalBtn'),
@@ -986,12 +1112,14 @@
         confirmSubmitLabel: document.getElementById('confirmSubmitLabel'),
         confirmSubmitSpinner: document.getElementById('confirmSubmitSpinner'),
 
-        // Subject Settings Modal
+        // Modal 2: Subject Settings / Max Marks
         subjectSettingsModal: document.getElementById('subjectSettingsModal'),
+        settingsModalTitle: document.getElementById('settingsModalTitle'),
         settingsModalSubtitle: document.getElementById('settingsModalSubtitle'),
         closeSettingsModalBtn: document.getElementById('closeSettingsModalBtn'),
         subjectSettingsForm: document.getElementById('subjectSettingsForm'),
         settingsMaxMarksInput: document.getElementById('settingsMaxMarksInput'),
+        settingsTeacherGroup: document.getElementById('settingsTeacherGroup'),
         settingsTeacherInput: document.getElementById('settingsTeacherInput'),
         settingsTeacherDatalist: document.getElementById('settingsTeacherDatalist'),
         settingsModalError: document.getElementById('settingsModalError'),
@@ -1000,7 +1128,48 @@
         saveSettingsLabel: document.getElementById('saveSettingsLabel'),
         saveSettingsSpinner: document.getElementById('saveSettingsSpinner'),
 
-        // User Editor Modal
+        // Modal 3: Bulk Max Marks
+        bulkMaxModal: document.getElementById('bulkMaxModal'),
+        closeBulkMaxBtn: document.getElementById('closeBulkMaxBtn'),
+        bulkMaxForm: document.getElementById('bulkMaxForm'),
+        bulkMaxScope: document.getElementById('bulkMaxScope'),
+        bulkMaxInput: document.getElementById('bulkMaxInput'),
+        bulkMaxError: document.getElementById('bulkMaxError'),
+        cancelBulkMaxBtn: document.getElementById('cancelBulkMaxBtn'),
+        saveBulkMaxBtn: document.getElementById('saveBulkMaxBtn'),
+        saveBulkMaxLabel: document.getElementById('saveBulkMaxLabel'),
+        saveBulkMaxSpinner: document.getElementById('saveBulkMaxSpinner'),
+
+        // Modal 4: Basic_Data
+        basicDataModal: document.getElementById('basicDataModal'),
+        closeBasicDataBtn: document.getElementById('closeBasicDataBtn'),
+        basicDataForm: document.getElementById('basicDataForm'),
+        bdSchoolName: document.getElementById('bdSchoolName'),
+        bdSchoolAddress: document.getElementById('bdSchoolAddress'),
+        bdEmisCode: document.getElementById('bdEmisCode'),
+        bdPassPct: document.getElementById('bdPassPct'),
+        bdExamName: document.getElementById('bdExamName'),
+        bdSession: document.getElementById('bdSession'),
+        bdResultDate: document.getElementById('bdResultDate'),
+        bdHeadmaster: document.getElementById('bdHeadmaster'),
+        basicDataError: document.getElementById('basicDataError'),
+        cancelBasicDataBtn: document.getElementById('cancelBasicDataBtn'),
+        saveBasicDataBtn: document.getElementById('saveBasicDataBtn'),
+        saveBasicDataLabel: document.getElementById('saveBasicDataLabel'),
+        saveBasicDataSpinner: document.getElementById('saveBasicDataSpinner'),
+
+        // Modal 5: Manage Classes
+        manageClassesModal: document.getElementById('manageClassesModal'),
+        closeManageClassesBtn: document.getElementById('closeManageClassesBtn'),
+        addClassForm: document.getElementById('addClassForm'),
+        newClassNameInput: document.getElementById('newClassNameInput'),
+        newClassTemplateSelect: document.getElementById('newClassTemplateSelect'),
+        addClassSubmitBtn: document.getElementById('addClassSubmitBtn'),
+        addClassLabel: document.getElementById('addClassLabel'),
+        manageClassesError: document.getElementById('manageClassesError'),
+        manageClassesList: document.getElementById('manageClassesList'),
+
+        // Modal 6: User Editor
         userEditorModal: document.getElementById('userEditorModal'),
         userModalTitle: document.getElementById('userModalTitle'),
         closeUserModalBtn: document.getElementById('closeUserModalBtn'),
@@ -1016,7 +1185,17 @@
         saveUserSubmitBtn: document.getElementById('saveUserSubmitBtn'),
         saveUserLabel: document.getElementById('saveUserLabel'),
         saveUserSpinner: document.getElementById('saveUserSpinner'),
-        deleteUserBtn: document.getElementById('deleteUserBtn')
+
+        // Modal 7: Shared Delete Confirmation Dialog
+        deleteConfirmModal: document.getElementById('deleteConfirmModal'),
+        deleteModalTitle: document.getElementById('deleteModalTitle'),
+        deleteModalMessage: document.getElementById('deleteModalMessage'),
+        deleteModalDetails: document.getElementById('deleteModalDetails'),
+        deleteModalError: document.getElementById('deleteModalError'),
+        cancelDeleteBtn: document.getElementById('cancelDeleteBtn'),
+        confirmDeleteBtn: document.getElementById('confirmDeleteBtn'),
+        confirmDeleteLabel: document.getElementById('confirmDeleteLabel'),
+        confirmDeleteSpinner: document.getElementById('confirmDeleteSpinner')
       };
 
       // =========================================================================
@@ -1035,7 +1214,6 @@
       function showToast(message, type) {
         type = type || 'success';
         clearTimeout(toastTimer);
-
         el.toastInner.className = 'pointer-events-auto rounded-xl px-4 py-3 shadow-lg border flex items-start gap-3 text-sm font-medium animate-fade-up ';
         if (type === 'error') {
           el.toastInner.className += 'bg-rose-600 text-white border-rose-700';
@@ -1047,13 +1225,9 @@
           el.toastInner.className += 'bg-emerald-600 text-white border-emerald-700';
           el.toastIcon.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
         }
-
         el.toastMessage.textContent = message;
         el.toastContainer.classList.remove('hidden');
-
-        toastTimer = setTimeout(function () {
-          el.toastContainer.classList.add('hidden');
-        }, 3800);
+        toastTimer = setTimeout(function () { el.toastContainer.classList.add('hidden'); }, 4000);
       }
 
       function showScreen(name) {
@@ -1061,7 +1235,6 @@
         el.screenDashboard.classList.add('hidden');
         el.screenMarks.classList.add('hidden');
         el.screenUsers.classList.add('hidden');
-
         if (name === 'login') el.screenLogin.classList.remove('hidden');
         if (name === 'dashboard') el.screenDashboard.classList.remove('hidden');
         if (name === 'marks') el.screenMarks.classList.remove('hidden');
@@ -1091,29 +1264,29 @@
         try {
           const raw = localStorage.getItem(getDraftKey(teacherName, className, colIndex));
           return raw ? JSON.parse(raw) : null;
-        } catch (e) {
-          return null;
-        }
+        } catch (e) { return null; }
       }
 
       function saveDraft(teacherName, className, colIndex, marksMap) {
         try {
-          localStorage.setItem(
-            getDraftKey(teacherName, className, colIndex),
-            JSON.stringify({ updatedAt: new Date().toISOString(), marks: marksMap })
-          );
-          return true;
-        } catch (e) {
-          return false;
-        }
+          localStorage.setItem(getDraftKey(teacherName, className, colIndex), JSON.stringify({ updatedAt: new Date().toISOString(), marks: marksMap }));
+        } catch (e) {}
       }
 
       function clearDraft(teacherName, className, colIndex) {
+        try { localStorage.removeItem(getDraftKey(teacherName, className, colIndex)); } catch (e) {}
+      }
+
+      function clearAllDraftsForClass(className) {
         try {
-          localStorage.removeItem(getDraftKey(teacherName, className, colIndex));
-        } catch (e) {
-          // Ignore
-        }
+          const marker = '::' + className + '::';
+          const toDelete = [];
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.indexOf(DRAFT_KEY_PREFIX) === 0 && k.indexOf(marker) !== -1) toDelete.push(k);
+          }
+          toDelete.forEach(function (k) { localStorage.removeItem(k); });
+        } catch (e) {}
       }
 
       function hasDraftDiff(students, draftMarks) {
@@ -1129,24 +1302,27 @@
         const trimmed = String(value === null || value === undefined ? '' : value).trim();
         if (trimmed === '') return { valid: true, normalized: '' };
         if (trimmed.toUpperCase() === 'A') return { valid: true, normalized: 'A' };
-
-        if (!/^\d+(\.\d+)?$/.test(trimmed)) {
-          return { valid: false, error: 'Numbers only or A' };
-        }
+        if (!/^\d+(\.\d+)?$/.test(trimmed)) return { valid: false, error: 'Numbers only or A' };
         const num = Number(trimmed);
-        if (isNaN(num) || num < 0) {
-          return { valid: false, error: 'Min is 0' };
-        }
-        if (num > maxMarks) {
-          return { valid: false, error: 'Max is ' + maxMarks };
-        }
+        if (isNaN(num) || num < 0) return { valid: false, error: 'Min is 0' };
+        if (num > maxMarks) return { valid: false, error: 'Max is ' + maxMarks };
         return { valid: true, normalized: trimmed };
       }
 
-      function getActiveClassAndSubject() {
-        if (!state.session || state.activeClassIdx === null || state.activeSubjectIdx === null) {
-          return null;
+      function generateUniqueClientPin(excludeUserName) {
+        const used = {};
+        state.usersList.forEach(function (u) {
+          if (u.userName !== excludeUserName && u.pin) used[u.pin] = true;
+        });
+        for (let i = 0; i < 400; i++) {
+          const candidate = String(Math.floor(1000 + Math.random() * 9000));
+          if (!used[candidate]) return candidate;
         }
+        return String(Math.floor(1000 + Math.random() * 9000));
+      }
+
+      function getActiveClassAndSubject() {
+        if (!state.session || state.activeClassIdx === null || state.activeSubjectIdx === null) return null;
         const cls = state.session.assignments[state.activeClassIdx];
         if (!cls) return null;
         const subj = cls.subjects[state.activeSubjectIdx];
@@ -1161,13 +1337,62 @@
             teacherName: state.session.teacherName,
             pin: state.session.pin
           }));
-        } catch (e) {
-          // Ignore
-        }
+        } catch (e) {}
       }
 
       // =========================================================================
-      // API LAYER (Live Apps Script + Demo Mode)
+      // SHARED DELETE CONFIRMATION DIALOG
+      // =========================================================================
+      function openDeleteConfirmDialog(opts) {
+        state.pendingDeleteAction = opts.onConfirm;
+        el.deleteModalTitle.textContent = opts.title || 'Confirm Deletion';
+        el.deleteModalMessage.textContent = opts.message || '';
+        el.deleteModalDetails.innerHTML = opts.detailsHtml || '';
+        el.confirmDeleteLabel.textContent = opts.confirmLabel || 'Yes, Delete';
+        el.deleteModalError.classList.add('hidden');
+        el.deleteModalError.textContent = '';
+        el.deleteConfirmModal.classList.remove('hidden');
+      }
+
+      function closeDeleteConfirmDialog() {
+        if (el.confirmDeleteBtn.disabled) return;
+        state.pendingDeleteAction = null;
+        el.deleteConfirmModal.classList.add('hidden');
+      }
+
+      el.cancelDeleteBtn.addEventListener('click', closeDeleteConfirmDialog);
+      el.deleteConfirmModal.addEventListener('click', function (e) {
+        if (e.target === el.deleteConfirmModal) closeDeleteConfirmDialog();
+      });
+
+      el.confirmDeleteBtn.addEventListener('click', async function () {
+        if (typeof state.pendingDeleteAction !== 'function') return;
+        el.confirmDeleteBtn.disabled = true;
+        el.cancelDeleteBtn.disabled = true;
+        el.confirmDeleteSpinner.classList.remove('hidden');
+        el.deleteModalError.classList.add('hidden');
+
+        try {
+          const result = await state.pendingDeleteAction();
+          if (result && result.error) {
+            el.deleteModalError.textContent = result.error;
+            el.deleteModalError.classList.remove('hidden');
+            return;
+          }
+          state.pendingDeleteAction = null;
+          el.deleteConfirmModal.classList.add('hidden');
+        } catch (err) {
+          el.deleteModalError.textContent = 'Network error. Please retry.';
+          el.deleteModalError.classList.remove('hidden');
+        } finally {
+          el.confirmDeleteBtn.disabled = false;
+          el.cancelDeleteBtn.disabled = false;
+          el.confirmDeleteSpinner.classList.add('hidden');
+        }
+      });
+
+      // =========================================================================
+      // API LAYER
       // =========================================================================
       async function apiPost(payload) {
         const res = await fetch(WEB_APP_URL, {
@@ -1180,26 +1405,32 @@
         return await res.json();
       }
 
-      async function apiGetTeachers() {
-        if (isDemoMode) {
-          await new Promise(function (r) { setTimeout(r, 180); });
-          return {
-            ok: true,
-            teachers: DEMO_USERS.map(function (u) { return u.userName; }).sort(function (a, b) { return a.localeCompare(b); })
-          };
-        }
-        const url = WEB_APP_URL + (WEB_APP_URL.indexOf('?') === -1 ? '?' : '&') + 'action=getTeachers';
+      async function apiGet(paramsObj) {
+        const qs = new URLSearchParams(paramsObj);
+        const url = WEB_APP_URL + (WEB_APP_URL.indexOf('?') === -1 ? '?' : '&') + qs.toString();
         const res = await fetch(url, { method: 'GET', redirect: 'follow' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return await res.json();
       }
 
+      async function apiGetTeachers() {
+        if (isDemoMode) {
+          await new Promise(function (r) { setTimeout(r, 150); });
+          return {
+            ok: true,
+            teachers: DEMO_USERS.map(function (u) { return u.userName; }).sort(function (a, b) { return a.localeCompare(b); }),
+            basicData: DEMO_BASIC_DATA
+          };
+        }
+        return await apiGet({ action: 'getTeachers' });
+      }
+
       async function apiLogin(teacherName, pin) {
         if (isDemoMode) {
-          await new Promise(function (r) { setTimeout(r, 220); });
+          await new Promise(function (r) { setTimeout(r, 180); });
           const user = DEMO_USERS.find(function (u) { return u.userName === teacherName; });
           if (!user) return { ok: false, error: 'User not found.' };
-          if (user.pin !== pin) return { ok: false, error: 'Incorrect PIN. In Preview Mode, use demo PIN 1234.' };
+          if (user.pin !== pin) return { ok: false, error: 'Incorrect PIN. Demo PINs: Admin=1001, Fazal Ghaffar=1003, Ghulam Sher=1004.' };
           const isAdmin = user.role === 'Admin' || user.role === 'Headmaster';
           return {
             ok: true,
@@ -1207,23 +1438,20 @@
             role: user.role,
             assignedClass: user.assignedClass,
             isAdmin: isAdmin,
-            examTitle: 'Spring, 2026',
-            classTabs: DEFAULT_CLASS_TABS.slice(),
+            examTitle: DEMO_BASIC_DATA.examName + ' · ' + DEMO_BASIC_DATA.academicSession,
+            basicData: JSON.parse(JSON.stringify(DEMO_BASIC_DATA)),
+            classTabs: DEMO_SHEETS.map(function (s) { return s.className; }),
             allTeacherNames: DEMO_USERS.map(function (u) { return u.userName; }).sort(),
+            spreadsheetUrl: SPREADSHEET_URL,
             assignments: buildDemoAssignmentsForUser(user)
           };
         }
-
-        const qs = new URLSearchParams({ action: 'login', teacher: teacherName, pin: pin });
-        const url = WEB_APP_URL + (WEB_APP_URL.indexOf('?') === -1 ? '?' : '&') + qs.toString();
-        const res = await fetch(url, { method: 'GET', redirect: 'follow' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return await res.json();
+        return await apiGet({ action: 'login', teacher: teacherName, pin: pin });
       }
 
       async function apiSubmitMarks(payload) {
         if (isDemoMode) {
-          await new Promise(function (r) { setTimeout(r, 300); });
+          await new Promise(function (r) { setTimeout(r, 220); });
           const cls = DEMO_SHEETS.find(function (c) { return c.className === payload.className; });
           if (cls) {
             const subj = cls.subjects.find(function (s) { return s.colIndex === payload.colIndex; });
@@ -1235,15 +1463,14 @@
               });
             }
           }
-          const enteredCount = payload.marks.filter(function (m) { return m.value !== ''; }).length;
-          return { ok: true, enteredCount: enteredCount };
+          return { ok: true, enteredCount: payload.marks.filter(function (m) { return m.value !== ''; }).length };
         }
         return await apiPost(Object.assign({ action: 'submitMarks' }, payload));
       }
 
       async function apiUpdateStudents(payload) {
         if (isDemoMode) {
-          await new Promise(function (r) { setTimeout(r, 300); });
+          await new Promise(function (r) { setTimeout(r, 220); });
           const cls = DEMO_SHEETS.find(function (c) { return c.className === payload.className; });
           if (cls) {
             cls.subjects.forEach(function (subj) {
@@ -1258,25 +1485,37 @@
             });
           }
           const user = DEMO_USERS.find(function (u) { return u.userName === payload.teacherName; });
-          return {
-            ok: true,
-            updatedCount: (payload.updates || []).length,
-            addedCount: (payload.newStudents || []).length,
-            assignments: buildDemoAssignmentsForUser(user)
-          };
+          return { ok: true, updatedCount: (payload.updates || []).length, addedCount: (payload.newStudents || []).length, assignments: buildDemoAssignmentsForUser(user) };
         }
         return await apiPost(Object.assign({ action: 'updateStudents' }, payload));
       }
 
+      async function apiDeleteStudent(payload) {
+        if (isDemoMode) {
+          await new Promise(function (r) { setTimeout(r, 220); });
+          const cls = DEMO_SHEETS.find(function (c) { return c.className === payload.className; });
+          if (cls) {
+            cls.subjects.forEach(function (subj) {
+              subj.students = subj.students
+                .filter(function (s) { return s.rowNumber !== payload.rowNumber; })
+                .map(function (s, idx) { return Object.assign({}, s, { rowNumber: 7 + idx }); });
+            });
+          }
+          const user = DEMO_USERS.find(function (u) { return u.userName === payload.teacherName; });
+          return { ok: true, assignments: buildDemoAssignmentsForUser(user) };
+        }
+        return await apiPost(Object.assign({ action: 'deleteStudent' }, payload));
+      }
+
       async function apiUpdateSubjectSettings(payload) {
         if (isDemoMode) {
-          await new Promise(function (r) { setTimeout(r, 260); });
+          await new Promise(function (r) { setTimeout(r, 220); });
           const cls = DEMO_SHEETS.find(function (c) { return c.className === payload.className; });
           if (cls) {
             const subj = cls.subjects.find(function (s) { return s.colIndex === payload.colIndex; });
             if (subj) {
               subj.maxMarks = Number(payload.maxMarks);
-              subj.assignedTeacher = payload.assignedTeacher;
+              if (payload.assignedTeacher !== undefined) subj.assignedTeacher = payload.assignedTeacher;
             }
           }
           const user = DEMO_USERS.find(function (u) { return u.userName === payload.teacherName; });
@@ -1285,21 +1524,120 @@
         return await apiPost(Object.assign({ action: 'updateSubjectSettings' }, payload));
       }
 
+      async function apiBulkMaxMarks(payload) {
+        if (isDemoMode) {
+          await new Promise(function (r) { setTimeout(r, 250); });
+          let count = 0;
+          DEMO_SHEETS.forEach(function (cls) {
+            if (payload.scope === 'ALL' || cls.className === payload.scope) {
+              cls.subjects.forEach(function (s) { s.maxMarks = Number(payload.maxMarks); count++; });
+            }
+          });
+          const user = DEMO_USERS.find(function (u) { return u.userName === payload.teacherName; });
+          return { ok: true, updatedCells: count, assignments: buildDemoAssignmentsForUser(user) };
+        }
+        return await apiPost(Object.assign({ action: 'bulkMaxMarks' }, payload));
+      }
+
+      async function apiManageClass(payload) {
+        if (isDemoMode) {
+          await new Promise(function (r) { setTimeout(r, 240); });
+          if (payload.subAction === 'add') {
+            if (DEMO_SHEETS.some(function (c) { return c.className === payload.newClassName; })) {
+              return { ok: false, error: 'Class "' + payload.newClassName + '" already exists.' };
+            }
+            const tmpl = DEMO_SHEETS.find(function (c) { return c.className === payload.templateClassName; }) || DEMO_SHEETS[0];
+            const copy = JSON.parse(JSON.stringify(tmpl));
+            copy.className = payload.newClassName;
+            copy.subjects.forEach(function (s) { s.students = []; });
+            DEMO_SHEETS.push(copy);
+          } else if (payload.subAction === 'rename') {
+            const target = DEMO_SHEETS.find(function (c) { return c.className === payload.oldClassName; });
+            if (target) target.className = payload.newClassName;
+            DEMO_USERS.forEach(function (u) {
+              if (u.assignedClass === payload.oldClassName) u.assignedClass = payload.newClassName;
+            });
+          } else if (payload.subAction === 'delete') {
+            if (DEMO_SHEETS.length <= 1) return { ok: false, error: 'Cannot delete the last class.' };
+            DEMO_SHEETS = DEMO_SHEETS.filter(function (c) { return c.className !== payload.className; });
+          }
+          const user = DEMO_USERS.find(function (u) { return u.userName === payload.teacherName; });
+          return {
+            ok: true,
+            classTabs: DEMO_SHEETS.map(function (c) { return c.className; }),
+            assignments: buildDemoAssignmentsForUser(user)
+          };
+        }
+        return await apiPost(Object.assign({ action: 'manageClass' }, payload));
+      }
+
+      async function apiSaveBasicData(payload) {
+        if (isDemoMode) {
+          await new Promise(function (r) { setTimeout(r, 220); });
+          DEMO_BASIC_DATA = {
+            schoolName: payload.schoolName,
+            schoolAddress: payload.schoolAddress,
+            emisCode: payload.emisCode,
+            examName: payload.examName,
+            academicSession: payload.academicSession,
+            resultDate: payload.resultDate,
+            headmasterName: payload.headmasterName,
+            passPercentage: Number(payload.passPercentage) || 33
+          };
+          return { ok: true, basicData: JSON.parse(JSON.stringify(DEMO_BASIC_DATA)) };
+        }
+        return await apiPost(Object.assign({ action: 'saveBasicData' }, payload));
+      }
+
+      async function apiGetClassResult(teacherName, pin, className) {
+        if (isDemoMode) {
+          await new Promise(function (r) { setTimeout(r, 250); });
+          const cls = DEMO_SHEETS.find(function (c) { return c.className === className; });
+          if (!cls) return { ok: false, error: 'Class not found.' };
+          const ct = DEMO_USERS.filter(function (u) { return u.role === 'Class Teacher' && u.assignedClass === className; }).map(function (u) { return u.userName; }).join(', ');
+          const totalMax = cls.subjects.reduce(function (acc, s) { return acc + s.maxMarks; }, 0);
+          const baseStudents = (cls.subjects[0] ? cls.subjects[0].students : []).filter(function (s) { return s.name; });
+          const rows = baseStudents.map(function (st, idx) {
+            let sum = 0; let entered = 0;
+            const marks = cls.subjects.map(function (subj) {
+              const s = subj.students[idx];
+              const m = s ? s.mark : '';
+              if (m && m !== 'A') { sum += Number(m); entered++; }
+              else if (m === 'A') { entered++; }
+              return m;
+            });
+            const pct = entered > 0 && totalMax > 0 ? Math.round((sum / totalMax) * 1000) / 10 : null;
+            return {
+              rollNo: st.rollNo, name: st.name, marks: marks,
+              total: entered > 0 ? sum : null, percent: pct,
+              status: entered === 0 ? '—' : (pct >= DEMO_BASIC_DATA.passPercentage ? 'Pass' : 'Fail'),
+              position: idx === 0 && entered > 0 ? '1st' : ''
+            };
+          });
+          return {
+            ok: true, className: className, sheetExamTitle: cls.examTitle, classTeacherName: ct,
+            basicData: DEMO_BASIC_DATA, totalMaxMarks: totalMax,
+            subjects: cls.subjects.map(function (s) { return { subjectName: s.subjectName, maxMarks: s.maxMarks }; }),
+            students: rows,
+            stats: { totalStudents: rows.length, appearedCount: 2, passedCount: 1, failedCount: 1, absentCount: 1, passRate: 50 }
+          };
+        }
+        return await apiGet({ action: 'getClassResult', teacher: teacherName, pin: pin, className: className });
+      }
+
       async function apiGetUsers(teacherName, pin) {
         if (isDemoMode) {
-          await new Promise(function (r) { setTimeout(r, 200); });
-          return { ok: true, users: JSON.parse(JSON.stringify(DEMO_USERS)), classTabs: DEFAULT_CLASS_TABS.slice() };
+          await new Promise(function (r) { setTimeout(r, 180); });
+          return { ok: true, users: JSON.parse(JSON.stringify(DEMO_USERS)), classTabs: DEMO_SHEETS.map(function (c) { return c.className; }) };
         }
-        const qs = new URLSearchParams({ action: 'getUsers', teacher: teacherName, pin: pin });
-        const url = WEB_APP_URL + (WEB_APP_URL.indexOf('?') === -1 ? '?' : '&') + qs.toString();
-        const res = await fetch(url, { method: 'GET', redirect: 'follow' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return await res.json();
+        return await apiGet({ action: 'getUsers', teacher: teacherName, pin: pin });
       }
 
       async function apiSaveUser(payload) {
         if (isDemoMode) {
-          await new Promise(function (r) { setTimeout(r, 250); });
+          await new Promise(function (r) { setTimeout(r, 200); });
+          const conflictPin = DEMO_USERS.find(function (u) { return u.pin === payload.newPin && u.userName !== payload.originalUserName; });
+          if (conflictPin) return { ok: false, error: 'PIN ' + payload.newPin + ' is already assigned to "' + conflictPin.userName + '".' };
           if (payload.originalUserName) {
             const target = DEMO_USERS.find(function (u) { return u.userName === payload.originalUserName; });
             if (target) {
@@ -1309,34 +1647,199 @@
               target.assignedClass = payload.role === 'Class Teacher' ? payload.assignedClass : '';
             }
           } else {
-            DEMO_USERS.push({
-              rowNumber: DEMO_USERS.length + 2,
-              userName: payload.userName,
-              pin: payload.newPin,
-              role: payload.role,
-              assignedClass: payload.role === 'Class Teacher' ? payload.assignedClass : ''
-            });
+            DEMO_USERS.push({ rowNumber: DEMO_USERS.length + 2, userName: payload.userName, pin: payload.newPin, role: payload.role, assignedClass: payload.role === 'Class Teacher' ? payload.assignedClass : '' });
           }
-          return {
-            ok: true,
-            users: JSON.parse(JSON.stringify(DEMO_USERS)),
-            allTeacherNames: DEMO_USERS.map(function (u) { return u.userName; }).sort()
-          };
+          return { ok: true, users: JSON.parse(JSON.stringify(DEMO_USERS)), allTeacherNames: DEMO_USERS.map(function (u) { return u.userName; }).sort() };
         }
         return await apiPost(Object.assign({ action: 'saveUser' }, payload));
       }
 
       async function apiDeleteUser(payload) {
         if (isDemoMode) {
-          await new Promise(function (r) { setTimeout(r, 250); });
+          await new Promise(function (r) { setTimeout(r, 200); });
           DEMO_USERS = DEMO_USERS.filter(function (u) { return u.userName !== payload.targetUserName; });
-          return {
-            ok: true,
-            users: JSON.parse(JSON.stringify(DEMO_USERS)),
-            allTeacherNames: DEMO_USERS.map(function (u) { return u.userName; }).sort()
-          };
+          return { ok: true, users: JSON.parse(JSON.stringify(DEMO_USERS)), allTeacherNames: DEMO_USERS.map(function (u) { return u.userName; }).sort() };
         }
         return await apiPost(Object.assign({ action: 'deleteUser' }, payload));
+      }
+
+      // =========================================================================
+      // PDF GENERATOR (Landscape A4 Official Class Result Sheet)
+      // =========================================================================
+      function generateClassResultPdf(data) {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('PDF library still loading. Please tap Download PDF again in 2 seconds.', 'error');
+          return;
+        }
+        const jsPDF = window.jspdf.jsPDF;
+        const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+        const pageW = doc.internal.pageSize.getWidth();
+        const pageH = doc.internal.pageSize.getHeight();
+        const bd = data.basicData || {};
+
+        // 1. Official Header
+        let y = 12;
+        doc.setTextColor(15, 23, 42);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(15);
+        doc.text(bd.schoolName || 'School Examination Result Gazette', pageW / 2, y, { align: 'center' });
+        y += 5.5;
+
+        const subParts = [];
+        if (bd.schoolAddress) subParts.push(bd.schoolAddress);
+        if (bd.emisCode) subParts.push('EMIS Code: ' + bd.emisCode);
+        if (subParts.length > 0) {
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(9.5);
+          doc.setTextColor(71, 85, 105);
+          doc.text(subParts.join('  |  '), pageW / 2, y, { align: 'center' });
+          y += 5;
+        }
+
+        const examLine = bd.examName
+          ? bd.examName + (bd.academicSession ? ' (' + bd.academicSession + ')' : '')
+          : (data.sheetExamTitle || 'Examination Result Sheet');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11);
+        doc.setTextColor(30, 41, 59);
+        doc.text(examLine, pageW / 2, y, { align: 'center' });
+        y += 6;
+
+        // 2. Class Info Strip
+        doc.setFillColor(241, 245, 249);
+        doc.setDrawColor(203, 213, 225);
+        doc.roundedRect(10, y, pageW - 20, 9, 1.5, 1.5, 'FD');
+
+        doc.setFontSize(8.8);
+        doc.setTextColor(15, 23, 42);
+        doc.setFont('helvetica', 'bold');
+        doc.text('Class: ' + data.className, 14, y + 5.8);
+        doc.text('Class Teacher: ' + (data.classTeacherName || '—'), 65, y + 5.8);
+        doc.text('Total Marks: ' + (data.totalMaxMarks || 0), 155, y + 5.8);
+        doc.text('Date: ' + (bd.resultDate || new Date().toISOString().slice(0, 10)), pageW - 14, y + 5.8, { align: 'right' });
+        y += 12;
+
+        // 3. Result Matrix Table
+        const headRow = ['Roll', 'Student Name']
+          .concat(data.subjects.map(function (s) { return s.subjectName + '\n(' + s.maxMarks + ')'; }))
+          .concat(['Total\n(' + (data.totalMaxMarks || 0) + ')', '%', 'Status', 'Pos']);
+
+        const bodyRows = (data.students || []).map(function (st) {
+          return [st.rollNo || '—', st.name || '']
+            .concat(st.marks || [])
+            .concat([
+              st.total !== null && st.total !== undefined ? String(st.total) : '',
+              st.percent !== null && st.percent !== undefined ? st.percent + '%' : '',
+              st.status || '—',
+              st.position || ''
+            ]);
+        });
+
+        const totalColIdx = 2 + data.subjects.length;
+        const pctColIdx = totalColIdx + 1;
+        const statusColIdx = totalColIdx + 2;
+        const posColIdx = totalColIdx + 3;
+
+        doc.autoTable({
+          startY: y,
+          head: [headRow],
+          body: bodyRows,
+          margin: { left: 10, right: 10, bottom: 26 },
+          theme: 'grid',
+          styles: {
+            fontSize: data.subjects.length > 9 ? 7.2 : 8,
+            cellPadding: 1.8,
+            textColor: [15, 23, 42],
+            lineColor: [203, 213, 225],
+            lineWidth: 0.2,
+            halign: 'center',
+            valign: 'middle'
+          },
+          headStyles: {
+            fillColor: [30, 41, 59],
+            textColor: [255, 255, 255],
+            fontStyle: 'bold',
+            halign: 'center'
+          },
+          alternateRowStyles: {
+            fillColor: [248, 250, 252]
+          },
+          columnStyles: {
+            0: { cellWidth: 11, fontStyle: 'bold' },
+            1: { cellWidth: 40, halign: 'left', fontStyle: 'bold' }
+          },
+          didParseCell: function (hookData) {
+            if (hookData.section !== 'body') return;
+            const val = String(hookData.cell.raw || '');
+            if (val === 'A') {
+              hookData.cell.styles.textColor = [180, 83, 9];
+              hookData.cell.styles.fontStyle = 'bold';
+            }
+            if (hookData.column.index === totalColIdx || hookData.column.index === pctColIdx) {
+              hookData.cell.styles.fontStyle = 'bold';
+            }
+            if (hookData.column.index === statusColIdx) {
+              hookData.cell.styles.fontStyle = 'bold';
+              if (val === 'Pass') hookData.cell.styles.textColor = [4, 120, 87];
+              else if (val === 'Fail') hookData.cell.styles.textColor = [190, 18, 60];
+              else if (val === 'Absent') hookData.cell.styles.textColor = [180, 83, 9];
+            }
+            if (hookData.column.index === posColIdx && val) {
+              hookData.cell.styles.fontStyle = 'bold';
+              hookData.cell.styles.textColor = [67, 56, 202];
+            }
+          }
+        });
+
+        // 4. Summary & Signature Footer
+        let finalY = (doc.lastAutoTable && doc.lastAutoTable.finalY) ? doc.lastAutoTable.finalY + 7 : y + 20;
+        if (finalY + 24 > pageH) {
+          doc.addPage();
+          finalY = 18;
+        }
+
+        const st = data.stats || {};
+        doc.setFillColor(248, 250, 252);
+        doc.setDrawColor(203, 213, 225);
+        doc.roundedRect(10, finalY, pageW - 20, 9, 1.5, 1.5, 'FD');
+        doc.setFontSize(8.5);
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(30, 41, 59);
+        doc.text(
+          'Summary:   Total Students: ' + (st.totalStudents || 0) +
+          '    |    Appeared: ' + (st.appearedCount || 0) +
+          '    |    Passed: ' + (st.passedCount || 0) +
+          '    |    Failed: ' + (st.failedCount || 0) +
+          '    |    Pass %: ' + (st.passRate || 0) + '%' +
+          '    (Pass Criteria: ' + (bd.passPercentage || 33) + '%)',
+          14,
+          finalY + 5.8
+        );
+
+        const sigY = finalY + 21;
+        doc.setDrawColor(100, 116, 139);
+        doc.line(18, sigY, 85, sigY);
+        doc.line(pageW - 85, sigY, pageW - 18, sigY);
+
+        doc.setFontSize(8.5);
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(15, 23, 42);
+        doc.text('Class Teacher: ' + (data.classTeacherName || '____________________'), 51.5, sigY + 4.5, { align: 'center' });
+        doc.text('Headmaster / Principal' + (bd.headmasterName ? ': ' + bd.headmasterName : ''), pageW - 51.5, sigY + 4.5, { align: 'center' });
+
+        // Page numbers
+        const totalPages = doc.internal.getNumberOfPages();
+        for (let p = 1; p <= totalPages; p++) {
+          doc.setPage(p);
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(7.5);
+          doc.setTextColor(148, 163, 184);
+          doc.text('Page ' + p + ' of ' + totalPages, pageW - 10, pageH - 5, { align: 'right' });
+        }
+
+        const safeClass = String(data.className || 'Class').replace(/[^a-zA-Z0-9_-]/g, '_');
+        const safeExam = String(bd.examName || 'Result').replace(/[^a-zA-Z0-9_-]/g, '_');
+        doc.save('Result_' + safeClass + '_' + safeExam + '.pdf');
       }
 
       // =========================================================================
@@ -1355,16 +1858,11 @@
 
       function renderTeacherDropdown(query) {
         const q = String(query || '').trim().toLowerCase();
-        const filtered = state.teachers.filter(function (name) {
-          return name.toLowerCase().indexOf(q) !== -1;
-        });
-
+        const filtered = state.teachers.filter(function (name) { return name.toLowerCase().indexOf(q) !== -1; });
         if (filtered.length === 0) {
-          el.teacherDropdownList.innerHTML =
-            '<li class="px-4 py-3 text-sm text-slate-400 text-center">No matching user found</li>';
+          el.teacherDropdownList.innerHTML = '<li class="px-4 py-3 text-sm text-slate-400 text-center">No matching user found</li>';
           return;
         }
-
         el.teacherDropdownList.innerHTML = filtered
           .map(function (name) {
             const isSelected = name === state.selectedTeacher;
@@ -1373,9 +1871,7 @@
               'class="px-4 py-3 text-sm cursor-pointer flex items-center justify-between transition ' +
               (isSelected ? 'bg-indigo-50 text-indigo-900 font-semibold' : 'text-slate-800 hover:bg-slate-50 active:bg-slate-100') + '">' +
               '<span>' + escapeHtml(name) + '</span>' +
-              (isSelected
-                ? '<svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>'
-                : '') +
+              (isSelected ? '<svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : '') +
               '</li>'
             );
           })
@@ -1420,6 +1916,10 @@
             return;
           }
           state.teachers = Array.isArray(data.teachers) ? data.teachers : [];
+          if (data.basicData && data.basicData.schoolName) {
+            el.loginSchoolName.textContent = data.basicData.schoolName;
+            el.loginSchoolName.classList.remove('hidden');
+          }
           el.teacherSearchInput.disabled = false;
           el.teacherSearchInput.placeholder = 'Search or select your name...';
           renderTeacherDropdown('');
@@ -1482,10 +1982,15 @@
           assignedClass: res.assignedClass || '',
           isAdmin: Boolean(res.isAdmin),
           examTitle: res.examTitle || 'Exam Marks Entry',
+          basicData: res.basicData || {},
           classTabs: Array.isArray(res.classTabs) && res.classTabs.length ? res.classTabs : DEFAULT_CLASS_TABS.slice(),
           allTeacherNames: Array.isArray(res.allTeacherNames) ? res.allTeacherNames : state.teachers.slice(),
+          spreadsheetUrl: res.spreadsheetUrl || SPREADSHEET_URL,
           assignments: Array.isArray(res.assignments) ? res.assignments : []
         };
+        if (state.session.spreadsheetUrl) {
+          el.openGoogleSheetLink.href = state.session.spreadsheetUrl;
+        }
         state.selectedClassFilter = 'ALL';
         persistSessionStorage();
       }
@@ -1542,13 +2047,17 @@
       });
 
       // =========================================================================
-      // SCREEN 2: ROLE-AWARE CLASS & SUBJECT SELECTION
+      // SCREEN 2: ROLE-AWARE DASHBOARD
       // =========================================================================
       function renderDashboard() {
         if (!state.session) return;
 
         el.dashTeacherName.textContent = state.session.teacherName;
-        el.dashExamTitle.textContent = state.session.examTitle || 'Exam Marks Portal';
+        const bd = state.session.basicData || {};
+        const headerSubtitle = bd.schoolName
+          ? bd.schoolName + (bd.examName ? ' · ' + bd.examName : '')
+          : (state.session.examTitle || 'Exam Marks Portal');
+        el.dashExamTitle.textContent = headerSubtitle;
 
         const roleLabel =
           state.session.role === 'Class Teacher' && state.session.assignedClass
@@ -1559,17 +2068,16 @@
           'inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide shrink-0 ' +
           getRoleBadgeStyle(state.session.role);
 
-        // Admin / Headmaster controls
         el.adminControlsBar.classList.toggle('hidden', !state.session.isAdmin);
         if (state.session.isAdmin) {
           el.dashHeading.textContent = 'All Classes & Subjects';
-          el.dashSubheading.textContent = 'Full access: edit marks, students, max marks & teachers';
+          el.dashSubheading.textContent = 'Full access: marks, students, max marks, classes & PDF results';
         } else if (state.session.role === 'Class Teacher') {
           el.dashHeading.textContent = 'Your Class & Subjects';
-          el.dashSubheading.textContent = 'Edit all subjects & student list in your class';
+          el.dashSubheading.textContent = 'Edit marks, max marks, student list & export class PDF';
         } else {
           el.dashHeading.textContent = 'Your Assigned Subjects';
-          el.dashSubheading.textContent = 'Select a subject to enter or update marks';
+          el.dashSubheading.textContent = 'Tap a subject to enter marks or edit its Max Marks';
         }
 
         const assignments = state.session.assignments || [];
@@ -1577,9 +2085,10 @@
         assignments.forEach(function (c) { totalSubjects += (c.subjects ? c.subjects.length : 0); });
         el.dashCountBadge.textContent = totalSubjects + (totalSubjects === 1 ? ' subject' : ' subjects');
 
-        // Render Class Filter Pills when 3+ classes exist
-        if (assignments.length >= 3) {
-          el.classFilterTabs.classList.remove('hidden');
+        // Wrapped Class Filter Pills (Zero hidden overflow — every class always visible!)
+        if (assignments.length >= 2) {
+          el.classFilterBox.classList.remove('hidden');
+          el.classFilterCount.textContent = assignments.length + ' classes';
           const pills = ['ALL'].concat(assignments.map(function (c) { return c.className; }));
           if (pills.indexOf(state.selectedClassFilter) === -1) state.selectedClassFilter = 'ALL';
 
@@ -1588,17 +2097,17 @@
               const active = state.selectedClassFilter === tab;
               return (
                 '<button type="button" data-class-filter="' + escapeHtml(tab) + '" ' +
-                'class="px-3 py-1.5 rounded-full text-xs font-bold shrink-0 border transition ' +
+                'class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ' +
                 (active
                   ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
-                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100') + '">' +
-                (tab === 'ALL' ? 'All Classes' : escapeHtml(tab)) +
+                  : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-800') + '">' +
+                (tab === 'ALL' ? 'All' : escapeHtml(tab)) +
                 '</button>'
               );
             })
             .join('');
         } else {
-          el.classFilterTabs.classList.add('hidden');
+          el.classFilterBox.classList.add('hidden');
           state.selectedClassFilter = 'ALL';
         }
 
@@ -1637,6 +2146,7 @@
                 const pct = totalStudents > 0 ? Math.round((enteredCount / totalStudents) * 100) : 0;
                 const isComplete = totalStudents > 0 && enteredCount === totalStudents;
                 const showAssignedTeacher = (state.session.isAdmin || cls.isClassTeacherHere) && subj.assignedTeacher;
+                const canEditSubj = subj.canEditMaxMarks !== false;
 
                 return (
                   '<div class="flex items-stretch gap-1.5">' +
@@ -1666,9 +2176,9 @@
                         '<path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />' +
                       '</svg>' +
                     '</button>' +
-                    (cls.canEditSubjectSettings
+                    (canEditSubj
                       ? '<button type="button" data-settings-class="' + classIdx + '" data-settings-subj="' + subjIdx + '" ' +
-                        'title="Edit Max Marks & Assigned Teacher" aria-label="Subject settings for ' + escapeHtml(cls.className + ' ' + subj.subjectName) + '" ' +
+                        'title="' + (subj.canEditAssignedTeacher ? 'Edit Max Marks & Teacher' : 'Edit Max Marks') + '" ' +
                         'class="subject-settings-btn w-11 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200/90 text-slate-400 hover:text-indigo-600 flex items-center justify-center shrink-0 transition">' +
                           '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>' +
                         '</button>'
@@ -1680,7 +2190,7 @@
 
             return (
               '<div class="space-y-2">' +
-                '<div class="flex items-center justify-between px-1">' +
+                '<div class="flex items-center justify-between gap-2 px-1">' +
                   '<div class="flex items-center gap-2 flex-wrap">' +
                     '<span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">Class ' + escapeHtml(cls.className) + '</span>' +
                     (cls.isClassTeacherHere
@@ -1688,6 +2198,13 @@
                       : '') +
                     '<span class="text-xs text-slate-500">' + (cls.subjects[0] ? cls.subjects[0].students.length + ' students' : '') + '</span>' +
                   '</div>' +
+                  (cls.canExportPdf
+                    ? '<button type="button" data-pdf-class="' + escapeHtml(cls.className) + '" ' +
+                      'class="export-pdf-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold shrink-0 transition disabled:opacity-50">' +
+                        '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>' +
+                        '<span>PDF Result</span>' +
+                      '</button>'
+                    : '') +
                 '</div>' +
                 '<div class="space-y-2">' + subjectCardsHtml + '</div>' +
               '</div>'
@@ -1703,7 +2220,30 @@
         renderDashboard();
       });
 
-      el.assignmentsContainer.addEventListener('click', function (e) {
+      el.assignmentsContainer.addEventListener('click', async function (e) {
+        const pdfBtn = e.target.closest('.export-pdf-btn');
+        if (pdfBtn) {
+          const className = pdfBtn.getAttribute('data-pdf-class');
+          const origHtml = pdfBtn.innerHTML;
+          pdfBtn.disabled = true;
+          pdfBtn.innerHTML = '<span>Building PDF...</span>';
+          try {
+            const res = await apiGetClassResult(state.session.teacherName, state.session.pin, className);
+            if (!res.ok) {
+              showToast(res.error || 'Could not load class result for PDF.', 'error');
+              return;
+            }
+            generateClassResultPdf(res);
+            showToast('Downloaded Result PDF for Class ' + className + '!', 'success');
+          } catch (err) {
+            showToast('Network error while generating Result PDF.', 'error');
+          } finally {
+            pdfBtn.disabled = false;
+            pdfBtn.innerHTML = origHtml;
+          }
+          return;
+        }
+
         const settingsBtn = e.target.closest('.subject-settings-btn');
         if (settingsBtn) {
           const cIdx = parseInt(settingsBtn.getAttribute('data-settings-class'), 10);
@@ -1711,11 +2251,10 @@
           openSubjectSettingsModal(cIdx, sIdx);
           return;
         }
+
         const card = e.target.closest('.subject-card');
         if (!card) return;
-        const classIdx = parseInt(card.getAttribute('data-class-idx'), 10);
-        const subjIdx = parseInt(card.getAttribute('data-subj-idx'), 10);
-        openMarksEntry(classIdx, subjIdx);
+        openMarksEntry(parseInt(card.getAttribute('data-class-idx'), 10), parseInt(card.getAttribute('data-subj-idx'), 10));
       });
 
       el.refreshDataBtn.addEventListener('click', async function () {
@@ -1752,7 +2291,7 @@
       });
 
       // =========================================================================
-      // SCREEN 3: MARKS ENTRY + TOGGLEABLE "EDIT STUDENTS" MODE
+      // SCREEN 3: MARKS ENTRY + TOGGLEABLE "EDIT STUDENTS" + DELETE STUDENT
       // =========================================================================
       function openMarksEntry(classIdx, subjIdx) {
         state.activeClassIdx = classIdx;
@@ -1774,13 +2313,12 @@
         el.entrySubtitle.textContent = (cls.examTitle || state.session.examTitle || 'Exam') + ' · Col ' + subj.colLetter + teacherBit;
         el.entryMaxMarksBadge.textContent = 'Max: ' + subj.maxMarks;
 
-        // Show Subject Settings gear for Admin / Headmaster
-        el.entrySettingsBtn.classList.toggle('hidden', !cls.canEditSubjectSettings);
+        const canEditMax = subj.canEditMaxMarks !== false;
+        el.entryMaxMarksBtn.disabled = !canEditMax;
+        el.entryMaxEditIcon.classList.toggle('hidden', !canEditMax);
 
-        // Show Edit Students toggle bar for Class Teacher (own class) & Admin / Headmaster
         el.editStudentsToolbar.classList.toggle('hidden', !cls.canEditStudents);
 
-        // Build workingMarks starting from sheet values + localStorage draft
         const draft = loadDraft(state.session.teacherName, cls.className, subj.colIndex);
         const working = {};
         const errors = {};
@@ -1800,9 +2338,7 @@
 
         const draftActive = draft && hasDraftDiff(subj.students, draft.marks);
         if (draftActive) {
-          const timeLabel = draft.updatedAt
-            ? new Date(draft.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-            : '';
+          const timeLabel = draft.updatedAt ? new Date(draft.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
           el.draftNoticeText.textContent = 'Unsaved draft restored' + (timeLabel ? ' (' + timeLabel + ')' : '');
           el.draftNoticeBanner.classList.remove('hidden');
           setAutoSaveIndicator('draft');
@@ -1819,39 +2355,31 @@
 
       function syncEditStudentsModeUI() {
         const editing = state.editStudentsMode;
-
         el.marksColHeader.classList.toggle('hidden', editing);
         el.editStudentsColHeader.classList.toggle('hidden', !editing);
         el.marksSubmitFooter.classList.toggle('hidden', editing);
         el.studentsSaveFooter.classList.toggle('hidden', !editing);
 
         if (editing) {
-          el.editModeHint.textContent = 'Editing Roll No. & Names (Marks are safely locked)';
+          el.editModeHint.textContent = 'Edit Roll No. & Names, add new students, or delete rows';
           el.toggleEditStudentsLabel.textContent = 'Back to Marks';
-          el.toggleEditStudentsBtn.className =
-            'shrink-0 min-h-[34px] px-3 rounded-lg border text-xs font-bold flex items-center gap-1.5 transition bg-indigo-600 border-indigo-700 text-white hover:bg-indigo-700';
+          el.toggleEditStudentsBtn.className = 'shrink-0 min-h-[34px] px-3 rounded-lg border text-xs font-bold flex items-center gap-1.5 transition bg-indigo-600 border-indigo-700 text-white hover:bg-indigo-700';
         } else {
           el.editModeHint.textContent = 'Roll No. & Names locked while entering marks';
           el.toggleEditStudentsLabel.textContent = 'Edit Students';
-          el.toggleEditStudentsBtn.className =
-            'shrink-0 min-h-[34px] px-3 rounded-lg border text-xs font-bold flex items-center gap-1.5 transition bg-white border-indigo-300 text-indigo-700 hover:bg-indigo-100';
+          el.toggleEditStudentsBtn.className = 'shrink-0 min-h-[34px] px-3 rounded-lg border text-xs font-bold flex items-center gap-1.5 transition bg-white border-indigo-300 text-indigo-700 hover:bg-indigo-100';
         }
       }
 
       function enterEditStudentsMode() {
         const active = getActiveClassAndSubject();
         if (!active || !active.cls.canEditStudents) return;
-
         state.editStudentsMode = true;
         state.studentEdits = {};
         state.newStudentsDraft = [];
         active.subj.students.forEach(function (st) {
-          state.studentEdits[st.rowNumber] = {
-            rollNo: String(st.rollNo || ''),
-            name: String(st.name || '')
-          };
+          state.studentEdits[st.rowNumber] = { rollNo: String(st.rollNo || ''), name: String(st.name || '') };
         });
-
         syncEditStudentsModeUI();
         renderStudentRows();
         updateStudentsSaveButton();
@@ -1870,7 +2398,6 @@
         if (state.editStudentsMode) exitEditStudentsMode();
         else enterEditStudentsMode();
       });
-
       el.cancelStudentEditBtn.addEventListener('click', exitEditStudentsMode);
 
       function getPendingStudentChanges() {
@@ -1889,9 +2416,7 @@
         });
 
         const newStudents = state.newStudentsDraft
-          .map(function (ns) {
-            return { rollNo: String(ns.rollNo || '').trim(), name: String(ns.name || '').trim() };
-          })
+          .map(function (ns) { return { rollNo: String(ns.rollNo || '').trim(), name: String(ns.name || '').trim() }; })
           .filter(function (ns) { return ns.rollNo !== '' || ns.name !== ''; });
 
         return { updates: updates, newStudents: newStudents };
@@ -1900,9 +2425,7 @@
       function updateStudentsSaveButton() {
         const changes = getPendingStudentChanges();
         const total = changes.updates.length + changes.newStudents.length;
-        el.saveStudentsLabel.textContent = total > 0
-          ? 'Save ' + total + (total === 1 ? ' Change' : ' Changes')
-          : 'Save Student List';
+        el.saveStudentsLabel.textContent = total > 0 ? 'Save ' + total + (total === 1 ? ' Change' : ' Changes') : 'Save Student List';
         el.saveStudentsBtn.disabled = total === 0;
       }
 
@@ -1922,15 +2445,12 @@
         const subj = active.subj;
         const q = state.filterQuery.trim().toLowerCase();
 
-        // MODE A: EDIT STUDENTS (Roll No. & Student Name + Add New Student)
+        // MODE A: EDIT STUDENTS (with Delete Student button on every row!)
         if (state.editStudentsMode) {
           const visibleExisting = subj.students.filter(function (st) {
             if (!q) return true;
             const ed = state.studentEdits[st.rowNumber] || st;
-            return (
-              String(ed.rollNo).toLowerCase().indexOf(q) !== -1 ||
-              String(ed.name).toLowerCase().indexOf(q) !== -1
-            );
+            return String(ed.rollNo).toLowerCase().indexOf(q) !== -1 || String(ed.name).toLowerCase().indexOf(q) !== -1;
           });
 
           const existingHtml = visibleExisting
@@ -1941,11 +2461,15 @@
                 String(ed.name).trim() !== String(st.name || '').trim();
 
               return (
-                '<div class="bg-white rounded-xl border ' + (changed ? 'border-indigo-400 ring-1 ring-indigo-200' : 'border-slate-200') + ' p-2.5 flex items-center gap-2">' +
+                '<div class="bg-white rounded-xl border ' + (changed ? 'border-indigo-400 ring-1 ring-indigo-200' : 'border-slate-200') + ' p-2 flex items-center gap-1.5">' +
                   '<input type="text" data-edit-roll="' + st.rowNumber + '" value="' + escapeHtml(ed.rollNo) + '" placeholder="Roll" ' +
-                  'class="student-edit-input w-[78px] min-h-[44px] px-2 rounded-lg border border-slate-300 text-center text-sm font-bold font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />' +
+                  'class="student-edit-input w-[68px] min-h-[44px] px-1.5 rounded-lg border border-slate-300 text-center text-sm font-bold font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 shrink-0" />' +
                   '<input type="text" data-edit-name="' + st.rowNumber + '" value="' + escapeHtml(ed.name) + '" placeholder="Student Name" ' +
-                  'class="student-edit-input flex-1 min-h-[44px] px-3 rounded-lg border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />' +
+                  'class="student-edit-input flex-1 min-w-0 min-h-[44px] px-2.5 rounded-lg border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />' +
+                  '<button type="button" data-delete-student-row="' + st.rowNumber + '" aria-label="Delete student row ' + st.rowNumber + '" ' +
+                  'class="delete-student-btn w-[40px] min-h-[44px] rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 transition active:scale-95">' +
+                    '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>' +
+                  '</button>' +
                 '</div>'
               );
             })
@@ -1954,13 +2478,13 @@
           const newHtml = state.newStudentsDraft
             .map(function (ns) {
               return (
-                '<div class="bg-emerald-50/70 rounded-xl border border-emerald-300 p-2.5 flex items-center gap-2">' +
+                '<div class="bg-emerald-50/70 rounded-xl border border-emerald-300 p-2 flex items-center gap-1.5">' +
                   '<input type="text" data-new-roll="' + ns.tempId + '" value="' + escapeHtml(ns.rollNo) + '" placeholder="Roll" ' +
-                  'class="new-student-input w-[72px] min-h-[44px] px-2 rounded-lg border border-emerald-300 bg-white text-center text-sm font-bold font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />' +
+                  'class="new-student-input w-[68px] min-h-[44px] px-1.5 rounded-lg border border-emerald-300 bg-white text-center text-sm font-bold font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 shrink-0" />' +
                   '<input type="text" data-new-name="' + ns.tempId + '" value="' + escapeHtml(ns.name) + '" placeholder="New Student Full Name" ' +
-                  'class="new-student-input flex-1 min-h-[44px] px-3 rounded-lg border border-emerald-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />' +
+                  'class="new-student-input flex-1 min-w-0 min-h-[44px] px-2.5 rounded-lg border border-emerald-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />' +
                   '<button type="button" data-remove-new="' + ns.tempId + '" aria-label="Remove new row" ' +
-                  'class="min-h-[44px] w-9 rounded-lg text-rose-500 hover:bg-rose-50 flex items-center justify-center shrink-0">' +
+                  'class="w-[40px] min-h-[44px] rounded-lg text-rose-500 hover:bg-rose-50 flex items-center justify-center shrink-0">' +
                     '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>' +
                   '</button>' +
                 '</div>'
@@ -1979,19 +2503,15 @@
           return;
         }
 
-        // MODE B: STANDARD MARKS ENTRY
+        // MODE B: MARKS ENTRY
         const visibleStudents = subj.students.filter(function (st) {
           if (!q) return true;
-          return (
-            String(st.rollNo).toLowerCase().indexOf(q) !== -1 ||
-            String(st.name).toLowerCase().indexOf(q) !== -1
-          );
+          return String(st.rollNo).toLowerCase().indexOf(q) !== -1 || String(st.name).toLowerCase().indexOf(q) !== -1;
         });
 
         if (visibleStudents.length === 0) {
           el.studentListContainer.innerHTML =
-            '<div class="bg-white rounded-xl border border-slate-200 p-6 text-center text-sm text-slate-500">No students match "' +
-            escapeHtml(state.filterQuery) + '".</div>';
+            '<div class="bg-white rounded-xl border border-slate-200 p-6 text-center text-sm text-slate-500">No students found.</div>';
           return;
         }
 
@@ -2022,7 +2542,9 @@
                       '<span class="inline-flex items-center justify-center min-w-[34px] px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-bold font-mono shrink-0">' +
                         escapeHtml(st.rollNo || '—') +
                       '</span>' +
-                      '<span class="font-semibold text-sm text-slate-900 truncate">' + escapeHtml(st.name) + '</span>' +
+                      '<span class="font-semibold text-sm ' + (st.name ? 'text-slate-900' : 'text-slate-400 italic') + ' truncate">' +
+                        escapeHtml(st.name || '(Blank Name)') +
+                      '</span>' +
                     '</div>' +
                     '<p data-row-error="' + st.rowNumber + '" class="' + (errMsg ? '' : 'hidden ') + 'text-[11px] font-semibold text-rose-600 mt-1 pl-1">' +
                       escapeHtml(errMsg) +
@@ -2030,15 +2552,13 @@
                   '</div>' +
                   '<div class="flex items-center gap-2 shrink-0">' +
                     '<input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" ' +
-                    'data-mark-input="' + st.rowNumber + '" aria-label="Marks for ' + escapeHtml(st.name) + '" ' +
+                    'data-mark-input="' + st.rowNumber + '" aria-label="Marks for ' + escapeHtml(st.name || st.rollNo) + '" ' +
                     'value="' + escapeHtml(val) + '" ' + (isAbsent ? 'readonly ' : '') +
                     'placeholder="0–' + escapeHtml(subj.maxMarks) + '" ' +
                     'class="mark-input w-[84px] min-h-[46px] px-2 rounded-xl border text-center text-lg font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition ' + inputClasses + '" />' +
                     '<button type="button" data-absent-btn="' + st.rowNumber + '" aria-pressed="' + isAbsent + '" ' +
-                    'aria-label="Mark ' + escapeHtml(st.name) + ' as Absent" ' +
                     'class="absent-btn w-[54px] min-h-[46px] rounded-xl border text-sm font-bold flex flex-col items-center justify-center leading-none transition active:scale-95 ' + absentBtnClasses + '">' +
-                      '<span>A</span>' +
-                      '<span class="text-[9px] font-semibold opacity-80 mt-0.5">' + (isAbsent ? 'ABS' : 'Abs') + '</span>' +
+                      '<span>A</span><span class="text-[9px] font-semibold opacity-80 mt-0.5">' + (isAbsent ? 'ABS' : 'Abs') + '</span>' +
                     '</button>' +
                   '</div>' +
                 '</div>' +
@@ -2064,57 +2584,34 @@
         if (input.value !== val) input.value = val;
         input.className =
           'mark-input w-[84px] min-h-[46px] px-2 rounded-xl border text-center text-lg font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition ' +
-          (isAbsent
-            ? 'border-amber-300 bg-amber-50 text-amber-800'
-            : errMsg
-              ? 'border-rose-500 bg-rose-50 text-rose-800 ring-1 ring-rose-400'
-              : val !== ''
-                ? 'border-emerald-300 bg-emerald-50/40 text-slate-900'
-                : 'border-slate-300 bg-white text-slate-900');
+          (isAbsent ? 'border-amber-300 bg-amber-50 text-amber-800'
+            : errMsg ? 'border-rose-500 bg-rose-50 text-rose-800 ring-1 ring-rose-400'
+            : val !== '' ? 'border-emerald-300 bg-emerald-50/40 text-slate-900'
+            : 'border-slate-300 bg-white text-slate-900');
 
         absBtn.setAttribute('aria-pressed', String(isAbsent));
         absBtn.className =
           'absent-btn w-[54px] min-h-[46px] rounded-xl border text-sm font-bold flex flex-col items-center justify-center leading-none transition active:scale-95 ' +
-          (isAbsent
-            ? 'bg-amber-500 text-white border-amber-600 shadow-xs'
-            : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-amber-50 hover:text-amber-800 hover:border-amber-200');
+          (isAbsent ? 'bg-amber-500 text-white border-amber-600 shadow-xs' : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-amber-50 hover:text-amber-800 hover:border-amber-200');
         absBtn.innerHTML = '<span>A</span><span class="text-[9px] font-semibold opacity-80 mt-0.5">' + (isAbsent ? 'ABS' : 'Abs') + '</span>';
 
-        if (errMsg) {
-          errEl.textContent = errMsg;
-          errEl.classList.remove('hidden');
-        } else {
-          errEl.textContent = '';
-          errEl.classList.add('hidden');
-        }
+        errEl.textContent = errMsg;
+        errEl.classList.toggle('hidden', !errMsg);
       }
 
       function computeEntrySummary() {
         const active = getActiveClassAndSubject();
         if (!active) return { total: 0, entered: 0, numeric: 0, absent: 0, blank: 0, errors: 0 };
-
         const students = active.subj.students;
-        let numeric = 0;
-        let absent = 0;
-        let blank = 0;
-
+        let numeric = 0; let absent = 0; let blank = 0;
         students.forEach(function (st) {
           const val = String(state.workingMarks[st.rowNumber] || '').trim();
           if (val === '') blank++;
           else if (val.toUpperCase() === 'A') absent++;
           else numeric++;
         });
-
         const errorRows = Object.keys(state.validationErrors);
-        return {
-          total: students.length,
-          entered: numeric + absent,
-          numeric: numeric,
-          absent: absent,
-          blank: blank,
-          errors: errorRows.length,
-          firstErrorRow: errorRows.length > 0 ? errorRows[0] : null
-        };
+        return { total: students.length, entered: numeric + absent, numeric: numeric, absent: absent, blank: blank, errors: errorRows.length, firstErrorRow: errorRows[0] || null };
       }
 
       function updateEntryStatsAndFooter() {
@@ -2122,10 +2619,8 @@
         el.statEntered.textContent = summary.entered + '/' + summary.total;
         el.statAbsent.textContent = String(summary.absent);
         el.submitBarLabel.textContent = 'Submit Result (' + summary.entered + '/' + summary.total + ')';
-
         if (summary.errors > 0) {
-          el.validationSummaryText.textContent =
-            summary.errors + (summary.errors === 1 ? ' mark exceeds Max Marks or is invalid' : ' marks exceed Max Marks or are invalid');
+          el.validationSummaryText.textContent = summary.errors + (summary.errors === 1 ? ' mark exceeds Max Marks or is invalid' : ' marks exceed Max Marks or are invalid');
           el.validationSummaryBar.classList.remove('hidden');
           el.openConfirmModalBtn.disabled = true;
         } else {
@@ -2137,7 +2632,6 @@
       function persistWorkingDraft() {
         const active = getActiveClassAndSubject();
         if (!active) return;
-
         if (hasDraftDiff(active.subj.students, state.workingMarks)) {
           saveDraft(state.session.teacherName, active.cls.className, active.subj.colIndex, state.workingMarks);
           setAutoSaveIndicator('draft');
@@ -2148,9 +2642,7 @@
         }
       }
 
-      // Unified input listener for both Marks Entry & Student Edit Mode
       el.studentListContainer.addEventListener('input', function (e) {
-        // Edit existing student Roll No. / Name
         const editRoll = e.target.closest('[data-edit-roll]');
         if (editRoll) {
           const rowNum = parseInt(editRoll.getAttribute('data-edit-roll'), 10);
@@ -2167,38 +2659,30 @@
           updateStudentsSaveButton();
           return;
         }
-
-        // New student draft row inputs
         const newRoll = e.target.closest('[data-new-roll]');
         if (newRoll) {
-          const tid = newRoll.getAttribute('data-new-roll');
-          const item = state.newStudentsDraft.find(function (n) { return n.tempId === tid; });
+          const item = state.newStudentsDraft.find(function (n) { return n.tempId === newRoll.getAttribute('data-new-roll'); });
           if (item) item.rollNo = newRoll.value;
           updateStudentsSaveButton();
           return;
         }
         const newName = e.target.closest('[data-new-name]');
         if (newName) {
-          const tid = newName.getAttribute('data-new-name');
-          const item = state.newStudentsDraft.find(function (n) { return n.tempId === tid; });
+          const item = state.newStudentsDraft.find(function (n) { return n.tempId === newName.getAttribute('data-new-name'); });
           if (item) item.name = newName.value;
           updateStudentsSaveButton();
           return;
         }
 
-        // Standard numeric marks typing
         const input = e.target.closest('.mark-input');
         if (!input || input.readOnly) return;
-
         const active = getActiveClassAndSubject();
         if (!active) return;
 
         const rowNum = parseInt(input.getAttribute('data-mark-input'), 10);
         let cleaned = input.value.replace(/[^0-9.]/g, '');
         const dotIdx = cleaned.indexOf('.');
-        if (dotIdx !== -1) {
-          cleaned = cleaned.slice(0, dotIdx + 1) + cleaned.slice(dotIdx + 1).replace(/\./g, '');
-        }
+        if (dotIdx !== -1) cleaned = cleaned.slice(0, dotIdx + 1) + cleaned.slice(dotIdx + 1).replace(/\./g, '');
         if (input.value !== cleaned) input.value = cleaned;
 
         state.workingMarks[rowNum] = cleaned;
@@ -2216,7 +2700,6 @@
         const input = e.target.closest('.mark-input');
         if (!input) return;
         e.preventDefault();
-
         const inputs = Array.prototype.slice.call(el.studentListContainer.querySelectorAll('.mark-input:not([readonly])'));
         const idx = inputs.indexOf(input);
         if (idx !== -1 && idx + 1 < inputs.length) {
@@ -2228,7 +2711,70 @@
       });
 
       el.studentListContainer.addEventListener('click', function (e) {
-        // Add New Student row button in Edit Students Mode
+        // Delete existing student row button
+        const delBtn = e.target.closest('.delete-student-btn');
+        if (delBtn) {
+          const active = getActiveClassAndSubject();
+          if (!active) return;
+          const rowNum = parseInt(delBtn.getAttribute('data-delete-student-row'), 10);
+          const studentObj = active.subj.students.find(function (s) { return s.rowNumber === rowNum; });
+          if (!studentObj) return;
+
+          openDeleteConfirmDialog({
+            title: 'Delete Student Row?',
+            message: 'This permanently deletes Row ' + rowNum + ' from Class ' + active.cls.className + ' across all subjects (Total & % formulas on remaining rows remain intact).',
+            detailsHtml:
+              '<div><strong>Class:</strong> ' + escapeHtml(active.cls.className) + '</div>' +
+              '<div><strong>Roll No.:</strong> ' + escapeHtml(studentObj.rollNo || '—') + '</div>' +
+              '<div><strong>Student Name:</strong> ' + escapeHtml(studentObj.name || '(Blank Name)') + '</div>',
+            confirmLabel: 'Delete Student Row',
+            onConfirm: async function () {
+              const res = await apiDeleteStudent({
+                teacherName: state.session.teacherName,
+                pin: state.session.pin,
+                className: active.cls.className,
+                rowNumber: rowNum,
+                rollNo: studentObj.rollNo,
+                name: studentObj.name
+              });
+              if (!res.ok) return { error: res.error || 'Could not delete student row.' };
+
+              clearAllDraftsForClass(active.cls.className);
+              const keepClass = active.cls.className;
+              const keepCol = active.subj.colIndex;
+              if (Array.isArray(res.assignments)) {
+                state.session.assignments = res.assignments;
+                const cIdx = state.session.assignments.findIndex(function (c) { return c.className === keepClass; });
+                if (cIdx !== -1) {
+                  state.activeClassIdx = cIdx;
+                  const sIdx = state.session.assignments[cIdx].subjects.findIndex(function (s) { return s.colIndex === keepCol; });
+                  if (sIdx !== -1) state.activeSubjectIdx = sIdx;
+                }
+              }
+
+              // Rebuild workingMarks & stay cleanly in Edit Students mode so user can delete multiple blank rows (38, 39, 40) effortlessly!
+              const updatedActive = getActiveClassAndSubject();
+              if (updatedActive) {
+                state.workingMarks = {};
+                state.validationErrors = {};
+                state.studentEdits = {};
+                updatedActive.subj.students.forEach(function (st) {
+                  state.workingMarks[st.rowNumber] = String(st.mark || '');
+                  state.studentEdits[st.rowNumber] = { rollNo: String(st.rollNo || ''), name: String(st.name || '') };
+                });
+              }
+
+              renderStudentRows();
+              updateEntryStatsAndFooter();
+              updateStudentsSaveButton();
+              showToast('Deleted Roll No. ' + (studentObj.rollNo || rowNum) + ' from Class ' + keepClass + '.', 'info');
+              return { ok: true };
+            }
+          });
+          return;
+        }
+
+        // Add New Student row button
         const addBtn = e.target.closest('#addNewStudentRowBtn');
         if (addBtn) {
           const active = getActiveClassAndSubject();
@@ -2239,9 +2785,7 @@
               .concat(state.newStudentsDraft.map(function (n) { return n.rollNo; }))
               .map(function (r) { return parseInt(r, 10); })
               .filter(function (n) { return !isNaN(n); });
-            if (allRolls.length > 0) {
-              suggestedRoll = String(Math.max.apply(null, allRolls) + 1);
-            }
+            if (allRolls.length > 0) suggestedRoll = String(Math.max.apply(null, allRolls) + 1);
           }
           const tempId = 'new_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
           state.newStudentsDraft.push({ tempId: tempId, rollNo: suggestedRoll, name: '' });
@@ -2262,15 +2806,13 @@
           return;
         }
 
-        // Absent toggle button in Marks Entry Mode
+        // Absent toggle
         const btn = e.target.closest('.absent-btn');
         if (!btn) return;
         const active = getActiveClassAndSubject();
         if (!active) return;
-
         const rowNum = parseInt(btn.getAttribute('data-absent-btn'), 10);
         const currentVal = String(state.workingMarks[rowNum] || '').trim().toUpperCase();
-
         if (currentVal === 'A') {
           state.workingMarks[rowNum] = '';
           delete state.validationErrors[rowNum];
@@ -2282,23 +2824,19 @@
           delete state.validationErrors[rowNum];
           updateRowVisual(rowNum);
         }
-
         persistWorkingDraft();
         updateEntryStatsAndFooter();
       });
 
-      // Save Student Changes (Roll No. & Student Name + New Students)
       el.saveStudentsBtn.addEventListener('click', async function () {
         const active = getActiveClassAndSubject();
         if (!active) return;
-
         const changes = getPendingStudentChanges();
         if (changes.updates.length === 0 && changes.newStudents.length === 0) return;
 
-        // Validate non-empty names
         for (let i = 0; i < changes.updates.length; i++) {
           if (!changes.updates[i].name) {
-            showToast('Student Name cannot be empty (Row ' + changes.updates[i].rowNumber + ').', 'error');
+            showToast('Student Name cannot be empty (Row ' + changes.updates[i].rowNumber + '). To remove a blank row, tap its red Delete button.', 'error');
             return;
           }
         }
@@ -2328,20 +2866,18 @@
             return;
           }
 
-          // Refresh assignments while keeping the active class & subject open
-          const activeClassName = active.cls.className;
-          const activeColIndex = active.subj.colIndex;
+          const keepClass = active.cls.className;
+          const keepCol = active.subj.colIndex;
           if (Array.isArray(res.assignments)) {
             state.session.assignments = res.assignments;
-            const newCIdx = state.session.assignments.findIndex(function (c) { return c.className === activeClassName; });
-            if (newCIdx !== -1) {
-              state.activeClassIdx = newCIdx;
-              const newSIdx = state.session.assignments[newCIdx].subjects.findIndex(function (s) { return s.colIndex === activeColIndex; });
-              if (newSIdx !== -1) state.activeSubjectIdx = newSIdx;
+            const cIdx = state.session.assignments.findIndex(function (c) { return c.className === keepClass; });
+            if (cIdx !== -1) {
+              state.activeClassIdx = cIdx;
+              const sIdx = state.session.assignments[cIdx].subjects.findIndex(function (s) { return s.colIndex === keepCol; });
+              if (sIdx !== -1) state.activeSubjectIdx = sIdx;
             }
           }
 
-          // Re-sync workingMarks for newly added student rows
           const refreshedActive = getActiveClassAndSubject();
           if (refreshedActive) {
             refreshedActive.subj.students.forEach(function (st) {
@@ -2351,14 +2887,13 @@
             });
           }
 
-          const msgParts = [];
-          if (res.updatedCount) msgParts.push(res.updatedCount + ' updated');
-          if (res.addedCount) msgParts.push(res.addedCount + ' added');
-          showToast('Saved student list for Class ' + activeClassName + ' (' + msgParts.join(', ') + ').', 'success');
-
+          const parts = [];
+          if (res.updatedCount) parts.push(res.updatedCount + ' updated');
+          if (res.addedCount) parts.push(res.addedCount + ' added');
+          showToast('Saved student list for Class ' + keepClass + ' (' + parts.join(', ') + ').', 'success');
           exitEditStudentsMode();
         } catch (err) {
-          showToast('Network error while saving students. Please retry.', 'error');
+          showToast('Network error while saving students.', 'error');
         } finally {
           el.saveStudentsBtn.disabled = false;
           el.cancelStudentEditBtn.disabled = false;
@@ -2375,7 +2910,6 @@
       el.discardDraftBtn.addEventListener('click', function () {
         const active = getActiveClassAndSubject();
         if (!active) return;
-
         clearDraft(state.session.teacherName, active.cls.className, active.subj.colIndex);
         state.workingMarks = {};
         state.validationErrors = {};
@@ -2392,20 +2926,12 @@
       el.jumpToErrorBtn.addEventListener('click', function () {
         const summary = computeEntrySummary();
         if (!summary.firstErrorRow) return;
-        if (state.filterQuery) {
-          state.filterQuery = '';
-          el.studentFilterInput.value = '';
-          renderStudentRows();
-        }
+        if (state.filterQuery) { state.filterQuery = ''; el.studentFilterInput.value = ''; renderStudentRows(); }
         const targetInput = el.studentListContainer.querySelector('[data-mark-input="' + summary.firstErrorRow + '"]');
-        if (targetInput) {
-          targetInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          targetInput.focus();
-          targetInput.select();
-        }
+        if (targetInput) { targetInput.scrollIntoView({ behavior: 'smooth', block: 'center' }); targetInput.focus(); targetInput.select(); }
       });
 
-      el.entrySettingsBtn.addEventListener('click', function () {
+      el.entryMaxMarksBtn.addEventListener('click', function () {
         if (state.activeClassIdx !== null && state.activeSubjectIdx !== null) {
           openSubjectSettingsModal(state.activeClassIdx, state.activeSubjectIdx);
         }
@@ -2423,33 +2949,25 @@
       function openConfirmModal() {
         const active = getActiveClassAndSubject();
         if (!active) return;
-
         const summary = computeEntrySummary();
-        if (summary.errors > 0) {
-          el.jumpToErrorBtn.click();
-          return;
-        }
+        if (summary.errors > 0) { el.jumpToErrorBtn.click(); return; }
 
         el.modalClass.textContent = active.cls.className;
         el.modalSubject.textContent = active.subj.subjectName + ' (Max: ' + active.subj.maxMarks + ')';
         el.modalTeacher.textContent = state.session.teacherName + ' (' + state.session.role + ')';
         el.modalEnteredCount.textContent = summary.entered + ' of ' + summary.total + ' students';
-
         el.modalNumericCount.textContent = String(summary.numeric);
         el.modalAbsentCount.textContent = String(summary.absent);
         el.modalBlankCount.textContent = String(summary.blank);
 
         if (summary.blank > 0) {
-          el.modalBlankWarningText.textContent =
-            summary.blank + (summary.blank === 1 ? ' student has no mark entered' : ' students have no marks entered') +
-            ' and will remain blank in the sheet.';
+          el.modalBlankWarningText.textContent = summary.blank + (summary.blank === 1 ? ' student has no mark entered' : ' students have no marks entered') + ' and will remain blank in the sheet.';
           el.modalBlankWarning.classList.remove('hidden');
         } else {
           el.modalBlankWarning.classList.add('hidden');
         }
 
         el.modalSubmitError.classList.add('hidden');
-        el.modalSubmitError.textContent = '';
         el.confirmModal.classList.remove('hidden');
       }
 
@@ -2461,24 +2979,16 @@
       el.openConfirmModalBtn.addEventListener('click', openConfirmModal);
       el.closeModalXBtn.addEventListener('click', closeConfirmModal);
       el.cancelModalBtn.addEventListener('click', closeConfirmModal);
-      el.confirmModal.addEventListener('click', function (e) {
-        if (e.target === el.confirmModal) closeConfirmModal();
-      });
+      el.confirmModal.addEventListener('click', function (e) { if (e.target === el.confirmModal) closeConfirmModal(); });
 
       el.confirmSubmitBtn.addEventListener('click', async function () {
         const active = getActiveClassAndSubject();
         if (!active) return;
-
         const cls = active.cls;
         const subj = active.subj;
-
         const marksPayload = subj.students.map(function (st) {
           const val = String(state.workingMarks[st.rowNumber] || '').trim();
-          return {
-            rowNumber: st.rowNumber,
-            rollNo: st.rollNo,
-            value: val.toUpperCase() === 'A' ? 'A' : val
-          };
+          return { rowNumber: st.rowNumber, rollNo: st.rollNo, value: val.toUpperCase() === 'A' ? 'A' : val };
         });
 
         el.confirmSubmitBtn.disabled = true;
@@ -2489,20 +2999,14 @@
 
         try {
           const res = await apiSubmitMarks({
-            teacherName: state.session.teacherName,
-            pin: state.session.pin,
-            className: cls.className,
-            colIndex: subj.colIndex,
-            subjectName: subj.subjectName,
-            marks: marksPayload
+            teacherName: state.session.teacherName, pin: state.session.pin,
+            className: cls.className, colIndex: subj.colIndex, subjectName: subj.subjectName, marks: marksPayload
           });
-
           if (!res.ok) {
             el.modalSubmitError.textContent = res.error || 'Failed to save marks. Your draft is still saved locally.';
             el.modalSubmitError.classList.remove('hidden');
             return;
           }
-
           marksPayload.forEach(function (item) {
             const st = subj.students.find(function (s) { return s.rowNumber === item.rowNumber; });
             if (st) st.mark = item.value;
@@ -2510,19 +3014,12 @@
           clearDraft(state.session.teacherName, cls.className, subj.colIndex);
           el.draftNoticeBanner.classList.add('hidden');
           setAutoSaveIndicator('synced');
-
           el.confirmModal.classList.add('hidden');
-          showToast(
-            'Saved ' + (res.enteredCount !== undefined ? res.enteredCount : marksPayload.length) +
-            ' marks for ' + cls.className + ' · ' + subj.subjectName + '!',
-            'success'
-          );
-
+          showToast('Saved ' + (res.enteredCount !== undefined ? res.enteredCount : marksPayload.length) + ' marks for ' + cls.className + ' · ' + subj.subjectName + '!', 'success');
           renderDashboard();
           showScreen('dashboard');
         } catch (err) {
-          el.modalSubmitError.textContent =
-            'Network error while submitting. Your marks are safely auto-saved on this phone—please retry when online.';
+          el.modalSubmitError.textContent = 'Network error while submitting. Your marks are safely auto-saved on this phone—please retry when online.';
           el.modalSubmitError.classList.remove('hidden');
         } finally {
           el.confirmSubmitBtn.disabled = false;
@@ -2533,22 +3030,29 @@
       });
 
       // =========================================================================
-      // MODAL 2: SUBJECT SETTINGS (ADMIN / HEADMASTER ONLY)
+      // MODAL 2: SUBJECT MAX MARKS / SETTINGS (ROLE-SCOPED)
       // =========================================================================
       function openSubjectSettingsModal(classIdx, subjIdx) {
-        if (!state.session || !state.session.isAdmin) return;
+        if (!state.session) return;
         const cls = state.session.assignments[classIdx];
-        if (!cls) return;
-        const subj = cls.subjects[subjIdx];
-        if (!subj) return;
+        const subj = cls && cls.subjects[subjIdx];
+        if (!cls || !subj || subj.canEditMaxMarks === false) return;
 
         state.settingsTarget = { classIdx: classIdx, subjIdx: subjIdx };
+        const canEditTeacher = Boolean(subj.canEditAssignedTeacher);
+
+        el.settingsModalTitle.textContent = canEditTeacher ? 'Subject Settings' : 'Edit Max Marks';
         el.settingsModalSubtitle.textContent = cls.className + ' · ' + subj.subjectName + ' (Col ' + subj.colLetter + ')';
         el.settingsMaxMarksInput.value = String(subj.maxMarks || '');
-        el.settingsTeacherInput.value = String(subj.assignedTeacher || '');
-        el.settingsTeacherDatalist.innerHTML = (state.session.allTeacherNames || [])
-          .map(function (name) { return '<option value="' + escapeHtml(name) + '"></option>'; })
-          .join('');
+
+        el.settingsTeacherGroup.classList.toggle('hidden', !canEditTeacher);
+        if (canEditTeacher) {
+          el.settingsTeacherInput.value = String(subj.assignedTeacher || '');
+          el.settingsTeacherDatalist.innerHTML = (state.session.allTeacherNames || [])
+            .map(function (name) { return '<option value="' + escapeHtml(name) + '"></option>'; })
+            .join('');
+        }
+
         el.settingsModalError.classList.add('hidden');
         el.subjectSettingsModal.classList.remove('hidden');
       }
@@ -2560,10 +3064,7 @@
 
       el.closeSettingsModalBtn.addEventListener('click', closeSubjectSettingsModal);
       el.cancelSettingsBtn.addEventListener('click', closeSubjectSettingsModal);
-      el.subjectSettingsModal.addEventListener('click', function (e) {
-        if (e.target === el.subjectSettingsModal) closeSubjectSettingsModal();
-      });
-
+      el.subjectSettingsModal.addEventListener('click', function (e) { if (e.target === el.subjectSettingsModal) closeSubjectSettingsModal(); });
       el.settingsMaxMarksInput.addEventListener('input', function () {
         el.settingsMaxMarksInput.value = el.settingsMaxMarksInput.value.replace(/[^0-9.]/g, '');
       });
@@ -2571,18 +3072,23 @@
       el.subjectSettingsForm.addEventListener('submit', async function (e) {
         e.preventDefault();
         if (!state.settingsTarget || !state.session) return;
-
         const cls = state.session.assignments[state.settingsTarget.classIdx];
         const subj = cls && cls.subjects[state.settingsTarget.subjIdx];
         if (!cls || !subj) return;
 
         const maxMarks = Number(el.settingsMaxMarksInput.value.trim());
-        const assignedTeacher = el.settingsTeacherInput.value.trim();
-
         if (isNaN(maxMarks) || maxMarks <= 0 || maxMarks > 1000) {
           el.settingsModalError.textContent = 'Please enter a valid Max Marks number (1–1000).';
           el.settingsModalError.classList.remove('hidden');
           return;
+        }
+
+        const payload = {
+          teacherName: state.session.teacherName, pin: state.session.pin,
+          className: cls.className, colIndex: subj.colIndex, maxMarks: maxMarks
+        };
+        if (subj.canEditAssignedTeacher) {
+          payload.assignedTeacher = el.settingsTeacherInput.value.trim();
         }
 
         el.saveSettingsBtn.disabled = true;
@@ -2592,30 +3098,24 @@
         el.settingsModalError.classList.add('hidden');
 
         try {
-          const res = await apiUpdateSubjectSettings({
-            teacherName: state.session.teacherName,
-            pin: state.session.pin,
-            className: cls.className,
-            colIndex: subj.colIndex,
-            maxMarks: maxMarks,
-            assignedTeacher: assignedTeacher
-          });
-
+          const res = await apiUpdateSubjectSettings(payload);
           if (!res.ok) {
-            el.settingsModalError.textContent = res.error || 'Failed to update subject settings.';
+            el.settingsModalError.textContent = res.error || 'Failed to update settings.';
             el.settingsModalError.classList.remove('hidden');
             return;
           }
-
-          if (Array.isArray(res.assignments)) {
-            state.session.assignments = res.assignments;
-          }
+          const keepClass = cls.className;
+          const keepCol = subj.colIndex;
+          if (Array.isArray(res.assignments)) state.session.assignments = res.assignments;
 
           el.subjectSettingsModal.classList.add('hidden');
-          showToast('Updated ' + cls.className + ' · ' + subj.subjectName + ' (Max: ' + maxMarks + ').', 'success');
+          showToast('Updated ' + keepClass + ' · ' + subj.subjectName + ' (Max: ' + maxMarks + ').', 'success');
 
           if (!el.screenMarks.classList.contains('hidden')) {
-            openMarksEntry(state.settingsTarget.classIdx, state.settingsTarget.subjIdx);
+            const cIdx = state.session.assignments.findIndex(function (c) { return c.className === keepClass; });
+            const sIdx = cIdx !== -1 ? state.session.assignments[cIdx].subjects.findIndex(function (s) { return s.colIndex === keepCol; }) : -1;
+            if (cIdx !== -1 && sIdx !== -1) openMarksEntry(cIdx, sIdx);
+            else { renderDashboard(); showScreen('dashboard'); }
           } else {
             renderDashboard();
           }
@@ -2625,13 +3125,304 @@
         } finally {
           el.saveSettingsBtn.disabled = false;
           el.cancelSettingsBtn.disabled = false;
-          el.saveSettingsLabel.textContent = 'Save Settings';
+          el.saveSettingsLabel.textContent = 'Save Changes';
           el.saveSettingsSpinner.classList.add('hidden');
         }
       });
 
       // =========================================================================
-      // SCREEN 4: ADMIN / HEADMASTER — USERS, ROLES & PINS MANAGEMENT
+      // MODAL 3: BULK MAX MARKS (ADMIN / HEADMASTER ONLY)
+      // =========================================================================
+      function openBulkMaxModal() {
+        if (!state.session || !state.session.isAdmin) return;
+        const tabs = state.session.classTabs || [];
+        el.bulkMaxScope.innerHTML =
+          '<option value="ALL">ALL Classes &amp; ALL Subjects (' + tabs.length + ' classes)</option>' +
+          tabs.map(function (t) { return '<option value="' + escapeHtml(t) + '">Class ' + escapeHtml(t) + ' only</option>'; }).join('');
+        el.bulkMaxInput.value = '';
+        el.bulkMaxError.classList.add('hidden');
+        el.bulkMaxModal.classList.remove('hidden');
+        el.bulkMaxInput.focus();
+      }
+
+      function closeBulkMaxModal() {
+        if (el.saveBulkMaxBtn.disabled) return;
+        el.bulkMaxModal.classList.add('hidden');
+      }
+
+      el.openBulkMaxMarksBtn.addEventListener('click', openBulkMaxModal);
+      el.closeBulkMaxBtn.addEventListener('click', closeBulkMaxModal);
+      el.cancelBulkMaxBtn.addEventListener('click', closeBulkMaxModal);
+      el.bulkMaxModal.addEventListener('click', function (e) { if (e.target === el.bulkMaxModal) closeBulkMaxModal(); });
+      el.bulkMaxInput.addEventListener('input', function () {
+        el.bulkMaxInput.value = el.bulkMaxInput.value.replace(/[^0-9.]/g, '');
+      });
+
+      el.bulkMaxForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (!state.session || !state.session.isAdmin) return;
+        const maxMarks = Number(el.bulkMaxInput.value.trim());
+        const scope = el.bulkMaxScope.value;
+        if (isNaN(maxMarks) || maxMarks <= 0 || maxMarks > 1000) {
+          el.bulkMaxError.textContent = 'Enter a valid Max Marks number (1–1000).';
+          el.bulkMaxError.classList.remove('hidden');
+          return;
+        }
+
+        el.saveBulkMaxBtn.disabled = true;
+        el.cancelBulkMaxBtn.disabled = true;
+        el.saveBulkMaxLabel.textContent = 'Applying...';
+        el.saveBulkMaxSpinner.classList.remove('hidden');
+        el.bulkMaxError.classList.add('hidden');
+
+        try {
+          const res = await apiBulkMaxMarks({
+            teacherName: state.session.teacherName, pin: state.session.pin,
+            scope: scope, maxMarks: maxMarks
+          });
+          if (!res.ok) {
+            el.bulkMaxError.textContent = res.error || 'Could not apply bulk Max Marks.';
+            el.bulkMaxError.classList.remove('hidden');
+            return;
+          }
+          if (Array.isArray(res.assignments)) state.session.assignments = res.assignments;
+          el.bulkMaxModal.classList.add('hidden');
+          renderDashboard();
+          showToast('Set Max Marks to ' + maxMarks + ' across ' + (res.updatedCells || 0) + ' subjects!', 'success');
+        } catch (err) {
+          el.bulkMaxError.textContent = 'Network error while updating Max Marks.';
+          el.bulkMaxError.classList.remove('hidden');
+        } finally {
+          el.saveBulkMaxBtn.disabled = false;
+          el.cancelBulkMaxBtn.disabled = false;
+          el.saveBulkMaxLabel.textContent = 'Apply Max Marks';
+          el.saveBulkMaxSpinner.classList.add('hidden');
+        }
+      });
+
+      // =========================================================================
+      // MODAL 4: SCHOOL & EXAM INFO (Basic_Data)
+      // =========================================================================
+      function openBasicDataModal() {
+        if (!state.session || !state.session.isAdmin) return;
+        const bd = state.session.basicData || {};
+        el.bdSchoolName.value = bd.schoolName || '';
+        el.bdSchoolAddress.value = bd.schoolAddress || '';
+        el.bdEmisCode.value = bd.emisCode || '';
+        el.bdPassPct.value = String(bd.passPercentage || 33);
+        el.bdExamName.value = bd.examName || '';
+        el.bdSession.value = bd.academicSession || '';
+        el.bdResultDate.value = bd.resultDate || '';
+        el.bdHeadmaster.value = bd.headmasterName || '';
+        el.basicDataError.classList.add('hidden');
+        el.basicDataModal.classList.remove('hidden');
+      }
+
+      function closeBasicDataModal() {
+        if (el.saveBasicDataBtn.disabled) return;
+        el.basicDataModal.classList.add('hidden');
+      }
+
+      el.openBasicDataBtn.addEventListener('click', openBasicDataModal);
+      el.closeBasicDataBtn.addEventListener('click', closeBasicDataModal);
+      el.cancelBasicDataBtn.addEventListener('click', closeBasicDataModal);
+      el.basicDataModal.addEventListener('click', function (e) { if (e.target === el.basicDataModal) closeBasicDataModal(); });
+      el.bdPassPct.addEventListener('input', function () {
+        el.bdPassPct.value = el.bdPassPct.value.replace(/[^0-9.]/g, '');
+      });
+
+      el.basicDataForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (!state.session || !state.session.isAdmin) return;
+
+        el.saveBasicDataBtn.disabled = true;
+        el.cancelBasicDataBtn.disabled = true;
+        el.saveBasicDataLabel.textContent = 'Saving...';
+        el.saveBasicDataSpinner.classList.remove('hidden');
+        el.basicDataError.classList.add('hidden');
+
+        try {
+          const res = await apiSaveBasicData({
+            teacherName: state.session.teacherName, pin: state.session.pin,
+            schoolName: el.bdSchoolName.value.trim(),
+            schoolAddress: el.bdSchoolAddress.value.trim(),
+            emisCode: el.bdEmisCode.value.trim(),
+            passPercentage: el.bdPassPct.value.trim() || '33',
+            examName: el.bdExamName.value.trim(),
+            academicSession: el.bdSession.value.trim(),
+            resultDate: el.bdResultDate.value.trim(),
+            headmasterName: el.bdHeadmaster.value.trim()
+          });
+          if (!res.ok) {
+            el.basicDataError.textContent = res.error || 'Could not save School & Exam Info.';
+            el.basicDataError.classList.remove('hidden');
+            return;
+          }
+          state.session.basicData = res.basicData || {};
+          if (state.session.basicData.schoolName) {
+            el.loginSchoolName.textContent = state.session.basicData.schoolName;
+            el.loginSchoolName.classList.remove('hidden');
+          }
+          el.basicDataModal.classList.add('hidden');
+          renderDashboard();
+          showToast('Saved School & Exam Info to Basic_Data sheet!', 'success');
+        } catch (err) {
+          el.basicDataError.textContent = 'Network error while saving Basic_Data.';
+          el.basicDataError.classList.remove('hidden');
+        } finally {
+          el.saveBasicDataBtn.disabled = false;
+          el.cancelBasicDataBtn.disabled = false;
+          el.saveBasicDataLabel.textContent = 'Save Info';
+          el.saveBasicDataSpinner.classList.add('hidden');
+        }
+      });
+
+      // =========================================================================
+      // MODAL 5: MANAGE CLASS TABS (ADD / RENAME / DELETE)
+      // =========================================================================
+      function renderManageClassesList() {
+        const tabs = (state.session && state.session.classTabs) || [];
+        el.newClassTemplateSelect.innerHTML = tabs
+          .map(function (t) { return '<option value="' + escapeHtml(t) + '">Copy ' + escapeHtml(t) + '</option>'; })
+          .join('');
+
+        el.manageClassesList.innerHTML = tabs
+          .map(function (tab) {
+            return (
+              '<div class="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 flex items-center gap-2">' +
+                '<input type="text" data-rename-input="' + escapeHtml(tab) + '" value="' + escapeHtml(tab) + '" ' +
+                'class="flex-1 min-w-0 min-h-[38px] px-2.5 rounded-lg border border-slate-300 bg-white text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />' +
+                '<button type="button" data-rename-save="' + escapeHtml(tab) + '" class="rename-class-btn min-h-[38px] px-3 rounded-lg bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold shrink-0 transition">Rename</button>' +
+                '<button type="button" data-delete-class="' + escapeHtml(tab) + '" ' + (tabs.length <= 1 ? 'disabled ' : '') +
+                'aria-label="Delete class ' + escapeHtml(tab) + '" class="delete-class-btn min-h-[38px] w-9 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 transition disabled:opacity-40">' +
+                  '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>' +
+                '</button>' +
+              '</div>'
+            );
+          })
+          .join('');
+      }
+
+      function openManageClassesModal() {
+        if (!state.session || !state.session.isAdmin) return;
+        el.newClassNameInput.value = '';
+        el.manageClassesError.classList.add('hidden');
+        renderManageClassesList();
+        el.manageClassesModal.classList.remove('hidden');
+      }
+
+      function closeManageClassesModal() {
+        el.manageClassesModal.classList.add('hidden');
+      }
+
+      el.openManageClassesBtn.addEventListener('click', openManageClassesModal);
+      el.closeManageClassesBtn.addEventListener('click', closeManageClassesModal);
+      el.manageClassesModal.addEventListener('click', function (e) { if (e.target === el.manageClassesModal) closeManageClassesModal(); });
+
+      el.addClassForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const newName = el.newClassNameInput.value.trim();
+        const tmpl = el.newClassTemplateSelect.value;
+        if (!newName) return;
+
+        el.addClassSubmitBtn.disabled = true;
+        el.addClassLabel.textContent = 'Creating...';
+        el.manageClassesError.classList.add('hidden');
+
+        try {
+          const res = await apiManageClass({
+            teacherName: state.session.teacherName, pin: state.session.pin,
+            subAction: 'add', newClassName: newName, templateClassName: tmpl
+          });
+          if (!res.ok) {
+            el.manageClassesError.textContent = res.error || 'Could not create class tab.';
+            el.manageClassesError.classList.remove('hidden');
+            return;
+          }
+          state.session.classTabs = res.classTabs || state.session.classTabs;
+          state.session.assignments = res.assignments || state.session.assignments;
+          el.newClassNameInput.value = '';
+          renderManageClassesList();
+          renderDashboard();
+          showToast('Created new class tab "' + newName + '"!', 'success');
+        } catch (err) {
+          el.manageClassesError.textContent = 'Network error while creating class tab.';
+          el.manageClassesError.classList.remove('hidden');
+        } finally {
+          el.addClassSubmitBtn.disabled = false;
+          el.addClassLabel.textContent = '+ Create Class Tab';
+        }
+      });
+
+      el.manageClassesList.addEventListener('click', async function (e) {
+        const renameBtn = e.target.closest('.rename-class-btn');
+        if (renameBtn) {
+          const oldName = renameBtn.getAttribute('data-rename-save');
+          const input = el.manageClassesList.querySelector('[data-rename-input="' + CSS.escape(oldName) + '"]');
+          const newName = input ? input.value.trim() : '';
+          if (!newName || newName === oldName) {
+            showToast('Type a different name before tapping Rename.', 'info');
+            return;
+          }
+
+          renameBtn.disabled = true;
+          renameBtn.textContent = '...';
+          el.manageClassesError.classList.add('hidden');
+          try {
+            const res = await apiManageClass({
+              teacherName: state.session.teacherName, pin: state.session.pin,
+              subAction: 'rename', oldClassName: oldName, newClassName: newName
+            });
+            if (!res.ok) {
+              el.manageClassesError.textContent = res.error || 'Rename failed.';
+              el.manageClassesError.classList.remove('hidden');
+              return;
+            }
+            state.session.classTabs = res.classTabs || state.session.classTabs;
+            state.session.assignments = res.assignments || state.session.assignments;
+            if (state.selectedClassFilter === oldName) state.selectedClassFilter = newName;
+            renderManageClassesList();
+            renderDashboard();
+            showToast('Renamed "' + oldName + '" to "' + newName + '".', 'success');
+          } catch (err) {
+            el.manageClassesError.textContent = 'Network error while renaming class.';
+            el.manageClassesError.classList.remove('hidden');
+          } finally {
+            renameBtn.disabled = false;
+            renameBtn.textContent = 'Rename';
+          }
+          return;
+        }
+
+        const deleteBtn = e.target.closest('.delete-class-btn');
+        if (deleteBtn && !deleteBtn.disabled) {
+          const targetClass = deleteBtn.getAttribute('data-delete-class');
+          openDeleteConfirmDialog({
+            title: 'Delete Class Tab "' + targetClass + '"?',
+            message: 'This permanently deletes the entire Google Sheet tab "' + targetClass + '" including all students and marks inside it. This action cannot be undone.',
+            detailsHtml: '<div><strong>Class Tab:</strong> ' + escapeHtml(targetClass) + '</div>',
+            confirmLabel: 'Delete Class Tab',
+            onConfirm: async function () {
+              const res = await apiManageClass({
+                teacherName: state.session.teacherName, pin: state.session.pin,
+                subAction: 'delete', className: targetClass
+              });
+              if (!res.ok) return { error: res.error || 'Could not delete class tab.' };
+              clearAllDraftsForClass(targetClass);
+              state.session.classTabs = res.classTabs || state.session.classTabs;
+              state.session.assignments = res.assignments || state.session.assignments;
+              if (state.selectedClassFilter === targetClass) state.selectedClassFilter = 'ALL';
+              renderManageClassesList();
+              renderDashboard();
+              showToast('Deleted class tab "' + targetClass + '".', 'info');
+              return { ok: true };
+            }
+          });
+        }
+      });
+
+      // =========================================================================
+      // SCREEN 4: USERS, ROLES & UNIQUE PINS (SEPARATE DELETE BUTTON + MODAL)
       // =========================================================================
       async function openUsersManagementScreen() {
         if (!state.session || !state.session.isAdmin) return;
@@ -2649,6 +3440,7 @@
             return;
           }
           state.usersList = Array.isArray(res.users) ? res.users : [];
+          if (Array.isArray(res.classTabs) && res.classTabs.length) state.session.classTabs = res.classTabs;
           renderUsersList();
         } catch (err) {
           showToast('Network error loading UsersManagement.', 'error');
@@ -2665,43 +3457,42 @@
           return (
             u.userName.toLowerCase().indexOf(q) !== -1 ||
             u.role.toLowerCase().indexOf(q) !== -1 ||
-            String(u.assignedClass || '').toLowerCase().indexOf(q) !== -1
+            String(u.assignedClass || '').toLowerCase().indexOf(q) !== -1 ||
+            String(u.pin || '').indexOf(q) !== -1
           );
         });
 
         if (filtered.length === 0) {
-          el.usersListContainer.innerHTML =
-            '<div class="bg-white rounded-xl border border-slate-200 p-6 text-center text-sm text-slate-500">No users found.</div>';
+          el.usersListContainer.innerHTML = '<div class="bg-white rounded-xl border border-slate-200 p-6 text-center text-sm text-slate-500">No users found.</div>';
           return;
         }
 
         el.usersListContainer.innerHTML = filtered
           .map(function (u) {
             const isSelf = state.session && u.userName === state.session.teacherName;
-            const roleText = u.role === 'Class Teacher' && u.assignedClass
-              ? 'Class Teacher · ' + u.assignedClass
-              : u.role;
+            const roleText = u.role === 'Class Teacher' && u.assignedClass ? 'Class Teacher · ' + u.assignedClass : u.role;
 
             return (
-              '<div class="bg-white rounded-xl border border-slate-200/90 p-3.5 shadow-2xs flex items-center justify-between gap-3">' +
+              '<div class="bg-white rounded-xl border border-slate-200/90 p-3.5 shadow-2xs flex items-center justify-between gap-2.5">' +
                 '<div class="min-w-0 flex-1">' +
                   '<div class="flex items-center gap-2 flex-wrap">' +
                     '<span class="font-bold text-sm text-slate-900 truncate">' + escapeHtml(u.userName) + '</span>' +
                     (isSelf ? '<span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">You</span>' : '') +
                   '</div>' +
-                  '<div class="mt-1.5 flex items-center gap-2 flex-wrap">' +
-                    '<span class="inline-flex items-center px-2 py-0.5 rounded-md border text-[11px] font-semibold ' + getRolePillStyleLight(u.role) + '">' +
-                      escapeHtml(roleText) +
-                    '</span>' +
-                    '<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-mono font-bold">' +
-                      'PIN: ' + escapeHtml(u.pin) +
-                    '</span>' +
+                  '<div class="mt-1.5 flex items-center gap-1.5 flex-wrap">' +
+                    '<span class="inline-flex items-center px-2 py-0.5 rounded-md border text-[11px] font-semibold ' + getRolePillStyleLight(u.role) + '">' + escapeHtml(roleText) + '</span>' +
+                    '<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-mono font-bold">PIN: ' + escapeHtml(u.pin) + '</span>' +
                   '</div>' +
                 '</div>' +
-                '<button type="button" data-edit-user="' + escapeHtml(u.userName) + '" ' +
-                'class="edit-user-btn min-h-[40px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-200 hover:text-indigo-700 text-slate-700 text-xs font-bold shrink-0 transition">' +
-                  'Edit' +
-                '</button>' +
+                '<div class="flex items-center gap-1.5 shrink-0">' +
+                  '<button type="button" data-edit-user="' + escapeHtml(u.userName) + '" class="edit-user-btn min-h-[40px] px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-200 hover:text-indigo-700 text-slate-700 text-xs font-bold transition">Edit</button>' +
+                  (!isSelf
+                    ? '<button type="button" data-delete-user="' + escapeHtml(u.userName) + '" aria-label="Delete user ' + escapeHtml(u.userName) + '" ' +
+                      'class="delete-user-card-btn min-h-[40px] w-10 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center transition active:scale-95">' +
+                        '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>' +
+                      '</button>'
+                    : '') +
+                '</div>' +
               '</div>'
             );
           })
@@ -2731,15 +3522,11 @@
         state.editingUserOriginalName = isEdit ? userObj.userName : '';
         el.userModalTitle.textContent = isEdit ? 'Edit User' : 'Add New User';
         el.userEditName.value = isEdit ? userObj.userName : '';
-        el.userEditPin.value = isEdit ? userObj.pin : String(Math.floor(1000 + Math.random() * 9000));
+        el.userEditPin.value = isEdit ? userObj.pin : generateUniqueClientPin('');
         el.userEditRole.value = isEdit ? userObj.role : 'Teacher';
 
         renderAssignedClassCheckboxes(isEdit ? userObj.assignedClass : '');
         el.assignedClassGroup.classList.toggle('hidden', el.userEditRole.value !== 'Class Teacher');
-
-        const isSelf = isEdit && state.session && userObj.userName === state.session.teacherName;
-        el.deleteUserBtn.classList.toggle('hidden', !isEdit || isSelf);
-
         el.userModalError.classList.add('hidden');
         el.userEditorModal.classList.remove('hidden');
       }
@@ -2750,41 +3537,62 @@
       }
 
       el.openUsersMgmtBtn.addEventListener('click', openUsersManagementScreen);
-      el.backFromUsersBtn.addEventListener('click', function () {
-        renderDashboard();
-        showScreen('dashboard');
-      });
+      el.backFromUsersBtn.addEventListener('click', function () { renderDashboard(); showScreen('dashboard'); });
       el.openAddUserBtn.addEventListener('click', function () { openUserEditorModal(null); });
-      el.usersFilterInput.addEventListener('input', function () {
-        state.usersFilter = el.usersFilterInput.value;
-        renderUsersList();
-      });
+      el.usersFilterInput.addEventListener('input', function () { state.usersFilter = el.usersFilterInput.value; renderUsersList(); });
 
       el.usersListContainer.addEventListener('click', function (e) {
-        const btn = e.target.closest('.edit-user-btn');
-        if (!btn) return;
-        const uname = btn.getAttribute('data-edit-user');
-        const userObj = state.usersList.find(function (u) { return u.userName === uname; });
-        if (userObj) openUserEditorModal(userObj);
+        const editBtn = e.target.closest('.edit-user-btn');
+        if (editBtn) {
+          const userObj = state.usersList.find(function (u) { return u.userName === editBtn.getAttribute('data-edit-user'); });
+          if (userObj) openUserEditorModal(userObj);
+          return;
+        }
+
+        const delBtn = e.target.closest('.delete-user-card-btn');
+        if (delBtn) {
+          const uname = delBtn.getAttribute('data-delete-user');
+          const userObj = state.usersList.find(function (u) { return u.userName === uname; });
+          if (!userObj) return;
+
+          openDeleteConfirmDialog({
+            title: 'Delete User "' + userObj.userName + '"?',
+            message: 'This removes the user and their PIN from UsersManagement so they can no longer sign in.',
+            detailsHtml:
+              '<div><strong>User Name:</strong> ' + escapeHtml(userObj.userName) + '</div>' +
+              '<div><strong>Role:</strong> ' + escapeHtml(userObj.role) + (userObj.assignedClass ? ' (' + escapeHtml(userObj.assignedClass) + ')' : '') + '</div>' +
+              '<div><strong>PIN:</strong> ' + escapeHtml(userObj.pin) + '</div>',
+            confirmLabel: 'Delete User',
+            onConfirm: async function () {
+              const res = await apiDeleteUser({
+                teacherName: state.session.teacherName, pin: state.session.pin, targetUserName: userObj.userName
+              });
+              if (!res.ok) return { error: res.error || 'Could not delete user.' };
+              state.usersList = Array.isArray(res.users) ? res.users : state.usersList;
+              if (Array.isArray(res.allTeacherNames)) {
+                state.session.allTeacherNames = res.allTeacherNames;
+                state.teachers = res.allTeacherNames;
+              }
+              renderUsersList();
+              showToast('Deleted user "' + userObj.userName + '".', 'info');
+              return { ok: true };
+            }
+          });
+        }
       });
 
       el.userEditRole.addEventListener('change', function () {
         el.assignedClassGroup.classList.toggle('hidden', el.userEditRole.value !== 'Class Teacher');
       });
-
       el.userEditPin.addEventListener('input', function () {
         el.userEditPin.value = el.userEditPin.value.replace(/\D/g, '').slice(0, 4);
       });
-
       el.generateRandomPinBtn.addEventListener('click', function () {
-        el.userEditPin.value = String(Math.floor(1000 + Math.random() * 9000));
+        el.userEditPin.value = generateUniqueClientPin(state.editingUserOriginalName);
       });
-
       el.closeUserModalBtn.addEventListener('click', closeUserEditorModal);
       el.cancelUserModalBtn.addEventListener('click', closeUserEditorModal);
-      el.userEditorModal.addEventListener('click', function (e) {
-        if (e.target === el.userEditorModal) closeUserEditorModal();
-      });
+      el.userEditorModal.addEventListener('click', function (e) { if (e.target === el.userEditorModal) closeUserEditorModal(); });
 
       el.userEditorForm.addEventListener('submit', async function (e) {
         e.preventDefault();
@@ -2808,6 +3616,15 @@
           el.userModalError.classList.remove('hidden');
           return;
         }
+        // Client-side unique PIN check (also enforced server-side in Code.gs)
+        const pinTaken = state.usersList.find(function (u) {
+          return u.pin === targetPin && u.userName !== state.editingUserOriginalName;
+        });
+        if (pinTaken) {
+          el.userModalError.textContent = 'PIN ' + targetPin + ' is already used by "' + pinTaken.userName + '". Tap "Unique PIN" or enter another 4-digit PIN.';
+          el.userModalError.classList.remove('hidden');
+          return;
+        }
         if (newRole === 'Class Teacher' && !assignedClassStr) {
           el.userModalError.textContent = 'Select at least one Assigned Class for a Class Teacher.';
           el.userModalError.classList.remove('hidden');
@@ -2816,42 +3633,32 @@
 
         el.saveUserSubmitBtn.disabled = true;
         el.cancelUserModalBtn.disabled = true;
-        el.deleteUserBtn.disabled = true;
         el.saveUserLabel.textContent = 'Saving...';
         el.saveUserSpinner.classList.remove('hidden');
         el.userModalError.classList.add('hidden');
 
         try {
           const res = await apiSaveUser({
-            teacherName: state.session.teacherName,
-            pin: state.session.pin,
+            teacherName: state.session.teacherName, pin: state.session.pin,
             originalUserName: state.editingUserOriginalName,
-            userName: newName,
-            newPin: targetPin,
-            role: newRole,
-            assignedClass: assignedClassStr
+            userName: newName, newPin: targetPin, role: newRole, assignedClass: assignedClassStr
           });
-
           if (!res.ok) {
             el.userModalError.textContent = res.error || 'Could not save user.';
             el.userModalError.classList.remove('hidden');
             return;
           }
-
-          // If admin updated their own name or PIN, keep session in sync
           if (state.editingUserOriginalName === state.session.teacherName) {
             state.session.teacherName = newName;
             state.session.pin = targetPin;
             state.session.role = newRole;
             persistSessionStorage();
           }
-
           state.usersList = Array.isArray(res.users) ? res.users : state.usersList;
           if (Array.isArray(res.allTeacherNames)) {
             state.session.allTeacherNames = res.allTeacherNames;
             state.teachers = res.allTeacherNames;
           }
-
           el.userEditorModal.classList.add('hidden');
           renderUsersList();
           showToast('Saved user "' + newName + '" to UsersManagement.', 'success');
@@ -2861,50 +3668,8 @@
         } finally {
           el.saveUserSubmitBtn.disabled = false;
           el.cancelUserModalBtn.disabled = false;
-          el.deleteUserBtn.disabled = false;
           el.saveUserLabel.textContent = 'Save User';
           el.saveUserSpinner.classList.add('hidden');
-        }
-      });
-
-      el.deleteUserBtn.addEventListener('click', async function () {
-        if (!state.session || !state.editingUserOriginalName) return;
-        if (!window.confirm('Delete user "' + state.editingUserOriginalName + '" from UsersManagement?')) {
-          return;
-        }
-
-        el.saveUserSubmitBtn.disabled = true;
-        el.deleteUserBtn.disabled = true;
-        el.userModalError.classList.add('hidden');
-
-        try {
-          const res = await apiDeleteUser({
-            teacherName: state.session.teacherName,
-            pin: state.session.pin,
-            targetUserName: state.editingUserOriginalName
-          });
-
-          if (!res.ok) {
-            el.userModalError.textContent = res.error || 'Could not delete user.';
-            el.userModalError.classList.remove('hidden');
-            return;
-          }
-
-          state.usersList = Array.isArray(res.users) ? res.users : state.usersList;
-          if (Array.isArray(res.allTeacherNames)) {
-            state.session.allTeacherNames = res.allTeacherNames;
-            state.teachers = res.allTeacherNames;
-          }
-
-          el.userEditorModal.classList.add('hidden');
-          renderUsersList();
-          showToast('Deleted user "' + state.editingUserOriginalName + '".', 'info');
-        } catch (err) {
-          el.userModalError.textContent = 'Network error while deleting user.';
-          el.userModalError.classList.remove('hidden');
-        } finally {
-          el.saveUserSubmitBtn.disabled = false;
-          el.deleteUserBtn.disabled = false;
         }
       });
 
@@ -2912,10 +3677,7 @@
       // INITIALIZATION
       // =========================================================================
       async function init() {
-        if (isDemoMode) {
-          el.demoBanner.classList.remove('hidden');
-        }
-
+        if (isDemoMode) el.demoBanner.classList.remove('hidden');
         await loadTeachersList();
 
         try {
@@ -2932,9 +3694,7 @@
               }
             }
           }
-        } catch (e) {
-          // Fall back cleanly to login screen
-        }
+        } catch (e) {}
 
         showScreen('login');
       }
