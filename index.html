@@ -2022,6 +2022,7 @@
 
       function applyLoginResponse(res, pin) {
         state.session = {
+          apiVersion: Number(res.apiVersion || (isDemoMode ? 4 : 3)),
           teacherName: res.teacherName, pin: pin, role: res.role || 'Teacher', assignedClass: res.assignedClass || '',
           isAdmin: Boolean(res.isAdmin), examTitle: res.examTitle || 'Exam Marks Entry', basicData: res.basicData || {},
           classTabs: Array.isArray(res.classTabs) && res.classTabs.length ? res.classTabs : DEFAULT_CLASS_TABS.slice(),
@@ -3252,6 +3253,9 @@
 
         loadWizSubjectsFromTemplate(defaultTemplate);
         renderWizStepUI();
+        if (!isDemoMode && state.session.apiVersion < 4) {
+          setWizError('Your Google Apps Script Web App is still running v3! Paste the latest Code.gs into Apps Script, run setupUsersManagement(), and click Deploy → Manage deployments → Edit → New version → Deploy before importing.');
+        }
         el.addClassWizardModal.classList.remove('hidden');
       }
 
