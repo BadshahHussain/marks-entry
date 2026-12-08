@@ -205,9 +205,12 @@
         <div class="flex items-center justify-between gap-2">
           <div>
             <h3 id="dashHeading" class="text-lg font-bold text-slate-900">Your Assigned Subjects</h3>
-            <p id="dashSubheading" class="text-xs text-slate-500 mt-0.5">Select a subject to enter or update marks</p>
+            <p id="dashSubheading" class="text-xs text-slate-500 mt-0.5">Tap a class header to expand or collapse its subjects</p>
           </div>
-          <span id="dashCountBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100 shrink-0">0 subjects</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="toggleAllClassesBtn" type="button" class="hidden px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-200 hover:bg-slate-300 text-slate-700 transition">Expand All</button>
+            <span id="dashCountBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">0 subjects</span>
+          </div>
         </div>
 
         <!-- Wrapped Class Filter Pills -->
@@ -434,11 +437,16 @@
         </div>
 
         <form id="subjectSettingsForm" class="px-5 py-4 space-y-4">
+          <div id="settingsSubjectNameGroup" class="hidden">
+            <label for="settingsSubjectNameInput" class="block text-sm font-semibold text-slate-700 mb-1">Subject Name (Row 6)</label>
+            <input id="settingsSubjectNameInput" type="text" placeholder="e.g. English" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
           <div>
-            <label for="settingsMaxMarksInput" class="block text-sm font-semibold text-slate-700 mb-1">Paper Max Marks (Row 4)</label>
+            <label for="settingsMaxMarksInput" class="block text-sm font-semibold text-slate-700 mb-1">Paper Max Marks (Row 4 · For Easy Entry)</label>
             <input id="settingsMaxMarksInput" type="text" inputmode="numeric" required class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             <p id="settingsWeightHint" class="hidden text-[11px] text-sky-700 bg-sky-50 border border-sky-200 rounded-lg px-2.5 py-1.5 mt-2">
-              This is a 2-Semester class: you can set any paper max marks (e.g. 50, 75, 100) and the sheet automatically scales student marks to <strong>55% weight</strong>!
+              Keep 55 or set your paper's max marks (e.g. 70, 75, 100) for easy entry — the sheet automatically scales marks to the Admin's system-wide <strong>Sem-II policy weight</strong>!
             </p>
           </div>
 
@@ -546,6 +554,20 @@
           <div>
             <label for="bdHeadmaster" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Headmaster / Principal Name</label>
             <input id="bdHeadmaster" type="text" placeholder="Printed on PDF signature block" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="rounded-xl bg-sky-50 border border-sky-200 p-3 space-y-2">
+            <div class="text-xs font-bold text-sky-900">System-Wide Semester Weight Policy (Admin)</div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="bdSem1Weight" class="block text-[11px] font-bold text-sky-800 mb-1">Sem-I Weight %</label>
+                <input id="bdSem1Weight" type="text" inputmode="numeric" placeholder="45" class="w-full min-h-[40px] px-3 rounded-lg border border-sky-300 bg-white text-sm font-bold text-slate-900" />
+              </div>
+              <div>
+                <label for="bdSem2Weight" class="block text-[11px] font-bold text-sky-800 mb-1">Sem-II Weight %</label>
+                <input id="bdSem2Weight" type="text" inputmode="numeric" placeholder="55" class="w-full min-h-[40px] px-3 rounded-lg border border-sky-300 bg-white text-sm font-bold text-slate-900" />
+              </div>
+            </div>
+            <p class="text-[10px] text-sky-800/80">Default policy (45% Sem-I + 55% Sem-II = 100%). Teachers can still enter raw paper marks out of any custom Paper Max.</p>
           </div>
 
           <div id="basicDataError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
@@ -670,7 +692,7 @@
             <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2.5 text-xs">
               <label class="flex items-start gap-2.5 cursor-pointer">
                 <input id="wizEnableTwoSem" type="checkbox" checked class="w-4 h-4 mt-0.5 rounded accent-indigo-600 shrink-0" />
-                <span><strong class="text-slate-800">2-Semester Auto-Weighting (45% Sem-I + 55% Sem-II)</strong><br/><span class="text-slate-500">Adds Sem-II Total (55% formula), Sem-I Total (45%), Total &amp; Percent.</span></span>
+                <span><strong class="text-slate-800">2-Semester Auto-Weighting (45% Sem-I + 55% Sem-II)</strong><br/><span class="text-slate-500">Adds Sem-II (55% formula), Sem-I (45%), Total &amp; Percent columns.</span></span>
               </label>
               <label class="flex items-start gap-2.5 cursor-pointer">
                 <input id="wizClearTeachers" type="checkbox" checked class="w-4 h-4 mt-0.5 rounded accent-indigo-600 shrink-0" />
@@ -853,6 +875,46 @@
     </div>
 
     <!-- ========================================================= -->
+    <!-- MODAL 9: ADD NEW SUBJECT TO EXISTING CLASS (ADMIN/HM)     -->
+    <!-- ========================================================= -->
+    <div id="addSubjectModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-[2px] p-0 sm:p-4" role="dialog" aria-modal="true">
+      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden animate-fade-up">
+        <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Add Subject Column</h3>
+            <p id="addSubjectSubtitle" class="text-xs text-slate-500 mt-0.5">Inserted after Student Name (before first subject)</p>
+          </div>
+          <button id="closeAddSubjectBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+        </div>
+
+        <form id="addSubjectForm" class="px-5 py-4 space-y-4">
+          <div>
+            <label for="addSubjectNameInput" class="block text-sm font-semibold text-slate-700 mb-1">Subject Name (Row 6) *</label>
+            <input id="addSubjectNameInput" type="text" required placeholder="e.g. General Knowledge" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="addSubjectMaxInput" class="block text-sm font-semibold text-slate-700 mb-1">Paper Max Marks (Row 4)</label>
+            <input id="addSubjectMaxInput" type="text" inputmode="numeric" required placeholder="55" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="addSubjectTeacherInput" class="block text-sm font-semibold text-slate-700 mb-1">Assigned Teacher (Row 5 · Optional)</label>
+            <input id="addSubjectTeacherInput" type="text" list="settingsTeacherDatalist" placeholder="Leave blank to assign later..." class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <div id="addSubjectError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
+
+          <div class="pt-1 pb-2 safe-bottom flex gap-2.5">
+            <button id="cancelAddSubjectBtn" type="button" class="flex-1 min-h-[46px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm">Cancel</button>
+            <button id="saveAddSubjectBtn" type="submit" class="flex-[1.5] min-h-[46px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-60">
+              <span id="saveAddSubjectLabel">+ Add Subject</span>
+              <svg id="saveAddSubjectSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
     <!-- MODAL 7: DEDICATED DELETE CONFIRMATION DIALOG             -->
     <!-- ========================================================= -->
     <div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/65 backdrop-blur-[2px] p-0 sm:p-4" role="dialog" aria-modal="true">
@@ -914,7 +976,9 @@
         academicSession: '2025–2026',
         resultDate: '2026-04-15',
         headmasterName: 'M. Tariq Khan',
-        passPercentage: 33
+        passPercentage: 33,
+        sem1Weight: 45,
+        sem2Weight: 55
       };
 
       let DEMO_USERS = [
@@ -976,7 +1040,7 @@
               isTwoSemester: Boolean(cls.isTwoSemester), sem1Weight: cls.sem1Weight || 45, sem2Weight: cls.sem2Weight || 55,
               sem1ColIndex: cls.isTwoSemester ? 15 : null, sem1MaxMarks: cls.sem1MaxMarks || 0,
               sem1Students: (cls.isTwoSemester && canSeeAll) ? JSON.parse(JSON.stringify(cls.sem1Students || [])) : null,
-              isClassTeacherHere: isCT, canEditStudents: canSeeAll, canEditSubjectSettings: isAdmin, canExportPdf: canSeeAll,
+              isClassTeacherHere: isCT, canEditStudents: canSeeAll, canEditSubjectSettings: isAdmin, canManageSubjects: isAdmin, canExportPdf: canSeeAll,
               subjects: matchedSubjects
             });
           }
@@ -993,6 +1057,8 @@
         dropdownOpen: false,
         session: null,
         selectedClassFilter: 'ALL',
+        expandedClasses: {},
+        addSubjectClassName: '',
         activeClassIdx: null,
         activeSubjectIdx: null, // number OR 'SEM1' for editing Sem-I Total column!
         workingMarks: {},
@@ -1057,6 +1123,7 @@
         dashHeading: document.getElementById('dashHeading'),
         dashSubheading: document.getElementById('dashSubheading'),
         dashCountBadge: document.getElementById('dashCountBadge'),
+        toggleAllClassesBtn: document.getElementById('toggleAllClassesBtn'),
         adminControlsBar: document.getElementById('adminControlsBar'),
         openUsersMgmtBtn: document.getElementById('openUsersMgmtBtn'),
         openBasicDataBtn: document.getElementById('openBasicDataBtn'),
@@ -1137,6 +1204,8 @@
         settingsModalSubtitle: document.getElementById('settingsModalSubtitle'),
         closeSettingsModalBtn: document.getElementById('closeSettingsModalBtn'),
         subjectSettingsForm: document.getElementById('subjectSettingsForm'),
+        settingsSubjectNameGroup: document.getElementById('settingsSubjectNameGroup'),
+        settingsSubjectNameInput: document.getElementById('settingsSubjectNameInput'),
         settingsMaxMarksInput: document.getElementById('settingsMaxMarksInput'),
         settingsWeightHint: document.getElementById('settingsWeightHint'),
         settingsTeacherGroup: document.getElementById('settingsTeacherGroup'),
@@ -1170,7 +1239,22 @@
         bdSession: document.getElementById('bdSession'),
         bdResultDate: document.getElementById('bdResultDate'),
         bdHeadmaster: document.getElementById('bdHeadmaster'),
+        bdSem1Weight: document.getElementById('bdSem1Weight'),
+        bdSem2Weight: document.getElementById('bdSem2Weight'),
         basicDataError: document.getElementById('basicDataError'),
+
+        addSubjectModal: document.getElementById('addSubjectModal'),
+        addSubjectSubtitle: document.getElementById('addSubjectSubtitle'),
+        closeAddSubjectBtn: document.getElementById('closeAddSubjectBtn'),
+        addSubjectForm: document.getElementById('addSubjectForm'),
+        addSubjectNameInput: document.getElementById('addSubjectNameInput'),
+        addSubjectMaxInput: document.getElementById('addSubjectMaxInput'),
+        addSubjectTeacherInput: document.getElementById('addSubjectTeacherInput'),
+        addSubjectError: document.getElementById('addSubjectError'),
+        cancelAddSubjectBtn: document.getElementById('cancelAddSubjectBtn'),
+        saveAddSubjectBtn: document.getElementById('saveAddSubjectBtn'),
+        saveAddSubjectLabel: document.getElementById('saveAddSubjectLabel'),
+        saveAddSubjectSpinner: document.getElementById('saveAddSubjectSpinner'),
         cancelBasicDataBtn: document.getElementById('cancelBasicDataBtn'),
         saveBasicDataBtn: document.getElementById('saveBasicDataBtn'),
         saveBasicDataLabel: document.getElementById('saveBasicDataLabel'),
@@ -1394,9 +1478,9 @@
             cls: cls,
             isSem1Mode: true,
             subj: {
-              subjectName: 'Sem-I Total (' + (cls.sem1Weight || 45) + '%)',
+              subjectName: 'Sem-I (' + (cls.sem1Weight || 45) + '%)',
               colIndex: cls.sem1ColIndex || 15,
-              colLetter: 'O',
+              colLetter: cls.sem1ColLetter || 'O',
               maxMarks: cls.sem1MaxMarks || (cls.subjects.length * (cls.sem1Weight || 45)),
               assignedTeacher: '',
               canEditMaxMarks: false,
@@ -1583,12 +1667,37 @@
           const cls = DEMO_SHEETS.find(function (c) { return c.className === payload.className; });
           if (cls) {
             const subj = cls.subjects.find(function (s) { return s.colIndex === payload.colIndex; });
-            if (subj) { subj.maxMarks = Number(payload.maxMarks); if (payload.assignedTeacher !== undefined) subj.assignedTeacher = payload.assignedTeacher; }
+            if (subj) {
+              subj.maxMarks = Number(payload.maxMarks);
+              if (payload.assignedTeacher !== undefined) subj.assignedTeacher = payload.assignedTeacher;
+              if (payload.subjectName !== undefined) subj.subjectName = payload.subjectName;
+            }
           }
           const user = DEMO_USERS.find(function (u) { return u.userName === payload.teacherName; });
           return { ok: true, assignments: buildDemoAssignmentsForUser(user) };
         }
         return await apiPost(Object.assign({ action: 'updateSubjectSettings' }, payload));
+      }
+
+      async function apiManageSubject(payload) {
+        if (isDemoMode) {
+          await new Promise(function (r) { setTimeout(r, 200); });
+          const cls = DEMO_SHEETS.find(function (c) { return c.className === payload.className; });
+          if (cls && payload.subAction === 'add') {
+            cls.subjects.forEach(function (s) { s.colIndex += 1; s.colLetter = String.fromCharCode(64 + s.colIndex); });
+            const baseStudents = (cls.subjects[0] ? cls.subjects[0].students : []).map(function (st) {
+              return { rowNumber: st.rowNumber, rollNo: st.rollNo, name: st.name, mark: '' };
+            });
+            cls.subjects.unshift({
+              subjectName: payload.subjectName, colIndex: 3, colLetter: 'C',
+              maxMarks: Number(payload.maxMarks) || 55, assignedTeacher: payload.assignedTeacher || '', students: baseStudents
+            });
+            if (cls.isTwoSemester) cls.sem1MaxMarks = cls.subjects.length * (cls.sem1Weight || 45);
+          }
+          const user = DEMO_USERS.find(function (u) { return u.userName === payload.teacherName; });
+          return { ok: true, assignments: buildDemoAssignmentsForUser(user) };
+        }
+        return await apiPost(Object.assign({ action: 'manageSubject' }, payload));
       }
 
       async function apiBulkMaxMarks(payload) {
@@ -2119,12 +2228,30 @@
           .map(function (cls, idx) { return { cls: cls, classIdx: idx }; })
           .filter(function (entry) { return state.selectedClassFilter === 'ALL' || entry.cls.className === state.selectedClassFilter; });
 
+        // Smart default expand state: expand when 1-2 classes visible, collapse when viewing 3+ classes together
+        const defaultExpanded = visibleAssignments.length <= 2;
+        visibleAssignments.forEach(function (entry) {
+          if (state.expandedClasses[entry.cls.className] === undefined) {
+            state.expandedClasses[entry.cls.className] = defaultExpanded;
+          }
+        });
+
+        // Show Expand All / Collapse All toggle when 2+ classes are visible
+        if (visibleAssignments.length >= 2) {
+          el.toggleAllClassesBtn.classList.remove('hidden');
+          const anyCollapsed = visibleAssignments.some(function (e) { return !state.expandedClasses[e.cls.className]; });
+          el.toggleAllClassesBtn.textContent = anyCollapsed ? 'Expand All' : 'Collapse All';
+        } else {
+          el.toggleAllClassesBtn.classList.add('hidden');
+        }
+
         el.assignmentsContainer.innerHTML = visibleAssignments
           .map(function (entry) {
             const cls = entry.cls;
             const classIdx = entry.classIdx;
+            const isExpanded = visibleAssignments.length === 1 ? true : Boolean(state.expandedClasses[cls.className]);
 
-            // Optional Sem-I Total (45%) quick card for Admin & Class Teacher on 2-Semester classes
+            // Optional Sem-I (45%) quick card for Admin & Class Teacher on 2-Semester classes
             let sem1CardHtml = '';
             if (cls.isTwoSemester && Array.isArray(cls.sem1Students)) {
               const s1Total = cls.sem1Students.length;
@@ -2132,13 +2259,13 @@
               const s1Pct = s1Total > 0 ? Math.round((s1Entered / s1Total) * 100) : 0;
               sem1CardHtml =
                 '<button type="button" data-class-idx="' + classIdx + '" data-subj-idx="SEM1" ' +
-                'class="subject-card w-full text-left p-3.5 bg-sky-50/70 hover:bg-sky-100/70 rounded-xl border border-sky-200 shadow-2xs transition flex items-center justify-between gap-2.5">' +
+                'class="subject-card w-full text-left p-3 bg-sky-50/70 hover:bg-sky-100/70 rounded-xl border border-sky-200 shadow-2xs transition flex items-center justify-between gap-2.5">' +
                   '<div class="min-w-0 flex-1">' +
                     '<div class="flex items-center gap-1.5 flex-wrap">' +
-                      '<span class="font-bold text-sky-950 text-sm">Sem-I Total (' + (cls.sem1Weight || 45) + '%)</span>' +
+                      '<span class="font-bold text-sky-950 text-sm">Sem-I (' + (cls.sem1Weight || 45) + '%)</span>' +
                       '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white text-sky-800 border border-sky-200">Max: ' + escapeHtml(cls.sem1MaxMarks) + '</span>' +
                     '</div>' +
-                    '<div class="mt-2 flex items-center gap-2.5">' +
+                    '<div class="mt-1.5 flex items-center gap-2.5">' +
                       '<div class="flex-1 h-1.5 bg-sky-200/70 rounded-full overflow-hidden"><div class="h-full rounded-full bg-sky-600" style="width:' + s1Pct + '%"></div></div>' +
                       '<span class="text-xs font-semibold text-sky-800 shrink-0">' + s1Entered + '/' + s1Total + '</span>' +
                     '</div>' +
@@ -2165,28 +2292,28 @@
                 return (
                   '<div class="flex items-stretch gap-1.5">' +
                     '<button type="button" data-class-idx="' + classIdx + '" data-subj-idx="' + subjIdx + '" ' +
-                    'class="subject-card flex-1 text-left p-3.5 bg-white hover:bg-slate-50 active:bg-slate-100 rounded-xl border border-slate-200/90 shadow-xs transition flex items-center justify-between gap-2.5 min-w-0">' +
+                    'class="subject-card flex-1 text-left p-3 bg-slate-50/80 hover:bg-white active:bg-slate-100 rounded-xl border border-slate-200/90 transition flex items-center justify-between gap-2.5 min-w-0">' +
                       '<div class="min-w-0 flex-1">' +
                         '<div class="flex items-center gap-1.5 flex-wrap">' +
-                          '<span class="font-bold text-slate-900 text-base">' + escapeHtml(subj.subjectName) + '</span>' +
-                          '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700">Max: ' + escapeHtml(subj.maxMarks) + '</span>' +
+                          '<span class="font-bold text-slate-900 text-sm">' + escapeHtml(subj.subjectName) + '</span>' +
+                          '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white border border-slate-200 text-slate-700">Max: ' + escapeHtml(subj.maxMarks) + '</span>' +
                           (cls.isTwoSemester && Number(subj.maxMarks) !== (cls.sem2Weight || 55)
                             ? '<span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-sky-100 text-sky-800">→ ' + (cls.sem2Weight || 55) + '%</span>'
                             : '') +
                           (hasDraft ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-100 text-amber-800"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Draft</span>' : '') +
                         '</div>' +
                         (showAssignedTeacher ? '<p class="text-[11px] text-slate-500 mt-0.5 truncate">Teacher: <span class="font-medium text-slate-700">' + escapeHtml(subj.assignedTeacher) + '</span></p>' : '') +
-                        '<div class="mt-2 flex items-center gap-2.5">' +
-                          '<div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full rounded-full transition-all ' + (isComplete ? 'bg-emerald-500' : 'bg-indigo-500') + '" style="width:' + pct + '%"></div></div>' +
+                        '<div class="mt-1.5 flex items-center gap-2.5">' +
+                          '<div class="flex-1 h-1.5 bg-slate-200/80 rounded-full overflow-hidden"><div class="h-full rounded-full transition-all ' + (isComplete ? 'bg-emerald-500' : 'bg-indigo-500') + '" style="width:' + pct + '%"></div></div>' +
                           '<span class="text-xs font-medium ' + (isComplete ? 'text-emerald-700' : 'text-slate-500') + ' shrink-0">' + enteredCount + '/' + totalStudents + '</span>' +
                         '</div>' +
                       '</div>' +
-                      '<svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>' +
+                      '<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>' +
                     '</button>' +
                     (canEditSubj
                       ? '<button type="button" data-settings-class="' + classIdx + '" data-settings-subj="' + subjIdx + '" ' +
-                        'title="' + (subj.canEditAssignedTeacher ? 'Edit Max Marks & Teacher' : 'Edit Paper Max Marks') + '" ' +
-                        'class="subject-settings-btn w-11 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200/90 text-slate-400 hover:text-indigo-600 flex items-center justify-center shrink-0 transition">' +
+                        'title="' + (subj.canEditAssignedTeacher ? 'Edit Subject, Max Marks & Teacher' : 'Edit Paper Max Marks') + '" ' +
+                        'class="subject-settings-btn w-10 rounded-xl bg-slate-50/80 hover:bg-indigo-50 border border-slate-200/90 text-slate-400 hover:text-indigo-600 flex items-center justify-center shrink-0 transition">' +
                           '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>' +
                         '</button>'
                       : '') +
@@ -2194,47 +2321,82 @@
                 );
               }).join('');
 
+            const studentCount = cls.subjects[0] ? cls.subjects[0].students.length : 0;
+
             return (
-              '<div class="space-y-2">' +
-                '<div class="flex items-start justify-between gap-2 px-1">' +
-                  '<div class="space-y-1 min-w-0">' +
-                    '<div class="flex items-center gap-1.5 flex-wrap">' +
-                      '<span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">Class ' + escapeHtml(cls.className) + '</span>' +
-                      (cls.isClassTeacherHere ? '<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[11px] font-bold">Your Class</span>' : '') +
-                      (cls.isTwoSemester ? '<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[10px] font-bold">45/55%</span>' : '') +
-                      '<span class="text-xs text-slate-500">' + (cls.subjects[0] ? cls.subjects[0].students.length + ' students' : '') + '</span>' +
+              '<div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">' +
+                '<div data-toggle-class="' + escapeHtml(cls.className) + '" role="button" tabindex="0" aria-expanded="' + isExpanded + '" ' +
+                'class="class-accordion-header px-3.5 py-3 flex items-center justify-between gap-2 cursor-pointer hover:bg-slate-50/80 transition select-none">' +
+                  '<div class="flex items-start gap-2 min-w-0 flex-1">' +
+                    '<svg class="w-4 h-4 text-slate-500 mt-1 shrink-0 transition-transform duration-200 ' + (isExpanded ? 'rotate-90 text-indigo-600' : '') + '" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>' +
+                    '<div class="space-y-1 min-w-0">' +
+                      '<div class="flex items-center gap-1.5 flex-wrap">' +
+                        '<span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-xs font-bold">Class ' + escapeHtml(cls.className) + '</span>' +
+                        (cls.isClassTeacherHere ? '<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-bold">Your Class</span>' : '') +
+                        (cls.isTwoSemester ? '<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[10px] font-bold">' + (cls.sem1Weight || 45) + '/' + (cls.sem2Weight || 55) + '%</span>' : '') +
+                      '</div>' +
+                      '<div class="text-[11px] text-slate-500 font-medium flex items-center gap-1.5 flex-wrap">' +
+                        '<span>' + cls.subjects.length + (cls.subjects.length === 1 ? ' subject' : ' subjects') + '</span>' +
+                        '<span>·</span>' +
+                        '<span>' + studentCount + ' students</span>' +
+                        (cls.isPrimary && cls.primarySchoolName
+                          ? '<span>·</span><span class="text-amber-700 font-semibold truncate max-w-[160px]">' + escapeHtml(cls.primarySchoolName) + '</span>'
+                          : '') +
+                      '</div>' +
                     '</div>' +
-                    (cls.isPrimary && cls.primarySchoolName
-                      ? '<div class="text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-2 py-0.5 inline-block truncate max-w-full">Primary: ' + escapeHtml(cls.primarySchoolName) + '</div>'
+                  '</div>' +
+                  '<div class="flex items-center gap-1.5 shrink-0">' +
+                    (cls.canManageSubjects
+                      ? '<button type="button" data-add-subject-class="' + escapeHtml(cls.className) + '" title="Add Subject Column" class="add-subject-btn inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-[11px] font-bold transition">+ Subj</button>'
+                      : '') +
+                    (cls.canExportPdf
+                      ? '<button type="button" data-pdf-class="' + escapeHtml(cls.className) + '" class="export-pdf-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-[11px] font-bold transition disabled:opacity-50">' +
+                          '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>' +
+                          '<span>PDF</span>' +
+                        '</button>'
                       : '') +
                   '</div>' +
-                  (cls.canExportPdf
-                    ? '<button type="button" data-pdf-class="' + escapeHtml(cls.className) + '" class="export-pdf-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold shrink-0 transition disabled:opacity-50">' +
-                        '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>' +
-                        '<span>PDF Result</span>' +
-                      '</button>'
-                    : '') +
                 '</div>' +
-                '<div class="space-y-2">' + sem1CardHtml + subjectCardsHtml + '</div>' +
+                '<div class="' + (isExpanded ? '' : 'hidden ') + 'px-3 pb-3 pt-1 border-t border-slate-100 space-y-2">' + sem1CardHtml + subjectCardsHtml + '</div>' +
               '</div>'
             );
           }).join('');
       }
 
+      el.toggleAllClassesBtn.addEventListener('click', function () {
+        if (!state.session) return;
+        const assignments = state.session.assignments || [];
+        const visible = assignments.filter(function (c) { return state.selectedClassFilter === 'ALL' || c.className === state.selectedClassFilter; });
+        const anyCollapsed = visible.some(function (c) { return !state.expandedClasses[c.className]; });
+        visible.forEach(function (c) { state.expandedClasses[c.className] = anyCollapsed; });
+        renderDashboard();
+      });
+
       el.classFilterTabs.addEventListener('click', function (e) {
         const btn = e.target.closest('[data-class-filter]');
         if (!btn) return;
         state.selectedClassFilter = btn.getAttribute('data-class-filter');
+        if (state.selectedClassFilter !== 'ALL') {
+          state.expandedClasses[state.selectedClassFilter] = true;
+        }
         renderDashboard();
       });
 
       el.assignmentsContainer.addEventListener('click', async function (e) {
+        const addSubjBtn = e.target.closest('.add-subject-btn');
+        if (addSubjBtn) {
+          e.stopPropagation();
+          openAddSubjectModal(addSubjBtn.getAttribute('data-add-subject-class'));
+          return;
+        }
+
         const pdfBtn = e.target.closest('.export-pdf-btn');
         if (pdfBtn) {
+          e.stopPropagation();
           const className = pdfBtn.getAttribute('data-pdf-class');
           const origHtml = pdfBtn.innerHTML;
           pdfBtn.disabled = true;
-          pdfBtn.innerHTML = '<span>Building PDF...</span>';
+          pdfBtn.innerHTML = '<span>...</span>';
           try {
             const res = await apiGetClassResult(state.session.teacherName, state.session.pin, className);
             if (!res.ok) { showToast(res.error || 'Could not load class result for PDF.', 'error'); return; }
@@ -2246,6 +2408,14 @@
             pdfBtn.disabled = false;
             pdfBtn.innerHTML = origHtml;
           }
+          return;
+        }
+
+        const accHeader = e.target.closest('.class-accordion-header');
+        if (accHeader) {
+          const cname = accHeader.getAttribute('data-toggle-class');
+          state.expandedClasses[cname] = !state.expandedClasses[cname];
+          renderDashboard();
           return;
         }
 
@@ -2905,10 +3075,13 @@
 
         state.settingsTarget = { classIdx: classIdx, subjIdx: subjIdx };
         const canEditTeacher = Boolean(subj.canEditAssignedTeacher);
-        el.settingsModalTitle.textContent = canEditTeacher ? 'Subject Settings' : 'Edit Paper Max Marks';
+        el.settingsModalTitle.textContent = canEditTeacher ? 'Edit Subject Settings' : 'Edit Paper Max Marks';
         el.settingsModalSubtitle.textContent = cls.className + ' · ' + subj.subjectName + ' (Col ' + subj.colLetter + ')';
         el.settingsMaxMarksInput.value = String(subj.maxMarks || '');
         el.settingsWeightHint.classList.toggle('hidden', !cls.isTwoSemester);
+
+        el.settingsSubjectNameGroup.classList.toggle('hidden', !canEditTeacher);
+        if (canEditTeacher) el.settingsSubjectNameInput.value = String(subj.subjectName || '');
 
         el.settingsTeacherGroup.classList.toggle('hidden', !canEditTeacher);
         if (canEditTeacher) {
@@ -2937,7 +3110,12 @@
           el.settingsModalError.textContent = 'Please enter a valid Max Marks number (1–1000).'; el.settingsModalError.classList.remove('hidden'); return;
         }
         const payload = { teacherName: state.session.teacherName, pin: state.session.pin, className: cls.className, colIndex: subj.colIndex, maxMarks: maxMarks };
-        if (subj.canEditAssignedTeacher) payload.assignedTeacher = el.settingsTeacherInput.value.trim();
+        if (subj.canEditAssignedTeacher) {
+          const editedName = el.settingsSubjectNameInput.value.trim();
+          if (!editedName) { el.settingsModalError.textContent = 'Subject Name cannot be empty.'; el.settingsModalError.classList.remove('hidden'); return; }
+          payload.subjectName = editedName;
+          payload.assignedTeacher = el.settingsTeacherInput.value.trim();
+        }
 
         el.saveSettingsBtn.disabled = true; el.cancelSettingsBtn.disabled = true; el.saveSettingsLabel.textContent = 'Saving...'; el.saveSettingsSpinner.classList.remove('hidden'); el.settingsModalError.classList.add('hidden');
         try {
@@ -2946,7 +3124,7 @@
           const keepClass = cls.className; const keepCol = subj.colIndex;
           if (Array.isArray(res.assignments)) state.session.assignments = res.assignments;
           el.subjectSettingsModal.classList.add('hidden');
-          showToast('Updated ' + keepClass + ' · ' + subj.subjectName + ' (Max: ' + maxMarks + ').', 'success');
+          showToast('Updated ' + keepClass + ' · ' + (payload.subjectName || subj.subjectName) + ' (Max: ' + maxMarks + ').', 'success');
           if (!el.screenMarks.classList.contains('hidden')) {
             const cIdx = state.session.assignments.findIndex(function (c) { return c.className === keepClass; });
             const sIdx = cIdx !== -1 ? state.session.assignments[cIdx].subjects.findIndex(function (s) { return s.colIndex === keepCol; }) : -1;
@@ -2956,6 +3134,57 @@
           el.settingsModalError.textContent = 'Network error while saving settings.'; el.settingsModalError.classList.remove('hidden');
         } finally {
           el.saveSettingsBtn.disabled = false; el.cancelSettingsBtn.disabled = false; el.saveSettingsLabel.textContent = 'Save Changes'; el.saveSettingsSpinner.classList.add('hidden');
+        }
+      });
+
+      // =========================================================================
+      // MODAL 9: ADD SUBJECT TO EXISTING CLASS (ADMIN / HEADMASTER ONLY)
+      // =========================================================================
+      function openAddSubjectModal(className) {
+        if (!state.session || !state.session.isAdmin) return;
+        state.addSubjectClassName = className;
+        const bd = state.session.basicData || {};
+        el.addSubjectSubtitle.textContent = 'Class ' + className + ' · Inserted right after Student Name (Col C)';
+        el.addSubjectNameInput.value = '';
+        el.addSubjectMaxInput.value = String(bd.sem2Weight || 55);
+        el.addSubjectTeacherInput.value = '';
+        el.settingsTeacherDatalist.innerHTML = (state.session.allTeacherNames || []).map(function (n) { return '<option value="' + escapeHtml(n) + '"></option>'; }).join('');
+        el.addSubjectError.classList.add('hidden');
+        el.addSubjectModal.classList.remove('hidden');
+        el.addSubjectNameInput.focus();
+      }
+      function closeAddSubjectModal() { if (!el.saveAddSubjectBtn.disabled) el.addSubjectModal.classList.add('hidden'); }
+      el.closeAddSubjectBtn.addEventListener('click', closeAddSubjectModal);
+      el.cancelAddSubjectBtn.addEventListener('click', closeAddSubjectModal);
+      el.addSubjectModal.addEventListener('click', function (e) { if (e.target === el.addSubjectModal) closeAddSubjectModal(); });
+      el.addSubjectMaxInput.addEventListener('input', function () { el.addSubjectMaxInput.value = el.addSubjectMaxInput.value.replace(/[^0-9.]/g, ''); });
+
+      el.addSubjectForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (!state.session || !state.addSubjectClassName) return;
+        const sName = el.addSubjectNameInput.value.trim();
+        const sMax = Number(el.addSubjectMaxInput.value.trim());
+        const sTeacher = el.addSubjectTeacherInput.value.trim();
+        if (!sName) { el.addSubjectError.textContent = 'Subject Name is required.'; el.addSubjectError.classList.remove('hidden'); return; }
+        if (isNaN(sMax) || sMax <= 0 || sMax > 1000) { el.addSubjectError.textContent = 'Max Marks must be 1–1000.'; el.addSubjectError.classList.remove('hidden'); return; }
+
+        el.saveAddSubjectBtn.disabled = true; el.cancelAddSubjectBtn.disabled = true; el.saveAddSubjectLabel.textContent = 'Adding...'; el.saveAddSubjectSpinner.classList.remove('hidden'); el.addSubjectError.classList.add('hidden');
+        try {
+          const res = await apiManageSubject({
+            teacherName: state.session.teacherName, pin: state.session.pin,
+            subAction: 'add', className: state.addSubjectClassName,
+            subjectName: sName, maxMarks: sMax, assignedTeacher: sTeacher
+          });
+          if (!res.ok) { el.addSubjectError.textContent = res.error || 'Could not add subject.'; el.addSubjectError.classList.remove('hidden'); return; }
+          if (Array.isArray(res.assignments)) state.session.assignments = res.assignments;
+          state.expandedClasses[state.addSubjectClassName] = true;
+          el.addSubjectModal.classList.add('hidden');
+          renderDashboard();
+          showToast('Added "' + sName + '" to Class ' + state.addSubjectClassName + ' (Col C)!', 'success');
+        } catch (err) {
+          el.addSubjectError.textContent = 'Network error while adding subject.'; el.addSubjectError.classList.remove('hidden');
+        } finally {
+          el.saveAddSubjectBtn.disabled = false; el.cancelAddSubjectBtn.disabled = false; el.saveAddSubjectLabel.textContent = '+ Add Subject'; el.saveAddSubjectSpinner.classList.add('hidden');
         }
       });
 
@@ -3004,6 +3233,7 @@
         el.bdEmisCode.value = bd.emisCode || ''; el.bdPassPct.value = String(bd.passPercentage || 33);
         el.bdExamName.value = bd.examName || ''; el.bdSession.value = bd.academicSession || '';
         el.bdResultDate.value = bd.resultDate || ''; el.bdHeadmaster.value = bd.headmasterName || '';
+        el.bdSem1Weight.value = String(bd.sem1Weight || 45); el.bdSem2Weight.value = String(bd.sem2Weight || 55);
         el.basicDataError.classList.add('hidden'); el.basicDataModal.classList.remove('hidden');
       }
       function closeBasicDataModal() { if (!el.saveBasicDataBtn.disabled) el.basicDataModal.classList.add('hidden'); }
@@ -3012,6 +3242,8 @@
       el.cancelBasicDataBtn.addEventListener('click', closeBasicDataModal);
       el.basicDataModal.addEventListener('click', function (e) { if (e.target === el.basicDataModal) closeBasicDataModal(); });
       el.bdPassPct.addEventListener('input', function () { el.bdPassPct.value = el.bdPassPct.value.replace(/[^0-9.]/g, ''); });
+      el.bdSem1Weight.addEventListener('input', function () { el.bdSem1Weight.value = el.bdSem1Weight.value.replace(/[^0-9.]/g, ''); });
+      el.bdSem2Weight.addEventListener('input', function () { el.bdSem2Weight.value = el.bdSem2Weight.value.replace(/[^0-9.]/g, ''); });
 
       el.basicDataForm.addEventListener('submit', async function (e) {
         e.preventDefault();
@@ -3022,7 +3254,8 @@
             schoolName: el.bdSchoolName.value.trim(), schoolAddress: el.bdSchoolAddress.value.trim(),
             emisCode: el.bdEmisCode.value.trim(), passPercentage: el.bdPassPct.value.trim() || '33',
             examName: el.bdExamName.value.trim(), academicSession: el.bdSession.value.trim(),
-            resultDate: el.bdResultDate.value.trim(), headmasterName: el.bdHeadmaster.value.trim()
+            resultDate: el.bdResultDate.value.trim(), headmasterName: el.bdHeadmaster.value.trim(),
+            sem1Weight: el.bdSem1Weight.value.trim() || '45', sem2Weight: el.bdSem2Weight.value.trim() || '55'
           });
           if (!res.ok) { el.basicDataError.textContent = res.error || 'Could not save School Info.'; el.basicDataError.classList.remove('hidden'); return; }
           state.session.basicData = res.basicData || {};
@@ -3160,7 +3393,8 @@
 
       function getWizSem1TargetMax() {
         const count = getWizActiveSubjectsCount() || 1;
-        return count * 45;
+        const w1 = (state.session && state.session.basicData && state.session.basicData.sem1Weight) || 45;
+        return count * w1;
       }
 
       function loadWizSubjectsFromTemplate(templateName) {
@@ -3291,13 +3525,16 @@
         el.wizClassName.dataset.userEdited = el.wizClassName.value.trim() ? '1' : '';
       });
 
-      el.wizSubjectsChecklist.addEventListener('input', function (e) {
+      el.wizSubjectsChecklist.addEventListener('change', function (e) {
         const cb = e.target.closest('[data-wiz-subj-cb]');
         if (cb) {
           const i = parseInt(cb.getAttribute('data-wiz-subj-cb'), 10);
           state.wiz.subjectsConfig[i].enabled = cb.checked;
-          renderWizSubjectsChecklist(); return;
+          renderWizSubjectsChecklist();
         }
+      });
+
+      el.wizSubjectsChecklist.addEventListener('input', function (e) {
         const nm = e.target.closest('[data-wiz-subj-name]');
         if (nm) { state.wiz.subjectsConfig[parseInt(nm.getAttribute('data-wiz-subj-name'), 10)].name = nm.value; return; }
         const mx = e.target.closest('[data-wiz-subj-max]');
@@ -3597,8 +3834,8 @@
             classHeading: el.wizClassHeading.value.trim() || el.wizClassName.value.trim(),
             clearTeachers: el.wizClearTeachers.checked,
             enableTwoSemester: el.wizEnableTwoSem.checked,
-            sem1Weight: 45,
-            sem2Weight: 55,
+            sem1Weight: (state.session.basicData && state.session.basicData.sem1Weight) || 45,
+            sem2Weight: (state.session.basicData && state.session.basicData.sem2Weight) || 55,
             subjects: state.wiz.subjectsConfig,
             students: state.wiz.previewStudents.map(function (s) {
               return { rollNo: s.rollNo.trim(), name: s.name.trim(), sem1Total: s.sem1Total.trim() };
