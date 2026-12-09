@@ -281,10 +281,16 @@
         <div class="min-w-0 text-xs text-indigo-900">
           <span id="editModeHint" class="font-medium">Roll No. &amp; Names locked while entering marks</span>
         </div>
-        <button id="toggleEditStudentsBtn" type="button" class="shrink-0 min-h-[34px] px-3 rounded-lg border text-xs font-bold flex items-center gap-1.5 transition bg-white border-indigo-300 text-indigo-700 hover:bg-indigo-100">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-          <span id="toggleEditStudentsLabel">Edit Students</span>
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="openSwapFromEntryBtn" type="button" title="Swap Roll Numbers of two students" class="min-h-[34px] px-2.5 rounded-lg border text-xs font-bold flex items-center gap-1 transition bg-white border-amber-300 text-amber-800 hover:bg-amber-50">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
+            <span>Swap</span>
+          </button>
+          <button id="toggleEditStudentsBtn" type="button" class="min-h-[34px] px-3 rounded-lg border text-xs font-bold flex items-center gap-1.5 transition bg-white border-indigo-300 text-indigo-700 hover:bg-indigo-100">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+            <span id="toggleEditStudentsLabel">Edit Students</span>
+          </button>
+        </div>
       </div>
 
       <!-- Draft Restored Banner -->
@@ -915,6 +921,57 @@
     </div>
 
     <!-- ========================================================= -->
+    <!-- MODAL 10: SWAP ROLL NUMBERS (CLASS TEACHER / ADMIN / HM)  -->
+    <!-- ========================================================= -->
+    <div id="swapRollModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-[2px] p-0 sm:p-4" role="dialog" aria-modal="true">
+      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden animate-fade-up">
+        <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Swap Roll Numbers</h3>
+            <p id="swapRollSubtitle" class="text-xs text-slate-500 mt-0.5">Moves each student's name, all subject marks &amp; Sem-I to the other Roll No.</p>
+          </div>
+          <button id="closeSwapRollBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+        </div>
+
+        <form id="swapRollForm" class="px-5 py-4 space-y-3.5">
+          <div>
+            <label for="swapStudentASelect" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">First Student</label>
+            <select id="swapStudentASelect" class="w-full min-h-[46px] px-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"></select>
+          </div>
+
+          <div class="flex justify-center">
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
+              Swap Roll Numbers &amp; Marks
+            </span>
+          </div>
+
+          <div>
+            <label for="swapStudentBSelect" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Second Student</label>
+            <select id="swapStudentBSelect" class="w-full min-h-[46px] px-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"></select>
+          </div>
+
+          <!-- Live Before -> After Preview -->
+          <div id="swapPreviewBox" class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-700 space-y-1.5"></div>
+
+          <div id="swapDraftWarning" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-900 font-medium">
+            Note: You have unsaved local marks drafts in this class. Swapping will clear local drafts for this class so marks stay synced with the sheet.
+          </div>
+
+          <div id="swapRollError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
+
+          <div class="pt-1 pb-2 safe-bottom flex gap-2.5">
+            <button id="cancelSwapRollBtn" type="button" class="flex-1 min-h-[46px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm">Cancel</button>
+            <button id="confirmSwapRollBtn" type="submit" class="flex-[1.5] min-h-[46px] rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-60">
+              <span id="confirmSwapRollLabel">Confirm Swap</span>
+              <svg id="confirmSwapRollSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
     <!-- MODAL 7: DEDICATED DELETE CONFIRMATION DIALOG             -->
     <!-- ========================================================= -->
     <div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/65 backdrop-blur-[2px] p-0 sm:p-4" role="dialog" aria-modal="true">
@@ -931,6 +988,15 @@
 
         <div class="px-5 py-3 space-y-2.5">
           <div id="deleteModalDetails" class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-700 space-y-1"></div>
+          <div id="deleteModalOptions" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5">
+            <label class="flex items-start gap-2.5 cursor-pointer">
+              <input id="deleteReorderCheckbox" type="checkbox" checked class="w-4 h-4 mt-0.5 rounded accent-amber-600 shrink-0" />
+              <span class="text-xs leading-snug">
+                <strong id="deleteReorderTitle" class="text-amber-950 block">Re-order following Roll Numbers automatically</strong>
+                <span id="deleteReorderPreview" class="text-amber-800 block mt-0.5"></span>
+              </span>
+            </label>
+          </div>
           <div id="deleteModalError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
         </div>
 
@@ -1059,6 +1125,7 @@
         selectedClassFilter: 'ALL',
         expandedClasses: {},
         addSubjectClassName: '',
+        swapTargetClassName: '',
         activeClassIdx: null,
         activeSubjectIdx: null, // number OR 'SEM1' for editing Sem-I Total column!
         workingMarks: {},
@@ -1334,11 +1401,30 @@
         deleteModalTitle: document.getElementById('deleteModalTitle'),
         deleteModalMessage: document.getElementById('deleteModalMessage'),
         deleteModalDetails: document.getElementById('deleteModalDetails'),
+        deleteModalOptions: document.getElementById('deleteModalOptions'),
+        deleteReorderCheckbox: document.getElementById('deleteReorderCheckbox'),
+        deleteReorderTitle: document.getElementById('deleteReorderTitle'),
+        deleteReorderPreview: document.getElementById('deleteReorderPreview'),
         deleteModalError: document.getElementById('deleteModalError'),
         cancelDeleteBtn: document.getElementById('cancelDeleteBtn'),
         confirmDeleteBtn: document.getElementById('confirmDeleteBtn'),
         confirmDeleteLabel: document.getElementById('confirmDeleteLabel'),
-        confirmDeleteSpinner: document.getElementById('confirmDeleteSpinner')
+        confirmDeleteSpinner: document.getElementById('confirmDeleteSpinner'),
+
+        openSwapFromEntryBtn: document.getElementById('openSwapFromEntryBtn'),
+        swapRollModal: document.getElementById('swapRollModal'),
+        swapRollSubtitle: document.getElementById('swapRollSubtitle'),
+        closeSwapRollBtn: document.getElementById('closeSwapRollBtn'),
+        swapRollForm: document.getElementById('swapRollForm'),
+        swapStudentASelect: document.getElementById('swapStudentASelect'),
+        swapStudentBSelect: document.getElementById('swapStudentBSelect'),
+        swapPreviewBox: document.getElementById('swapPreviewBox'),
+        swapDraftWarning: document.getElementById('swapDraftWarning'),
+        swapRollError: document.getElementById('swapRollError'),
+        cancelSwapRollBtn: document.getElementById('cancelSwapRollBtn'),
+        confirmSwapRollBtn: document.getElementById('confirmSwapRollBtn'),
+        confirmSwapRollLabel: document.getElementById('confirmSwapRollLabel'),
+        confirmSwapRollSpinner: document.getElementById('confirmSwapRollSpinner')
       };
 
       // =========================================================================
@@ -1426,6 +1512,17 @@
         } catch (e) {}
       }
 
+      function hasAnyDraftForClass(className) {
+        try {
+          const marker = '::' + className + '::';
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.indexOf(DRAFT_KEY_PREFIX) === 0 && k.indexOf(marker) !== -1) return true;
+          }
+        } catch (e) {}
+        return false;
+      }
+
       function hasDraftDiff(students, draftMarks) {
         if (!draftMarks) return false;
         return students.some(function (st) {
@@ -1508,6 +1605,15 @@
         el.deleteModalTitle.textContent = opts.title || 'Confirm Deletion';
         el.deleteModalMessage.textContent = opts.message || '';
         el.deleteModalDetails.innerHTML = opts.detailsHtml || '';
+        if (opts.reorderOption) {
+          el.deleteReorderTitle.textContent = opts.reorderOption.title || 'Re-order following Roll Numbers automatically';
+          el.deleteReorderPreview.textContent = opts.reorderOption.preview || '';
+          el.deleteReorderCheckbox.checked = opts.reorderOption.checked !== false;
+          el.deleteModalOptions.classList.remove('hidden');
+        } else {
+          el.deleteModalOptions.classList.add('hidden');
+          el.deleteReorderCheckbox.checked = false;
+        }
         el.confirmDeleteLabel.textContent = opts.confirmLabel || 'Yes, Delete';
         el.deleteModalError.classList.add('hidden');
         el.deleteConfirmModal.classList.remove('hidden');
@@ -1647,18 +1753,65 @@
         if (isDemoMode) {
           await new Promise(function (r) { setTimeout(r, 180); });
           const cls = DEMO_SHEETS.find(function (c) { return c.className === payload.className; });
+          let reorderedCount = 0;
           if (cls) {
-            cls.subjects.forEach(function (subj) {
-              subj.students = subj.students.filter(function (s) { return s.rowNumber !== payload.rowNumber; }).map(function (s, i) { return Object.assign({}, s, { rowNumber: 7 + i }); });
+            const baseList = cls.subjects[0] ? cls.subjects[0].students : [];
+            const delIdx = baseList.findIndex(function (s) { return s.rowNumber === payload.rowNumber; });
+            let startRoll = null;
+            if (payload.reorderFollowing && delIdx !== -1) {
+              if (delIdx > 0 && /^\d+$/.test(String(baseList[delIdx - 1].rollNo || '').trim())) {
+                startRoll = parseInt(baseList[delIdx - 1].rollNo, 10) + 1;
+              } else if (/^\d+$/.test(String(baseList[delIdx].rollNo || '').trim())) {
+                startRoll = parseInt(baseList[delIdx].rollNo, 10);
+              }
+            }
+            const applyDeleteToList = function (list, countIt) {
+              let nextR = startRoll;
+              const filtered = list.filter(function (s) { return s.rowNumber !== payload.rowNumber; });
+              return filtered.map(function (s, i) {
+                let newRoll = s.rollNo;
+                if (payload.reorderFollowing && nextR !== null && i >= delIdx && /^\d+$/.test(String(s.rollNo || '').trim())) {
+                  newRoll = String(nextR++);
+                  if (countIt) reorderedCount++;
+                }
+                return Object.assign({}, s, { rowNumber: 7 + i, rollNo: newRoll });
+              });
+            };
+            cls.subjects.forEach(function (subj, sIdx) {
+              subj.students = applyDeleteToList(subj.students, sIdx === 0);
             });
             if (cls.sem1Students) {
-              cls.sem1Students = cls.sem1Students.filter(function (s) { return s.rowNumber !== payload.rowNumber; }).map(function (s, i) { return Object.assign({}, s, { rowNumber: 7 + i }); });
+              cls.sem1Students = applyDeleteToList(cls.sem1Students, false);
             }
           }
           const user = DEMO_USERS.find(function (u) { return u.userName === payload.teacherName; });
-          return { ok: true, assignments: buildDemoAssignmentsForUser(user) };
+          return { ok: true, reorderedCount: reorderedCount, assignments: buildDemoAssignmentsForUser(user) };
         }
         return await apiPost(Object.assign({ action: 'deleteStudent' }, payload));
+      }
+
+      async function apiSwapRollNumbers(payload) {
+        if (isDemoMode) {
+          await new Promise(function (r) { setTimeout(r, 180); });
+          const cls = DEMO_SHEETS.find(function (c) { return c.className === payload.className; });
+          if (!cls) return { ok: false, error: 'Class not found.' };
+          const swapPairInList = function (list) {
+            const idxA = list.findIndex(function (s) { return s.rowNumber === payload.rowA; });
+            const idxB = list.findIndex(function (s) { return s.rowNumber === payload.rowB; });
+            if (idxA === -1 || idxB === -1) return;
+            const tmpName = list[idxA].name;
+            const tmpMark = list[idxA].mark;
+            list[idxA].name = list[idxB].name;
+            list[idxA].mark = list[idxB].mark;
+            list[idxB].name = tmpName;
+            list[idxB].mark = tmpMark;
+          };
+          cls.subjects.forEach(function (subj) { swapPairInList(subj.students); });
+          if (cls.sem1Students) swapPairInList(cls.sem1Students);
+          const user = DEMO_USERS.find(function (u) { return u.userName === payload.teacherName; });
+          return { ok: true, className: payload.className, rowA: payload.rowA, rowB: payload.rowB, rollA: payload.rollA, rollB: payload.rollB, assignments: buildDemoAssignmentsForUser(user) };
+        }
+        return await apiPost(Object.assign({ action: 'swapRollNumbers' }, payload));
       }
 
       async function apiUpdateSubjectSettings(payload) {
@@ -2346,6 +2499,9 @@
                     '</div>' +
                   '</div>' +
                   '<div class="flex items-center gap-1.5 shrink-0">' +
+                    (cls.canEditStudents && studentCount >= 2
+                      ? '<button type="button" data-swap-class="' + escapeHtml(cls.className) + '" title="Swap Roll Numbers" class="swap-roll-btn inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-[11px] font-bold transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg><span>Swap</span></button>'
+                      : '') +
                     (cls.canManageSubjects
                       ? '<button type="button" data-add-subject-class="' + escapeHtml(cls.className) + '" title="Add Subject Column" class="add-subject-btn inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-[11px] font-bold transition">+ Subj</button>'
                       : '') +
@@ -2383,6 +2539,12 @@
       });
 
       el.assignmentsContainer.addEventListener('click', async function (e) {
+        const swapBtn = e.target.closest('.swap-roll-btn');
+        if (swapBtn) {
+          e.stopPropagation();
+          openSwapRollModal(swapBtn.getAttribute('data-swap-class'));
+          return;
+        }
         const addSubjBtn = e.target.closest('.add-subject-btn');
         if (addSubjBtn) {
           e.stopPropagation();
@@ -2858,16 +3020,50 @@
           const active = getActiveClassAndTarget();
           if (!active) return;
           const rowNum = parseInt(delBtn.getAttribute('data-delete-student-row'), 10);
-          const studentObj = active.subj.students.find(function (s) { return s.rowNumber === rowNum; });
+          const allStudents = active.subj.students || [];
+          const delIdx = allStudents.findIndex(function (s) { return s.rowNumber === rowNum; });
+          const studentObj = delIdx !== -1 ? allStudents[delIdx] : null;
           if (!studentObj) return;
+
+          // Detect if there are following students with numeric Roll Numbers to offer automatic re-ordering
+          const following = allStudents.slice(delIdx + 1);
+          const followingNumeric = following.filter(function (s) { return /^\d+$/.test(String(s.rollNo || '').trim()); });
+          let startRoll = null;
+          if (delIdx > 0 && /^\d+$/.test(String(allStudents[delIdx - 1].rollNo || '').trim())) {
+            startRoll = parseInt(allStudents[delIdx - 1].rollNo, 10) + 1;
+          } else if (/^\d+$/.test(String(studentObj.rollNo || '').trim())) {
+            startRoll = parseInt(studentObj.rollNo, 10);
+          }
+
+          let reorderOption = null;
+          if (followingNumeric.length > 0 && startRoll !== null) {
+            const firstAfter = followingNumeric[0];
+            const lastAfter = followingNumeric[followingNumeric.length - 1];
+            const endRoll = startRoll + followingNumeric.length - 1;
+            const previewText = followingNumeric.length === 1
+              ? firstAfter.name + ' (Roll ' + firstAfter.rollNo + ' → ' + startRoll + ')'
+              : 'Roll ' + firstAfter.rollNo + '–' + lastAfter.rollNo + ' → ' + startRoll + '–' + endRoll + ' (' + followingNumeric.length + ' students shifted up)';
+            reorderOption = {
+              title: 'Re-order following Roll Numbers automatically',
+              preview: previewText,
+              checked: true
+            };
+          }
 
           openDeleteConfirmDialog({
             title: 'Delete Student Row?',
             message: 'This permanently deletes Row ' + rowNum + ' from Class ' + active.cls.className + ' across all subjects.',
             detailsHtml: '<div><strong>Class:</strong> ' + escapeHtml(active.cls.className) + '</div><div><strong>Roll No.:</strong> ' + escapeHtml(studentObj.rollNo || '—') + '</div><div><strong>Student Name:</strong> ' + escapeHtml(studentObj.name || '(Blank Name)') + '</div>',
+            reorderOption: reorderOption,
             confirmLabel: 'Delete Student Row',
             onConfirm: async function () {
-              const res = await apiDeleteStudent({ teacherName: state.session.teacherName, pin: state.session.pin, className: active.cls.className, rowNumber: rowNum, rollNo: studentObj.rollNo, name: studentObj.name });
+              const shouldReorder = Boolean(reorderOption && el.deleteReorderCheckbox.checked);
+              const res = await apiDeleteStudent({
+                teacherName: state.session.teacherName, pin: state.session.pin,
+                className: active.cls.className, rowNumber: rowNum,
+                rollNo: studentObj.rollNo, name: studentObj.name,
+                reorderFollowing: shouldReorder
+              });
               if (!res.ok) return { error: res.error || 'Could not delete student row.' };
               clearAllDraftsForClass(active.cls.className);
               const keepClass = active.cls.className;
@@ -2894,7 +3090,10 @@
                 });
               }
               renderStudentRows(); updateEntryStatsAndFooter(); updateStudentsSaveButton();
-              showToast('Deleted Roll No. ' + (studentObj.rollNo || rowNum) + ' from Class ' + keepClass + '.', 'info');
+              const reordMsg = (shouldReorder && res.reorderedCount > 0)
+                ? ' & re-ordered ' + res.reorderedCount + ' following roll number' + (res.reorderedCount === 1 ? '' : 's')
+                : '';
+              showToast('Deleted Roll No. ' + (studentObj.rollNo || rowNum) + reordMsg + ' in Class ' + keepClass + '.', 'info');
               return { ok: true };
             }
           });
@@ -3185,6 +3384,175 @@
           el.addSubjectError.textContent = 'Network error while adding subject.'; el.addSubjectError.classList.remove('hidden');
         } finally {
           el.saveAddSubjectBtn.disabled = false; el.cancelAddSubjectBtn.disabled = false; el.saveAddSubjectLabel.textContent = '+ Add Subject'; el.saveAddSubjectSpinner.classList.add('hidden');
+        }
+      });
+
+      // =========================================================================
+      // MODAL 10: SWAP ROLL NUMBERS (CLASS TEACHER / ADMIN / HEADMASTER)
+      // =========================================================================
+      function getStudentsForSwapClass(className) {
+        if (!state.session) return [];
+        const cls = (state.session.assignments || []).find(function (c) { return c.className === className; });
+        if (!cls) return [];
+        if (cls.subjects && cls.subjects[0] && Array.isArray(cls.subjects[0].students)) return cls.subjects[0].students;
+        if (Array.isArray(cls.sem1Students)) return cls.sem1Students;
+        return [];
+      }
+
+      function renderSwapPreview() {
+        const students = getStudentsForSwapClass(state.swapTargetClassName);
+        const rowA = parseInt(el.swapStudentASelect.value, 10);
+        const rowB = parseInt(el.swapStudentBSelect.value, 10);
+        const stA = students.find(function (s) { return s.rowNumber === rowA; });
+        const stB = students.find(function (s) { return s.rowNumber === rowB; });
+
+        if (!stA || !stB) {
+          el.swapPreviewBox.innerHTML = '<div class="text-slate-500">Select two students to preview the swap.</div>';
+          el.confirmSwapRollBtn.disabled = true;
+          return;
+        }
+        if (rowA === rowB) {
+          el.swapPreviewBox.innerHTML = '<div class="text-rose-600 font-semibold">Please select two different students.</div>';
+          el.confirmSwapRollBtn.disabled = true;
+          return;
+        }
+
+        el.confirmSwapRollBtn.disabled = false;
+        const rA = escapeHtml(stA.rollNo || ('Row ' + stA.rowNumber));
+        const rB = escapeHtml(stB.rollNo || ('Row ' + stB.rowNumber));
+        const nA = escapeHtml(stA.name || '(Blank Name)');
+        const nB = escapeHtml(stB.name || '(Blank Name)');
+        el.swapPreviewBox.innerHTML =
+          '<div class="text-[11px] font-bold uppercase tracking-wide text-slate-500">After Swap (All Marks &amp; Sem-I Move With Student)</div>' +
+          '<div class="flex items-center justify-between gap-2 py-1 border-b border-slate-200/70">' +
+            '<span class="font-bold text-slate-900">Roll ' + rA + '</span>' +
+            '<span class="text-right"><span class="line-through text-slate-400 mr-1.5">' + nA + '</span><strong class="text-emerald-700">' + nB + '</strong></span>' +
+          '</div>' +
+          '<div class="flex items-center justify-between gap-2 py-1">' +
+            '<span class="font-bold text-slate-900">Roll ' + rB + '</span>' +
+            '<span class="text-right"><span class="line-through text-slate-400 mr-1.5">' + nB + '</span><strong class="text-emerald-700">' + nA + '</strong></span>' +
+          '</div>';
+      }
+
+      function openSwapRollModal(className) {
+        if (!state.session) return;
+        const cls = (state.session.assignments || []).find(function (c) { return c.className === className; });
+        if (!cls || !cls.canEditStudents) {
+          showToast('Only Class Teacher, Headmaster, or Admin can swap roll numbers.', 'error');
+          return;
+        }
+        const students = getStudentsForSwapClass(className);
+        if (students.length < 2) {
+          showToast('At least 2 students are required to swap roll numbers.', 'info');
+          return;
+        }
+        state.swapTargetClassName = className;
+        el.swapRollSubtitle.textContent = 'Class ' + className + ' · Moves Name, all subject marks & Sem-I (keeps sheet sorted)';
+
+        const optionsHtml = students.map(function (st) {
+          const label = 'Roll ' + (st.rollNo || '—') + ' — ' + (st.name || '(Blank Name)');
+          return '<option value="' + st.rowNumber + '">' + escapeHtml(label) + '</option>';
+        }).join('');
+        el.swapStudentASelect.innerHTML = optionsHtml;
+        el.swapStudentBSelect.innerHTML = optionsHtml;
+        el.swapStudentASelect.value = String(students[0].rowNumber);
+        el.swapStudentBSelect.value = String(students[1].rowNumber);
+
+        el.swapDraftWarning.classList.toggle('hidden', !hasAnyDraftForClass(className));
+        el.swapRollError.classList.add('hidden');
+        renderSwapPreview();
+        el.swapRollModal.classList.remove('hidden');
+      }
+
+      function closeSwapRollModal() {
+        if (!el.confirmSwapRollBtn.disabled) el.swapRollModal.classList.add('hidden');
+      }
+
+      el.openSwapFromEntryBtn.addEventListener('click', function () {
+        const active = getActiveClassAndTarget();
+        if (active && active.cls) openSwapRollModal(active.cls.className);
+      });
+      el.closeSwapRollBtn.addEventListener('click', closeSwapRollModal);
+      el.cancelSwapRollBtn.addEventListener('click', closeSwapRollModal);
+      el.swapRollModal.addEventListener('click', function (e) { if (e.target === el.swapRollModal) closeSwapRollModal(); });
+      el.swapStudentASelect.addEventListener('change', renderSwapPreview);
+      el.swapStudentBSelect.addEventListener('change', renderSwapPreview);
+
+      el.swapRollForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (!state.session || !state.swapTargetClassName) return;
+        const students = getStudentsForSwapClass(state.swapTargetClassName);
+        const rowA = parseInt(el.swapStudentASelect.value, 10);
+        const rowB = parseInt(el.swapStudentBSelect.value, 10);
+        const stA = students.find(function (s) { return s.rowNumber === rowA; });
+        const stB = students.find(function (s) { return s.rowNumber === rowB; });
+
+        if (!stA || !stB || rowA === rowB) {
+          el.swapRollError.textContent = 'Please select two different students to swap.';
+          el.swapRollError.classList.remove('hidden');
+          return;
+        }
+
+        el.confirmSwapRollBtn.disabled = true; el.cancelSwapRollBtn.disabled = true;
+        el.confirmSwapRollLabel.textContent = 'Swapping...'; el.confirmSwapRollSpinner.classList.remove('hidden');
+        el.swapRollError.classList.add('hidden');
+
+        try {
+          const targetClass = state.swapTargetClassName;
+          const res = await apiSwapRollNumbers({
+            teacherName: state.session.teacherName, pin: state.session.pin,
+            className: targetClass,
+            rowA: stA.rowNumber, rollA: stA.rollNo, nameA: stA.name,
+            rowB: stB.rowNumber, rollB: stB.rollNo, nameB: stB.name
+          });
+          if (!res.ok) {
+            el.swapRollError.textContent = res.error || 'Could not swap roll numbers.';
+            el.swapRollError.classList.remove('hidden');
+            return;
+          }
+
+          clearAllDraftsForClass(targetClass);
+          const wasOnMarks = !el.screenMarks.classList.contains('hidden');
+          const prevActive = wasOnMarks ? getActiveClassAndTarget() : null;
+          const keepClass = prevActive ? prevActive.cls.className : '';
+          const keepSubjIdx = state.activeSubjectIdx;
+          const keepCol = prevActive ? prevActive.subj.colIndex : null;
+
+          if (Array.isArray(res.assignments)) state.session.assignments = res.assignments;
+          el.swapRollModal.classList.add('hidden');
+
+          if (wasOnMarks && keepClass) {
+            const cIdx = state.session.assignments.findIndex(function (c) { return c.className === keepClass; });
+            if (cIdx !== -1) {
+              state.activeClassIdx = cIdx;
+              if (keepSubjIdx === 'SEM1') state.activeSubjectIdx = 'SEM1';
+              else {
+                const sIdx = state.session.assignments[cIdx].subjects.findIndex(function (s) { return s.colIndex === keepCol; });
+                if (sIdx !== -1) state.activeSubjectIdx = sIdx;
+              }
+            }
+            const updated = getActiveClassAndTarget();
+            if (updated) {
+              state.workingMarks = {}; state.validationErrors = {}; state.studentEdits = {};
+              updated.subj.students.forEach(function (st) {
+                state.workingMarks[st.rowNumber] = String(st.mark || '');
+                state.studentEdits[st.rowNumber] = { rollNo: String(st.rollNo || ''), name: String(st.name || '') };
+              });
+              el.draftNoticeBanner.classList.add('hidden');
+              setAutoSaveIndicator('synced');
+              renderStudentRows(); updateEntryStatsAndFooter(); updateStudentsSaveButton();
+            }
+          } else {
+            renderDashboard();
+          }
+
+          showToast('Swapped Roll ' + (stA.rollNo || stA.rowNumber) + ' (' + stA.name + ') ⇄ Roll ' + (stB.rollNo || stB.rowNumber) + ' (' + stB.name + ') in Class ' + targetClass + '!', 'success');
+        } catch (err) {
+          el.swapRollError.textContent = 'Network error while swapping roll numbers.';
+          el.swapRollError.classList.remove('hidden');
+        } finally {
+          el.confirmSwapRollBtn.disabled = false; el.cancelSwapRollBtn.disabled = false;
+          el.confirmSwapRollLabel.textContent = 'Confirm Swap'; el.confirmSwapRollSpinner.classList.add('hidden');
         }
       });
 
