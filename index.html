@@ -257,7 +257,7 @@
           </div>
         </div>
 
-        <div class="bg-slate-800/90 px-4 py-2 flex items-center justify-between text-xs border-t border-slate-700/80">
+        <div id="marksStatsBar" class="bg-slate-800/90 px-4 py-2 flex items-center justify-between text-xs border-t border-slate-700/80">
           <div class="flex items-center gap-3 text-slate-200">
             <span>Entered: <strong id="statEntered" class="text-white">0/0</strong></span>
             <span id="statAbsentDivider" class="text-slate-600">|</span>
@@ -268,6 +268,11 @@
             <span>Synced</span>
           </div>
         </div>
+
+        <div id="studentsStatsBar" class="hidden bg-slate-800/90 px-4 py-2 flex items-center justify-between text-xs border-t border-slate-700/80">
+          <div class="text-slate-200">Total Students: <strong id="statTotalStudents" class="text-white">0</strong></div>
+          <div id="studentPendingBadge" class="text-emerald-300 font-medium">All changes saved</div>
+        </div>
       </header>
 
       <!-- Auto-Scaling Info Banner (shown on 2-Semester subjects when Paper Max != 55) -->
@@ -276,21 +281,15 @@
         <span id="weightScalingText" class="leading-snug font-medium">Enter raw marks out of 75 — sheet auto-scales to 55% weight.</span>
       </div>
 
-      <!-- Class Teacher / Admin Toolbar: Toggleable "Edit Students" Mode -->
+      <!-- Edit Students Top Action Bar (Shown ONLY in Edit Students mode) -->
       <div id="editStudentsToolbar" class="hidden bg-indigo-50/90 border-b border-indigo-200/80 px-4 py-2.5 flex items-center justify-between gap-2">
         <div class="min-w-0 text-xs text-indigo-900">
-          <span id="editModeHint" class="font-medium">Roll No. &amp; Names locked while entering marks</span>
+          <span id="editModeHint" class="font-medium">Edit Roll Nos., Names, or delete rows</span>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button id="openSwapFromEntryBtn" type="button" title="Swap Roll Numbers of two students" class="min-h-[34px] px-2.5 rounded-lg border text-xs font-bold flex items-center gap-1 transition bg-white border-amber-300 text-amber-800 hover:bg-amber-50">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
-            <span>Swap</span>
-          </button>
-          <button id="toggleEditStudentsBtn" type="button" class="min-h-[34px] px-3 rounded-lg border text-xs font-bold flex items-center gap-1.5 transition bg-white border-indigo-300 text-indigo-700 hover:bg-indigo-100">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-            <span id="toggleEditStudentsLabel">Edit Students</span>
-          </button>
-        </div>
+        <button id="addStudentTopBtn" type="button" class="shrink-0 min-h-[34px] px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs transition active:scale-95">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          <span>Add Student</span>
+        </button>
       </div>
 
       <!-- Draft Restored Banner -->
@@ -302,11 +301,15 @@
         <button id="discardDraftBtn" type="button" class="text-xs font-semibold text-amber-800 hover:text-amber-950 underline shrink-0">Discard</button>
       </div>
 
-      <!-- Student Filter Search -->
-      <div class="px-4 pt-3.5 pb-2 bg-slate-50">
-        <div class="relative">
+      <!-- Student Filter Search + Quick All / Missing Filter -->
+      <div class="px-4 pt-3.5 pb-2 bg-slate-50 flex items-center gap-2">
+        <div class="relative flex-1 min-w-0">
           <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
-          <input id="studentFilterInput" type="search" placeholder="Filter by Roll No. or Student Name..." class="w-full min-h-[42px] pl-10 pr-4 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+          <input id="studentFilterInput" type="search" placeholder="Filter by Roll No. or Student Name..." class="w-full min-h-[42px] pl-10 pr-3 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+        </div>
+        <div id="marksFilterPills" class="flex items-center rounded-xl bg-slate-200/80 p-0.5 shrink-0">
+          <button id="filterAllMarksBtn" type="button" class="min-h-[36px] px-2.5 rounded-[10px] text-xs font-bold bg-white text-slate-900 shadow-2xs transition">All</button>
+          <button id="filterMissingMarksBtn" type="button" class="min-h-[36px] px-2.5 rounded-[10px] text-xs font-bold text-slate-600 hover:text-slate-900 transition">Missing <span id="filterMissingCount" class="opacity-80">(0)</span></button>
         </div>
       </div>
 
@@ -1132,6 +1135,7 @@
         workingMarks: {},
         validationErrors: {},
         filterQuery: '',
+        marksFilterMode: 'all', // 'all' | 'missing'
 
         editStudentsMode: false,
         studentEdits: {},
@@ -1213,6 +1217,10 @@
         entryMaxMarksBtn: document.getElementById('entryMaxMarksBtn'),
         entryMaxMarksBadge: document.getElementById('entryMaxMarksBadge'),
         entryMaxEditIcon: document.getElementById('entryMaxEditIcon'),
+        marksStatsBar: document.getElementById('marksStatsBar'),
+        studentsStatsBar: document.getElementById('studentsStatsBar'),
+        statTotalStudents: document.getElementById('statTotalStudents'),
+        studentPendingBadge: document.getElementById('studentPendingBadge'),
         statEntered: document.getElementById('statEntered'),
         statAbsent: document.getElementById('statAbsent'),
         statAbsentDivider: document.getElementById('statAbsentDivider'),
@@ -1222,12 +1230,15 @@
         weightScalingText: document.getElementById('weightScalingText'),
         editStudentsToolbar: document.getElementById('editStudentsToolbar'),
         editModeHint: document.getElementById('editModeHint'),
-        toggleEditStudentsBtn: document.getElementById('toggleEditStudentsBtn'),
-        toggleEditStudentsLabel: document.getElementById('toggleEditStudentsLabel'),
+        addStudentTopBtn: document.getElementById('addStudentTopBtn'),
         draftNoticeBanner: document.getElementById('draftNoticeBanner'),
         draftNoticeText: document.getElementById('draftNoticeText'),
         discardDraftBtn: document.getElementById('discardDraftBtn'),
         studentFilterInput: document.getElementById('studentFilterInput'),
+        marksFilterPills: document.getElementById('marksFilterPills'),
+        filterAllMarksBtn: document.getElementById('filterAllMarksBtn'),
+        filterMissingMarksBtn: document.getElementById('filterMissingMarksBtn'),
+        filterMissingCount: document.getElementById('filterMissingCount'),
         marksColHeader: document.getElementById('marksColHeader'),
         absentColLabel: document.getElementById('absentColLabel'),
         editStudentsColHeader: document.getElementById('editStudentsColHeader'),
@@ -1412,7 +1423,6 @@
         confirmDeleteLabel: document.getElementById('confirmDeleteLabel'),
         confirmDeleteSpinner: document.getElementById('confirmDeleteSpinner'),
 
-        openSwapFromEntryBtn: document.getElementById('openSwapFromEntryBtn'),
         swapRollModal: document.getElementById('swapRollModal'),
         swapRollSubtitle: document.getElementById('swapRollSubtitle'),
         closeSwapRollBtn: document.getElementById('closeSwapRollBtn'),
@@ -2481,7 +2491,7 @@
             const hasSwapItem = Boolean(cls.canEditStudents && studentCount >= 2);
             const hasAddSubjItem = Boolean(cls.canManageSubjects);
             const hasPdfItem = Boolean(cls.canExportPdf);
-            const hasMenu = hasSwapItem || hasAddSubjItem || hasPdfItem;
+            const hasMenu = canDirectEditStudents || hasSwapItem || hasAddSubjItem || hasPdfItem;
             const isMenuOpen = state.openClassMenu === cls.className;
 
             return (
@@ -2507,19 +2517,19 @@
                     '</div>' +
                   '</div>' +
                   '<div class="flex items-center gap-1.5 shrink-0">' +
-                    (canDirectEditStudents
-                      ? '<button type="button" data-edit-students-class-idx="' + classIdx + '" aria-label="Edit Students in Class ' + escapeHtml(cls.className) + '" title="Edit Students (Roll No., Names, Add/Delete)" ' +
-                        'class="edit-students-direct-btn w-8 h-8 rounded-lg bg-slate-100 hover:bg-indigo-50 border border-slate-200/90 hover:border-indigo-200 text-slate-600 hover:text-indigo-600 flex items-center justify-center transition">' +
-                          '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>' +
-                        '</button>'
-                      : '') +
                     (hasMenu
                       ? '<div class="relative class-menu-wrap">' +
                           '<button type="button" data-class-menu-btn="' + escapeHtml(cls.className) + '" aria-label="More options for Class ' + escapeHtml(cls.className) + '" aria-expanded="' + isMenuOpen + '" title="Class Options" ' +
                           'class="class-menu-toggle-btn w-8 h-8 rounded-lg border flex items-center justify-center transition ' + (isMenuOpen ? 'bg-slate-900 border-slate-900 text-white' : 'bg-slate-100 hover:bg-slate-200/80 border-slate-200/90 text-slate-600 hover:text-slate-900') + '">' +
                             '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 6a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 5.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 5.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg>' +
                           '</button>' +
-                          '<div class="' + (isMenuOpen ? '' : 'hidden ') + 'class-menu-dropdown absolute right-0 top-full mt-1.5 w-48 rounded-xl bg-white border border-slate-200 shadow-xl py-1.5 z-30">' +
+                          '<div class="' + (isMenuOpen ? '' : 'hidden ') + 'class-menu-dropdown absolute right-0 top-full mt-1.5 w-52 rounded-xl bg-white border border-slate-200 shadow-xl py-1.5 z-30">' +
+                            (canDirectEditStudents
+                              ? '<button type="button" data-edit-students-class-idx="' + classIdx + '" class="edit-students-direct-btn w-full px-3.5 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-800 flex items-center gap-2.5 transition">' +
+                                  '<svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>' +
+                                  '<span>Edit Students</span>' +
+                                '</button>'
+                              : '') +
                             (hasSwapItem
                               ? '<button type="button" data-swap-class="' + escapeHtml(cls.className) + '" class="swap-roll-btn w-full px-3.5 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-amber-50 hover:text-amber-900 flex items-center gap-2.5 transition">' +
                                   '<svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>' +
@@ -2696,12 +2706,39 @@
       });
 
       // =========================================================================
-      // SCREEN 3: MARKS ENTRY (SUBJECTS + SEM-I TOTAL + LIVE 55% PREVIEW + EDIT)
+      // SCREEN 3: MARKS ENTRY & DEDICATED EDIT STUDENTS SCREEN
       // =========================================================================
+      function formatMarksSubtitle(cls, subj) {
+        let base = '';
+        if (cls.isPrimary && cls.primarySchoolName) {
+          base = cls.primarySchoolName;
+        } else {
+          const raw = String(cls.examTitle || (state.session && state.session.basicData && state.session.basicData.examName) || (state.session && state.session.examTitle) || '').trim();
+          // Strip redundant "Exam ·" prefix and trailing "· Class · <name>" from Row 3 combined titles
+          base = raw
+            .replace(/^exam\s*[·:\-]\s*/i, '')
+            .replace(/\s*[·\-]\s*class\b.*$/i, '')
+            .trim();
+        }
+        const parts = [];
+        if (base) parts.push(base);
+        if (subj && subj.assignedTeacher) parts.push(subj.assignedTeacher);
+        return parts.join(' · ') || ('Col ' + (subj ? subj.colLetter : ''));
+      }
+
+      function updateMarksFilterPillsUI() {
+        const isMissing = state.marksFilterMode === 'missing';
+        el.filterAllMarksBtn.className = 'min-h-[36px] px-2.5 rounded-[10px] text-xs font-bold transition ' +
+          (!isMissing ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900');
+        el.filterMissingMarksBtn.className = 'min-h-[36px] px-2.5 rounded-[10px] text-xs font-bold transition ' +
+          (isMissing ? 'bg-amber-500 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900');
+      }
+
       function openMarksEntry(classIdx, subjIdx, startInEditStudents) {
         state.activeClassIdx = classIdx;
         state.activeSubjectIdx = subjIdx;
         state.filterQuery = '';
+        state.marksFilterMode = 'all';
         state.editStudentsMode = false;
         state.studentEdits = {};
         state.newStudentsDraft = [];
@@ -2714,8 +2751,7 @@
         const isSem1 = active.isSem1Mode;
 
         el.entryClassSubject.textContent = cls.className + ' · ' + subj.subjectName;
-        const teacherBit = subj.assignedTeacher ? ' · ' + subj.assignedTeacher : '';
-        el.entrySubtitle.textContent = (cls.isPrimary && cls.primarySchoolName ? cls.primarySchoolName : (cls.examTitle || state.session.examTitle || 'Exam')) + ' · Col ' + subj.colLetter + teacherBit;
+        el.entrySubtitle.textContent = formatMarksSubtitle(cls, subj);
         el.entryMaxMarksBadge.textContent = 'Max: ' + subj.maxMarks;
 
         const canEditMax = !isSem1 && subj.canEditMaxMarks !== false;
@@ -2735,8 +2771,6 @@
           el.weightScalingText.textContent =
             'Paper Max is ' + subj.maxMarks + ' — enter raw marks and the sheet automatically scales each mark to ' + targetWeight + '% weight.';
         }
-
-        el.editStudentsToolbar.classList.toggle('hidden', !cls.canEditStudents);
 
         const colKey = isSem1 ? 'SEM1' : subj.colIndex;
         const draft = loadDraft(state.session.teacherName, cls.className, colKey);
@@ -2767,6 +2801,7 @@
           setAutoSaveIndicator('synced');
         }
 
+        updateMarksFilterPillsUI();
         syncEditStudentsModeUI();
         renderStudentRows();
         updateEntryStatsAndFooter();
@@ -2780,24 +2815,31 @@
         const editing = state.editStudentsMode;
         const active = getActiveClassAndTarget();
         if (active) {
-          el.entryClassSubject.textContent = editing
-            ? ('Class ' + active.cls.className + ' · Edit Students')
-            : (active.cls.className + ' · ' + active.subj.subjectName);
+          const totalCount = (active.subj.students ? active.subj.students.length : 0) + state.newStudentsDraft.length;
+          if (editing) {
+            el.entryClassSubject.textContent = 'Class ' + active.cls.className + ' · Edit Students';
+            el.entrySubtitle.textContent = totalCount + (totalCount === 1 ? ' student' : ' students') + ' · Roll Nos. & Names (Cols A & B)';
+            el.statTotalStudents.textContent = String(totalCount);
+          } else {
+            el.entryClassSubject.textContent = active.cls.className + ' · ' + active.subj.subjectName;
+            el.entrySubtitle.textContent = formatMarksSubtitle(active.cls, active.subj);
+          }
+        }
+
+        // Completely separate Marks Entry clutter vs dedicated Edit Students chrome
+        el.entryMaxMarksBtn.classList.toggle('hidden', editing);
+        el.marksStatsBar.classList.toggle('hidden', editing);
+        el.studentsStatsBar.classList.toggle('hidden', !editing);
+        el.editStudentsToolbar.classList.toggle('hidden', !editing);
+        el.marksFilterPills.classList.toggle('hidden', editing);
+        if (editing) {
+          el.weightScalingBanner.classList.add('hidden');
+          el.draftNoticeBanner.classList.add('hidden');
         }
         el.marksColHeader.classList.toggle('hidden', editing);
         el.editStudentsColHeader.classList.toggle('hidden', !editing);
         el.marksSubmitFooter.classList.toggle('hidden', editing);
         el.studentsSaveFooter.classList.toggle('hidden', !editing);
-
-        if (editing) {
-          el.editModeHint.textContent = 'Edit Roll No. & Names, add new students, or delete rows';
-          el.toggleEditStudentsLabel.textContent = 'Back to Marks';
-          el.toggleEditStudentsBtn.className = 'shrink-0 min-h-[34px] px-3 rounded-lg border text-xs font-bold flex items-center gap-1.5 transition bg-indigo-600 border-indigo-700 text-white hover:bg-indigo-700';
-        } else {
-          el.editModeHint.textContent = 'Roll No. & Names locked while entering marks';
-          el.toggleEditStudentsLabel.textContent = 'Edit Students';
-          el.toggleEditStudentsBtn.className = 'shrink-0 min-h-[34px] px-3 rounded-lg border text-xs font-bold flex items-center gap-1.5 transition bg-white border-indigo-300 text-indigo-700 hover:bg-indigo-100';
-        }
       }
 
       function enterEditStudentsMode() {
@@ -2814,19 +2856,79 @@
         updateStudentsSaveButton();
       }
 
-      function exitEditStudentsMode() {
+      function leaveEditStudentsToDashboard() {
         state.editStudentsMode = false;
         state.studentEdits = {};
         state.newStudentsDraft = [];
-        syncEditStudentsModeUI();
-        renderStudentRows();
-        updateEntryStatsAndFooter();
+        renderDashboard();
+        showScreen('dashboard');
       }
 
-      el.toggleEditStudentsBtn.addEventListener('click', function () {
-        if (state.editStudentsMode) exitEditStudentsMode(); else enterEditStudentsMode();
+      function attemptLeaveEditStudents() {
+        if (!state.editStudentsMode) {
+          renderDashboard();
+          showScreen('dashboard');
+          return;
+        }
+        const changes = getPendingStudentChanges();
+        const total = changes.updates.length + changes.newStudents.length;
+        if (total === 0) {
+          leaveEditStudentsToDashboard();
+          return;
+        }
+        const parts = [];
+        if (changes.updates.length) parts.push(changes.updates.length + ' edited student row' + (changes.updates.length === 1 ? '' : 's'));
+        if (changes.newStudents.length) parts.push(changes.newStudents.length + ' unsaved new student' + (changes.newStudents.length === 1 ? '' : 's'));
+        openDeleteConfirmDialog({
+          title: 'Discard Unsaved Student Changes?',
+          message: 'You have unsaved edits in this class. If you leave now, those changes will not be saved to Google Sheets.',
+          detailsHtml: '<div><strong>Pending Changes:</strong> ' + escapeHtml(parts.join(' and ')) + '</div>',
+          confirmLabel: 'Discard & Leave',
+          onConfirm: async function () {
+            leaveEditStudentsToDashboard();
+            return { ok: true };
+          }
+        });
+      }
+
+      function addNewStudentRowAndFocus() {
+        const active = getActiveClassAndTarget();
+        if (!active) return;
+        if (state.filterQuery) {
+          state.filterQuery = '';
+          el.studentFilterInput.value = '';
+        }
+        let suggestedRoll = '';
+        const allRolls = active.subj.students.map(function (st) { return (state.studentEdits[st.rowNumber] || st).rollNo; })
+          .concat(state.newStudentsDraft.map(function (n) { return n.rollNo; }))
+          .map(function (r) { return parseInt(r, 10); }).filter(function (n) { return !isNaN(n); });
+        if (allRolls.length > 0) suggestedRoll = String(Math.max.apply(null, allRolls) + 1);
+        else suggestedRoll = '1';
+
+        const tempId = 'new_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+        state.newStudentsDraft.push({ tempId: tempId, rollNo: suggestedRoll, name: '' });
+        syncEditStudentsModeUI();
+        renderStudentRows();
+        updateStudentsSaveButton();
+        const nameInput = el.studentListContainer.querySelector('[data-new-name="' + tempId + '"]');
+        if (nameInput) {
+          nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          nameInput.focus();
+        }
+      }
+
+      el.addStudentTopBtn.addEventListener('click', addNewStudentRowAndFocus);
+      el.cancelStudentEditBtn.addEventListener('click', attemptLeaveEditStudents);
+      el.filterAllMarksBtn.addEventListener('click', function () {
+        state.marksFilterMode = 'all';
+        updateMarksFilterPillsUI();
+        renderStudentRows();
       });
-      el.cancelStudentEditBtn.addEventListener('click', exitEditStudentsMode);
+      el.filterMissingMarksBtn.addEventListener('click', function () {
+        state.marksFilterMode = 'missing';
+        updateMarksFilterPillsUI();
+        renderStudentRows();
+      });
 
       function getPendingStudentChanges() {
         const active = getActiveClassAndTarget();
@@ -2852,6 +2954,19 @@
         const total = changes.updates.length + changes.newStudents.length;
         el.saveStudentsLabel.textContent = total > 0 ? 'Save ' + total + (total === 1 ? ' Change' : ' Changes') : 'Save Student List';
         el.saveStudentsBtn.disabled = total === 0;
+        const active = getActiveClassAndTarget();
+        if (active && state.editStudentsMode) {
+          const totalCount = (active.subj.students ? active.subj.students.length : 0) + state.newStudentsDraft.length;
+          el.statTotalStudents.textContent = String(totalCount);
+          el.entrySubtitle.textContent = totalCount + (totalCount === 1 ? ' student' : ' students') + ' · Roll Nos. & Names (Cols A & B)';
+        }
+        if (total > 0) {
+          el.studentPendingBadge.className = 'text-amber-300 font-semibold';
+          el.studentPendingBadge.textContent = total + ' pending ' + (total === 1 ? 'change' : 'changes');
+        } else {
+          el.studentPendingBadge.className = 'text-emerald-300 font-medium';
+          el.studentPendingBadge.textContent = 'All changes saved';
+        }
       }
 
       function setAutoSaveIndicator(mode) {
@@ -2908,12 +3023,19 @@
         }
 
         const visibleStudents = subj.students.filter(function (st) {
+          if (state.marksFilterMode === 'missing') {
+            const curVal = String(state.workingMarks[st.rowNumber] || '').trim();
+            if (curVal !== '') return false;
+          }
           if (!q) return true;
           return String(st.rollNo).toLowerCase().indexOf(q) !== -1 || String(st.name).toLowerCase().indexOf(q) !== -1;
         });
 
         if (visibleStudents.length === 0) {
-          el.studentListContainer.innerHTML = '<div class="bg-white rounded-xl border border-slate-200 p-6 text-center text-sm text-slate-500">No students found.</div>';
+          const emptyMsg = state.marksFilterMode === 'missing' && !q
+            ? 'All students have marks entered!'
+            : 'No students found.';
+          el.studentListContainer.innerHTML = '<div class="bg-white rounded-xl border border-slate-200 p-6 text-center text-sm ' + (state.marksFilterMode === 'missing' && !q ? 'text-emerald-700 font-semibold' : 'text-slate-500') + '">' + emptyMsg + '</div>';
           return;
         }
 
@@ -3017,6 +3139,7 @@
         const summary = computeEntrySummary();
         el.statEntered.textContent = summary.entered + '/' + summary.total;
         el.statAbsent.textContent = String(summary.absent);
+        el.filterMissingCount.textContent = '(' + summary.blank + ')';
         el.submitBarLabel.textContent = 'Submit Result (' + summary.entered + '/' + summary.total + ')';
         if (summary.errors > 0) {
           el.validationSummaryText.textContent = summary.errors + (summary.errors === 1 ? ' mark exceeds Max Marks or is invalid' : ' marks exceed Max Marks or are invalid');
@@ -3185,26 +3308,14 @@
 
         const addBtn = e.target.closest('#addNewStudentRowBtn');
         if (addBtn) {
-          const active = getActiveClassAndTarget();
-          let suggestedRoll = '';
-          if (active) {
-            const allRolls = active.subj.students.map(function (st) { return (state.studentEdits[st.rowNumber] || st).rollNo; })
-              .concat(state.newStudentsDraft.map(function (n) { return n.rollNo; }))
-              .map(function (r) { return parseInt(r, 10); }).filter(function (n) { return !isNaN(n); });
-            if (allRolls.length > 0) suggestedRoll = String(Math.max.apply(null, allRolls) + 1);
-          }
-          const tempId = 'new_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-          state.newStudentsDraft.push({ tempId: tempId, rollNo: suggestedRoll, name: '' });
-          renderStudentRows(); updateStudentsSaveButton();
-          const nameInput = el.studentListContainer.querySelector('[data-new-name="' + tempId + '"]');
-          if (nameInput) nameInput.focus();
+          addNewStudentRowAndFocus();
           return;
         }
 
         const removeBtn = e.target.closest('[data-remove-new]');
         if (removeBtn) {
           state.newStudentsDraft = state.newStudentsDraft.filter(function (n) { return n.tempId !== removeBtn.getAttribute('data-remove-new'); });
-          renderStudentRows(); updateStudentsSaveButton(); return;
+          syncEditStudentsModeUI(); renderStudentRows(); updateStudentsSaveButton(); return;
         }
 
         const btn = e.target.closest('.absent-btn');
@@ -3253,7 +3364,7 @@
           if (refreshed) refreshed.subj.students.forEach(function (st) { if (!Object.prototype.hasOwnProperty.call(state.workingMarks, st.rowNumber)) state.workingMarks[st.rowNumber] = String(st.mark || ''); });
           const parts = []; if (res.updatedCount) parts.push(res.updatedCount + ' updated'); if (res.addedCount) parts.push(res.addedCount + ' added');
           showToast('Saved student list for Class ' + keepClass + ' (' + parts.join(', ') + ').', 'success');
-          exitEditStudentsMode();
+          leaveEditStudentsToDashboard();
         } catch (err) {
           showToast('Network error while saving students.', 'error');
         } finally {
@@ -3273,7 +3384,11 @@
       });
       el.jumpToErrorBtn.addEventListener('click', function () {
         const summary = computeEntrySummary(); if (!summary.firstErrorRow) return;
-        if (state.filterQuery) { state.filterQuery = ''; el.studentFilterInput.value = ''; renderStudentRows(); }
+        if (state.filterQuery || state.marksFilterMode !== 'all') {
+          state.filterQuery = ''; el.studentFilterInput.value = '';
+          state.marksFilterMode = 'all'; updateMarksFilterPillsUI();
+          renderStudentRows();
+        }
         const inp = el.studentListContainer.querySelector('[data-mark-input="' + summary.firstErrorRow + '"]');
         if (inp) { inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); inp.focus(); inp.select(); }
       });
@@ -3282,7 +3397,7 @@
           openSubjectSettingsModal(state.activeClassIdx, state.activeSubjectIdx);
         }
       });
-      el.backToDashBtn.addEventListener('click', function () { state.editStudentsMode = false; renderDashboard(); showScreen('dashboard'); });
+      el.backToDashBtn.addEventListener('click', attemptLeaveEditStudents);
 
       // =========================================================================
       // MODAL 1: CONFIRM MARKS SUBMISSION
@@ -3551,10 +3666,6 @@
         if (!el.confirmSwapRollBtn.disabled) el.swapRollModal.classList.add('hidden');
       }
 
-      el.openSwapFromEntryBtn.addEventListener('click', function () {
-        const active = getActiveClassAndTarget();
-        if (active && active.cls) openSwapRollModal(active.cls.className);
-      });
       el.closeSwapRollBtn.addEventListener('click', closeSwapRollModal);
       el.cancelSwapRollBtn.addEventListener('click', closeSwapRollModal);
       el.swapRollModal.addEventListener('click', function (e) { if (e.target === el.swapRollModal) closeSwapRollModal(); });
