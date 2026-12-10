@@ -5728,7 +5728,8 @@
               if (settled) return;
               settled = true;
               if (state.voice.recognition === rec) state.voice.recognition = null;
-              resolve(res);
+              // 350ms audio-focus release gap so Android/iOS switches cleanly from mic back to speaker before next TTS!
+              setTimeout(function () { resolve(res); }, 350);
             };
 
             rec.onresult = function (ev) {
