@@ -263,12 +263,16 @@
             <span id="statAbsentDivider" class="text-slate-600">|</span>
             <span id="statAbsentWrap">Absent: <strong id="statAbsent" class="text-amber-300">0</strong></span>
           </div>
-          <div class="flex items-center gap-2.5 shrink-0">
-            <button id="openVoiceModeBtn" type="button" title="Enter marks hands-free by voice" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-[11px] font-bold transition active:scale-95">
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="openVoiceModeBtn" type="button" title="Enter marks hands-free by voice" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-[11px] font-bold transition active:scale-95">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
               <span>Voice</span>
             </button>
-            <div id="autoSaveBadge" class="flex items-center gap-1.5 text-emerald-300 font-medium">
+            <button id="clearAllMarksBtn" type="button" title="Clear all marks for this subject" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-rose-200 text-[11px] font-bold transition active:scale-95 disabled:opacity-35 disabled:cursor-not-allowed">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              <span>Clear</span>
+            </button>
+            <div id="autoSaveBadge" class="flex items-center gap-1 text-emerald-300 font-medium pl-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
               <span>Synced</span>
             </div>
@@ -292,10 +296,16 @@
         <div class="min-w-0 text-xs text-indigo-900">
           <span id="editModeHint" class="font-medium">Edit Roll Nos., Names, or delete rows</span>
         </div>
-        <button id="addStudentTopBtn" type="button" class="shrink-0 min-h-[34px] px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs transition active:scale-95">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-          <span>Add Student</span>
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="bulkDeleteStudentsBtn" type="button" class="hidden min-h-[34px] px-2.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center gap-1 shadow-2xs transition active:scale-95">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            <span id="bulkDeleteStudentsLabel">Delete (0)</span>
+          </button>
+          <button id="addStudentTopBtn" type="button" class="min-h-[34px] px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs transition active:scale-95">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>Add Student</span>
+          </button>
+        </div>
       </div>
 
       <!-- Draft Restored Banner -->
@@ -328,7 +338,10 @@
         </div>
       </div>
       <div id="editStudentsColHeader" class="hidden px-4 py-1.5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-indigo-700">
-        <span class="w-[70px] text-center">Roll No.</span>
+        <label class="w-6 flex items-center justify-center cursor-pointer" title="Select all visible students">
+          <input id="selectAllStudentsCb" type="checkbox" class="w-4 h-4 rounded accent-rose-600 cursor-pointer" />
+        </label>
+        <span class="w-[64px] text-center">Roll No.</span>
         <span class="flex-1">Student Name (Cols A &amp; B)</span>
         <span class="w-[40px] text-center">Del</span>
       </div>
@@ -385,6 +398,16 @@
         <div class="relative">
           <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
           <input id="usersFilterInput" type="search" placeholder="Search by name, role, class, or PIN..." class="w-full min-h-[42px] pl-10 pr-4 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+        </div>
+        <div id="usersBulkBar" class="flex items-center justify-between gap-2 px-1">
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer select-none">
+            <input id="selectAllUsersCb" type="checkbox" class="w-4 h-4 rounded accent-rose-600 cursor-pointer" />
+            <span>Select all visible</span>
+          </label>
+          <button id="bulkDeleteUsersBtn" type="button" class="hidden min-h-[34px] px-3 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs transition active:scale-95">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            <span id="bulkDeleteUsersLabel">Delete Selected (0)</span>
+          </button>
         </div>
         <div id="usersLoadingState" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">Loading users from UsersManagement...</div>
         <div id="usersListContainer" class="space-y-2.5 pb-10"></div>
@@ -629,7 +652,13 @@
           <div id="manageClassesError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
 
           <div class="space-y-2">
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Existing Class Tabs</div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Existing Class Tabs</div>
+              <button id="bulkDeleteClassesBtn" type="button" class="hidden min-h-[30px] px-2.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-2xs transition active:scale-95">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                <span id="bulkDeleteClassesLabel">Delete Selected (0)</span>
+              </button>
+            </div>
             <div id="manageClassesList" class="space-y-2 pb-2"></div>
           </div>
         </div>
@@ -1017,7 +1046,10 @@
               <span>Confirm aloud</span>
             </label>
           </div>
-          <button id="voiceStartReviewBtn" type="button" class="px-2 py-1 rounded-md bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 font-bold transition">Review All</button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="voiceTestSpeakerBtn" type="button" title="Test speaker audio" class="px-2 py-1 rounded-md bg-slate-200/80 hover:bg-slate-300/80 text-slate-700 font-bold transition">🔊 Test</button>
+            <button id="voiceStartReviewBtn" type="button" class="px-2 py-1 rounded-md bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 font-bold transition">Review All</button>
+          </div>
         </div>
 
         <!-- Main Spotlight Card -->
@@ -1080,6 +1112,37 @@
           <p id="voiceCommandsHint" class="text-[11px] text-slate-400 text-center leading-snug pb-1 safe-bottom">
             Voice commands: say marks (0–55), <strong>"Absent"</strong>, <strong>"Repeat"</strong>, <strong>"Back"</strong>, <strong>"Skip"</strong>, <strong>"Repeat Roll 5"</strong>, <strong>"Review"</strong>, <strong>"Accept"</strong>, or <strong>"Reject"</strong>.
           </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 12: DELETE MULTIPLE SUBJECTS (ADMIN / HEADMASTER)   -->
+    <!-- ========================================================= -->
+    <div id="deleteSubjectsModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-[2px] p-0 sm:p-4" role="dialog" aria-modal="true">
+      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden animate-fade-up max-h-[90vh] flex flex-col">
+        <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3 shrink-0">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Delete Subjects</h3>
+            <p id="deleteSubjectsSubtitle" class="text-xs text-slate-500 mt-0.5">Select subject columns to permanently delete from this class tab.</p>
+          </div>
+          <button id="closeDeleteSubjectsBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+        </div>
+
+        <div class="px-5 py-3.5 space-y-3 overflow-y-auto">
+          <div class="flex items-center justify-between text-xs">
+            <span id="deleteSubjectsHint" class="text-slate-600 font-medium">At least 1 subject must remain.</span>
+            <span id="deleteSubjectsSelectedBadge" class="font-bold text-rose-700">0 selected</span>
+          </div>
+          <div id="deleteSubjectsChecklist" class="space-y-1.5"></div>
+          <div id="deleteSubjectsError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
+        </div>
+
+        <div class="px-5 pb-5 pt-2 safe-bottom flex gap-2.5 border-t border-slate-100 shrink-0">
+          <button id="cancelDeleteSubjectsBtn" type="button" class="flex-1 min-h-[46px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm">Cancel</button>
+          <button id="confirmDeleteSubjectsBtn" type="button" disabled class="flex-[1.5] min-h-[46px] rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-45">
+            <span id="confirmDeleteSubjectsLabel">Delete Selected</span>
+          </button>
         </div>
       </div>
     </div>
@@ -1250,9 +1313,14 @@
         editStudentsMode: false,
         studentEdits: {},
         newStudentsDraft: [],
+        selectedStudentRows: {},
 
         settingsTarget: null,
+        deleteSubjectsClassName: '',
+        selectedSubjectCols: {},
+        selectedClasses: {},
         usersList: [],
+        selectedUsers: {},
         usersFilter: '',
         editingUserOriginalName: '',
         pendingDeleteAction: null,
@@ -1355,6 +1423,9 @@
         weightScalingText: document.getElementById('weightScalingText'),
         editStudentsToolbar: document.getElementById('editStudentsToolbar'),
         editModeHint: document.getElementById('editModeHint'),
+        bulkDeleteStudentsBtn: document.getElementById('bulkDeleteStudentsBtn'),
+        bulkDeleteStudentsLabel: document.getElementById('bulkDeleteStudentsLabel'),
+        selectAllStudentsCb: document.getElementById('selectAllStudentsCb'),
         addStudentTopBtn: document.getElementById('addStudentTopBtn'),
         draftNoticeBanner: document.getElementById('draftNoticeBanner'),
         draftNoticeText: document.getElementById('draftNoticeText'),
@@ -1383,6 +1454,10 @@
         backFromUsersBtn: document.getElementById('backFromUsersBtn'),
         openAddUserBtn: document.getElementById('openAddUserBtn'),
         usersFilterInput: document.getElementById('usersFilterInput'),
+        usersBulkBar: document.getElementById('usersBulkBar'),
+        selectAllUsersCb: document.getElementById('selectAllUsersCb'),
+        bulkDeleteUsersBtn: document.getElementById('bulkDeleteUsersBtn'),
+        bulkDeleteUsersLabel: document.getElementById('bulkDeleteUsersLabel'),
         usersLoadingState: document.getElementById('usersLoadingState'),
         usersListContainer: document.getElementById('usersListContainer'),
 
@@ -1468,7 +1543,20 @@
         closeManageClassesBtn: document.getElementById('closeManageClassesBtn'),
         openAddClassWizardBtn: document.getElementById('openAddClassWizardBtn'),
         manageClassesError: document.getElementById('manageClassesError'),
+        bulkDeleteClassesBtn: document.getElementById('bulkDeleteClassesBtn'),
+        bulkDeleteClassesLabel: document.getElementById('bulkDeleteClassesLabel'),
         manageClassesList: document.getElementById('manageClassesList'),
+
+        deleteSubjectsModal: document.getElementById('deleteSubjectsModal'),
+        deleteSubjectsSubtitle: document.getElementById('deleteSubjectsSubtitle'),
+        closeDeleteSubjectsBtn: document.getElementById('closeDeleteSubjectsBtn'),
+        deleteSubjectsHint: document.getElementById('deleteSubjectsHint'),
+        deleteSubjectsSelectedBadge: document.getElementById('deleteSubjectsSelectedBadge'),
+        deleteSubjectsChecklist: document.getElementById('deleteSubjectsChecklist'),
+        deleteSubjectsError: document.getElementById('deleteSubjectsError'),
+        cancelDeleteSubjectsBtn: document.getElementById('cancelDeleteSubjectsBtn'),
+        confirmDeleteSubjectsBtn: document.getElementById('confirmDeleteSubjectsBtn'),
+        confirmDeleteSubjectsLabel: document.getElementById('confirmDeleteSubjectsLabel'),
 
         // Wizard
         addClassWizardModal: document.getElementById('addClassWizardModal'),
@@ -1563,6 +1651,7 @@
         confirmSwapRollSpinner: document.getElementById('confirmSwapRollSpinner'),
 
         openVoiceModeBtn: document.getElementById('openVoiceModeBtn'),
+        clearAllMarksBtn: document.getElementById('clearAllMarksBtn'),
         voiceEntryModal: document.getElementById('voiceEntryModal'),
         voiceModalSubtitle: document.getElementById('voiceModalSubtitle'),
         voiceLangEnBtn: document.getElementById('voiceLangEnBtn'),
@@ -1570,6 +1659,7 @@
         closeVoiceModalBtn: document.getElementById('closeVoiceModalBtn'),
         voiceProgressBadge: document.getElementById('voiceProgressBadge'),
         voiceConfirmAloudCb: document.getElementById('voiceConfirmAloudCb'),
+        voiceTestSpeakerBtn: document.getElementById('voiceTestSpeakerBtn'),
         voiceStartReviewBtn: document.getElementById('voiceStartReviewBtn'),
         voiceSpotlightCard: document.getElementById('voiceSpotlightCard'),
         voiceStatusPill: document.getElementById('voiceStatusPill'),
@@ -1957,6 +2047,45 @@
         return await apiPost(Object.assign({ action: 'deleteStudent' }, payload));
       }
 
+      async function apiDeleteStudentsBulk(payload) {
+        if (isDemoMode) {
+          await new Promise(function (r) { setTimeout(r, 200); });
+          const cls = DEMO_SHEETS.find(function (c) { return c.className === payload.className; });
+          const delRows = (payload.students || []).map(function (s) { return s.rowNumber; }).sort(function (a, b) { return a - b; });
+          const delSet = {}; delRows.forEach(function (r) { delSet[r] = true; });
+          let reorderedCount = 0;
+          if (cls && delRows.length) {
+            const baseList = cls.subjects[0] ? cls.subjects[0].students : [];
+            const minDelIdx = baseList.findIndex(function (s) { return s.rowNumber === delRows[0]; });
+            let startRoll = null;
+            if (payload.reorderFollowing && minDelIdx !== -1) {
+              if (minDelIdx > 0 && /^\d+$/.test(String(baseList[minDelIdx - 1].rollNo || '').trim())) {
+                startRoll = parseInt(baseList[minDelIdx - 1].rollNo, 10) + 1;
+              } else if (/^\d+$/.test(String(baseList[minDelIdx].rollNo || '').trim())) {
+                startRoll = parseInt(baseList[minDelIdx].rollNo, 10);
+              }
+            }
+            const applyBulkToList = function (list, countIt) {
+              let nextR = startRoll;
+              const filtered = list.filter(function (s) { return !delSet[s.rowNumber]; });
+              return filtered.map(function (s, i) {
+                let newRoll = s.rollNo;
+                if (payload.reorderFollowing && nextR !== null && i >= minDelIdx && /^\d+$/.test(String(s.rollNo || '').trim())) {
+                  newRoll = String(nextR++);
+                  if (countIt) reorderedCount++;
+                }
+                return Object.assign({}, s, { rowNumber: 7 + i, rollNo: newRoll });
+              });
+            };
+            cls.subjects.forEach(function (subj, sIdx) { subj.students = applyBulkToList(subj.students, sIdx === 0); });
+            if (cls.sem1Students) cls.sem1Students = applyBulkToList(cls.sem1Students, false);
+          }
+          const user = DEMO_USERS.find(function (u) { return u.userName === payload.teacherName; });
+          return { ok: true, deletedCount: delRows.length, reorderedCount: reorderedCount, assignments: buildDemoAssignmentsForUser(user) };
+        }
+        return await apiPost(Object.assign({ action: 'deleteStudentsBulk' }, payload));
+      }
+
       async function apiSwapRollNumbers(payload) {
         if (isDemoMode) {
           await new Promise(function (r) { setTimeout(r, 180); });
@@ -2013,9 +2142,16 @@
               maxMarks: Number(payload.maxMarks) || 55, assignedTeacher: payload.assignedTeacher || '', students: baseStudents
             });
             if (cls.isTwoSemester) cls.sem1MaxMarks = cls.subjects.length * (cls.sem1Weight || 45);
+          } else if (cls && payload.subAction === 'deleteBulk') {
+            const delSet = {}; (payload.colIndices || []).forEach(function (c) { delSet[c] = true; });
+            const remaining = cls.subjects.filter(function (s) { return !delSet[s.colIndex]; });
+            if (remaining.length < 1) return { ok: false, error: 'At least one subject must remain.' };
+            remaining.forEach(function (s, idx) { s.colIndex = 3 + idx; s.colLetter = String.fromCharCode(67 + idx); });
+            cls.subjects = remaining;
+            if (cls.isTwoSemester) cls.sem1MaxMarks = cls.subjects.length * (cls.sem1Weight || 45);
           }
           const user = DEMO_USERS.find(function (u) { return u.userName === payload.teacherName; });
-          return { ok: true, assignments: buildDemoAssignmentsForUser(user) };
+          return { ok: true, deletedCount: (payload.colIndices || []).length, assignments: buildDemoAssignmentsForUser(user) };
         }
         return await apiPost(Object.assign({ action: 'manageSubject' }, payload));
       }
@@ -2077,6 +2213,11 @@
           } else if (payload.subAction === 'delete') {
             if (DEMO_SHEETS.length <= 1) return { ok: false, error: 'Cannot delete the last class.' };
             DEMO_SHEETS = DEMO_SHEETS.filter(function (c) { return c.className !== payload.className; });
+          } else if (payload.subAction === 'deleteBulk') {
+            const delSet = {}; (payload.classNames || []).forEach(function (n) { delSet[n] = true; });
+            const rem = DEMO_SHEETS.filter(function (c) { return !delSet[c.className]; });
+            if (rem.length < 1) return { ok: false, error: 'At least one class must remain.' };
+            DEMO_SHEETS = rem;
           }
           const user = DEMO_USERS.find(function (u) { return u.userName === payload.teacherName; });
           return { ok: true, importedCount: (payload.students || []).length, classTabs: DEMO_SHEETS.map(function (c) { return c.className; }), assignments: buildDemoAssignmentsForUser(user) };
@@ -2161,6 +2302,16 @@
           return { ok: true, users: JSON.parse(JSON.stringify(DEMO_USERS)), allTeacherNames: DEMO_USERS.map(function (u) { return u.userName; }).sort() };
         }
         return await apiPost(Object.assign({ action: 'deleteUser' }, payload));
+      }
+
+      async function apiDeleteUsersBulk(payload) {
+        if (isDemoMode) {
+          await new Promise(function (r) { setTimeout(r, 180); });
+          const delSet = {}; (payload.targetUserNames || []).forEach(function (n) { delSet[n] = true; });
+          DEMO_USERS = DEMO_USERS.filter(function (u) { return !delSet[u.userName]; });
+          return { ok: true, deletedCount: (payload.targetUserNames || []).length, users: JSON.parse(JSON.stringify(DEMO_USERS)), allTeacherNames: DEMO_USERS.map(function (u) { return u.userName; }).sort() };
+        }
+        return await apiPost(Object.assign({ action: 'deleteUsersBulk' }, payload));
       }
 
       // =========================================================================
@@ -2646,8 +2797,9 @@
             const canDirectEditStudents = Boolean(cls.canEditStudents && (cls.subjects.length > 0 || Array.isArray(cls.sem1Students)));
             const hasSwapItem = Boolean(cls.canEditStudents && studentCount >= 2);
             const hasAddSubjItem = Boolean(cls.canManageSubjects);
+            const hasDelSubjItem = Boolean(cls.canManageSubjects && cls.subjects.length >= 2);
             const hasPdfItem = Boolean(cls.canExportPdf);
-            const hasMenu = canDirectEditStudents || hasSwapItem || hasAddSubjItem || hasPdfItem;
+            const hasMenu = canDirectEditStudents || hasSwapItem || hasAddSubjItem || hasDelSubjItem || hasPdfItem;
             const isMenuOpen = state.openClassMenu === cls.className;
 
             return (
@@ -2696,6 +2848,12 @@
                               ? '<button type="button" data-add-subject-class="' + escapeHtml(cls.className) + '" class="add-subject-btn w-full px-3.5 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-800 flex items-center gap-2.5 transition">' +
                                   '<svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>' +
                                   '<span>Add Subject</span>' +
+                                '</button>'
+                              : '') +
+                            (hasDelSubjItem
+                              ? '<button type="button" data-delete-subjects-class="' + escapeHtml(cls.className) + '" class="delete-subjects-btn w-full px-3.5 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-rose-50 hover:text-rose-800 flex items-center gap-2.5 transition">' +
+                                  '<svg class="w-4 h-4 text-rose-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>' +
+                                  '<span>Delete Subjects</span>' +
                                 '</button>'
                               : '') +
                             (hasPdfItem
@@ -2787,6 +2945,14 @@
           state.openClassMenu = '';
           renderDashboard();
           openAddSubjectModal(addSubjBtn.getAttribute('data-add-subject-class'));
+          return;
+        }
+        const delSubjBtn = e.target.closest('.delete-subjects-btn');
+        if (delSubjBtn) {
+          e.stopPropagation();
+          state.openClassMenu = '';
+          renderDashboard();
+          openDeleteSubjectsModal(delSubjBtn.getAttribute('data-delete-subjects-class'));
           return;
         }
 
@@ -3005,21 +3171,142 @@
         state.editStudentsMode = true;
         state.studentEdits = {};
         state.newStudentsDraft = [];
+        state.selectedStudentRows = {};
         active.subj.students.forEach(function (st) {
           state.studentEdits[st.rowNumber] = { rollNo: String(st.rollNo || ''), name: String(st.name || '') };
         });
         syncEditStudentsModeUI();
         renderStudentRows();
         updateStudentsSaveButton();
+        updateStudentsBulkDeleteUI();
       }
 
       function leaveEditStudentsToDashboard() {
         state.editStudentsMode = false;
         state.studentEdits = {};
         state.newStudentsDraft = [];
+        state.selectedStudentRows = {};
         renderDashboard();
         showScreen('dashboard');
       }
+
+      function updateStudentsBulkDeleteUI() {
+        const active = getActiveClassAndTarget();
+        const students = (active && active.subj && active.subj.students) ? active.subj.students : [];
+        const q = state.filterQuery.trim().toLowerCase();
+        const visibleExisting = students.filter(function (st) {
+          if (!q) return true;
+          const ed = state.studentEdits[st.rowNumber] || st;
+          return String(ed.rollNo).toLowerCase().indexOf(q) !== -1 || String(ed.name).toLowerCase().indexOf(q) !== -1;
+        });
+        const selectedKeys = Object.keys(state.selectedStudentRows).filter(function (k) { return state.selectedStudentRows[k]; });
+        el.bulkDeleteStudentsLabel.textContent = 'Delete (' + selectedKeys.length + ')';
+        el.bulkDeleteStudentsBtn.classList.toggle('hidden', selectedKeys.length === 0);
+        if (el.selectAllStudentsCb) {
+          el.selectAllStudentsCb.checked = visibleExisting.length > 0 && visibleExisting.every(function (st) { return Boolean(state.selectedStudentRows[st.rowNumber]); });
+        }
+      }
+
+      el.selectAllStudentsCb.addEventListener('change', function () {
+        const active = getActiveClassAndTarget();
+        if (!active) return;
+        const q = state.filterQuery.trim().toLowerCase();
+        const visible = (active.subj.students || []).filter(function (st) {
+          if (!q) return true;
+          const ed = state.studentEdits[st.rowNumber] || st;
+          return String(ed.rollNo).toLowerCase().indexOf(q) !== -1 || String(ed.name).toLowerCase().indexOf(q) !== -1;
+        });
+        visible.forEach(function (st) {
+          if (el.selectAllStudentsCb.checked) state.selectedStudentRows[st.rowNumber] = true;
+          else delete state.selectedStudentRows[st.rowNumber];
+        });
+        renderStudentRows();
+        updateStudentsBulkDeleteUI();
+      });
+
+      el.bulkDeleteStudentsBtn.addEventListener('click', function () {
+        const active = getActiveClassAndTarget();
+        if (!active) return;
+        const allStudents = active.subj.students || [];
+        const selected = allStudents.filter(function (st) { return Boolean(state.selectedStudentRows[st.rowNumber]); });
+        if (selected.length === 0) return;
+
+        // Determine if remaining numeric students follow the earliest deleted student for auto re-order
+        const selectedSet = {};
+        selected.forEach(function (st) { selectedSet[st.rowNumber] = true; });
+        const firstDelIdx = allStudents.findIndex(function (st) { return Boolean(selectedSet[st.rowNumber]); });
+        const remainingAfter = allStudents.slice(firstDelIdx + 1).filter(function (st) { return !selectedSet[st.rowNumber]; });
+        const remainingNumeric = remainingAfter.filter(function (st) { return /^\d+$/.test(String(st.rollNo || '').trim()); });
+
+        let startRoll = null;
+        if (firstDelIdx > 0 && /^\d+$/.test(String(allStudents[firstDelIdx - 1].rollNo || '').trim())) {
+          startRoll = parseInt(allStudents[firstDelIdx - 1].rollNo, 10) + 1;
+        } else if (firstDelIdx !== -1 && /^\d+$/.test(String(allStudents[firstDelIdx].rollNo || '').trim())) {
+          startRoll = parseInt(allStudents[firstDelIdx].rollNo, 10);
+        }
+
+        let reorderOption = null;
+        if (remainingNumeric.length > 0 && startRoll !== null) {
+          const endRoll = startRoll + remainingNumeric.length - 1;
+          reorderOption = {
+            title: 'Re-order following Roll Numbers automatically',
+            preview: remainingNumeric.length + ' following student' + (remainingNumeric.length === 1 ? '' : 's') + ' → Roll ' + startRoll + (remainingNumeric.length > 1 ? ('–' + endRoll) : ''),
+            checked: true
+          };
+        }
+
+        const previewNames = selected.slice(0, 6).map(function (st) {
+          return 'Roll ' + escapeHtml(st.rollNo || '—') + ' — ' + escapeHtml(st.name || '(Blank)');
+        }).join('<br/>') + (selected.length > 6 ? '<br/><em>…and ' + (selected.length - 6) + ' more</em>' : '');
+
+        openDeleteConfirmDialog({
+          title: 'Delete ' + selected.length + ' Student' + (selected.length === 1 ? '' : 's') + '?',
+          message: 'This permanently deletes the selected student rows from Class ' + active.cls.className + ' across all subjects.',
+          detailsHtml: '<div><strong>Class:</strong> ' + escapeHtml(active.cls.className) + '</div><div class="pt-1">' + previewNames + '</div>',
+          reorderOption: reorderOption,
+          confirmLabel: 'Delete ' + selected.length + ' Student' + (selected.length === 1 ? '' : 's'),
+          onConfirm: async function () {
+            const shouldReorder = Boolean(reorderOption && el.deleteReorderCheckbox.checked);
+            const res = await apiDeleteStudentsBulk({
+              teacherName: state.session.teacherName, pin: state.session.pin,
+              className: active.cls.className,
+              students: selected.map(function (st) { return { rowNumber: st.rowNumber, rollNo: st.rollNo, name: st.name }; }),
+              reorderFollowing: shouldReorder
+            });
+            if (!res.ok) return { error: res.error || 'Could not delete selected students.' };
+
+            clearAllDraftsForClass(active.cls.className);
+            const keepClass = active.cls.className;
+            const keepSubjIdx = state.activeSubjectIdx;
+            const keepCol = active.subj.colIndex;
+            if (Array.isArray(res.assignments)) {
+              state.session.assignments = res.assignments;
+              const cIdx = state.session.assignments.findIndex(function (c) { return c.className === keepClass; });
+              if (cIdx !== -1) {
+                state.activeClassIdx = cIdx;
+                if (keepSubjIdx === 'SEM1') state.activeSubjectIdx = 'SEM1';
+                else {
+                  const sIdx = state.session.assignments[cIdx].subjects.findIndex(function (s) { return s.colIndex === keepCol; });
+                  if (sIdx !== -1) state.activeSubjectIdx = sIdx;
+                }
+              }
+            }
+            state.selectedStudentRows = {};
+            const updated = getActiveClassAndTarget();
+            if (updated) {
+              state.workingMarks = {}; state.validationErrors = {}; state.studentEdits = {};
+              updated.subj.students.forEach(function (st) {
+                state.workingMarks[st.rowNumber] = String(st.mark || '');
+                state.studentEdits[st.rowNumber] = { rollNo: String(st.rollNo || ''), name: String(st.name || '') };
+              });
+            }
+            syncEditStudentsModeUI(); renderStudentRows(); updateStudentsSaveButton(); updateStudentsBulkDeleteUI();
+            const reordMsg = (shouldReorder && res.reorderedCount > 0) ? (' & re-ordered ' + res.reorderedCount + ' roll numbers') : '';
+            showToast('Deleted ' + (res.deletedCount || selected.length) + ' students' + reordMsg + ' from Class ' + keepClass + '.', 'info');
+            return { ok: true };
+          }
+        });
+      });
 
       function attemptLeaveEditStudents() {
         if (state.voice && state.voice.open) closeVoiceModal();
@@ -3155,9 +3442,11 @@
           const existingHtml = visibleExisting.map(function (st) {
             const ed = state.studentEdits[st.rowNumber] || { rollNo: st.rollNo, name: st.name };
             const changed = String(ed.rollNo).trim() !== String(st.rollNo || '').trim() || String(ed.name).trim() !== String(st.name || '').trim();
+            const isSel = Boolean(state.selectedStudentRows[st.rowNumber]);
             return (
-              '<div class="bg-white rounded-xl border ' + (changed ? 'border-indigo-400 ring-1 ring-indigo-200' : 'border-slate-200') + ' p-2 flex items-center gap-1.5">' +
-                '<input type="text" data-edit-roll="' + st.rowNumber + '" value="' + escapeHtml(ed.rollNo) + '" placeholder="Roll" class="student-edit-input w-[68px] min-h-[44px] px-1.5 rounded-lg border border-slate-300 text-center text-sm font-bold font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 shrink-0" />' +
+              '<div class="bg-white rounded-xl border ' + (isSel ? 'border-rose-300 bg-rose-50/40' : (changed ? 'border-indigo-400 ring-1 ring-indigo-200' : 'border-slate-200')) + ' p-2 flex items-center gap-1.5">' +
+                '<input type="checkbox" data-select-student-row="' + st.rowNumber + '" ' + (isSel ? 'checked ' : '') + 'aria-label="Select Roll ' + escapeHtml(ed.rollNo) + '" class="student-select-cb w-4 h-4 ml-0.5 rounded accent-rose-600 shrink-0 cursor-pointer" />' +
+                '<input type="text" data-edit-roll="' + st.rowNumber + '" value="' + escapeHtml(ed.rollNo) + '" placeholder="Roll" class="student-edit-input w-[64px] min-h-[44px] px-1.5 rounded-lg border border-slate-300 text-center text-sm font-bold font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 shrink-0" />' +
                 '<input type="text" data-edit-name="' + st.rowNumber + '" value="' + escapeHtml(ed.name) + '" placeholder="Student Name" class="student-edit-input flex-1 min-w-0 min-h-[44px] px-2.5 rounded-lg border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />' +
                 '<button type="button" data-delete-student-row="' + st.rowNumber + '" aria-label="Delete student row ' + st.rowNumber + '" class="delete-student-btn w-[40px] min-h-[44px] rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 transition active:scale-95"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>' +
               '</div>'
@@ -3298,6 +3587,7 @@
         el.statEntered.textContent = summary.entered + '/' + summary.total;
         el.statAbsent.textContent = String(summary.absent);
         el.filterMissingCount.textContent = '(' + summary.blank + ')';
+        if (el.clearAllMarksBtn) el.clearAllMarksBtn.disabled = summary.entered === 0;
         el.submitBarLabel.textContent = 'Submit Result (' + summary.entered + '/' + summary.total + ')';
         if (summary.errors > 0) {
           el.validationSummaryText.textContent = summary.errors + (summary.errors === 1 ? ' mark exceeds Max Marks or is invalid' : ' marks exceed Max Marks or are invalid');
@@ -3376,6 +3666,16 @@
         const inputs = Array.prototype.slice.call(el.studentListContainer.querySelectorAll('.mark-input:not([readonly])'));
         const idx = inputs.indexOf(input);
         if (idx !== -1 && idx + 1 < inputs.length) { inputs[idx + 1].focus(); inputs[idx + 1].select(); } else input.blur();
+      });
+
+      el.studentListContainer.addEventListener('change', function (e) {
+        const cb = e.target.closest('.student-select-cb');
+        if (!cb) return;
+        const r = parseInt(cb.getAttribute('data-select-student-row'), 10);
+        if (cb.checked) state.selectedStudentRows[r] = true;
+        else delete state.selectedStudentRows[r];
+        renderStudentRows();
+        updateStudentsBulkDeleteUI();
       });
 
       el.studentListContainer.addEventListener('click', function (e) {
@@ -3530,7 +3830,7 @@
         }
       });
 
-      el.studentFilterInput.addEventListener('input', function () { state.filterQuery = el.studentFilterInput.value; renderStudentRows(); });
+      el.studentFilterInput.addEventListener('input', function () { state.filterQuery = el.studentFilterInput.value; renderStudentRows(); if (state.editStudentsMode) updateStudentsBulkDeleteUI(); });
       el.discardDraftBtn.addEventListener('click', function () {
         const active = getActiveClassAndTarget();
         if (!active) return;
@@ -3555,6 +3855,54 @@
           openSubjectSettingsModal(state.activeClassIdx, state.activeSubjectIdx);
         }
       });
+
+      el.clearAllMarksBtn.addEventListener('click', function () {
+        const active = getActiveClassAndTarget();
+        if (!active || state.editStudentsMode) return;
+        const summary = computeEntrySummary();
+        if (summary.entered === 0) {
+          showToast('All marks for this subject are already empty.', 'info');
+          return;
+        }
+        if (state.voice && state.voice.open) closeVoiceModal();
+
+        openDeleteConfirmDialog({
+          title: 'Clear All Marks for ' + active.subj.subjectName + '?',
+          message: 'This clears all entered and absent marks in this subject column in Google Sheets (and removes any unsaved local draft). Student names and other subjects are not affected.',
+          detailsHtml:
+            '<div><strong>Class:</strong> ' + escapeHtml(active.cls.className) + '</div>' +
+            '<div><strong>Subject:</strong> ' + escapeHtml(active.subj.subjectName) + '</div>' +
+            '<div><strong>Will Clear:</strong> ' + summary.numeric + ' numeric mark' + (summary.numeric === 1 ? '' : 's') +
+            (!active.isSem1Mode ? (' + ' + summary.absent + ' absent') : '') + '</div>',
+          confirmLabel: 'Yes, Clear All Marks',
+          onConfirm: async function () {
+            const cls = active.cls;
+            const subj = active.subj;
+            const blankPayload = subj.students.map(function (st) {
+              return { rowNumber: st.rowNumber, rollNo: st.rollNo, value: '' };
+            });
+            const res = active.isSem1Mode
+              ? await apiSubmitSem1Marks({ teacherName: state.session.teacherName, pin: state.session.pin, className: cls.className, marks: blankPayload })
+              : await apiSubmitMarks({ teacherName: state.session.teacherName, pin: state.session.pin, className: cls.className, colIndex: subj.colIndex, subjectName: subj.subjectName, marks: blankPayload });
+
+            if (!res.ok) return { error: res.error || 'Could not clear marks on sheet.' };
+
+            subj.students.forEach(function (st) {
+              st.mark = '';
+              state.workingMarks[st.rowNumber] = '';
+            });
+            state.validationErrors = {};
+            clearDraft(state.session.teacherName, cls.className, active.isSem1Mode ? 'SEM1' : subj.colIndex);
+            el.draftNoticeBanner.classList.add('hidden');
+            setAutoSaveIndicator('synced');
+            renderStudentRows();
+            updateEntryStatsAndFooter();
+            showToast('Cleared all marks for ' + cls.className + ' · ' + subj.subjectName + '.', 'info');
+            return { ok: true };
+          }
+        });
+      });
+
       el.backToDashBtn.addEventListener('click', attemptLeaveEditStudents);
 
       // =========================================================================
@@ -3909,6 +4257,109 @@
       });
 
       // =========================================================================
+      // MODAL 12: DELETE MULTIPLE SUBJECTS (ADMIN / HEADMASTER ONLY)
+      // =========================================================================
+      function updateDeleteSubjectsUI() {
+        const cls = state.session && (state.session.assignments || []).find(function (c) { return c.className === state.deleteSubjectsClassName; });
+        const subjects = cls ? cls.subjects : [];
+        const selected = subjects.filter(function (s) { return Boolean(state.selectedSubjectCols[s.colIndex]); });
+        const remaining = subjects.length - selected.length;
+        el.deleteSubjectsSelectedBadge.textContent = selected.length + ' selected';
+        if (selected.length > 0 && remaining < 1) {
+          el.deleteSubjectsError.textContent = 'At least 1 subject must remain in Class ' + state.deleteSubjectsClassName + '. Uncheck one subject.';
+          el.deleteSubjectsError.classList.remove('hidden');
+          el.confirmDeleteSubjectsBtn.disabled = true;
+        } else {
+          el.deleteSubjectsError.classList.add('hidden');
+          el.confirmDeleteSubjectsBtn.disabled = selected.length === 0;
+        }
+        el.confirmDeleteSubjectsLabel.textContent = selected.length > 0 ? ('Delete ' + selected.length + ' Subject' + (selected.length === 1 ? '' : 's')) : 'Delete Selected';
+      }
+
+      function renderDeleteSubjectsChecklist() {
+        const cls = state.session && (state.session.assignments || []).find(function (c) { return c.className === state.deleteSubjectsClassName; });
+        const subjects = cls ? cls.subjects : [];
+        el.deleteSubjectsChecklist.innerHTML = subjects.map(function (s) {
+          const checked = Boolean(state.selectedSubjectCols[s.colIndex]);
+          return (
+            '<label class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border ' + (checked ? 'border-rose-300 bg-rose-50/60' : 'border-slate-200 bg-slate-50/70') + ' cursor-pointer transition">' +
+              '<div class="flex items-center gap-2.5 min-w-0">' +
+                '<input type="checkbox" data-del-subj-col="' + s.colIndex + '" ' + (checked ? 'checked ' : '') + 'class="del-subj-cb w-4 h-4 rounded accent-rose-600 shrink-0" />' +
+                '<div class="min-w-0">' +
+                  '<div class="text-sm font-bold text-slate-900 truncate">' + escapeHtml(s.subjectName) + '</div>' +
+                  '<div class="text-[11px] text-slate-500 truncate">Col ' + escapeHtml(s.colLetter) + ' · Max ' + escapeHtml(s.maxMarks) + (s.assignedTeacher ? ' · ' + escapeHtml(s.assignedTeacher) : '') + '</div>' +
+                '</div>' +
+              '</div>' +
+            '</label>'
+          );
+        }).join('');
+        updateDeleteSubjectsUI();
+      }
+
+      function openDeleteSubjectsModal(className) {
+        if (!state.session || !state.session.isAdmin) return;
+        const cls = (state.session.assignments || []).find(function (c) { return c.className === className; });
+        if (!cls || cls.subjects.length < 2) {
+          showToast('At least 1 subject must remain in a class.', 'info');
+          return;
+        }
+        state.deleteSubjectsClassName = className;
+        state.selectedSubjectCols = {};
+        el.deleteSubjectsSubtitle.textContent = 'Class ' + className + ' · Permanently removes selected subject columns & marks';
+        el.deleteSubjectsError.classList.add('hidden');
+        renderDeleteSubjectsChecklist();
+        el.deleteSubjectsModal.classList.remove('hidden');
+      }
+
+      function closeDeleteSubjectsModal() { el.deleteSubjectsModal.classList.add('hidden'); }
+      el.closeDeleteSubjectsBtn.addEventListener('click', closeDeleteSubjectsModal);
+      el.cancelDeleteSubjectsBtn.addEventListener('click', closeDeleteSubjectsModal);
+      el.deleteSubjectsModal.addEventListener('click', function (e) { if (e.target === el.deleteSubjectsModal) closeDeleteSubjectsModal(); });
+
+      el.deleteSubjectsChecklist.addEventListener('change', function (e) {
+        const cb = e.target.closest('.del-subj-cb');
+        if (!cb) return;
+        const cIdx = parseInt(cb.getAttribute('data-del-subj-col'), 10);
+        if (cb.checked) state.selectedSubjectCols[cIdx] = true;
+        else delete state.selectedSubjectCols[cIdx];
+        renderDeleteSubjectsChecklist();
+      });
+
+      el.confirmDeleteSubjectsBtn.addEventListener('click', function () {
+        const cls = state.session && (state.session.assignments || []).find(function (c) { return c.className === state.deleteSubjectsClassName; });
+        if (!cls) return;
+        const selected = cls.subjects.filter(function (s) { return Boolean(state.selectedSubjectCols[s.colIndex]); });
+        if (selected.length === 0 || cls.subjects.length - selected.length < 1) return;
+
+        const targetClass = cls.className;
+        const namesHtml = selected.map(function (s) {
+          return '<strong>' + escapeHtml(s.subjectName) + '</strong> (Col ' + escapeHtml(s.colLetter) + ')';
+        }).join(', ');
+
+        openDeleteConfirmDialog({
+          title: 'Delete ' + selected.length + ' Subject' + (selected.length === 1 ? '' : 's') + '?',
+          message: 'This permanently deletes the selected subject column(s) and all marks inside them from Class ' + targetClass + '. Summary formulas will automatically recalculate.',
+          detailsHtml: '<div><strong>Class:</strong> ' + escapeHtml(targetClass) + '</div><div class="pt-1"><strong>Subjects:</strong> ' + namesHtml + '</div>',
+          confirmLabel: 'Yes, Delete ' + selected.length + ' Subject' + (selected.length === 1 ? '' : 's'),
+          onConfirm: async function () {
+            const res = await apiManageSubject({
+              teacherName: state.session.teacherName, pin: state.session.pin,
+              subAction: 'deleteBulk', className: targetClass,
+              colIndices: selected.map(function (s) { return s.colIndex; })
+            });
+            if (!res.ok) return { error: res.error || 'Could not delete selected subjects.' };
+            clearAllDraftsForClass(targetClass);
+            if (Array.isArray(res.assignments)) state.session.assignments = res.assignments;
+            el.deleteSubjectsModal.classList.add('hidden');
+            state.selectedSubjectCols = {};
+            renderDashboard();
+            showToast('Deleted ' + (res.deletedCount || selected.length) + ' subject' + (selected.length === 1 ? '' : 's') + ' from Class ' + targetClass + '.', 'info');
+            return { ok: true };
+          }
+        });
+      });
+
+      // =========================================================================
       // MODAL 3: BULK MAX MARKS
       // =========================================================================
       function openBulkMaxModal() {
@@ -3992,18 +4443,28 @@
       // =========================================================================
       // MODAL 5: MANAGE CLASSES (LIST + UPGRADE 45/55 + RENAME + DELETE)
       // =========================================================================
+      function updateClassesBulkDeleteUI() {
+        const tabs = (state.session && state.session.classTabs) || [];
+        const selected = tabs.filter(function (t) { return Boolean(state.selectedClasses[t]); });
+        el.bulkDeleteClassesLabel.textContent = 'Delete Selected (' + selected.length + ')';
+        el.bulkDeleteClassesBtn.classList.toggle('hidden', selected.length === 0);
+      }
+
       function renderManageClassesList() {
         const tabs = (state.session && state.session.classTabs) || [];
         const assignments = (state.session && state.session.assignments) || [];
+        const allowBulk = tabs.length >= 2;
 
         el.manageClassesList.innerHTML = tabs.map(function (tab) {
           const clsObj = assignments.find(function (a) { return a.className === tab; });
           const is2Sem = clsObj && clsObj.isTwoSemester;
           const isPrim = clsObj && clsObj.isPrimary && clsObj.primarySchoolName;
+          const isSel = Boolean(state.selectedClasses[tab]);
 
           return (
-            '<div class="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 space-y-2">' +
+            '<div class="rounded-xl border ' + (isSel ? 'border-rose-300 bg-rose-50/50' : 'border-slate-200 bg-slate-50/70') + ' p-2.5 space-y-2">' +
               '<div class="flex items-center gap-1.5">' +
+                (allowBulk ? '<input type="checkbox" data-select-class="' + escapeHtml(tab) + '" ' + (isSel ? 'checked ' : '') + 'aria-label="Select class ' + escapeHtml(tab) + '" class="class-select-cb w-4 h-4 rounded accent-rose-600 shrink-0 cursor-pointer" />' : '') +
                 '<input type="text" data-rename-input="' + escapeHtml(tab) + '" value="' + escapeHtml(tab) + '" class="flex-1 min-w-0 min-h-[38px] px-2.5 rounded-lg border border-slate-300 bg-white text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />' +
                 '<button type="button" data-rename-save="' + escapeHtml(tab) + '" class="rename-class-btn min-h-[38px] px-3 rounded-lg bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold shrink-0 transition">Rename</button>' +
                 '<button type="button" data-delete-class="' + escapeHtml(tab) + '" ' + (tabs.length <= 1 ? 'disabled ' : '') + 'aria-label="Delete class ' + escapeHtml(tab) + '" class="delete-class-btn min-h-[38px] w-9 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 transition disabled:opacity-40"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>' +
@@ -4020,10 +4481,12 @@
             '</div>'
           );
         }).join('');
+        updateClassesBulkDeleteUI();
       }
 
       function openManageClassesModal() {
         if (!state.session || !state.session.isAdmin) return;
+        state.selectedClasses = {};
         el.manageClassesError.classList.add('hidden');
         renderManageClassesList();
         el.manageClassesModal.classList.remove('hidden');
@@ -4032,6 +4495,48 @@
       el.openManageClassesBtn.addEventListener('click', openManageClassesModal);
       el.closeManageClassesBtn.addEventListener('click', closeManageClassesModal);
       el.manageClassesModal.addEventListener('click', function (e) { if (e.target === el.manageClassesModal) closeManageClassesModal(); });
+
+      el.manageClassesList.addEventListener('change', function (e) {
+        const cb = e.target.closest('.class-select-cb');
+        if (!cb) return;
+        const cname = cb.getAttribute('data-select-class');
+        if (cb.checked) state.selectedClasses[cname] = true;
+        else delete state.selectedClasses[cname];
+        renderManageClassesList();
+      });
+
+      el.bulkDeleteClassesBtn.addEventListener('click', function () {
+        const tabs = (state.session && state.session.classTabs) || [];
+        const selected = tabs.filter(function (t) { return Boolean(state.selectedClasses[t]); });
+        if (selected.length === 0) return;
+        if (tabs.length - selected.length < 1) {
+          el.manageClassesError.textContent = 'Cannot delete all classes — at least one class tab must remain.';
+          el.manageClassesError.classList.remove('hidden');
+          return;
+        }
+        el.manageClassesError.classList.add('hidden');
+        openDeleteConfirmDialog({
+          title: 'Delete ' + selected.length + ' Class Tab' + (selected.length === 1 ? '' : 's') + '?',
+          message: 'This permanently deletes the selected class tabs and all student marks inside them from Google Sheets.',
+          detailsHtml: '<div><strong>Classes to Delete:</strong> ' + selected.map(escapeHtml).join(', ') + '</div>',
+          confirmLabel: 'Yes, Delete ' + selected.length + ' Class' + (selected.length === 1 ? '' : 'es'),
+          onConfirm: async function () {
+            const res = await apiManageClass({
+              teacherName: state.session.teacherName, pin: state.session.pin,
+              subAction: 'deleteBulk', classNames: selected
+            });
+            if (!res.ok) return { error: res.error || 'Could not delete selected classes.' };
+            selected.forEach(clearAllDraftsForClass);
+            state.selectedClasses = {};
+            state.session.classTabs = res.classTabs || state.session.classTabs;
+            state.session.assignments = res.assignments || state.session.assignments;
+            if (selected.indexOf(state.selectedClassFilter) !== -1) state.selectedClassFilter = 'ALL';
+            renderManageClassesList(); renderDashboard();
+            showToast('Deleted ' + (res.deletedCount || selected.length) + ' class tab' + (selected.length === 1 ? '' : 's') + '.', 'info');
+            return { ok: true };
+          }
+        });
+      });
 
       el.manageClassesList.addEventListener('click', async function (e) {
         const upgBtn = e.target.closest('.upgrade-2sem-btn');
@@ -4583,7 +5088,7 @@
       // =========================================================================
       async function openUsersManagementScreen() {
         if (!state.session || !state.session.isAdmin) return;
-        state.usersFilter = ''; el.usersFilterInput.value = ''; el.usersListContainer.innerHTML = ''; el.usersLoadingState.classList.remove('hidden');
+        state.usersFilter = ''; state.selectedUsers = {}; el.usersFilterInput.value = ''; el.usersListContainer.innerHTML = ''; el.usersLoadingState.classList.remove('hidden');
         showScreen('users');
         try {
           const res = await apiGetUsers(state.session.teacherName, state.session.pin);
@@ -4598,25 +5103,51 @@
         }
       }
 
-      function renderUsersList() {
+      function getFilteredUsersList() {
         const q = state.usersFilter.trim().toLowerCase();
-        const filtered = state.usersList.filter(function (u) {
+        return state.usersList.filter(function (u) {
           if (!q) return true;
           return u.userName.toLowerCase().indexOf(q) !== -1 || u.role.toLowerCase().indexOf(q) !== -1 ||
             String(u.assignedClass || '').toLowerCase().indexOf(q) !== -1 || String(u.pin || '').indexOf(q) !== -1;
         });
-        if (filtered.length === 0) { el.usersListContainer.innerHTML = '<div class="bg-white rounded-xl border border-slate-200 p-6 text-center text-sm text-slate-500">No users found.</div>'; return; }
+      }
+
+      function updateUsersBulkDeleteUI() {
+        const filtered = getFilteredUsersList();
+        const deletableVisible = filtered.filter(function (u) { return !(state.session && u.userName === state.session.teacherName); });
+        const selectedNames = Object.keys(state.selectedUsers).filter(function (k) { return state.selectedUsers[k]; });
+        el.bulkDeleteUsersLabel.textContent = 'Delete Selected (' + selectedNames.length + ')';
+        el.bulkDeleteUsersBtn.classList.toggle('hidden', selectedNames.length === 0);
+        el.usersBulkBar.classList.toggle('hidden', deletableVisible.length === 0 && selectedNames.length === 0);
+        if (el.selectAllUsersCb) {
+          el.selectAllUsersCb.checked = deletableVisible.length > 0 && deletableVisible.every(function (u) { return Boolean(state.selectedUsers[u.userName]); });
+        }
+      }
+
+      function renderUsersList() {
+        const filtered = getFilteredUsersList();
+        if (filtered.length === 0) {
+          el.usersListContainer.innerHTML = '<div class="bg-white rounded-xl border border-slate-200 p-6 text-center text-sm text-slate-500">No users found.</div>';
+          updateUsersBulkDeleteUI();
+          return;
+        }
 
         el.usersListContainer.innerHTML = filtered.map(function (u) {
           const isSelf = state.session && u.userName === state.session.teacherName;
+          const isSel = !isSelf && Boolean(state.selectedUsers[u.userName]);
           const roleText = u.role === 'Class Teacher' && u.assignedClass ? 'Class Teacher · ' + u.assignedClass : u.role;
           return (
-            '<div class="bg-white rounded-xl border border-slate-200/90 p-3.5 shadow-2xs flex items-center justify-between gap-2.5">' +
-              '<div class="min-w-0 flex-1">' +
-                '<div class="flex items-center gap-2 flex-wrap"><span class="font-bold text-sm text-slate-900 truncate">' + escapeHtml(u.userName) + '</span>' + (isSelf ? '<span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">You</span>' : '') + '</div>' +
-                '<div class="mt-1.5 flex items-center gap-1.5 flex-wrap">' +
-                  '<span class="inline-flex items-center px-2 py-0.5 rounded-md border text-[11px] font-semibold ' + getRolePillStyleLight(u.role) + '">' + escapeHtml(roleText) + '</span>' +
-                  '<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-mono font-bold">PIN: ' + escapeHtml(u.pin) + '</span>' +
+            '<div class="bg-white rounded-xl border ' + (isSel ? 'border-rose-300 bg-rose-50/40' : 'border-slate-200/90') + ' p-3.5 shadow-2xs flex items-center justify-between gap-2.5">' +
+              '<div class="flex items-center gap-2.5 min-w-0 flex-1">' +
+                (!isSelf
+                  ? '<input type="checkbox" data-select-user="' + escapeHtml(u.userName) + '" ' + (isSel ? 'checked ' : '') + 'aria-label="Select user ' + escapeHtml(u.userName) + '" class="user-select-cb w-4 h-4 rounded accent-rose-600 shrink-0 cursor-pointer" />'
+                  : '<span class="w-4 shrink-0"></span>') +
+                '<div class="min-w-0 flex-1">' +
+                  '<div class="flex items-center gap-2 flex-wrap"><span class="font-bold text-sm text-slate-900 truncate">' + escapeHtml(u.userName) + '</span>' + (isSelf ? '<span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">You</span>' : '') + '</div>' +
+                  '<div class="mt-1.5 flex items-center gap-1.5 flex-wrap">' +
+                    '<span class="inline-flex items-center px-2 py-0.5 rounded-md border text-[11px] font-semibold ' + getRolePillStyleLight(u.role) + '">' + escapeHtml(roleText) + '</span>' +
+                    '<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-mono font-bold">PIN: ' + escapeHtml(u.pin) + '</span>' +
+                  '</div>' +
                 '</div>' +
               '</div>' +
               '<div class="flex items-center gap-1.5 shrink-0">' +
@@ -4626,6 +5157,7 @@
             '</div>'
           );
         }).join('');
+        updateUsersBulkDeleteUI();
       }
 
       function renderAssignedClassCheckboxes(selectedStr) {
@@ -4655,6 +5187,54 @@
       el.backFromUsersBtn.addEventListener('click', function () { renderDashboard(); showScreen('dashboard'); });
       el.openAddUserBtn.addEventListener('click', function () { openUserEditorModal(null); });
       el.usersFilterInput.addEventListener('input', function () { state.usersFilter = el.usersFilterInput.value; renderUsersList(); });
+
+      el.selectAllUsersCb.addEventListener('change', function () {
+        const filtered = getFilteredUsersList();
+        filtered.forEach(function (u) {
+          if (state.session && u.userName === state.session.teacherName) return;
+          if (el.selectAllUsersCb.checked) state.selectedUsers[u.userName] = true;
+          else delete state.selectedUsers[u.userName];
+        });
+        renderUsersList();
+      });
+
+      el.usersListContainer.addEventListener('change', function (e) {
+        const cb = e.target.closest('.user-select-cb');
+        if (!cb) return;
+        const uname = cb.getAttribute('data-select-user');
+        if (cb.checked) state.selectedUsers[uname] = true;
+        else delete state.selectedUsers[uname];
+        renderUsersList();
+      });
+
+      el.bulkDeleteUsersBtn.addEventListener('click', function () {
+        const selectedNames = Object.keys(state.selectedUsers).filter(function (k) { return state.selectedUsers[k]; });
+        if (selectedNames.length === 0) return;
+        const selectedUsers = state.usersList.filter(function (u) { return Boolean(state.selectedUsers[u.userName]); });
+        const previewHtml = selectedUsers.slice(0, 8).map(function (u) {
+          return '<strong>' + escapeHtml(u.userName) + '</strong> (' + escapeHtml(u.role) + ')';
+        }).join('<br/>') + (selectedUsers.length > 8 ? '<br/><em>…and ' + (selectedUsers.length - 8) + ' more</em>' : '');
+
+        openDeleteConfirmDialog({
+          title: 'Delete ' + selectedUsers.length + ' User' + (selectedUsers.length === 1 ? '' : 's') + '?',
+          message: 'This permanently removes the selected users and their PINs from UsersManagement so they can no longer sign in.',
+          detailsHtml: previewHtml,
+          confirmLabel: 'Yes, Delete ' + selectedUsers.length + ' User' + (selectedUsers.length === 1 ? '' : 's'),
+          onConfirm: async function () {
+            const res = await apiDeleteUsersBulk({
+              teacherName: state.session.teacherName, pin: state.session.pin,
+              targetUserNames: selectedUsers.map(function (u) { return u.userName; })
+            });
+            if (!res.ok) return { error: res.error || 'Could not delete selected users.' };
+            state.selectedUsers = {};
+            state.usersList = Array.isArray(res.users) ? res.users : state.usersList;
+            if (Array.isArray(res.allTeacherNames)) { state.session.allTeacherNames = res.allTeacherNames; state.teachers = res.allTeacherNames; }
+            renderUsersList();
+            showToast('Deleted ' + (res.deletedCount || selectedUsers.length) + ' user' + (selectedUsers.length === 1 ? '' : 's') + '.', 'info');
+            return { ok: true };
+          }
+        });
+      });
 
       el.usersListContainer.addEventListener('click', function (e) {
         const editBtn = e.target.closest('.edit-user-btn');
@@ -4728,6 +5308,7 @@
       }
 
       const VOICE_WORD_NUMS = {
+        // 0-19 (English, Homophones, Roman Urdu & Urdu Script)
         zero: 0, oh: 0, owe: 0, nil: 0, sifar: 0, sifr: 0, 'صفر': 0,
         one: 1, won: 1, ek: 1, aik: 1, 'ایک': 1,
         two: 2, to: 2, too: 2, do: 2, 'دو': 2,
@@ -4739,27 +5320,103 @@
         eight: 8, ate: 8, aath: 8, ath: 8, 'آٹھ': 8,
         nine: 9, nau: 9, 'نو': 9,
         ten: 10, tin: 10, das: 10, 'دس': 10,
-        eleven: 11, gyarah: 11, 'گیارہ': 11,
-        twelve: 12, barah: 12, 'بارہ': 12,
+        eleven: 11, gyarah: 11, giyarah: 11, 'گیارہ': 11,
+        twelve: 12, barah: 12, baarah: 12, 'بارہ': 12,
         thirteen: 13, terah: 13, 'تیرہ': 13,
-        fourteen: 14, chaudah: 14, 'چودہ': 14,
+        fourteen: 14, chaudah: 14, chodah: 14, 'چودہ': 14,
         fifteen: 15, pandrah: 15, 'پندرہ': 15,
         sixteen: 16, solah: 16, 'سولہ': 16,
         seventeen: 17, satrah: 17, 'سترہ': 17,
-        eighteen: 18, atharah: 18, 'اٹھارہ': 18,
-        nineteen: 19, unnees: 19, 'انیس': 19,
-        twenty: 20, bees: 20, 'بیس': 20,
-        twentyfive: 25, pachees: 25, 'پچیس': 25,
-        thirty: 30, dirty: 30, tees: 30, 'تیس': 30,
-        thirtyfive: 35, paintees: 35, 'پینتیس': 35,
+        eighteen: 18, atharah: 18, attharah: 18, 'اٹھارہ': 18,
+        nineteen: 19, unnees: 19, unnis: 19, 'انیس': 19,
+        // 20-29
+        twenty: 20, bees: 20, bis: 20, 'بیس': 20,
+        ikkees: 21, ikkis: 21, 'اکیس': 21,
+        baees: 22, bais: 22, 'بائیس': 22,
+        taees: 23, teis: 23, 'تئیس': 23,
+        chaubees: 24, chobis: 24, 'چوبیس': 24,
+        twentyfive: 25, pachees: 25, pachchis: 25, 'پچیس': 25,
+        chhabbees: 26, chhabis: 26, 'چھبیس': 26,
+        sattaees: 27, satais: 27, 'ستائیس': 27,
+        atthaees: 28, athais: 28, 'اٹھائیس': 28,
+        untees: 29, untis: 29, 'انتیس': 29,
+        // 30-39
+        thirty: 30, dirty: 30, tees: 30, tis: 30, 'تیس': 30,
+        iktees: 31, ikattis: 31, 'اکتیس': 31,
+        battees: 32, battis: 32, 'بتیس': 32,
+        taintees: 33, tentees: 33, 'تینتیس': 33, 'تنتیس': 33,
+        chauntees: 34, chontees: 34, 'چونتیس': 34,
+        thirtyfive: 35, paintees: 35, pantees: 35, 'پینتیس': 35, 'پنتیس': 35,
+        chhattees: 36, chhatis: 36, 'چھتیس': 36,
+        saintees: 37, santees: 37, 'سینتیس': 37, 'سنتیس': 37,
+        adtees: 38, artees: 38, 'اڑتیس': 38,
+        untaalees: 39, untalis: 39, 'انتالیس': 39,
+        // 40-49
         forty: 40, fourty: 40, naughty: 40, chalis: 40, chaalees: 40, 'چالیس': 40,
-        fortyfive: 45, paintalis: 45, 'پینتالیس': 45,
+        iktaalees: 41, iktalis: 41, 'اکتالیس': 41,
+        bayaalees: 42, bayalis: 42, biyalis: 42, 'بیالیس': 42,
+        taintaalees: 43, taintalis: 43, 'تینتالیس': 43, 'تنتالیس': 43,
+        chawaalees: 44, chawalis: 44, 'چوالیس': 44, 'چووالیس': 44,
+        fortyfive: 45, paintalis: 45, paintaalees: 45, 'پینتالیس': 45, 'پنتالیس': 45,
+        chiyaalees: 46, chiyalis: 46, chhiyalis: 46, 'چھیالیس': 46,
+        saintaalees: 47, saintalis: 47, 'سینتالیس': 47, 'سنتالیس': 47,
+        adtaalees: 48, artaalees: 48, artalis: 48, 'اڑتالیس': 48, 'اٹتالیس': 48,
+        unchaas: 49, unchas: 49, 'انچاس': 49,
+        // 50-59
         fifty: 50, nifty: 50, pachas: 50, pachaas: 50, 'پچاس': 50,
+        ikyaawan: 51, ikawan: 51, 'اکاون': 51, 'اکیاون': 51,
+        baawan: 52, bawan: 52, 'باون': 52,
+        tirpan: 53, trepan: 53, 'ترپن': 53,
+        chawwan: 54, chawan: 54, 'چون': 54,
         fiftyfive: 55, pachpan: 55, 'پچپن': 55,
-        sixty: 60, saath: 60, 'ساٹھ': 60,
+        chhappan: 56, chhapan: 56, 'چھپن': 56,
+        sattawan: 57, satawan: 57, 'ستاون': 57,
+        atthawan: 58, athawan: 58, 'اٹھاون': 58,
+        unsath: 59, unsat: 59, 'انسٹھ': 59,
+        // 60-69
+        sixty: 60, saath: 60, sath: 60, 'ساٹھ': 60,
+        iksath: 61, 'اکسٹھ': 61,
+        baasath: 62, basath: 62, 'باسٹھ': 62,
+        tirsath: 63, 'ترسٹھ': 63,
+        chaunsath: 64, chonsath: 64, 'چونسٹھ': 64,
+        painsath: 65, 'پینسٹھ': 65,
+        chhiyasath: 66, chiyasath: 66, 'چھیاسٹھ': 66,
+        sarsath: 67, 'سڑسٹھ': 67,
+        arsath: 68, adsath: 68, 'اڑسٹھ': 68,
+        unhattar: 69, 'انہتر': 69,
+        // 70-79
         seventy: 70, sattar: 70, 'ستر': 70,
+        ikhattar: 71, 'اکہتر': 71,
+        bahattar: 72, 'بہتر': 72,
+        tihattar: 73, 'تہتر': 73,
+        chauhattar: 74, chohattar: 74, 'چوہتر': 74,
+        pachhattar: 75, 'پچہتر': 75,
+        chhihattar: 76, 'چھہتر': 76,
+        sathattar: 77, satattar: 77, 'ستتر': 77,
+        athattar: 78, 'اٹھتر': 78,
+        unaasi: 79, unasi: 79, 'اناسی': 79,
+        // 80-89
         eighty: 80, assi: 80, 'اسی': 80,
+        ikyaasi: 81, ikasi: 81, 'اکیاسی': 81,
+        bayaasi: 82, bayasi: 82, 'بیاسی': 82,
+        tiraasi: 83, tirasi: 83, 'تراسی': 83,
+        chauraasi: 84, chorasi: 84, 'چوراسی': 84,
+        pachaasi: 85, pachasi: 85, 'پچاسی': 85,
+        chhiyaasi: 86, chiyasi: 86, 'چھیاسی': 86,
+        sataasi: 87, satasi: 87, 'ستاسی': 87,
+        athaasi: 88, athasi: 88, 'اٹھاسی': 88,
+        nawasi: 89, 'نواسی': 89,
+        // 90-100
         ninety: 90, nawway: 90, nabbe: 90, 'نوے': 90,
+        ikaanway: 91, ikanwe: 91, 'اکانوے': 91,
+        baanway: 92, banwe: 92, 'بانوے': 92,
+        tiraanway: 93, tiranwe: 93, 'ترانوے': 93,
+        chauraanway: 94, choranwe: 94, 'چورانوے': 94,
+        pachaanway: 95, pachanwe: 95, 'پچانوے': 95,
+        chhiyaanway: 96, chiyanwe: 96, 'چھیانوے': 96,
+        sataanway: 97, satanwe: 97, 'ستانوے': 97,
+        athaanway: 98, athanwe: 98, 'اٹھانوے': 98,
+        ninaanway: 99, ninanwe: 99, 'ننانوے': 99,
         hundred: 100, sau: 100, so: 100, 'سو': 100
       };
 
@@ -4770,6 +5427,13 @@
           .replace(/\s+/g, ' ')
           .trim();
         if (!cleaned) return null;
+
+        // Handle Urdu "ساڑھے X" / "sadhe X" (X + 0.5)
+        const sadheMatch = cleaned.match(/^(?:ساڑھے|سارھے|sadhe|saadhe|sarhe)\s+(.+)$/i);
+        if (sadheMatch) {
+          const baseNum = parseSpokenNumber(sadheMatch[1]);
+          if (baseNum !== null && /^\d+$/.test(baseNum)) return String(Number(baseNum) + 0.5);
+        }
 
         // Handle "42 and a half" / "42 half"
         const halfMatch = cleaned.match(/^(\d+)\s+(and\s+a\s+|and\s+)?half$/i);
@@ -4906,16 +5570,46 @@
         try { if (state.voice.wakeLock) { state.voice.wakeLock.release(); state.voice.wakeLock = null; } } catch (e) {}
       }
 
+      let cachedTtsVoices = [];
+      let activeTtsUtterance = null; // Prevent Chrome GC bug that silently kills SpeechSynthesisUtterance!
+
+      function refreshTtsVoices() {
+        try {
+          if (window.speechSynthesis) {
+            const list = window.speechSynthesis.getVoices();
+            if (list && list.length) cachedTtsVoices = list;
+          }
+        } catch (e) {}
+        return cachedTtsVoices;
+      }
+      if (window.speechSynthesis) {
+        refreshTtsVoices();
+        if (typeof window.speechSynthesis.addEventListener === 'function') {
+          window.speechSynthesis.addEventListener('voiceschanged', refreshTtsVoices);
+        } else {
+          window.speechSynthesis.onvoiceschanged = refreshTtsVoices;
+        }
+      }
+
+      function hasUrduTtsVoice() {
+        const voices = refreshTtsVoices();
+        return voices.some(function (v) { return v.lang && v.lang.toLowerCase().indexOf('ur') === 0; });
+      }
+
       function pickTtsVoice(langCode) {
         try {
-          const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+          const voices = refreshTtsVoices();
           if (!voices || !voices.length) return null;
-          const prefix = langCode.split('-')[0].toLowerCase();
+          const lc = String(langCode || 'en-US').toLowerCase();
+          const prefix = lc.split('-')[0];
           return (
-            voices.find(function (v) { return v.lang && v.lang.toLowerCase() === langCode.toLowerCase(); }) ||
+            voices.find(function (v) { return v.lang && v.lang.toLowerCase() === lc; }) ||
             voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf(prefix) === 0; }) ||
-            voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en-in') === 0; }) ||
+            voices.find(function (v) { return v.lang && v.lang.toLowerCase() === 'en-in'; }) ||
+            voices.find(function (v) { return v.lang && v.lang.toLowerCase() === 'en-gb'; }) ||
+            voices.find(function (v) { return v.lang && v.lang.toLowerCase() === 'en-us'; }) ||
             voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; }) ||
+            voices[0] ||
             null
           );
         } catch (e) { return null; }
@@ -4925,27 +5619,37 @@
         return new Promise(function (resolve) {
           if (!window.speechSynthesis || state.voice.runId !== runId || !text) { resolve(); return; }
           try { window.speechSynthesis.cancel(); } catch (e) {}
-          const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = state.voice.lang;
-          utter.rate = rate || 1.05;
-          const chosen = pickTtsVoice(state.voice.lang);
-          if (chosen) utter.voice = chosen;
 
-          let settled = false;
-          const finish = function () {
-            if (settled) return;
-            settled = true;
-            clearTimeout(safetyTimer);
-            resolve();
-          };
-          const safetyTimer = setTimeout(finish, Math.max(4500, text.length * 115));
-          utter.onend = finish;
-          utter.onerror = finish;
-          try {
-            window.speechSynthesis.speak(utter);
-          } catch (e) {
-            finish();
-          }
+          // 80ms gap after cancel() avoids Chrome's silent-drop bug on Windows & Android!
+          setTimeout(function () {
+            if (state.voice.runId !== runId) { resolve(); return; }
+            const chosen = pickTtsVoice(state.voice.lang);
+            const utter = new SpeechSynthesisUtterance(String(text));
+            // Always match utter.lang to the actual installed voice locale (prevents Windows SAPI silent failure!)
+            utter.lang = chosen && chosen.lang ? chosen.lang : 'en-US';
+            if (chosen) utter.voice = chosen;
+            utter.rate = rate || 1.02;
+            utter.volume = 1;
+            activeTtsUtterance = utter;
+
+            let settled = false;
+            const finish = function () {
+              if (settled) return;
+              settled = true;
+              clearTimeout(safetyTimer);
+              if (activeTtsUtterance === utter) activeTtsUtterance = null;
+              resolve();
+            };
+            const safetyTimer = setTimeout(finish, Math.max(5000, text.length * 130));
+            utter.onend = finish;
+            utter.onerror = finish;
+            try {
+              if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+              window.speechSynthesis.speak(utter);
+            } catch (e) {
+              finish();
+            }
+          }, 80);
         });
       }
 
@@ -5114,16 +5818,17 @@
         const myRun = state.voice.runId;
         const st = students[state.voice.index];
         const isUr = state.voice.lang === 'ur-PK';
+        const useUrTts = isUr && hasUrduTtsVoice();
 
         el.voiceErrorBanner.classList.add('hidden');
         renderVoiceDeckUI();
         setVoiceStatus('speaking', 'Speaking student name…');
-        el.voiceTranscriptLine.textContent = 'Prompting Roll ' + (st.rollNo || '—') + '…';
+        el.voiceTranscriptLine.textContent = 'Speaking: Roll ' + (st.rollNo || '—') + ', ' + (st.name || '');
 
-        const promptSpeech = isUr
+        const promptSpeech = useUrTts
           ? ('Roll number ' + (st.rollNo || '') + ', ' + (st.name || '') + '. نمبر بتائیں')
-          : ('Roll ' + (st.rollNo || '') + ', ' + (st.name || ''));
-        await speakVoiceText(promptSpeech, myRun, 1.05);
+          : ('Roll number ' + (st.rollNo || '') + ', ' + (st.name || ''));
+        await speakVoiceText(promptSpeech, myRun, 1.0);
         if (state.voice.runId !== myRun || !state.voice.open || state.voice.paused) return;
 
         setVoiceStatus('listening', isUr ? 'سن رہا ہے… (Listening)' : 'Listening for marks…');
@@ -5145,7 +5850,7 @@
           if (state.voice.retries <= 2) {
             setVoiceStatus('warn', 'Didn\'t hear — retrying…');
             el.voiceTranscriptLine.textContent = 'No voice detected. Listening again…';
-            await speakVoiceText(isUr ? 'آواز نہیں آئی، دوبارہ بولیں' : 'Please say marks for Roll ' + (st.rollNo || ''), myRun, 1.1);
+            await speakVoiceText(useUrTts ? 'آواز نہیں آئی، دوبارہ بولیں' : 'Please say marks for Roll ' + (st.rollNo || ''), myRun, 1.05);
             if (state.voice.runId === myRun && state.voice.open && !state.voice.paused) promptCurrentVoiceStudent();
             return;
           }
@@ -5168,9 +5873,9 @@
 
           if (state.voice.confirmAloud) {
             const confirmMsg = finalVal === 'A'
-              ? (isUr ? 'غائب' : 'Absent')
+              ? (useUrTts ? 'غائب' : 'Absent')
               : String(finalVal);
-            await speakVoiceText(confirmMsg, myRun, 1.15);
+            await speakVoiceText(confirmMsg, myRun, 1.1);
             if (state.voice.runId !== myRun || !state.voice.open || state.voice.paused) return;
           } else {
             await new Promise(function (r) { setTimeout(r, 320); });
@@ -5190,7 +5895,7 @@
         if (parsed.type === 'outOfRange') {
           setVoiceStatus('warn', parsed.value + ' exceeds Max ' + active.subj.maxMarks);
           el.voiceTranscriptLine.textContent = 'Heard "' + parsed.transcript + '" (' + parsed.value + ') — max is ' + active.subj.maxMarks + '.';
-          await speakVoiceText(isUr ? (parsed.value + ' زیادہ ہے، کل نمبر ' + active.subj.maxMarks + ' ہیں، دوبارہ بولیں') : (parsed.value + ' is above max ' + active.subj.maxMarks + '. Please repeat.'), myRun, 1.05);
+          await speakVoiceText(useUrTts ? (parsed.value + ' زیادہ ہے، کل نمبر ' + active.subj.maxMarks + ' ہیں، دوبارہ بولیں') : (parsed.value + ' is above max ' + active.subj.maxMarks + '. Please repeat.'), myRun, 1.05);
           if (state.voice.runId === myRun && state.voice.open && !state.voice.paused) promptCurrentVoiceStudent();
           return;
         }
@@ -5239,7 +5944,7 @@
         // Unrecognized speech
         setVoiceStatus('warn', 'Not understood — please repeat');
         el.voiceTranscriptLine.textContent = 'Heard: "' + (parsed.transcript || '…') + '" (say a number 0–' + active.subj.maxMarks + ')';
-        await speakVoiceText(isUr ? 'سمجھ نہیں آیا، دوبارہ نمبر بولیں' : 'Did not catch that. Please say a number.', myRun, 1.1);
+        await speakVoiceText(useUrTts ? 'سمجھ نہیں آیا، دوبارہ نمبر بولیں' : 'Did not catch that. Please say a number.', myRun, 1.05);
         if (state.voice.runId === myRun && state.voice.open && !state.voice.paused) promptCurrentVoiceStudent();
       }
 
@@ -5252,12 +5957,13 @@
         const myRun = state.voice.runId;
         const summary = computeEntrySummary();
         const isUr = state.voice.lang === 'ur-PK';
+        const useUrTts = isUr && hasUrduTtsVoice();
 
         renderVoiceDeckUI();
         setVoiceStatus('speaking', 'List completed — announcing summary…');
         el.voiceTranscriptLine.textContent = 'Say "Review", "Accept", "Reject", or "Repeat Roll #".';
 
-        const doneMsg = isUr
+        const doneMsg = useUrTts
           ? ('تمام ' + summary.total + ' طلباء مکمل ہو گئے۔ ' + summary.entered + ' درج، ' + summary.absent + ' غائب۔ سننے کے لیے Review، محفوظ کرنے کے لیے Accept یا تبدیلی کے لیے Reject کہیں۔')
           : ('All ' + summary.total + ' students completed. ' + summary.entered + ' entered, ' + summary.absent + ' absent, ' + summary.blank + ' blank. Say Review to hear marks, Accept to save, or Reject to edit manually.');
 
@@ -5312,7 +6018,7 @@
           return;
         }
 
-        await speakVoiceText(isUr ? 'برائے مہربانی Review، Accept یا Reject کہیں' : 'Please say Review, Accept, Reject, or Repeat Roll number.', runId, 1.05);
+        await speakVoiceText((isUr && hasUrduTtsVoice()) ? 'برائے مہربانی Review، Accept یا Reject کہیں' : 'Please say Review, Accept, Reject, or Repeat Roll number.', runId, 1.05);
         if (state.voice.runId === runId && state.voice.open) listenForCompletionDecision(runId);
       }
 
@@ -5325,6 +6031,7 @@
         const myRun = state.voice.runId;
         const students = active.subj.students || [];
         const isUr = state.voice.lang === 'ur-PK';
+        const useUrTts = isUr && hasUrduTtsVoice();
 
         el.voiceEntryControls.classList.add('hidden');
         el.voiceCompleteControls.classList.remove('hidden');
@@ -5334,7 +6041,7 @@
           if (state.voice.runId !== myRun || !state.voice.open) return;
           const st = students[i];
           const val = String(state.workingMarks[st.rowNumber] || '').trim();
-          const spokenVal = val === '' ? (isUr ? 'خالی' : 'blank') : (val.toUpperCase() === 'A' ? (isUr ? 'غائب' : 'Absent') : val);
+          const spokenVal = val === '' ? (useUrTts ? 'خالی' : 'blank') : (val.toUpperCase() === 'A' ? (useUrTts ? 'غائب' : 'Absent') : val);
 
           el.voiceProgressBadge.textContent = 'Review ' + (i + 1) + ' / ' + students.length;
           el.voiceStudentRoll.textContent = 'Roll No. ' + (st.rollNo || '—');
@@ -5344,13 +6051,13 @@
           const rowCard = el.studentListContainer.querySelector('[data-row-card="' + st.rowNumber + '"]');
           if (rowCard) rowCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-          await speakVoiceText('Roll ' + (st.rollNo || '') + ', ' + (st.name || '') + ': ' + spokenVal, myRun, 1.12);
+          await speakVoiceText('Roll number ' + (st.rollNo || '') + ', ' + (st.name || '') + ': ' + spokenVal, myRun, 1.08);
         }
 
         if (state.voice.runId !== myRun || !state.voice.open) return;
         state.voice.phase = 'complete';
         renderVoiceDeckUI();
-        await speakVoiceText(isUr ? 'جائزہ مکمل ہوا۔ محفوظ کرنے کے لیے Accept یا تبدیلی کے لیے Reject کہیں۔' : 'Review finished. Say Accept to save, Reject to edit manually, or Repeat Roll number.', myRun, 1.05);
+        await speakVoiceText(useUrTts ? 'جائزہ مکمل ہوا۔ محفوظ کرنے کے لیے Accept یا تبدیلی کے لیے Reject کہیں۔' : 'Review finished. Say Accept to save, Reject to edit manually, or Repeat Roll number.', myRun, 1.05);
         if (state.voice.runId === myRun && state.voice.open) listenForCompletionDecision(myRun);
       }
 
@@ -5429,6 +6136,18 @@
       });
       el.voiceConfirmAloudCb.addEventListener('change', function () {
         state.voice.confirmAloud = el.voiceConfirmAloudCb.checked;
+      });
+      el.voiceTestSpeakerBtn.addEventListener('click', function () {
+        if (!window.speechSynthesis) { showToast('Browser does not support speech output.', 'error'); return; }
+        const chosen = pickTtsVoice(state.voice.lang);
+        abortVoiceIO();
+        const myRun = state.voice.runId;
+        state.voice.paused = true;
+        renderVoiceDeckUI();
+        setVoiceStatus('speaking', 'Testing speaker (' + (chosen ? chosen.name.slice(0, 22) : 'default') + ')…');
+        speakVoiceText('Roll number 1, Anas Khan. Speaker is working.', myRun, 1.0).then(function () {
+          if (state.voice.runId === myRun) setVoiceStatus('paused', 'Speaker test done — tap Resume');
+        });
       });
       el.voiceStartReviewBtn.addEventListener('click', function () {
         if (state.voice.open) runVoiceAudioReview();
