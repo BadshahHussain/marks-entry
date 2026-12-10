@@ -5686,44 +5686,68 @@
         } catch (e) { return null; }
       }
 
+      function runSingleUtterance(text, voiceObj, langOverride, rate) {
+        return new Promise(function (resolve) {
+          const utter = new SpeechSynthesisUtterance(String(text));
+          if (voiceObj) {
+            utter.voice = voiceObj;
+            if (voiceObj.lang) utter.lang = voiceObj.lang;
+          } else if (langOverride) {
+            utter.lang = langOverride;
+          }
+          // Note: when BOTH voiceObj and langOverride are null (Android Auto mode),
+          // Android uses the exact OS default TTS engine & downloaded language pack!
+          utter.rate = rate || 1.0;
+          utter.volume = 1;
+          activeTtsUtterance = utter;
+
+          let settled = false;
+          let started = false;
+          const finish = function (info) {
+            if (settled) return;
+            settled = true;
+            clearTimeout(safetyTimer);
+            if (activeTtsUtterance === utter) activeTtsUtterance = null;
+            resolve(info || { ok: started, started: started });
+          };
+          const safetyTimer = setTimeout(function () { finish({ ok: started, started: started, reason: 'timeout' }); }, Math.max(5500, text.length * 140));
+          utter.onstart = function () { started = true; };
+          utter.onend = function () { finish({ ok: true, started: started }); };
+          utter.onerror = function (ev) { finish({ ok: false, started: started, reason: (ev && ev.error) ? ev.error : 'tts-error' }); };
+          try {
+            if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+            window.speechSynthesis.speak(utter);
+          } catch (e) {
+            finish({ ok: false, started: false, reason: e && e.message ? e.message : 'speak-exception' });
+          }
+        });
+      }
+
       function speakVoiceText(text, runId, rate) {
         return new Promise(function (resolve) {
           if (!window.speechSynthesis || state.voice.runId !== runId || !text) { resolve({ ok: false, reason: 'unavailable' }); return; }
 
-          const doSpeak = function () {
+          const doSpeak = async function () {
             if (state.voice.runId !== runId) { resolve({ ok: false, reason: 'aborted' }); return; }
             const chosen = pickTtsVoice(state.voice.lang);
-            const utter = new SpeechSynthesisUtterance(String(text));
-            if (chosen) {
-              utter.voice = chosen;
-              utter.lang = chosen.lang || 'en-US';
-            } else {
-              // Mobile/default engine: always use standard en-US unless Urdu TTS is explicitly installed
-              utter.lang = (state.voice.lang === 'ur-PK' && hasUrduTtsVoice()) ? 'ur-PK' : 'en-US';
-            }
-            utter.rate = rate || 1.0;
-            utter.volume = 1;
-            activeTtsUtterance = utter;
+            // Attempt 1: chosen voice (Desktop or manual dropdown) OR pure OS default (Android Auto mode: no voice & no forced en-US!)
+            const res1 = await runSingleUtterance(text, chosen, null, rate);
+            if (res1 && res1.ok) { resolve(res1); return; }
+            if (state.voice.runId !== runId) { resolve({ ok: false, reason: 'aborted' }); return; }
 
-            let settled = false;
-            let started = false;
-            const finish = function (info) {
-              if (settled) return;
-              settled = true;
-              clearTimeout(safetyTimer);
-              if (activeTtsUtterance === utter) activeTtsUtterance = null;
-              resolve(info || { ok: started, started: started });
-            };
-            const safetyTimer = setTimeout(function () { finish({ ok: started, started: started, reason: 'timeout' }); }, Math.max(5500, text.length * 140));
-            utter.onstart = function () { started = true; };
-            utter.onend = function () { finish({ ok: true, started: started }); };
-            utter.onerror = function (ev) { finish({ ok: false, started: started, reason: (ev && ev.error) ? ev.error : 'tts-error' }); };
-            try {
-              if (window.speechSynthesis.paused) window.speechSynthesis.resume();
-              window.speechSynthesis.speak(utter);
-            } catch (e) {
-              finish({ ok: false, started: false, reason: e && e.message ? e.message : 'speak-exception' });
+            // Attempt 2 (Mobile fallback if pure OS default returned synthesis-failed): try the browser's default=true voice
+            if (IS_MOBILE_BROWSER && !chosen) {
+              const voices = refreshTtsVoices();
+              const defVoice = voices.find(function (v) { return v.default; }) ||
+                voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; }) ||
+                voices[0] || null;
+              if (defVoice) {
+                const res2 = await runSingleUtterance(text, defVoice, null, rate);
+                resolve(res2);
+                return;
+              }
             }
+            resolve(res1);
           };
 
           // Only cancel + wait 90ms when speech is active or was just cancelled (preserves first-tap user-gesture unlock!)
@@ -6249,7 +6273,7 @@
             const r = (res && res.reason) || 'silent';
             setVoiceStatus('warn', 'TTS failed: ' + r);
             el.voiceErrorBanner.textContent =
-              'Heard beep but no voice? (' + r + ', voices: ' + voicesCount + '). On Android, open Phone Settings → System → Languages & input → Text-to-speech output → select "Speech Services by Google" and tap Play to activate TTS.';
+              'TTS error: ' + r + ' (Voices: ' + voicesCount + '). Swipe Chrome completely closed from Android Recents and reopen it (or pick a different voice in Speaker above).';
             el.voiceErrorBanner.classList.remove('hidden');
           }
         });
