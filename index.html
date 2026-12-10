@@ -5633,6 +5633,27 @@
         return voices.some(function (v) { return v.localService && v.lang && v.lang.toLowerCase().indexOf('ur') === 0; });
       }
 
+      const IS_MOBILE_BROWSER = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+
+      function playTinyBeep() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return false;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 660;
+          gain.gain.value = 0.15;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.14);
+          setTimeout(function () { try { ctx.close(); } catch (e) {} }, 300);
+          return true;
+        } catch (e) { return false; }
+      }
+
       function pickTtsVoice(langCode) {
         try {
           const voices = refreshTtsVoices();
@@ -5642,6 +5663,9 @@
             const manual = voices.find(function (v) { return (v.voiceURI || v.name) === state.voice.selectedVoiceURI; });
             if (manual) return manual;
           }
+          // 2. On Android/Mobile in Auto mode, leave utter.voice UNSET so Android uses its native default TTS engine!
+          if (IS_MOBILE_BROWSER) return null;
+
           const lc = String(langCode || 'en-US').toLowerCase();
           const prefix = lc.split('-')[0];
           const localVoices = voices.filter(function (v) { return v.localService; });
@@ -5657,7 +5681,7 @@
               null
             );
           };
-          // 2. ALWAYS prefer local offline voices (e.g. Microsoft David / Zira on Windows) over cloud voices!
+          // 3. On Desktop, prefer local offline voices (e.g. Microsoft David / Zira) over cloud voices!
           return (localVoices.length ? pickFrom(localVoices) : null) || pickFrom(voices);
         } catch (e) { return null; }
       }
@@ -5670,8 +5694,13 @@
             if (state.voice.runId !== runId) { resolve({ ok: false, reason: 'aborted' }); return; }
             const chosen = pickTtsVoice(state.voice.lang);
             const utter = new SpeechSynthesisUtterance(String(text));
-            utter.lang = chosen && chosen.lang ? chosen.lang : 'en-US';
-            if (chosen) utter.voice = chosen;
+            if (chosen) {
+              utter.voice = chosen;
+              utter.lang = chosen.lang || 'en-US';
+            } else {
+              // Mobile/default engine: always use standard en-US unless Urdu TTS is explicitly installed
+              utter.lang = (state.voice.lang === 'ur-PK' && hasUrduTtsVoice()) ? 'ur-PK' : 'en-US';
+            }
             utter.rate = rate || 1.0;
             utter.volume = 1;
             activeTtsUtterance = utter;
@@ -5683,17 +5712,17 @@
               settled = true;
               clearTimeout(safetyTimer);
               if (activeTtsUtterance === utter) activeTtsUtterance = null;
-              resolve(info || { ok: started });
+              resolve(info || { ok: started, started: started });
             };
-            const safetyTimer = setTimeout(function () { finish({ ok: started, reason: 'timeout' }); }, Math.max(5500, text.length * 140));
+            const safetyTimer = setTimeout(function () { finish({ ok: started, started: started, reason: 'timeout' }); }, Math.max(5500, text.length * 140));
             utter.onstart = function () { started = true; };
-            utter.onend = function () { finish({ ok: true }); };
-            utter.onerror = function (ev) { finish({ ok: false, reason: (ev && ev.error) ? ev.error : 'tts-error' }); };
+            utter.onend = function () { finish({ ok: true, started: started }); };
+            utter.onerror = function (ev) { finish({ ok: false, started: started, reason: (ev && ev.error) ? ev.error : 'tts-error' }); };
             try {
               if (window.speechSynthesis.paused) window.speechSynthesis.resume();
               window.speechSynthesis.speak(utter);
             } catch (e) {
-              finish({ ok: false, reason: e && e.message ? e.message : 'speak-exception' });
+              finish({ ok: false, started: false, reason: e && e.message ? e.message : 'speak-exception' });
             }
           };
 
@@ -6200,23 +6229,27 @@
       });
       el.voiceTestSpeakerBtn.addEventListener('click', function () {
         if (!window.speechSynthesis) { showToast('Browser does not support speech output.', 'error'); return; }
+        playTinyBeep();
         populateVoiceSpeakerDropdown();
+        const voicesCount = refreshTtsVoices().length;
         const chosen = pickTtsVoice(state.voice.lang);
         abortVoiceIO();
         const myRun = state.voice.runId;
         state.voice.paused = true;
         renderVoiceDeckUI();
         el.voiceErrorBanner.classList.add('hidden');
-        const vLabel = chosen ? (chosen.name + (chosen.localService ? ' [Local]' : ' [Cloud]')) : 'System Default';
-        setVoiceStatus('speaking', 'Testing: ' + vLabel.slice(0, 28));
-        el.voiceTranscriptLine.textContent = 'Speaking with: ' + vLabel;
+        const vLabel = chosen ? (chosen.name + (chosen.localService ? ' [Local]' : ' [Cloud]')) : 'Android/System Default';
+        setVoiceStatus('speaking', 'Testing: ' + vLabel.slice(0, 26));
+        el.voiceTranscriptLine.textContent = 'Beep played · Voices: ' + voicesCount + ' · Using: ' + vLabel;
         speakVoiceText('Roll number 1, Anas Khan. Speaker is working.', myRun, 1.0).then(function (res) {
           if (state.voice.runId !== myRun) return;
           if (res && res.ok) {
-            setVoiceStatus('recorded', 'Speaker OK — tap Resume');
+            setVoiceStatus('recorded', 'TTS OK (Voices: ' + voicesCount + ')');
           } else {
-            setVoiceStatus('warn', 'Speech did not start (' + ((res && res.reason) || 'silent') + ')');
-            el.voiceErrorBanner.textContent = 'Browser TTS did not play (' + ((res && res.reason) || 'check system volume / unmute tab') + '). Try selecting a [Local] voice like Microsoft David in the Speaker dropdown above.';
+            const r = (res && res.reason) || 'silent';
+            setVoiceStatus('warn', 'TTS failed: ' + r);
+            el.voiceErrorBanner.textContent =
+              'Heard beep but no voice? (' + r + ', voices: ' + voicesCount + '). On Android, open Phone Settings → System → Languages & input → Text-to-speech output → select "Speech Services by Google" and tap Play to activate TTS.';
             el.voiceErrorBanner.classList.remove('hidden');
           }
         });
