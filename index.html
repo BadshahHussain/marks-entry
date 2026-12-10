@@ -257,15 +257,21 @@
           </div>
         </div>
 
-        <div id="marksStatsBar" class="bg-slate-800/90 px-4 py-2 flex items-center justify-between text-xs border-t border-slate-700/80">
-          <div class="flex items-center gap-3 text-slate-200">
+        <div id="marksStatsBar" class="bg-slate-800/90 px-4 py-2 flex items-center justify-between gap-2 text-xs border-t border-slate-700/80">
+          <div class="flex items-center gap-2.5 text-slate-200 min-w-0">
             <span>Entered: <strong id="statEntered" class="text-white">0/0</strong></span>
             <span id="statAbsentDivider" class="text-slate-600">|</span>
             <span id="statAbsentWrap">Absent: <strong id="statAbsent" class="text-amber-300">0</strong></span>
           </div>
-          <div id="autoSaveBadge" class="flex items-center gap-1.5 text-emerald-300 font-medium">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            <span>Synced</span>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button id="openVoiceModeBtn" type="button" title="Enter marks hands-free by voice" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-[11px] font-bold transition active:scale-95">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+              <span>Voice</span>
+            </button>
+            <div id="autoSaveBadge" class="flex items-center gap-1.5 text-emerald-300 font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span>Synced</span>
+            </div>
           </div>
         </div>
 
@@ -975,6 +981,110 @@
     </div>
 
     <!-- ========================================================= -->
+    <!-- MODAL 11: VOICE MARKS ENTRY DECK (WEB SPEECH API EN/UR)   -->
+    <!-- ========================================================= -->
+    <div id="voiceEntryModal" class="hidden fixed inset-0 z-40 flex items-end justify-center bg-slate-900/45 backdrop-blur-[1px] p-0 sm:p-4" role="dialog" aria-modal="true">
+      <div class="w-full max-w-lg bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-fade-up">
+        <!-- Header + Language Toggle -->
+        <div class="px-4 pt-4 pb-3 bg-slate-900 text-white flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-300">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+              </span>
+              <h3 class="text-sm font-bold truncate">Voice Marks Entry</h3>
+            </div>
+            <p id="voiceModalSubtitle" class="text-[11px] text-slate-400 truncate mt-0.5">8th · English · Max: 55</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="inline-flex rounded-lg bg-slate-800 p-0.5 border border-slate-700" role="group" aria-label="Voice language">
+              <button id="voiceLangEnBtn" type="button" class="px-2 py-1 rounded-md text-[11px] font-bold bg-indigo-500 text-white transition">EN</button>
+              <button id="voiceLangUrBtn" type="button" class="px-2 py-1 rounded-md text-[11px] font-bold text-slate-300 hover:text-white transition">اردو</button>
+            </div>
+            <button id="closeVoiceModalBtn" type="button" aria-label="Close voice mode" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress & Settings Mini-Bar -->
+        <div class="px-4 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 text-[11px]">
+          <div class="flex items-center gap-2">
+            <span id="voiceProgressBadge" class="font-bold text-slate-700">Student 1 / 40</span>
+            <span class="text-slate-300">|</span>
+            <label class="inline-flex items-center gap-1.5 text-slate-600 cursor-pointer select-none">
+              <input id="voiceConfirmAloudCb" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-indigo-600" />
+              <span>Confirm aloud</span>
+            </label>
+          </div>
+          <button id="voiceStartReviewBtn" type="button" class="px-2 py-1 rounded-md bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 font-bold transition">Review All</button>
+        </div>
+
+        <!-- Main Spotlight Card -->
+        <div class="px-4 py-4 space-y-3">
+          <div id="voiceSpotlightCard" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-center space-y-2.5">
+            <div class="flex items-center justify-center gap-2">
+              <span id="voiceStatusPill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">
+                <span id="voiceStatusDot" class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                <span id="voiceStatusText">Ready — Tap Start</span>
+              </span>
+            </div>
+
+            <div class="pt-0.5">
+              <div id="voiceStudentRoll" class="text-xs font-bold uppercase tracking-wider text-indigo-600">Roll No. 1</div>
+              <div id="voiceStudentName" class="text-xl font-extrabold text-slate-900 leading-tight mt-0.5 break-words">Anas Khan</div>
+            </div>
+
+            <div class="flex items-center justify-center gap-2 pt-0.5">
+              <span class="text-xs text-slate-500">Recorded Mark:</span>
+              <span id="voiceRecordedMarkBadge" class="inline-flex items-center justify-center min-w-[54px] px-3 py-1 rounded-xl bg-white border border-slate-300 text-base font-extrabold text-slate-800">—</span>
+            </div>
+
+            <p id="voiceTranscriptLine" class="text-xs text-slate-500 min-h-[18px]">Tap Start to begin voice dictation.</p>
+          </div>
+
+          <div id="voiceErrorBanner" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-xs text-rose-700 font-medium text-center"></div>
+
+          <!-- Entry Phase Controls -->
+          <div id="voiceEntryControls" class="space-y-2">
+            <div class="grid grid-cols-4 gap-1.5">
+              <button id="voiceBackBtn" type="button" class="min-h-[44px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold flex flex-col items-center justify-center gap-0.5 transition active:scale-95">
+                <span>◀ Back</span>
+              </button>
+              <button id="voiceRepeatBtn" type="button" class="min-h-[44px] rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold flex flex-col items-center justify-center gap-0.5 transition active:scale-95">
+                <span>🔊 Repeat</span>
+              </button>
+              <button id="voiceAbsentBtn" type="button" class="min-h-[44px] rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold flex flex-col items-center justify-center gap-0.5 transition active:scale-95">
+                <span>A Absent</span>
+              </button>
+              <button id="voiceSkipBtn" type="button" class="min-h-[44px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold flex flex-col items-center justify-center gap-0.5 transition active:scale-95">
+                <span>Skip ▶</span>
+              </button>
+            </div>
+            <button id="voicePauseResumeBtn" type="button" class="w-full min-h-[46px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-xs transition active:scale-[0.99]">
+              <span id="voicePauseResumeLabel">🎙️ Start Voice Entry</span>
+            </button>
+          </div>
+
+          <!-- Completion / Review Phase Controls -->
+          <div id="voiceCompleteControls" class="hidden space-y-2">
+            <button id="voiceAcceptSaveBtn" type="button" class="w-full min-h-[48px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition active:scale-[0.99]">
+              <span>✓ Accept &amp; Open Confirm Save</span>
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="voiceReviewReadBtn" type="button" class="min-h-[44px] rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition active:scale-95">🔊 Read All Marks</button>
+              <button id="voiceRejectEditBtn" type="button" class="min-h-[44px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition active:scale-95">✕ Reject / Edit Manually</button>
+            </div>
+          </div>
+
+          <p id="voiceCommandsHint" class="text-[11px] text-slate-400 text-center leading-snug pb-1 safe-bottom">
+            Voice commands: say marks (0–55), <strong>"Absent"</strong>, <strong>"Repeat"</strong>, <strong>"Back"</strong>, <strong>"Skip"</strong>, <strong>"Repeat Roll 5"</strong>, <strong>"Review"</strong>, <strong>"Accept"</strong>, or <strong>"Reject"</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
     <!-- MODAL 7: DEDICATED DELETE CONFIRMATION DIALOG             -->
     <!-- ========================================================= -->
     <div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/65 backdrop-blur-[2px] p-0 sm:p-4" role="dialog" aria-modal="true">
@@ -1154,6 +1264,21 @@
           rawGrid: [], // array of arrays from xlsx/csv/paste
           subjectsConfig: [], // [{ colIndex, name, maxMarks, enabled }]
           previewStudents: [] // [{ id, rollNo, name, sem1Total }]
+        },
+
+        // Voice Marks Entry State
+        voice: {
+          open: false,
+          phase: 'idle', // 'idle' | 'entry' | 'review' | 'complete'
+          lang: 'en-PK', // 'en-PK' | 'ur-PK'
+          index: 0,
+          paused: true,
+          confirmAloud: true,
+          runId: 0,
+          retries: 0,
+          singleEditReturnToComplete: false,
+          recognition: null,
+          wakeLock: null
         }
       };
 
@@ -1435,7 +1560,38 @@
         cancelSwapRollBtn: document.getElementById('cancelSwapRollBtn'),
         confirmSwapRollBtn: document.getElementById('confirmSwapRollBtn'),
         confirmSwapRollLabel: document.getElementById('confirmSwapRollLabel'),
-        confirmSwapRollSpinner: document.getElementById('confirmSwapRollSpinner')
+        confirmSwapRollSpinner: document.getElementById('confirmSwapRollSpinner'),
+
+        openVoiceModeBtn: document.getElementById('openVoiceModeBtn'),
+        voiceEntryModal: document.getElementById('voiceEntryModal'),
+        voiceModalSubtitle: document.getElementById('voiceModalSubtitle'),
+        voiceLangEnBtn: document.getElementById('voiceLangEnBtn'),
+        voiceLangUrBtn: document.getElementById('voiceLangUrBtn'),
+        closeVoiceModalBtn: document.getElementById('closeVoiceModalBtn'),
+        voiceProgressBadge: document.getElementById('voiceProgressBadge'),
+        voiceConfirmAloudCb: document.getElementById('voiceConfirmAloudCb'),
+        voiceStartReviewBtn: document.getElementById('voiceStartReviewBtn'),
+        voiceSpotlightCard: document.getElementById('voiceSpotlightCard'),
+        voiceStatusPill: document.getElementById('voiceStatusPill'),
+        voiceStatusDot: document.getElementById('voiceStatusDot'),
+        voiceStatusText: document.getElementById('voiceStatusText'),
+        voiceStudentRoll: document.getElementById('voiceStudentRoll'),
+        voiceStudentName: document.getElementById('voiceStudentName'),
+        voiceRecordedMarkBadge: document.getElementById('voiceRecordedMarkBadge'),
+        voiceTranscriptLine: document.getElementById('voiceTranscriptLine'),
+        voiceErrorBanner: document.getElementById('voiceErrorBanner'),
+        voiceEntryControls: document.getElementById('voiceEntryControls'),
+        voiceBackBtn: document.getElementById('voiceBackBtn'),
+        voiceRepeatBtn: document.getElementById('voiceRepeatBtn'),
+        voiceAbsentBtn: document.getElementById('voiceAbsentBtn'),
+        voiceSkipBtn: document.getElementById('voiceSkipBtn'),
+        voicePauseResumeBtn: document.getElementById('voicePauseResumeBtn'),
+        voicePauseResumeLabel: document.getElementById('voicePauseResumeLabel'),
+        voiceCompleteControls: document.getElementById('voiceCompleteControls'),
+        voiceAcceptSaveBtn: document.getElementById('voiceAcceptSaveBtn'),
+        voiceReviewReadBtn: document.getElementById('voiceReviewReadBtn'),
+        voiceRejectEditBtn: document.getElementById('voiceRejectEditBtn'),
+        voiceCommandsHint: document.getElementById('voiceCommandsHint')
       };
 
       // =========================================================================
@@ -2699,6 +2855,7 @@
       });
 
       el.logoutBtn.addEventListener('click', function () {
+        if (state.voice && state.voice.open) closeVoiceModal();
         state.session = null; state.activeClassIdx = null; state.activeSubjectIdx = null; state.editStudentsMode = false;
         el.pinInput.value = '';
         try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
@@ -2865,6 +3022,7 @@
       }
 
       function attemptLeaveEditStudents() {
+        if (state.voice && state.voice.open) closeVoiceModal();
         if (!state.editStudentsMode) {
           renderDashboard();
           showScreen('dashboard');
@@ -4555,6 +4713,771 @@
           el.userModalError.textContent = 'Network error while saving user.'; el.userModalError.classList.remove('hidden');
         } finally {
           el.saveUserSubmitBtn.disabled = false; el.cancelUserModalBtn.disabled = false; el.saveUserLabel.textContent = 'Save User'; el.saveUserSpinner.classList.add('hidden');
+        }
+      });
+
+      // =========================================================================
+      // MODAL 11: VOICE MARKS ENTRY (NATIVE WEB SPEECH API — EN-PK / UR-PK)
+      // =========================================================================
+      const SpeechRecCtor = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+
+      function normalizeUrduDigits(str) {
+        return String(str || '')
+          .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+          .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); });
+      }
+
+      const VOICE_WORD_NUMS = {
+        zero: 0, oh: 0, owe: 0, nil: 0, sifar: 0, sifr: 0, 'صفر': 0,
+        one: 1, won: 1, ek: 1, aik: 1, 'ایک': 1,
+        two: 2, to: 2, too: 2, do: 2, 'دو': 2,
+        three: 3, tree: 3, free: 3, teen: 3, 'تین': 3,
+        four: 4, for: 4, fore: 4, char: 4, chaar: 4, 'چار': 4,
+        five: 5, panch: 5, paanch: 5, 'پانچ': 5,
+        six: 6, sex: 6, chay: 6, chhe: 6, che: 6, 'چھ': 6, 'چھے': 6,
+        seven: 7, saat: 7, sat: 7, 'سات': 7,
+        eight: 8, ate: 8, aath: 8, ath: 8, 'آٹھ': 8,
+        nine: 9, nau: 9, 'نو': 9,
+        ten: 10, tin: 10, das: 10, 'دس': 10,
+        eleven: 11, gyarah: 11, 'گیارہ': 11,
+        twelve: 12, barah: 12, 'بارہ': 12,
+        thirteen: 13, terah: 13, 'تیرہ': 13,
+        fourteen: 14, chaudah: 14, 'چودہ': 14,
+        fifteen: 15, pandrah: 15, 'پندرہ': 15,
+        sixteen: 16, solah: 16, 'سولہ': 16,
+        seventeen: 17, satrah: 17, 'سترہ': 17,
+        eighteen: 18, atharah: 18, 'اٹھارہ': 18,
+        nineteen: 19, unnees: 19, 'انیس': 19,
+        twenty: 20, bees: 20, 'بیس': 20,
+        twentyfive: 25, pachees: 25, 'پچیس': 25,
+        thirty: 30, dirty: 30, tees: 30, 'تیس': 30,
+        thirtyfive: 35, paintees: 35, 'پینتیس': 35,
+        forty: 40, fourty: 40, naughty: 40, chalis: 40, chaalees: 40, 'چالیس': 40,
+        fortyfive: 45, paintalis: 45, 'پینتالیس': 45,
+        fifty: 50, nifty: 50, pachas: 50, pachaas: 50, 'پچاس': 50,
+        fiftyfive: 55, pachpan: 55, 'پچپن': 55,
+        sixty: 60, saath: 60, 'ساٹھ': 60,
+        seventy: 70, sattar: 70, 'ستر': 70,
+        eighty: 80, assi: 80, 'اسی': 80,
+        ninety: 90, nawway: 90, nabbe: 90, 'نوے': 90,
+        hundred: 100, sau: 100, so: 100, 'سو': 100
+      };
+
+      function parseSpokenNumber(rawText) {
+        const cleaned = normalizeUrduDigits(rawText).toLowerCase()
+          .replace(/[,،]/g, ' ')
+          .replace(/\b(marks?|number|score|out of.*|points?\s*is)\b/gi, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (!cleaned) return null;
+
+        // Handle "42 and a half" / "42 half"
+        const halfMatch = cleaned.match(/^(\d+)\s+(and\s+a\s+|and\s+)?half$/i);
+        if (halfMatch) return String(Number(halfMatch[1]) + 0.5);
+
+        // Direct numeric string (e.g. "48", "42.5", "0")
+        const directNum = cleaned.match(/^\d+(\.\d+)?$/);
+        if (directNum) return directNum[0];
+
+        // Spoken decimal with "point" / "dot" / "asharia" (e.g. "42 point 5" or "forty two point five")
+        const decSplit = cleaned.split(/\s+(?:point|dot|asharia|اعشاریہ)\s+/i);
+        if (decSplit.length === 2) {
+          const left = parseSpokenNumber(decSplit[0]);
+          const right = parseSpokenNumber(decSplit[1]);
+          if (left !== null && right !== null && /^\d+$/.test(left) && /^\d+$/.test(right)) {
+            return left + '.' + right;
+          }
+        }
+
+        // Single embedded number if phrase is short (e.g., "give 45" or "45 marks")
+        const embeddedNums = cleaned.match(/\d+(\.\d+)?/g);
+        if (embeddedNums && embeddedNums.length === 1 && cleaned.split(' ').length <= 3) {
+          return embeddedNums[0];
+        }
+
+        // Word-by-word accumulation (e.g. "forty five", "one hundred", "fifty two")
+        const tokens = cleaned.replace(/-/g, ' ').split(/\s+/).filter(function (t) { return t && t !== 'and'; });
+        if (tokens.length === 0 || tokens.length > 4) return null;
+
+        let total = 0;
+        let matchedAny = false;
+        let sawDecimalHalf = false;
+        for (let i = 0; i < tokens.length; i++) {
+          const tk = tokens[i];
+          if (tk === 'half' && matchedAny) { sawDecimalHalf = true; continue; }
+          if (/^\d+$/.test(tk)) {
+            total += parseInt(tk, 10);
+            matchedAny = true;
+            continue;
+          }
+          if (!Object.prototype.hasOwnProperty.call(VOICE_WORD_NUMS, tk)) return null;
+          const val = VOICE_WORD_NUMS[tk];
+          if (val === 100) {
+            total = (total === 0 ? 1 : total) * 100;
+          } else {
+            total += val;
+          }
+          matchedAny = true;
+        }
+        if (!matchedAny) return null;
+        return sawDecimalHalf ? String(total + 0.5) : String(total);
+      }
+
+      function parseVoiceInput(alternatives, maxMarks, allowAbsent, phase) {
+        const list = Array.isArray(alternatives) ? alternatives : [String(alternatives || '')];
+
+        // Pass 1: Check explicit voice commands across alternatives
+        for (let i = 0; i < list.length; i++) {
+          const raw = normalizeUrduDigits(list[i]).trim();
+          const low = raw.toLowerCase();
+          if (!low) continue;
+
+          // Targeted Roll No. repeat/jump: "repeat roll 12", "check roll 5", "roll number 8"
+          const rollJump = low.match(/(?:repeat|check|edit|goto|go to|open|dobara|دوبارہ)?\s*(?:roll(?:\s*(?:no|number))?)\s*#?\s*(\d+)/i);
+          if (rollJump) return { type: 'jumpRoll', rollQuery: rollJump[1], transcript: raw };
+
+          if (phase === 'complete' || phase === 'review') {
+            if (/\b(review|read\s*all|repeat\s*all|check\s*all|sunao|read\s*back)\b/i.test(low) || /سناؤ|جائزہ|دوبارہ\s*سناؤ/.test(raw)) {
+              return { type: 'review', transcript: raw };
+            }
+            if (/\b(accept|accepted|save|confirm|submit|yes|ok|okay|done|theek|manzoor)\b/i.test(low) || /قبول|منظور|ٹھیک|محفوظ|جی/.test(raw)) {
+              return { type: 'accept', transcript: raw };
+            }
+            if (/\b(reject|rejected|edit|cancel|manual|no|nahi)\b/i.test(low) || /مسترد|منسوخ|غلط|نہیں/.test(raw)) {
+              return { type: 'reject', transcript: raw };
+            }
+          }
+
+          if (allowAbsent && (/\b(absent|abs|ab|missing|not\s*present|ghair\s*ha?zir|gair\s*ha?zir)\b/i.test(low) || /غائب|غیر\s*حاضر/.test(raw))) {
+            return { type: 'absent', transcript: raw };
+          }
+          if (/\b(review|read\s*all|repeat\s*all|sunao)\b/i.test(low) || /سناؤ|جائزہ/.test(raw)) {
+            return { type: 'review', transcript: raw };
+          }
+          if (/\b(repeat|again|dobara|phir\s*se)\b/i.test(low) || /دوبارہ|پھر/.test(raw)) {
+            return { type: 'repeat', transcript: raw };
+          }
+          if (/\b(back|previous|prev|pichla|peeche)\b/i.test(low) || /واپس|پچھلا/.test(raw)) {
+            return { type: 'back', transcript: raw };
+          }
+          if (/\b(skip|next|blank|pass|chhoro|aage)\b/i.test(low) || /اگلا|چھوڑو/.test(raw)) {
+            return { type: 'skip', transcript: raw };
+          }
+          if (/\b(stop|pause|exit|close|band|ruko)\b/i.test(low) || /بند|رکو/.test(raw)) {
+            return { type: 'stop', transcript: raw };
+          }
+        }
+
+        // Pass 2: Try parsing spoken number across all alternatives (preferring valid in-range numbers first)
+        let firstOutOfRange = null;
+        for (let j = 0; j < list.length; j++) {
+          const raw = String(list[j] || '').trim();
+          const numStr = parseSpokenNumber(raw);
+          if (numStr !== null) {
+            const check = validateSingleMark(numStr, maxMarks, allowAbsent);
+            if (check.valid) return { type: 'mark', value: check.normalized, transcript: raw };
+            if (!firstOutOfRange) firstOutOfRange = { type: 'outOfRange', value: numStr, error: check.error, transcript: raw };
+          }
+        }
+        if (firstOutOfRange) return firstOutOfRange;
+
+        return { type: 'unknown', transcript: String(list[0] || '').trim() };
+      }
+
+      function abortVoiceIO() {
+        state.voice.runId++;
+        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+        if (state.voice.recognition) {
+          try { state.voice.recognition.onresult = null; state.voice.recognition.onerror = null; state.voice.recognition.onend = null; state.voice.recognition.abort(); } catch (e) {}
+          state.voice.recognition = null;
+        }
+      }
+
+      async function acquireVoiceWakeLock() {
+        try {
+          if ('wakeLock' in navigator && !state.voice.wakeLock) {
+            state.voice.wakeLock = await navigator.wakeLock.request('screen');
+            state.voice.wakeLock.addEventListener('release', function () { state.voice.wakeLock = null; });
+          }
+        } catch (e) {}
+      }
+
+      function releaseVoiceWakeLock() {
+        try { if (state.voice.wakeLock) { state.voice.wakeLock.release(); state.voice.wakeLock = null; } } catch (e) {}
+      }
+
+      function pickTtsVoice(langCode) {
+        try {
+          const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+          if (!voices || !voices.length) return null;
+          const prefix = langCode.split('-')[0].toLowerCase();
+          return (
+            voices.find(function (v) { return v.lang && v.lang.toLowerCase() === langCode.toLowerCase(); }) ||
+            voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf(prefix) === 0; }) ||
+            voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en-in') === 0; }) ||
+            voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; }) ||
+            null
+          );
+        } catch (e) { return null; }
+      }
+
+      function speakVoiceText(text, runId, rate) {
+        return new Promise(function (resolve) {
+          if (!window.speechSynthesis || state.voice.runId !== runId || !text) { resolve(); return; }
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = state.voice.lang;
+          utter.rate = rate || 1.05;
+          const chosen = pickTtsVoice(state.voice.lang);
+          if (chosen) utter.voice = chosen;
+
+          let settled = false;
+          const finish = function () {
+            if (settled) return;
+            settled = true;
+            clearTimeout(safetyTimer);
+            resolve();
+          };
+          const safetyTimer = setTimeout(finish, Math.max(4500, text.length * 115));
+          utter.onend = finish;
+          utter.onerror = finish;
+          try {
+            window.speechSynthesis.speak(utter);
+          } catch (e) {
+            finish();
+          }
+        });
+      }
+
+      function listenVoiceOnce(runId) {
+        return new Promise(function (resolve) {
+          if (!SpeechRecCtor || state.voice.runId !== runId) { resolve({ aborted: true }); return; }
+
+          // 250ms acoustic echo cooldown after TTS stops so mic never captures our own speaker
+          setTimeout(function () {
+            if (state.voice.runId !== runId) { resolve({ aborted: true }); return; }
+            const rec = new SpeechRecCtor();
+            rec.lang = state.voice.lang;
+            rec.interimResults = false;
+            rec.continuous = false;
+            rec.maxAlternatives = 5;
+            state.voice.recognition = rec;
+
+            let settled = false;
+            const done = function (res) {
+              if (settled) return;
+              settled = true;
+              if (state.voice.recognition === rec) state.voice.recognition = null;
+              resolve(res);
+            };
+
+            rec.onresult = function (ev) {
+              const alts = [];
+              if (ev.results && ev.results[0]) {
+                for (let k = 0; k < ev.results[0].length; k++) {
+                  alts.push(ev.results[0][k].transcript);
+                }
+              }
+              done({ ok: true, alternatives: alts });
+            };
+            rec.onerror = function (ev) {
+              done({ ok: false, error: ev && ev.error ? ev.error : 'error' });
+            };
+            rec.onend = function () {
+              done({ ok: false, error: 'no-speech' });
+            };
+
+            try {
+              rec.start();
+            } catch (e) {
+              done({ ok: false, error: 'start-failed' });
+            }
+          }, 260);
+        });
+      }
+
+      function setVoiceStatus(mode, text) {
+        el.voiceStatusText.textContent = text;
+        if (mode === 'listening') {
+          el.voiceStatusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+          el.voiceStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-ping';
+        } else if (mode === 'speaking') {
+          el.voiceStatusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800';
+          el.voiceStatusDot.className = 'w-2 h-2 rounded-full bg-indigo-500 animate-pulse';
+        } else if (mode === 'recorded') {
+          el.voiceStatusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white';
+          el.voiceStatusDot.className = 'w-2 h-2 rounded-full bg-white';
+        } else if (mode === 'warn') {
+          el.voiceStatusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900';
+          el.voiceStatusDot.className = 'w-2 h-2 rounded-full bg-amber-500';
+        } else if (mode === 'review') {
+          el.voiceStatusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-900';
+          el.voiceStatusDot.className = 'w-2 h-2 rounded-full bg-sky-500 animate-pulse';
+        } else {
+          el.voiceStatusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700';
+          el.voiceStatusDot.className = 'w-2 h-2 rounded-full bg-slate-500';
+        }
+      }
+
+      function syncVoiceLangButtons() {
+        const isUr = state.voice.lang === 'ur-PK';
+        el.voiceLangEnBtn.className = 'px-2 py-1 rounded-md text-[11px] font-bold transition ' + (!isUr ? 'bg-indigo-500 text-white' : 'text-slate-300 hover:text-white');
+        el.voiceLangUrBtn.className = 'px-2 py-1 rounded-md text-[11px] font-bold transition ' + (isUr ? 'bg-indigo-500 text-white' : 'text-slate-300 hover:text-white');
+        const active = getActiveClassAndTarget();
+        const maxM = active ? active.subj.maxMarks : 55;
+        el.voiceCommandsHint.innerHTML = isUr
+          ? 'Voice (Urdu/EN): نمبر بولیں (0–' + escapeHtml(maxM) + ') · <strong>"غائب / Absent"</strong> · <strong>"دوبارہ / Repeat"</strong> · <strong>"واپس / Back"</strong> · <strong>"اگلا / Skip"</strong> · <strong>"Review"</strong> · <strong>"قبول / Accept"</strong>'
+          : 'Voice commands: say marks (0–' + escapeHtml(maxM) + '), <strong>"Absent"</strong>, <strong>"Repeat"</strong>, <strong>"Back"</strong>, <strong>"Skip"</strong>, <strong>"Repeat Roll 5"</strong>, <strong>"Review"</strong>, <strong>"Accept"</strong>, or <strong>"Reject"</strong>.';
+      }
+
+      function renderVoiceDeckUI() {
+        const active = getActiveClassAndTarget();
+        if (!active) return;
+        const students = active.subj.students || [];
+        const total = students.length;
+        const isComplete = state.voice.phase === 'complete';
+
+        el.voiceModalSubtitle.textContent = active.cls.className + ' · ' + active.subj.subjectName + ' · Max: ' + active.subj.maxMarks;
+        el.voiceAbsentBtn.classList.toggle('hidden', active.isSem1Mode);
+        el.voiceEntryControls.classList.toggle('hidden', isComplete);
+        el.voiceCompleteControls.classList.toggle('hidden', !isComplete);
+
+        if (isComplete) {
+          const summary = computeEntrySummary();
+          el.voiceProgressBadge.textContent = 'Completed (' + summary.entered + '/' + summary.total + ')';
+          el.voiceStudentRoll.textContent = 'All Students Completed';
+          el.voiceStudentName.textContent = summary.entered + ' Entered · ' + summary.absent + ' Absent · ' + summary.blank + ' Blank';
+          el.voiceRecordedMarkBadge.textContent = '✓';
+          return;
+        }
+
+        const idx = Math.max(0, Math.min(state.voice.index, Math.max(0, total - 1)));
+        const st = students[idx];
+        el.voiceProgressBadge.textContent = 'Student ' + (idx + 1) + ' / ' + total;
+        if (st) {
+          el.voiceStudentRoll.textContent = 'Roll No. ' + (st.rollNo || '—');
+          el.voiceStudentName.textContent = st.name || '(Blank Name)';
+          const cur = String(state.workingMarks[st.rowNumber] || '').trim();
+          el.voiceRecordedMarkBadge.textContent = cur === '' ? '—' : cur;
+
+          // Scroll matching student row into view behind the sheet
+          const rowCard = el.studentListContainer.querySelector('[data-row-card="' + st.rowNumber + '"]');
+          if (rowCard) rowCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        el.voiceBackBtn.disabled = idx <= 0;
+        if (state.voice.paused) {
+          el.voicePauseResumeBtn.className = 'w-full min-h-[46px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-xs transition active:scale-[0.99]';
+          el.voicePauseResumeLabel.textContent = '🎙️ Resume Voice Entry';
+        } else {
+          el.voicePauseResumeBtn.className = 'w-full min-h-[46px] rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-xs transition active:scale-[0.99]';
+          el.voicePauseResumeLabel.textContent = '⏸ Pause Listening';
+        }
+      }
+
+      function recordVoiceMarkForStudent(st, valueStr) {
+        const active = getActiveClassAndTarget();
+        if (!active || !st) return;
+        state.workingMarks[st.rowNumber] = valueStr;
+        const check = validateSingleMark(valueStr, active.subj.maxMarks, !active.isSem1Mode);
+        if (check.valid) delete state.validationErrors[st.rowNumber];
+        else state.validationErrors[st.rowNumber] = check.error;
+
+        const inp = el.studentListContainer.querySelector('[data-mark-input="' + st.rowNumber + '"]');
+        if (inp) inp.value = valueStr;
+        updateRowVisual(st.rowNumber);
+        persistWorkingDraft();
+        updateEntryStatsAndFooter();
+        el.voiceRecordedMarkBadge.textContent = valueStr === '' ? '—' : valueStr;
+      }
+
+      function findStudentIndexByRoll(rollQuery) {
+        const active = getActiveClassAndTarget();
+        if (!active) return -1;
+        const cleanQ = String(rollQuery || '').trim().toLowerCase();
+        return (active.subj.students || []).findIndex(function (s) {
+          return String(s.rollNo || '').trim().toLowerCase() === cleanQ;
+        });
+      }
+
+      async function promptCurrentVoiceStudent() {
+        const active = getActiveClassAndTarget();
+        if (!active || !state.voice.open || state.voice.paused) return;
+        const students = active.subj.students || [];
+        if (state.voice.index >= students.length) {
+          await enterVoiceCompletePhase();
+          return;
+        }
+
+        state.voice.phase = 'entry';
+        abortVoiceIO();
+        const myRun = state.voice.runId;
+        const st = students[state.voice.index];
+        const isUr = state.voice.lang === 'ur-PK';
+
+        el.voiceErrorBanner.classList.add('hidden');
+        renderVoiceDeckUI();
+        setVoiceStatus('speaking', 'Speaking student name…');
+        el.voiceTranscriptLine.textContent = 'Prompting Roll ' + (st.rollNo || '—') + '…';
+
+        const promptSpeech = isUr
+          ? ('Roll number ' + (st.rollNo || '') + ', ' + (st.name || '') + '. نمبر بتائیں')
+          : ('Roll ' + (st.rollNo || '') + ', ' + (st.name || ''));
+        await speakVoiceText(promptSpeech, myRun, 1.05);
+        if (state.voice.runId !== myRun || !state.voice.open || state.voice.paused) return;
+
+        setVoiceStatus('listening', isUr ? 'سن رہا ہے… (Listening)' : 'Listening for marks…');
+        el.voiceTranscriptLine.textContent = isUr ? 'نمبر بولیں یا "غائب" / "اگلا" کہیں' : 'Say marks (0–' + active.subj.maxMarks + '), Absent, Repeat, or Skip…';
+
+        const heard = await listenVoiceOnce(myRun);
+        if (state.voice.runId !== myRun || !state.voice.open || state.voice.paused) return;
+
+        if (!heard.ok) {
+          if (heard.error === 'not-allowed' || heard.error === 'service-not-allowed') {
+            state.voice.paused = true;
+            setVoiceStatus('warn', 'Microphone blocked');
+            el.voiceErrorBanner.textContent = 'Microphone permission was denied. Please allow mic access in your browser address bar, then tap Resume.';
+            el.voiceErrorBanner.classList.remove('hidden');
+            renderVoiceDeckUI();
+            return;
+          }
+          state.voice.retries++;
+          if (state.voice.retries <= 2) {
+            setVoiceStatus('warn', 'Didn\'t hear — retrying…');
+            el.voiceTranscriptLine.textContent = 'No voice detected. Listening again…';
+            await speakVoiceText(isUr ? 'آواز نہیں آئی، دوبارہ بولیں' : 'Please say marks for Roll ' + (st.rollNo || ''), myRun, 1.1);
+            if (state.voice.runId === myRun && state.voice.open && !state.voice.paused) promptCurrentVoiceStudent();
+            return;
+          }
+          state.voice.paused = true;
+          state.voice.retries = 0;
+          setVoiceStatus('paused', 'Paused (no voice detected)');
+          el.voiceTranscriptLine.textContent = 'Tap Resume when ready, or use the buttons below.';
+          renderVoiceDeckUI();
+          return;
+        }
+
+        state.voice.retries = 0;
+        const parsed = parseVoiceInput(heard.alternatives, active.subj.maxMarks, !active.isSem1Mode, 'entry');
+
+        if (parsed.type === 'mark' || parsed.type === 'absent') {
+          const finalVal = parsed.type === 'absent' ? 'A' : parsed.value;
+          recordVoiceMarkForStudent(st, finalVal);
+          setVoiceStatus('recorded', 'Recorded: ' + (finalVal === 'A' ? 'Absent' : finalVal));
+          el.voiceTranscriptLine.textContent = 'Heard: "' + parsed.transcript + '" → ' + (finalVal === 'A' ? 'Absent (A)' : finalVal);
+
+          if (state.voice.confirmAloud) {
+            const confirmMsg = finalVal === 'A'
+              ? (isUr ? 'غائب' : 'Absent')
+              : String(finalVal);
+            await speakVoiceText(confirmMsg, myRun, 1.15);
+            if (state.voice.runId !== myRun || !state.voice.open || state.voice.paused) return;
+          } else {
+            await new Promise(function (r) { setTimeout(r, 320); });
+            if (state.voice.runId !== myRun || !state.voice.open || state.voice.paused) return;
+          }
+
+          if (state.voice.singleEditReturnToComplete) {
+            state.voice.singleEditReturnToComplete = false;
+            await enterVoiceCompletePhase();
+          } else {
+            state.voice.index++;
+            promptCurrentVoiceStudent();
+          }
+          return;
+        }
+
+        if (parsed.type === 'outOfRange') {
+          setVoiceStatus('warn', parsed.value + ' exceeds Max ' + active.subj.maxMarks);
+          el.voiceTranscriptLine.textContent = 'Heard "' + parsed.transcript + '" (' + parsed.value + ') — max is ' + active.subj.maxMarks + '.';
+          await speakVoiceText(isUr ? (parsed.value + ' زیادہ ہے، کل نمبر ' + active.subj.maxMarks + ' ہیں، دوبارہ بولیں') : (parsed.value + ' is above max ' + active.subj.maxMarks + '. Please repeat.'), myRun, 1.05);
+          if (state.voice.runId === myRun && state.voice.open && !state.voice.paused) promptCurrentVoiceStudent();
+          return;
+        }
+
+        if (parsed.type === 'repeat') {
+          el.voiceTranscriptLine.textContent = 'Repeating Roll ' + (st.rollNo || '—') + '…';
+          promptCurrentVoiceStudent();
+          return;
+        }
+        if (parsed.type === 'back') {
+          state.voice.index = Math.max(0, state.voice.index - 1);
+          el.voiceTranscriptLine.textContent = 'Going back to previous student…';
+          promptCurrentVoiceStudent();
+          return;
+        }
+        if (parsed.type === 'skip') {
+          el.voiceTranscriptLine.textContent = 'Skipped Roll ' + (st.rollNo || '—') + '.';
+          state.voice.index++;
+          promptCurrentVoiceStudent();
+          return;
+        }
+        if (parsed.type === 'stop') {
+          state.voice.paused = true;
+          setVoiceStatus('paused', 'Paused by voice');
+          el.voiceTranscriptLine.textContent = 'Paused. Tap Resume or close to edit manually.';
+          renderVoiceDeckUI();
+          return;
+        }
+        if (parsed.type === 'review') {
+          await runVoiceAudioReview();
+          return;
+        }
+        if (parsed.type === 'jumpRoll') {
+          const targetIdx = findStudentIndexByRoll(parsed.rollQuery);
+          if (targetIdx !== -1) {
+            state.voice.index = targetIdx;
+            el.voiceTranscriptLine.textContent = 'Jumping to Roll ' + parsed.rollQuery + '…';
+            promptCurrentVoiceStudent();
+          } else {
+            await speakVoiceText('Roll ' + parsed.rollQuery + ' not found.', myRun, 1.05);
+            if (state.voice.runId === myRun && state.voice.open && !state.voice.paused) promptCurrentVoiceStudent();
+          }
+          return;
+        }
+
+        // Unrecognized speech
+        setVoiceStatus('warn', 'Not understood — please repeat');
+        el.voiceTranscriptLine.textContent = 'Heard: "' + (parsed.transcript || '…') + '" (say a number 0–' + active.subj.maxMarks + ')';
+        await speakVoiceText(isUr ? 'سمجھ نہیں آیا، دوبارہ نمبر بولیں' : 'Did not catch that. Please say a number.', myRun, 1.1);
+        if (state.voice.runId === myRun && state.voice.open && !state.voice.paused) promptCurrentVoiceStudent();
+      }
+
+      async function enterVoiceCompletePhase() {
+        const active = getActiveClassAndTarget();
+        if (!active || !state.voice.open) return;
+        state.voice.phase = 'complete';
+        state.voice.paused = false;
+        abortVoiceIO();
+        const myRun = state.voice.runId;
+        const summary = computeEntrySummary();
+        const isUr = state.voice.lang === 'ur-PK';
+
+        renderVoiceDeckUI();
+        setVoiceStatus('speaking', 'List completed — announcing summary…');
+        el.voiceTranscriptLine.textContent = 'Say "Review", "Accept", "Reject", or "Repeat Roll #".';
+
+        const doneMsg = isUr
+          ? ('تمام ' + summary.total + ' طلباء مکمل ہو گئے۔ ' + summary.entered + ' درج، ' + summary.absent + ' غائب۔ سننے کے لیے Review، محفوظ کرنے کے لیے Accept یا تبدیلی کے لیے Reject کہیں۔')
+          : ('All ' + summary.total + ' students completed. ' + summary.entered + ' entered, ' + summary.absent + ' absent, ' + summary.blank + ' blank. Say Review to hear marks, Accept to save, or Reject to edit manually.');
+
+        await speakVoiceText(doneMsg, myRun, 1.02);
+        if (state.voice.runId !== myRun || !state.voice.open) return;
+
+        listenForCompletionDecision(myRun);
+      }
+
+      async function listenForCompletionDecision(runId) {
+        const active = getActiveClassAndTarget();
+        if (!active || state.voice.runId !== runId || !state.voice.open) return;
+        const isUr = state.voice.lang === 'ur-PK';
+        setVoiceStatus('listening', isUr ? 'Review / Accept / Reject بولیں…' : 'Listening: Review, Accept, or Reject…');
+
+        const heard = await listenVoiceOnce(runId);
+        if (state.voice.runId !== runId || !state.voice.open) return;
+
+        if (!heard.ok) {
+          setVoiceStatus('paused', 'Waiting for your choice');
+          el.voiceTranscriptLine.textContent = 'Tap Accept & Save, Read All Marks, or Reject below.';
+          return;
+        }
+
+        const parsed = parseVoiceInput(heard.alternatives, active.subj.maxMarks, !active.isSem1Mode, 'complete');
+        el.voiceTranscriptLine.textContent = 'Heard: "' + (parsed.transcript || '') + '"';
+
+        if (parsed.type === 'accept') {
+          acceptVoiceAndOpenConfirm();
+          return;
+        }
+        if (parsed.type === 'reject' || parsed.type === 'stop') {
+          closeVoiceModal();
+          showToast('Voice mode closed. You can edit any marks manually before submitting.', 'info');
+          return;
+        }
+        if (parsed.type === 'review') {
+          await runVoiceAudioReview();
+          return;
+        }
+        if (parsed.type === 'jumpRoll') {
+          const targetIdx = findStudentIndexByRoll(parsed.rollQuery);
+          if (targetIdx !== -1) {
+            state.voice.index = targetIdx;
+            state.voice.singleEditReturnToComplete = true;
+            state.voice.paused = false;
+            promptCurrentVoiceStudent();
+            return;
+          }
+          await speakVoiceText('Roll ' + parsed.rollQuery + ' not found.', runId, 1.05);
+          if (state.voice.runId === runId && state.voice.open) listenForCompletionDecision(runId);
+          return;
+        }
+
+        await speakVoiceText(isUr ? 'برائے مہربانی Review، Accept یا Reject کہیں' : 'Please say Review, Accept, Reject, or Repeat Roll number.', runId, 1.05);
+        if (state.voice.runId === runId && state.voice.open) listenForCompletionDecision(runId);
+      }
+
+      async function runVoiceAudioReview() {
+        const active = getActiveClassAndTarget();
+        if (!active || !state.voice.open) return;
+        state.voice.phase = 'review';
+        state.voice.paused = false;
+        abortVoiceIO();
+        const myRun = state.voice.runId;
+        const students = active.subj.students || [];
+        const isUr = state.voice.lang === 'ur-PK';
+
+        el.voiceEntryControls.classList.add('hidden');
+        el.voiceCompleteControls.classList.remove('hidden');
+        setVoiceStatus('review', 'Reading all marks for verification…');
+
+        for (let i = 0; i < students.length; i++) {
+          if (state.voice.runId !== myRun || !state.voice.open) return;
+          const st = students[i];
+          const val = String(state.workingMarks[st.rowNumber] || '').trim();
+          const spokenVal = val === '' ? (isUr ? 'خالی' : 'blank') : (val.toUpperCase() === 'A' ? (isUr ? 'غائب' : 'Absent') : val);
+
+          el.voiceProgressBadge.textContent = 'Review ' + (i + 1) + ' / ' + students.length;
+          el.voiceStudentRoll.textContent = 'Roll No. ' + (st.rollNo || '—');
+          el.voiceStudentName.textContent = st.name || '(Blank Name)';
+          el.voiceRecordedMarkBadge.textContent = val === '' ? '—' : val;
+          el.voiceTranscriptLine.textContent = 'Reading Roll ' + (st.rollNo || '—') + ': ' + spokenVal;
+          const rowCard = el.studentListContainer.querySelector('[data-row-card="' + st.rowNumber + '"]');
+          if (rowCard) rowCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+          await speakVoiceText('Roll ' + (st.rollNo || '') + ', ' + (st.name || '') + ': ' + spokenVal, myRun, 1.12);
+        }
+
+        if (state.voice.runId !== myRun || !state.voice.open) return;
+        state.voice.phase = 'complete';
+        renderVoiceDeckUI();
+        await speakVoiceText(isUr ? 'جائزہ مکمل ہوا۔ محفوظ کرنے کے لیے Accept یا تبدیلی کے لیے Reject کہیں۔' : 'Review finished. Say Accept to save, Reject to edit manually, or Repeat Roll number.', myRun, 1.05);
+        if (state.voice.runId === myRun && state.voice.open) listenForCompletionDecision(myRun);
+      }
+
+      function acceptVoiceAndOpenConfirm() {
+        closeVoiceModal();
+        openConfirmModal();
+      }
+
+      function openVoiceModal() {
+        const active = getActiveClassAndTarget();
+        if (!active || state.editStudentsMode) return;
+        if (!SpeechRecCtor || !window.speechSynthesis) {
+          showToast('Voice entry requires Chrome or Edge browser with microphone support.', 'error');
+          return;
+        }
+        const students = active.subj.students || [];
+        if (students.length === 0) {
+          showToast('No students in this class for voice entry.', 'info');
+          return;
+        }
+
+        // Reset filter to All so highlighted student rows are visible while dictating
+        if (state.filterQuery || state.marksFilterMode !== 'all') {
+          state.filterQuery = '';
+          el.studentFilterInput.value = '';
+          state.marksFilterMode = 'all';
+          updateMarksFilterPillsUI();
+          renderStudentRows();
+        }
+
+        // Start from the first blank/missing student (or Roll 1 if all are already entered)
+        const firstBlankIdx = students.findIndex(function (st) { return String(state.workingMarks[st.rowNumber] || '').trim() === ''; });
+        state.voice.open = true;
+        state.voice.phase = firstBlankIdx === -1 ? 'complete' : 'entry';
+        state.voice.index = firstBlankIdx === -1 ? 0 : firstBlankIdx;
+        state.voice.paused = false;
+        state.voice.retries = 0;
+        state.voice.singleEditReturnToComplete = false;
+        el.voiceConfirmAloudCb.checked = state.voice.confirmAloud;
+        el.voiceErrorBanner.classList.add('hidden');
+
+        syncVoiceLangButtons();
+        renderVoiceDeckUI();
+        el.voiceEntryModal.classList.remove('hidden');
+        acquireVoiceWakeLock();
+
+        if (firstBlankIdx === -1) {
+          enterVoiceCompletePhase();
+        } else {
+          promptCurrentVoiceStudent();
+        }
+      }
+
+      function closeVoiceModal() {
+        state.voice.open = false;
+        state.voice.paused = true;
+        state.voice.singleEditReturnToComplete = false;
+        abortVoiceIO();
+        releaseVoiceWakeLock();
+        el.voiceEntryModal.classList.add('hidden');
+      }
+
+      el.openVoiceModeBtn.addEventListener('click', openVoiceModal);
+      el.closeVoiceModalBtn.addEventListener('click', closeVoiceModal);
+      el.voiceEntryModal.addEventListener('click', function (e) { if (e.target === el.voiceEntryModal) closeVoiceModal(); });
+
+      el.voiceLangEnBtn.addEventListener('click', function () {
+        state.voice.lang = 'en-PK';
+        syncVoiceLangButtons();
+        if (state.voice.open && !state.voice.paused && state.voice.phase === 'entry') promptCurrentVoiceStudent();
+      });
+      el.voiceLangUrBtn.addEventListener('click', function () {
+        state.voice.lang = 'ur-PK';
+        syncVoiceLangButtons();
+        if (state.voice.open && !state.voice.paused && state.voice.phase === 'entry') promptCurrentVoiceStudent();
+      });
+      el.voiceConfirmAloudCb.addEventListener('change', function () {
+        state.voice.confirmAloud = el.voiceConfirmAloudCb.checked;
+      });
+      el.voiceStartReviewBtn.addEventListener('click', function () {
+        if (state.voice.open) runVoiceAudioReview();
+      });
+      el.voiceReviewReadBtn.addEventListener('click', function () {
+        if (state.voice.open) runVoiceAudioReview();
+      });
+      el.voiceAcceptSaveBtn.addEventListener('click', acceptVoiceAndOpenConfirm);
+      el.voiceRejectEditBtn.addEventListener('click', function () {
+        closeVoiceModal();
+        showToast('Returned to marks list — edit any student manually and tap Submit Result.', 'info');
+      });
+      el.voiceBackBtn.addEventListener('click', function () {
+        if (state.voice.index > 0) {
+          state.voice.index--;
+          state.voice.paused = false;
+          promptCurrentVoiceStudent();
+        }
+      });
+      el.voiceRepeatBtn.addEventListener('click', function () {
+        state.voice.paused = false;
+        promptCurrentVoiceStudent();
+      });
+      el.voiceAbsentBtn.addEventListener('click', function () {
+        const active = getActiveClassAndTarget();
+        if (!active || active.isSem1Mode) return;
+        const st = active.subj.students[state.voice.index];
+        if (!st) return;
+        recordVoiceMarkForStudent(st, 'A');
+        state.voice.index++;
+        state.voice.paused = false;
+        promptCurrentVoiceStudent();
+      });
+      el.voiceSkipBtn.addEventListener('click', function () {
+        state.voice.index++;
+        state.voice.paused = false;
+        promptCurrentVoiceStudent();
+      });
+      el.voicePauseResumeBtn.addEventListener('click', function () {
+        if (state.voice.paused) {
+          state.voice.paused = false;
+          renderVoiceDeckUI();
+          promptCurrentVoiceStudent();
+        } else {
+          state.voice.paused = true;
+          abortVoiceIO();
+          setVoiceStatus('paused', 'Paused');
+          el.voiceTranscriptLine.textContent = 'Tap Resume when ready to continue.';
+          renderVoiceDeckUI();
         }
       });
 
