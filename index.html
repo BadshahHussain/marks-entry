@@ -1037,18 +1037,26 @@
         </div>
 
         <!-- Progress & Settings Mini-Bar -->
-        <div class="px-4 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 text-[11px]">
-          <div class="flex items-center gap-2">
-            <span id="voiceProgressBadge" class="font-bold text-slate-700">Student 1 / 40</span>
-            <span class="text-slate-300">|</span>
-            <label class="inline-flex items-center gap-1.5 text-slate-600 cursor-pointer select-none">
-              <input id="voiceConfirmAloudCb" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-indigo-600" />
-              <span>Confirm aloud</span>
-            </label>
+        <div class="px-4 py-2 bg-slate-50 border-b border-slate-200 space-y-1.5 text-[11px]">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="voiceProgressBadge" class="font-bold text-slate-700">Student 1 / 40</span>
+              <span class="text-slate-300">|</span>
+              <label class="inline-flex items-center gap-1.5 text-slate-600 cursor-pointer select-none">
+                <input id="voiceConfirmAloudCb" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-indigo-600" />
+                <span>Confirm aloud</span>
+              </label>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="voiceTestSpeakerBtn" type="button" title="Test speaker audio" class="px-2 py-1 rounded-md bg-slate-200/80 hover:bg-slate-300/80 text-slate-700 font-bold transition">🔊 Test</button>
+              <button id="voiceStartReviewBtn" type="button" class="px-2 py-1 rounded-md bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 font-bold transition">Review All</button>
+            </div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button id="voiceTestSpeakerBtn" type="button" title="Test speaker audio" class="px-2 py-1 rounded-md bg-slate-200/80 hover:bg-slate-300/80 text-slate-700 font-bold transition">🔊 Test</button>
-            <button id="voiceStartReviewBtn" type="button" class="px-2 py-1 rounded-md bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 font-bold transition">Review All</button>
+          <div class="flex items-center gap-2">
+            <label for="voiceSpeakerSelect" class="text-[10px] font-bold uppercase tracking-wide text-slate-500 shrink-0">Speaker:</label>
+            <select id="voiceSpeakerSelect" class="flex-1 min-w-0 px-2 py-1 rounded-md border border-slate-200 bg-white text-[11px] font-medium text-slate-700 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+              <option value="">Auto (Local System Voice)</option>
+            </select>
           </div>
         </div>
 
@@ -1342,6 +1350,7 @@
           index: 0,
           paused: true,
           confirmAloud: true,
+          selectedVoiceURI: '',
           runId: 0,
           retries: 0,
           singleEditReturnToComplete: false,
@@ -1659,6 +1668,7 @@
         closeVoiceModalBtn: document.getElementById('closeVoiceModalBtn'),
         voiceProgressBadge: document.getElementById('voiceProgressBadge'),
         voiceConfirmAloudCb: document.getElementById('voiceConfirmAloudCb'),
+        voiceSpeakerSelect: document.getElementById('voiceSpeakerSelect'),
         voiceTestSpeakerBtn: document.getElementById('voiceTestSpeakerBtn'),
         voiceStartReviewBtn: document.getElementById('voiceStartReviewBtn'),
         voiceSpotlightCard: document.getElementById('voiceSpotlightCard'),
@@ -5548,9 +5558,16 @@
         return { type: 'unknown', transcript: String(list[0] || '').trim() };
       }
 
+      let lastTtsCancelTs = 0;
+
       function abortVoiceIO() {
         state.voice.runId++;
-        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+        try {
+          if (window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+            window.speechSynthesis.cancel();
+            lastTtsCancelTs = Date.now();
+          }
+        } catch (e) {}
         if (state.voice.recognition) {
           try { state.voice.recognition.onresult = null; state.voice.recognition.onerror = null; state.voice.recognition.onend = null; state.voice.recognition.abort(); } catch (e) {}
           state.voice.recognition = null;
@@ -5582,74 +5599,113 @@
         } catch (e) {}
         return cachedTtsVoices;
       }
+      function populateVoiceSpeakerDropdown() {
+        if (!el.voiceSpeakerSelect) return;
+        const voices = refreshTtsVoices();
+        const prev = state.voice.selectedVoiceURI || el.voiceSpeakerSelect.value || '';
+        const localFirst = voices.slice().sort(function (a, b) {
+          if (a.localService !== b.localService) return a.localService ? -1 : 1;
+          return String(a.name || '').localeCompare(String(b.name || ''));
+        });
+        el.voiceSpeakerSelect.innerHTML =
+          '<option value="">Auto (Best Local Voice)</option>' +
+          localFirst.map(function (v) {
+            const tag = v.localService ? ' [Local]' : ' [Cloud]';
+            return '<option value="' + escapeHtml(v.voiceURI || v.name) + '">' + escapeHtml(v.name + ' (' + v.lang + ')' + tag) + '</option>';
+          }).join('');
+        if (prev && localFirst.some(function (v) { return (v.voiceURI || v.name) === prev; })) {
+          el.voiceSpeakerSelect.value = prev;
+        }
+      }
+
       if (window.speechSynthesis) {
         refreshTtsVoices();
+        const onVoicesReady = function () { refreshTtsVoices(); populateVoiceSpeakerDropdown(); };
         if (typeof window.speechSynthesis.addEventListener === 'function') {
-          window.speechSynthesis.addEventListener('voiceschanged', refreshTtsVoices);
+          window.speechSynthesis.addEventListener('voiceschanged', onVoicesReady);
         } else {
-          window.speechSynthesis.onvoiceschanged = refreshTtsVoices;
+          window.speechSynthesis.onvoiceschanged = onVoicesReady;
         }
       }
 
       function hasUrduTtsVoice() {
         const voices = refreshTtsVoices();
-        return voices.some(function (v) { return v.lang && v.lang.toLowerCase().indexOf('ur') === 0; });
+        return voices.some(function (v) { return v.localService && v.lang && v.lang.toLowerCase().indexOf('ur') === 0; });
       }
 
       function pickTtsVoice(langCode) {
         try {
           const voices = refreshTtsVoices();
           if (!voices || !voices.length) return null;
+          // 1. Respect explicit user selection in the Speaker dropdown
+          if (state.voice.selectedVoiceURI) {
+            const manual = voices.find(function (v) { return (v.voiceURI || v.name) === state.voice.selectedVoiceURI; });
+            if (manual) return manual;
+          }
           const lc = String(langCode || 'en-US').toLowerCase();
           const prefix = lc.split('-')[0];
-          return (
-            voices.find(function (v) { return v.lang && v.lang.toLowerCase() === lc; }) ||
-            voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf(prefix) === 0; }) ||
-            voices.find(function (v) { return v.lang && v.lang.toLowerCase() === 'en-in'; }) ||
-            voices.find(function (v) { return v.lang && v.lang.toLowerCase() === 'en-gb'; }) ||
-            voices.find(function (v) { return v.lang && v.lang.toLowerCase() === 'en-us'; }) ||
-            voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; }) ||
-            voices[0] ||
-            null
-          );
+          const localVoices = voices.filter(function (v) { return v.localService; });
+          const pickFrom = function (pool) {
+            return (
+              pool.find(function (v) { return v.lang && v.lang.toLowerCase() === lc; }) ||
+              pool.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf(prefix) === 0; }) ||
+              pool.find(function (v) { return v.lang && v.lang.toLowerCase() === 'en-us'; }) ||
+              pool.find(function (v) { return v.lang && v.lang.toLowerCase() === 'en-gb'; }) ||
+              pool.find(function (v) { return v.lang && v.lang.toLowerCase() === 'en-in'; }) ||
+              pool.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; }) ||
+              pool[0] ||
+              null
+            );
+          };
+          // 2. ALWAYS prefer local offline voices (e.g. Microsoft David / Zira on Windows) over cloud voices!
+          return (localVoices.length ? pickFrom(localVoices) : null) || pickFrom(voices);
         } catch (e) { return null; }
       }
 
       function speakVoiceText(text, runId, rate) {
         return new Promise(function (resolve) {
-          if (!window.speechSynthesis || state.voice.runId !== runId || !text) { resolve(); return; }
-          try { window.speechSynthesis.cancel(); } catch (e) {}
+          if (!window.speechSynthesis || state.voice.runId !== runId || !text) { resolve({ ok: false, reason: 'unavailable' }); return; }
 
-          // 80ms gap after cancel() avoids Chrome's silent-drop bug on Windows & Android!
-          setTimeout(function () {
-            if (state.voice.runId !== runId) { resolve(); return; }
+          const doSpeak = function () {
+            if (state.voice.runId !== runId) { resolve({ ok: false, reason: 'aborted' }); return; }
             const chosen = pickTtsVoice(state.voice.lang);
             const utter = new SpeechSynthesisUtterance(String(text));
-            // Always match utter.lang to the actual installed voice locale (prevents Windows SAPI silent failure!)
             utter.lang = chosen && chosen.lang ? chosen.lang : 'en-US';
             if (chosen) utter.voice = chosen;
-            utter.rate = rate || 1.02;
+            utter.rate = rate || 1.0;
             utter.volume = 1;
             activeTtsUtterance = utter;
 
             let settled = false;
-            const finish = function () {
+            let started = false;
+            const finish = function (info) {
               if (settled) return;
               settled = true;
               clearTimeout(safetyTimer);
               if (activeTtsUtterance === utter) activeTtsUtterance = null;
-              resolve();
+              resolve(info || { ok: started });
             };
-            const safetyTimer = setTimeout(finish, Math.max(5000, text.length * 130));
-            utter.onend = finish;
-            utter.onerror = finish;
+            const safetyTimer = setTimeout(function () { finish({ ok: started, reason: 'timeout' }); }, Math.max(5500, text.length * 140));
+            utter.onstart = function () { started = true; };
+            utter.onend = function () { finish({ ok: true }); };
+            utter.onerror = function (ev) { finish({ ok: false, reason: (ev && ev.error) ? ev.error : 'tts-error' }); };
             try {
               if (window.speechSynthesis.paused) window.speechSynthesis.resume();
               window.speechSynthesis.speak(utter);
             } catch (e) {
-              finish();
+              finish({ ok: false, reason: e && e.message ? e.message : 'speak-exception' });
             }
-          }, 80);
+          };
+
+          // Only cancel + wait 90ms when speech is active or was just cancelled (preserves first-tap user-gesture unlock!)
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            try { window.speechSynthesis.cancel(); lastTtsCancelTs = Date.now(); } catch (e) {}
+            setTimeout(doSpeak, 90);
+          } else if (Date.now() - lastTtsCancelTs < 90) {
+            setTimeout(doSpeak, 90);
+          } else {
+            doSpeak();
+          }
         });
       }
 
@@ -6100,6 +6156,7 @@
         el.voiceErrorBanner.classList.add('hidden');
 
         syncVoiceLangButtons();
+        populateVoiceSpeakerDropdown();
         renderVoiceDeckUI();
         el.voiceEntryModal.classList.remove('hidden');
         acquireVoiceWakeLock();
@@ -6137,16 +6194,30 @@
       el.voiceConfirmAloudCb.addEventListener('change', function () {
         state.voice.confirmAloud = el.voiceConfirmAloudCb.checked;
       });
+      el.voiceSpeakerSelect.addEventListener('change', function () {
+        state.voice.selectedVoiceURI = el.voiceSpeakerSelect.value;
+      });
       el.voiceTestSpeakerBtn.addEventListener('click', function () {
         if (!window.speechSynthesis) { showToast('Browser does not support speech output.', 'error'); return; }
+        populateVoiceSpeakerDropdown();
         const chosen = pickTtsVoice(state.voice.lang);
         abortVoiceIO();
         const myRun = state.voice.runId;
         state.voice.paused = true;
         renderVoiceDeckUI();
-        setVoiceStatus('speaking', 'Testing speaker (' + (chosen ? chosen.name.slice(0, 22) : 'default') + ')…');
-        speakVoiceText('Roll number 1, Anas Khan. Speaker is working.', myRun, 1.0).then(function () {
-          if (state.voice.runId === myRun) setVoiceStatus('paused', 'Speaker test done — tap Resume');
+        el.voiceErrorBanner.classList.add('hidden');
+        const vLabel = chosen ? (chosen.name + (chosen.localService ? ' [Local]' : ' [Cloud]')) : 'System Default';
+        setVoiceStatus('speaking', 'Testing: ' + vLabel.slice(0, 28));
+        el.voiceTranscriptLine.textContent = 'Speaking with: ' + vLabel;
+        speakVoiceText('Roll number 1, Anas Khan. Speaker is working.', myRun, 1.0).then(function (res) {
+          if (state.voice.runId !== myRun) return;
+          if (res && res.ok) {
+            setVoiceStatus('recorded', 'Speaker OK — tap Resume');
+          } else {
+            setVoiceStatus('warn', 'Speech did not start (' + ((res && res.reason) || 'silent') + ')');
+            el.voiceErrorBanner.textContent = 'Browser TTS did not play (' + ((res && res.reason) || 'check system volume / unmute tab') + '). Try selecting a [Local] voice like Microsoft David in the Speaker dropdown above.';
+            el.voiceErrorBanner.classList.remove('hidden');
+          }
         });
       });
       el.voiceStartReviewBtn.addEventListener('click', function () {
