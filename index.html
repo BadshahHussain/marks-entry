@@ -194,6 +194,10 @@
           </div>
 
           <div class="flex items-center gap-1.5 shrink-0">
+            <a id="openGoogleSheetLink" href="https://docs.google.com/spreadsheets/d/1YdnLeWDBV7Ql13JW1qnPYzZZ6gpj9vu76ULrAki8TNo/edit" target="_blank" rel="noopener noreferrer" title="Open Live Google Sheet" class="hidden min-h-[36px] min-w-[36px] px-2.5 rounded-xl bg-emerald-50/80 hover:bg-emerald-100/80 border border-emerald-200/80 text-emerald-700 flex items-center justify-center gap-1.5 text-xs font-semibold transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              <span class="hidden md:inline">Sheet ↗</span>
+            </a>
             <button id="dashInstallAppBtn" type="button" title="Install app to home screen" class="hidden min-h-[36px] px-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-indigo-700 flex items-center justify-center gap-1.5 text-xs font-semibold transition">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
               <span class="hidden sm:inline">Install</span>
@@ -208,21 +212,34 @@
       </header>
 
       <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-5 space-y-5">
-        <!-- Calm Workspace Progress & Draft Resume Strip -->
-        <div id="dashOverviewStrip" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center gap-4 flex-wrap">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs font-bold tabular-nums shrink-0" id="overviewPctCircle">0%</div>
-              <div>
-                <div class="text-xs font-semibold text-slate-800" id="overviewProgressTitle">Marks Progress</div>
-                <div class="text-[11px] text-slate-500 tabular-nums" id="overviewProgressMeta">0 classes · 0 subjects</div>
+        <!-- Executive Readiness Strip (Decision-Ready, Silent Metrics) -->
+        <div id="dashOverviewStrip" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)] px-4 py-3.5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200/70 flex items-center justify-center text-xs font-bold tabular-nums shrink-0" id="overviewPctCircle">0%</div>
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-slate-800" id="overviewProgressTitle">Overall Marks Progress</div>
+                <div class="text-[11px] text-slate-500 tabular-nums mt-0.5" id="overviewProgressMeta">0 classes · 0 students · 0/0 entries</div>
               </div>
             </div>
-            <div class="hidden md:block w-36 h-1.5 bg-slate-100 rounded-full overflow-hidden">
-              <div id="overviewProgressBar" class="h-full rounded-full bg-indigo-500 transition-all duration-300" style="width:0%"></div>
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="hidden md:flex items-center gap-4 pr-1 border-r border-slate-100 text-right tabular-nums">
+                <div>
+                  <div id="overviewStudentsCount" class="text-sm font-bold text-slate-900 leading-none">0</div>
+                  <div class="text-[10px] text-slate-400 font-medium mt-1">Students</div>
+                </div>
+                <div>
+                  <div id="overviewReadyPdfCount" class="text-sm font-bold text-emerald-700 leading-none">0/0</div>
+                  <div class="text-[10px] text-slate-400 font-medium mt-1">Ready for PDF</div>
+                </div>
+              </div>
+              <div class="hidden sm:block w-28 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                <div id="overviewProgressBar" class="h-full rounded-full bg-indigo-500 transition-all duration-300" style="width:0%"></div>
+              </div>
             </div>
           </div>
-          <div id="dashResumeDraftWrap" class="hidden">
+
+          <div id="dashResumeDraftWrap" class="hidden pt-2.5 border-t border-slate-100">
             <button id="dashResumeDraftBtn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200/90 text-amber-800 text-xs font-semibold transition">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
               <span id="dashResumeDraftText">Resume unsaved draft</span>
@@ -231,64 +248,49 @@
           </div>
         </div>
 
-        <!-- Admin / Headmaster Unified Workspace Tools (Calm, Logically Ordered) -->
-        <div id="adminControlsBar" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)] p-3.5 space-y-3">
-          <div class="flex items-center justify-between gap-2 px-0.5 flex-wrap">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Admin Setup &amp; Tools</span>
-            <span class="text-[11px] text-slate-400 hidden sm:inline">Recommended order: School Info → Classes → Users &amp; PINs → Marks</span>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-            <button id="openBasicDataBtn" type="button" class="group p-2.5 rounded-xl bg-slate-50/80 hover:bg-indigo-50/60 border border-slate-200/70 hover:border-indigo-200 text-left flex items-center gap-2.5 transition active:scale-[0.98]">
-              <div class="w-8 h-8 rounded-lg bg-white border border-slate-200/80 group-hover:border-indigo-200 text-sky-600 flex items-center justify-center shrink-0 shadow-2xs">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-              </div>
-              <div class="min-w-0">
-                <div class="font-semibold text-xs text-slate-800 leading-tight truncate">School &amp; Policy</div>
-                <div class="text-[10px] text-slate-500 mt-0.5 truncate">Basic_Data · 45/55%</div>
-              </div>
-            </button>
-
-            <button id="openManageClassesBtn" type="button" class="group p-2.5 rounded-xl bg-slate-50/80 hover:bg-indigo-50/60 border border-slate-200/70 hover:border-indigo-200 text-left flex items-center gap-2.5 transition active:scale-[0.98]">
-              <div class="w-8 h-8 rounded-lg bg-white border border-slate-200/80 group-hover:border-indigo-200 text-indigo-600 flex items-center justify-center shrink-0 shadow-2xs">
+        <!-- Admin / Headmaster Quiet 3-Section Console (Zero Clutter, One Home Per Concern) -->
+        <div id="adminControlsBar" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button id="openManageClassesBtn" type="button" class="group p-3.5 rounded-2xl bg-white hover:bg-slate-50/70 border border-slate-200/80 hover:border-indigo-300/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] text-left flex items-center justify-between gap-3 transition active:scale-[0.99]">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-indigo-50/90 border border-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"/></svg>
               </div>
               <div class="min-w-0">
-                <div class="font-semibold text-xs text-slate-800 leading-tight truncate">Classes &amp; Import</div>
-                <div class="text-[10px] text-slate-500 mt-0.5 truncate">Add, Primary &amp; Sem-I</div>
+                <div class="font-semibold text-sm text-slate-900 group-hover:text-indigo-700 leading-tight transition">Classes</div>
+                <div class="text-[11px] text-slate-500 mt-0.5 truncate">Add, students, teachers &amp; promote</div>
               </div>
-            </button>
+            </div>
+            <svg class="w-4 h-4 text-slate-300 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
 
-            <button id="openUsersMgmtBtn" type="button" class="group p-2.5 rounded-xl bg-slate-50/80 hover:bg-indigo-50/60 border border-slate-200/70 hover:border-indigo-200 text-left flex items-center gap-2.5 transition active:scale-[0.98]">
-              <div class="w-8 h-8 rounded-lg bg-white border border-slate-200/80 group-hover:border-indigo-200 text-violet-600 flex items-center justify-center shrink-0 shadow-2xs">
+          <button id="openUsersMgmtBtn" type="button" class="group p-3.5 rounded-2xl bg-white hover:bg-slate-50/70 border border-slate-200/80 hover:border-indigo-300/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] text-left flex items-center justify-between gap-3 transition active:scale-[0.99]">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-slate-100/90 border border-slate-200/70 text-slate-600 group-hover:text-indigo-600 group-hover:bg-indigo-50/70 group-hover:border-indigo-100 flex items-center justify-center shrink-0 transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
               </div>
               <div class="min-w-0">
-                <div class="font-semibold text-xs text-slate-800 leading-tight truncate">Users &amp; PINs</div>
-                <div class="text-[10px] text-slate-500 mt-0.5 truncate">Roles &amp; access</div>
+                <div class="font-semibold text-sm text-slate-900 group-hover:text-indigo-700 leading-tight transition">Staff &amp; PINs</div>
+                <div class="text-[11px] text-slate-500 mt-0.5 truncate">Users, roles &amp; unique PINs</div>
               </div>
-            </button>
+            </div>
+            <svg class="w-4 h-4 text-slate-300 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
 
-            <button id="openBulkMaxMarksBtn" type="button" class="group p-2.5 rounded-xl bg-slate-50/80 hover:bg-indigo-50/60 border border-slate-200/70 hover:border-indigo-200 text-left flex items-center gap-2.5 transition active:scale-[0.98]">
-              <div class="w-8 h-8 rounded-lg bg-white border border-slate-200/80 group-hover:border-indigo-200 text-teal-600 flex items-center justify-center shrink-0 shadow-2xs">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          <button id="openBasicDataBtn" type="button" class="group p-3.5 rounded-2xl bg-white hover:bg-slate-50/70 border border-slate-200/80 hover:border-indigo-300/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] text-left flex items-center justify-between gap-3 transition active:scale-[0.99]">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-slate-100/90 border border-slate-200/70 text-slate-600 group-hover:text-indigo-600 group-hover:bg-indigo-50/70 group-hover:border-indigo-100 flex items-center justify-center shrink-0 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
               </div>
               <div class="min-w-0">
-                <div class="font-semibold text-xs text-slate-800 leading-tight truncate">Bulk Max Marks</div>
-                <div class="text-[10px] text-slate-500 mt-0.5 truncate">Apply across subjects</div>
+                <div class="font-semibold text-sm text-slate-900 group-hover:text-indigo-700 leading-tight transition">Exam &amp; Policy</div>
+                <div class="text-[11px] text-slate-500 mt-0.5 truncate">School info, 45/55% &amp; bulk max</div>
               </div>
-            </button>
+            </div>
+            <svg class="w-4 h-4 text-slate-300 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
 
-            <a id="openGoogleSheetLink" href="https://docs.google.com/spreadsheets/d/1YdnLeWDBV7Ql13JW1qnPYzZZ6gpj9vu76ULrAki8TNo/edit" target="_blank" rel="noopener noreferrer" class="col-span-2 sm:col-span-1 group p-2.5 rounded-xl bg-emerald-50/60 hover:bg-emerald-50 border border-emerald-200/70 text-left flex items-center gap-2.5 transition active:scale-[0.98]">
-              <div class="w-8 h-8 rounded-lg bg-white border border-emerald-200/80 text-emerald-600 flex items-center justify-center shrink-0 shadow-2xs">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-              </div>
-              <div class="min-w-0 flex-1">
-                <div class="font-semibold text-xs text-emerald-900 leading-tight truncate">Google Sheet ↗</div>
-                <div class="text-[10px] text-emerald-700/80 mt-0.5 truncate">Open live spreadsheet</div>
-              </div>
-            </a>
-          </div>
+          <!-- Kept hidden for backwards compatibility if any shortcut triggers it -->
+          <button id="openBulkMaxMarksBtn" type="button" class="hidden" aria-hidden="true"></button>
         </div>
 
         <!-- Section Title + Clean Controls -->
@@ -533,6 +535,231 @@
     </section>
 
     <!-- ========================================================= -->
+    <!-- SCREEN 5: ADMIN / HEADMASTER — DEDICATED CLASSES PAGE     -->
+    <!-- ========================================================= -->
+    <section id="screen-classes" class="hidden flex-1 flex flex-col">
+      <header class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200/80 safe-top">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button id="backFromClassesBtn" type="button" aria-label="Back to dashboard" class="min-h-[38px] min-w-[38px] rounded-xl bg-slate-100 hover:bg-slate-200/80 flex items-center justify-center text-slate-700 shrink-0 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h2 class="text-sm sm:text-base font-bold text-slate-900 truncate">Classes</h2>
+                <span id="classesCountPill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 tabular-nums">0</span>
+              </div>
+              <p class="text-[11px] text-slate-500 truncate">Manage classes, Class Teachers, students, subjects &amp; promotions</p>
+            </div>
+          </div>
+          <button id="openAddClassWizardBtn" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-2xs shrink-0 transition active:scale-[0.98]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>Add Class</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-5 space-y-4">
+        <div id="manageClassesError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
+
+        <!-- Quiet Search, Filter & Multi-Select Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+            <input id="classesSearchInput" type="search" placeholder="Search class, primary school, or Class Teacher..." class="w-full min-h-[42px] pl-10 pr-4 py-2 rounded-xl border border-slate-200/90 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+          </div>
+          <div class="flex items-center justify-between sm:justify-end gap-1.5 flex-wrap shrink-0">
+            <div id="classesFilterTabs" class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" data-classes-filter="ALL" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">All</button>
+              <button type="button" data-classes-filter="TWO_SEM" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 transition">45/55%</button>
+              <button type="button" data-classes-filter="ONE_SEM" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 transition">1-Sem</button>
+              <button type="button" data-classes-filter="PRIMARY" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 transition">Primary</button>
+            </div>
+            <button id="toggleSelectClassesBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 transition">Select</button>
+            <button id="bulkDeleteClassesBtn" type="button" class="hidden min-h-[34px] px-3 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition active:scale-95">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              <span id="bulkDeleteClassesLabel">Delete (0)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Calm Class Cards Grid (1-col mobile, 2-col desktop) -->
+        <div id="classesPageGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3 pb-12"></div>
+      </main>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 6: CLASS DETAIL PAGE (OVERVIEW / STUDENTS / SUBJS) -->
+    <!-- ========================================================= -->
+    <section id="screen-class-detail" class="hidden flex-1 flex flex-col">
+      <header class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200/80 safe-top">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button id="backFromClassDetailBtn" type="button" aria-label="Back to classes" class="min-h-[38px] min-w-[38px] rounded-xl bg-slate-100 hover:bg-slate-200/80 flex items-center justify-center text-slate-700 shrink-0 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 id="detailClassTitle" class="text-sm sm:text-base font-bold text-slate-900 truncate">Class</h2>
+                <span id="detailFormatBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600">1-Sem</span>
+              </div>
+              <p id="detailClassSubtitle" class="text-[11px] text-slate-500 truncate mt-0.5">0 students · 0 subjects</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="detailExportPdfBtn" type="button" class="min-h-[36px] px-3 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200/90 hover:border-emerald-200 text-slate-700 hover:text-emerald-800 text-xs font-semibold flex items-center gap-1.5 transition disabled:opacity-50">
+              <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span>PDF</span>
+            </button>
+            <div class="relative detail-menu-wrap">
+              <button id="detailMenuToggleBtn" type="button" aria-label="Class actions" class="w-9 h-9 rounded-xl bg-white hover:bg-slate-100 border border-slate-200/90 text-slate-600 flex items-center justify-center transition">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 6a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 5.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 5.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg>
+              </button>
+              <div id="detailMenuDropdown" class="hidden absolute right-0 top-full mt-1.5 w-52 rounded-2xl bg-white border border-slate-200/90 shadow-xl py-1.5 z-30">
+                <button id="detailMenuEditBtn" type="button" class="w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-indigo-50/80 hover:text-indigo-700 flex items-center gap-2.5 transition">
+                  <svg class="w-4 h-4 text-indigo-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                  <span>Edit / Rename Class</span>
+                </button>
+                <button id="detailMenuAssignBtn" type="button" class="w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-indigo-50/80 hover:text-indigo-700 flex items-center gap-2.5 transition">
+                  <svg class="w-4 h-4 text-indigo-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                  <span>Assign Class Teacher</span>
+                </button>
+                <button id="detailMenuPromoteBtn" type="button" class="w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-emerald-50/80 hover:text-emerald-800 flex items-center gap-2.5 transition">
+                  <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                  <span>Promote Class</span>
+                </button>
+                <button id="detailMenuUpgradeBtn" type="button" class="hidden w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-sky-50/80 hover:text-sky-800 flex items-center gap-2.5 transition">
+                  <svg class="w-4 h-4 text-sky-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+                  <span>Upgrade to 45/55%</span>
+                </button>
+                <div class="my-1 border-t border-slate-100"></div>
+                <button id="detailMenuDeleteBtn" type="button" class="w-full px-3.5 py-2 text-left text-xs font-medium text-rose-600 hover:bg-rose-50 flex items-center gap-2.5 transition">
+                  <svg class="w-4 h-4 text-rose-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                  <span>Delete Class</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean 3-Tab Navigation Bar -->
+        <div class="border-t border-slate-100 bg-white">
+          <div id="detailTabsBar" class="max-w-5xl mx-auto px-4 sm:px-6 flex items-center gap-1">
+            <button type="button" data-detail-tab="overview" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 transition">Overview</button>
+            <button type="button" data-detail-tab="students" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">Students <span id="detailTabStudentsCount" class="ml-1 text-[11px] opacity-75 tabular-nums">0</span></button>
+            <button type="button" data-detail-tab="subjects" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">Subjects <span id="detailTabSubjectsCount" class="ml-1 text-[11px] opacity-75 tabular-nums">0</span></button>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-5 pb-12">
+        <!-- TAB 1: OVERVIEW -->
+        <div id="detailPanelOverview" class="space-y-4">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5">
+              <div class="text-[11px] font-medium text-slate-500">Students</div>
+              <div id="detailStatStudents" class="text-xl font-bold text-slate-900 mt-1 tabular-nums">0</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5">
+              <div class="text-[11px] font-medium text-slate-500">Subjects</div>
+              <div id="detailStatSubjects" class="text-xl font-bold text-slate-900 mt-1 tabular-nums">0</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5">
+              <div class="text-[11px] font-medium text-slate-500">Marks Entered</div>
+              <div id="detailStatPct" class="text-xl font-bold text-indigo-700 mt-1 tabular-nums">0%</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5">
+              <div class="text-[11px] font-medium text-slate-500">Sheet Format</div>
+              <div id="detailStatFormat" class="text-sm font-bold text-slate-800 mt-2 truncate">1-Sem</div>
+            </div>
+          </div>
+
+          <!-- Class Teacher Assignment Card -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Class Teacher (Incharge)</div>
+                <div id="detailClassTeacherValue" class="text-sm font-bold text-slate-900 mt-0.5 truncate">Unassigned</div>
+                <div id="detailPrimarySchoolLine" class="hidden text-xs text-amber-700 font-medium mt-0.5 truncate"></div>
+              </div>
+            </div>
+            <button id="detailAssignTeacherBtn" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-semibold shrink-0 transition">Assign / Change</button>
+          </div>
+
+          <!-- Lifecycle & Class Management Actions -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            <button id="detailPromoteCardBtn" type="button" class="group p-4 rounded-2xl bg-white hover:bg-emerald-50/40 border border-slate-200/80 hover:border-emerald-200 text-left flex items-start gap-3 transition">
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="font-semibold text-sm text-slate-900">Promote Class</div>
+                <div class="text-xs text-slate-500 mt-0.5">Move passed students to next class tab with blank marks</div>
+              </div>
+            </button>
+
+            <button id="detailEditCardBtn" type="button" class="group p-4 rounded-2xl bg-white hover:bg-indigo-50/40 border border-slate-200/80 hover:border-indigo-200 text-left flex items-start gap-3 transition">
+              <div class="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="font-semibold text-sm text-slate-900">Edit Class Info</div>
+                <div class="text-xs text-slate-500 mt-0.5">Rename tab, update Row 3 heading or Primary school</div>
+              </div>
+            </button>
+
+            <button id="detailUpgradeCardBtn" type="button" class="hidden group p-4 rounded-2xl bg-white hover:bg-sky-50/50 border border-slate-200/80 hover:border-sky-200 text-left flex items-start gap-3 transition">
+              <div class="w-9 h-9 rounded-xl bg-sky-50 border border-sky-100 text-sky-600 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="font-semibold text-sm text-slate-900">Upgrade to 45/55%</div>
+                <div class="text-xs text-slate-500 mt-0.5">Add Sem-I &amp; Sem-II weighted columns safely</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 2: STUDENTS -->
+        <div id="detailPanelStudents" class="hidden space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="relative flex-1">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+              <input id="detailStudentSearchInput" type="search" placeholder="Filter students by Roll No. or Name..." class="w-full min-h-[40px] pl-10 pr-3 py-2 rounded-xl border border-slate-200/90 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="detailSwapRollBtn" type="button" class="min-h-[40px] px-3 rounded-xl bg-white hover:bg-amber-50 border border-slate-200/90 hover:border-amber-200 text-slate-700 hover:text-amber-800 text-xs font-semibold flex items-center gap-1.5 transition">
+                <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
+                <span>Swap Rolls</span>
+              </button>
+              <button id="detailEditStudentsBtn" type="button" class="min-h-[40px] px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                <span>Add / Edit Students</span>
+              </button>
+            </div>
+          </div>
+          <div id="detailStudentsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+        </div>
+
+        <!-- TAB 3: SUBJECTS -->
+        <div id="detailPanelSubjects" class="hidden space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs text-slate-500">Tap a subject to enter marks, or tap ✎ to edit name, paper max &amp; teacher</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="detailDeleteSubjectsBtn" type="button" class="min-h-[36px] px-3 rounded-xl bg-white hover:bg-rose-50 border border-slate-200/90 hover:border-rose-200 text-slate-600 hover:text-rose-700 text-xs font-semibold transition">Delete</button>
+              <button id="detailAddSubjectBtn" type="button" class="min-h-[36px] px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1 shadow-2xs transition">+ Add Subject</button>
+            </div>
+          </div>
+          <div id="detailSubjectsList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        </div>
+      </main>
+    </section>
+
+    <!-- ========================================================= -->
     <!-- MODAL 1: CONFIRM MARKS SUBMISSION                         -->
     <!-- ========================================================= -->
     <div id="confirmModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/35 backdrop-blur-[3px] p-0 sm:p-4" role="dialog" aria-modal="true">
@@ -627,32 +854,104 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- MODAL 3: BULK MAX MARKS (ADMIN / HEADMASTER ONLY)         -->
+    <!-- MODAL 4: EXAM & POLICY (TAB 1: SCHOOL INFO | TAB 2: BULK) -->
     <!-- ========================================================= -->
-    <div id="bulkMaxModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/35 backdrop-blur-[3px] p-0 sm:p-4" role="dialog" aria-modal="true">
-      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden animate-fade-up">
-        <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3">
-          <div>
-            <h3 class="text-lg font-bold text-slate-900">Bulk Paper Max Marks</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Set one Max Marks value across all subjects in one click.</p>
+    <div id="basicDataModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/35 backdrop-blur-[3px] p-0 sm:p-4" role="dialog" aria-modal="true">
+      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-200/80 overflow-hidden animate-fade-up max-h-[92vh] flex flex-col">
+        <div class="px-5 pt-5 pb-3 border-b border-slate-100 shrink-0 space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">Exam &amp; Policy</h3>
+              <p class="text-xs text-slate-500 mt-0.5">School info, PDF headings, 45/55% weights &amp; bulk paper max marks.</p>
+            </div>
+            <button id="closeBasicDataBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
           </div>
-          <button id="closeBulkMaxBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+          <!-- Clean 2-Tab Segmented Switch -->
+          <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 text-xs font-semibold">
+            <button id="policyTabInfoBtn" type="button" class="py-1.5 rounded-lg bg-white text-slate-900 shadow-2xs transition">School &amp; Weights</button>
+            <button id="policyTabBulkBtn" type="button" class="py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">Bulk Max Marks</button>
+          </div>
         </div>
 
-        <form id="bulkMaxForm" class="px-5 py-4 space-y-4">
+        <!-- Tab 1: Basic_Data & Semester Weights -->
+        <form id="basicDataForm" class="px-5 py-4 space-y-3.5 overflow-y-auto">
           <div>
-            <label for="bulkMaxScope" class="block text-sm font-semibold text-slate-700 mb-1">Apply To</label>
-            <select id="bulkMaxScope" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+            <label for="bdSchoolName" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">School Name</label>
+            <input id="bdSchoolName" type="text" placeholder="e.g. Govt. High School ..." class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
           </div>
           <div>
-            <label for="bulkMaxInput" class="block text-sm font-semibold text-slate-700 mb-1">Max Marks (Row 4, Columns C–M)</label>
-            <input id="bulkMaxInput" type="text" inputmode="numeric" required placeholder="e.g. 55 or 100" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 text-lg font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            <p class="text-[11px] text-slate-500 mt-1">Updates Row 4 for all active subjects. Weighted summary formulas stay untouched.</p>
+            <label for="bdSchoolAddress" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">School Address / District</label>
+            <input id="bdSchoolAddress" type="text" placeholder="e.g. Tehsil ..., District ..." class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="bdEmisCode" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">EMIS / School Code</label>
+              <input id="bdEmisCode" type="text" placeholder="e.g. 12345" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+            </div>
+            <div>
+              <label for="bdPassPct" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Pass %</label>
+              <input id="bdPassPct" type="text" inputmode="numeric" placeholder="33" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+            </div>
+          </div>
+          <div>
+            <label for="bdExamName" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Exam Name</label>
+            <input id="bdExamName" type="text" placeholder="e.g. Semester II Examination" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="bdSession" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Academic Session</label>
+              <input id="bdSession" type="text" placeholder="e.g. 2025–2026" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+            </div>
+            <div>
+              <label for="bdResultDate" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Result Date</label>
+              <input id="bdResultDate" type="date" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+            </div>
+          </div>
+          <div>
+            <label for="bdHeadmaster" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Headmaster / Principal Name</label>
+            <input id="bdHeadmaster" type="text" placeholder="Printed on PDF signature block" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+          </div>
+          <div class="rounded-xl bg-sky-50/80 border border-sky-200/80 p-3 space-y-2">
+            <div class="text-xs font-semibold text-sky-900">System-Wide Semester Weight Policy</div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="bdSem1Weight" class="block text-[11px] font-semibold text-sky-800 mb-1">Sem-I Weight %</label>
+                <input id="bdSem1Weight" type="text" inputmode="numeric" placeholder="45" class="w-full min-h-[40px] px-3 rounded-lg border border-sky-200 bg-white text-sm font-bold text-slate-900" />
+              </div>
+              <div>
+                <label for="bdSem2Weight" class="block text-[11px] font-semibold text-sky-800 mb-1">Sem-II Weight %</label>
+                <input id="bdSem2Weight" type="text" inputmode="numeric" placeholder="55" class="w-full min-h-[40px] px-3 rounded-lg border border-sky-200 bg-white text-sm font-bold text-slate-900" />
+              </div>
+            </div>
+            <p class="text-[11px] text-sky-800/80">Policy rule (e.g. 45% Sem-I + 55% Sem-II = 100%). Teachers can still enter raw marks out of any custom Paper Max.</p>
+          </div>
+
+          <div id="basicDataError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
+
+          <div class="pt-1 pb-2 safe-bottom flex gap-2.5">
+            <button id="cancelBasicDataBtn" type="button" class="flex-1 min-h-[46px] rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm">Cancel</button>
+            <button id="saveBasicDataBtn" type="submit" class="flex-[1.5] min-h-[46px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm flex items-center justify-center gap-2 disabled:opacity-60">
+              <span id="saveBasicDataLabel">Save Info</span>
+              <svg id="saveBasicDataSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- Tab 2: Bulk Paper Max Marks -->
+        <form id="bulkMaxForm" class="hidden px-5 py-4 space-y-4 overflow-y-auto">
+          <div>
+            <label for="bulkMaxScope" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Apply To</label>
+            <select id="bulkMaxScope" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"></select>
+          </div>
+          <div>
+            <label for="bulkMaxInput" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Paper Max Marks (Row 4)</label>
+            <input id="bulkMaxInput" type="text" inputmode="numeric" required placeholder="e.g. 55 or 100" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-lg font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+            <p class="text-[11px] text-slate-500 mt-1.5">Updates Row 4 for all active subjects in the selected scope. Weighted summary formulas stay untouched.</p>
           </div>
           <div id="bulkMaxError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
           <div class="pt-1 pb-2 safe-bottom flex gap-2.5">
-            <button id="cancelBulkMaxBtn" type="button" class="flex-1 min-h-[46px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm">Cancel</button>
-            <button id="saveBulkMaxBtn" type="submit" class="flex-[1.5] min-h-[46px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-60">
+            <button id="cancelBulkMaxBtn" type="button" class="flex-1 min-h-[46px] rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm">Cancel</button>
+            <button id="saveBulkMaxBtn" type="submit" class="flex-[1.5] min-h-[46px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 disabled:opacity-60">
               <span id="saveBulkMaxLabel">Apply Max Marks</span>
               <svg id="saveBulkMaxSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
             </button>
@@ -661,127 +960,9 @@
       </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- MODAL 4: SCHOOL & EXAM INFO (Basic_Data)                  -->
-    <!-- ========================================================= -->
-    <div id="basicDataModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/35 backdrop-blur-[3px] p-0 sm:p-4" role="dialog" aria-modal="true">
-      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden animate-fade-up max-h-[92vh] flex flex-col">
-        <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3 shrink-0">
-          <div>
-            <h3 class="text-lg font-bold text-slate-900">School &amp; Exam Info</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Saved to the <strong>Basic_Data</strong> sheet &amp; printed on Result PDFs.</p>
-          </div>
-          <button id="closeBasicDataBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
-        </div>
-
-        <form id="basicDataForm" class="px-5 py-4 space-y-3.5 overflow-y-auto">
-          <div>
-            <label for="bdSchoolName" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">School Name</label>
-            <input id="bdSchoolName" type="text" placeholder="e.g. Govt. High School ..." class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-          <div>
-            <label for="bdSchoolAddress" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">School Address / District</label>
-            <input id="bdSchoolAddress" type="text" placeholder="e.g. Tehsil ..., District ..." class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label for="bdEmisCode" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">EMIS / School Code</label>
-              <input id="bdEmisCode" type="text" placeholder="e.g. 12345" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-            <div>
-              <label for="bdPassPct" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Pass %</label>
-              <input id="bdPassPct" type="text" inputmode="numeric" placeholder="33" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-          </div>
-          <div>
-            <label for="bdExamName" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Exam Name</label>
-            <input id="bdExamName" type="text" placeholder="e.g. Semester II Examination" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label for="bdSession" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Academic Session</label>
-              <input id="bdSession" type="text" placeholder="e.g. 2025–2026" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-            <div>
-              <label for="bdResultDate" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Result Date</label>
-              <input id="bdResultDate" type="date" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-          </div>
-          <div>
-            <label for="bdHeadmaster" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Headmaster / Principal Name</label>
-            <input id="bdHeadmaster" type="text" placeholder="Printed on PDF signature block" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-          <div class="rounded-xl bg-sky-50 border border-sky-200 p-3 space-y-2">
-            <div class="text-xs font-bold text-sky-900">System-Wide Semester Weight Policy (Admin)</div>
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label for="bdSem1Weight" class="block text-[11px] font-bold text-sky-800 mb-1">Sem-I Weight %</label>
-                <input id="bdSem1Weight" type="text" inputmode="numeric" placeholder="45" class="w-full min-h-[40px] px-3 rounded-lg border border-sky-300 bg-white text-sm font-bold text-slate-900" />
-              </div>
-              <div>
-                <label for="bdSem2Weight" class="block text-[11px] font-bold text-sky-800 mb-1">Sem-II Weight %</label>
-                <input id="bdSem2Weight" type="text" inputmode="numeric" placeholder="55" class="w-full min-h-[40px] px-3 rounded-lg border border-sky-300 bg-white text-sm font-bold text-slate-900" />
-              </div>
-            </div>
-            <p class="text-[10px] text-sky-800/80">Default policy (45% Sem-I + 55% Sem-II = 100%). Teachers can still enter raw paper marks out of any custom Paper Max.</p>
-          </div>
-
-          <div id="basicDataError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
-
-          <div class="pt-1 pb-2 safe-bottom flex gap-2.5">
-            <button id="cancelBasicDataBtn" type="button" class="flex-1 min-h-[46px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm">Cancel</button>
-            <button id="saveBasicDataBtn" type="submit" class="flex-[1.5] min-h-[46px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-60">
-              <span id="saveBasicDataLabel">Save Info</span>
-              <svg id="saveBasicDataSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- MODAL 5: MANAGE CLASSES (LAUNCH WIZARD + RENAME/UPGRADE)  -->
-    <!-- ========================================================= -->
-    <div id="manageClassesModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/35 backdrop-blur-[3px] p-0 sm:p-4" role="dialog" aria-modal="true">
-      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden animate-fade-up max-h-[92vh] flex flex-col">
-        <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3 shrink-0">
-          <div>
-            <h3 class="text-lg font-bold text-slate-900">Manage Classes</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Add new classes with Sem-I import, upgrade to 45%/55%, rename, or remove.</p>
-          </div>
-          <button id="closeManageClassesBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
-        </div>
-
-        <div class="px-5 py-4 space-y-4 overflow-y-auto">
-          <!-- Launch Enhanced Add New Class 3-Step Wizard -->
-          <button id="openAddClassWizardBtn" type="button" class="w-full p-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm shadow-indigo-600/20 flex items-center justify-between gap-3 transition active:scale-[0.99]">
-            <div class="flex items-center gap-3 text-left">
-              <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-              </div>
-              <div>
-                <div class="font-semibold text-sm leading-tight">Add New Class</div>
-                <div class="text-[11px] text-indigo-100/90 mt-0.5">External Primary School, Sem-I import &amp; 45%/55% layout</div>
-              </div>
-            </div>
-            <svg class="w-5 h-5 text-indigo-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-          </button>
-
-          <div id="manageClassesError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
-
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Existing Class Tabs</div>
-              <button id="bulkDeleteClassesBtn" type="button" class="hidden min-h-[30px] px-2.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-2xs transition active:scale-95">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                <span id="bulkDeleteClassesLabel">Delete Selected (0)</span>
-              </button>
-            </div>
-            <div id="manageClassesList" class="space-y-2 pb-2"></div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <!-- Legacy hidden compatibility wrappers (replaced by Exam & Policy tab + dedicated Classes page) -->
+    <div id="bulkMaxModal" class="hidden" aria-hidden="true"><button id="closeBulkMaxBtn" type="button"></button></div>
+    <div id="manageClassesModal" class="hidden" aria-hidden="true"><button id="closeManageClassesBtn" type="button"></button><div id="manageClassesList"></div></div>
 
     <!-- ========================================================= -->
     <!-- MODAL 8: 3-STEP "ADD NEW CLASS" WIZARD                    -->
@@ -1313,6 +1494,168 @@
     </div>
 
     <!-- ========================================================= -->
+    <!-- MODAL 14: ASSIGN CLASS TEACHER (FROM CLASSES / DETAIL)    -->
+    <!-- ========================================================= -->
+    <div id="assignClassTeacherModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/35 backdrop-blur-[3px] p-0 sm:p-4" role="dialog" aria-modal="true">
+      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-200/80 overflow-hidden animate-fade-up">
+        <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Assign Class Teacher</h3>
+            <p id="assignTeacherSubtitle" class="text-xs text-slate-500 mt-0.5">Select the Incharge for this class.</p>
+          </div>
+          <button id="closeAssignTeacherBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+        </div>
+
+        <form id="assignClassTeacherForm" class="px-5 py-4 space-y-4">
+          <div>
+            <label for="assignTeacherSelect" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1.5">Class Teacher (Incharge)</label>
+            <select id="assignTeacherSelect" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"></select>
+            <p class="text-[11px] text-slate-500 mt-1.5">Automatically sets their role to <strong>Class Teacher</strong> in UsersManagement and grants access to all subjects &amp; students in this class.</p>
+          </div>
+          <div id="assignTeacherError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
+          <div class="pt-1 pb-2 safe-bottom flex gap-2.5">
+            <button id="cancelAssignTeacherBtn" type="button" class="flex-1 min-h-[46px] rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm">Cancel</button>
+            <button id="saveAssignTeacherBtn" type="submit" class="flex-[1.5] min-h-[46px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm flex items-center justify-center gap-2 disabled:opacity-60">
+              <span id="saveAssignTeacherLabel">Save Assignment</span>
+              <svg id="saveAssignTeacherSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 15: EDIT / RENAME CLASS INFO                        -->
+    <!-- ========================================================= -->
+    <div id="editClassModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/35 backdrop-blur-[3px] p-0 sm:p-4" role="dialog" aria-modal="true">
+      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-200/80 overflow-hidden animate-fade-up max-h-[92vh] flex flex-col">
+        <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3 shrink-0">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Edit Class</h3>
+            <p id="editClassSubtitle" class="text-xs text-slate-500 mt-0.5">Rename tab or update sheet headings &amp; school info.</p>
+          </div>
+          <button id="closeEditClassBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+        </div>
+
+        <form id="editClassForm" class="px-5 py-4 space-y-3.5 overflow-y-auto">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="editClassNameInput" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Class Tab Name *</label>
+              <input id="editClassNameInput" type="text" required class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+            </div>
+            <div>
+              <label for="editClassHeadingInput" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Sheet Heading</label>
+              <input id="editClassHeadingInput" type="text" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+            </div>
+          </div>
+
+          <div>
+            <label for="editClassExamTitleInput" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Exam Title (Row 3)</label>
+            <input id="editClassExamTitleInput" type="text" placeholder="e.g. Semester II, 2026" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+          </div>
+
+          <div class="rounded-xl border border-slate-200/90 bg-slate-50/60 p-3 space-y-2.5">
+            <label class="flex items-center justify-between gap-3 cursor-pointer">
+              <div>
+                <div class="text-xs font-bold text-slate-800">External Primary School</div>
+                <div class="text-[11px] text-slate-500">Students from a locality primary school</div>
+              </div>
+              <input id="editClassIsPrimaryCb" type="checkbox" class="w-4 h-4 rounded accent-indigo-600 shrink-0" />
+            </label>
+            <div id="editClassPrimaryGroup" class="hidden pt-2 border-t border-slate-200/80">
+              <label for="editClassSchoolInput" class="block text-[11px] font-semibold text-slate-600 mb-1">Primary School Name *</label>
+              <input id="editClassSchoolInput" type="text" placeholder="e.g. GPS Giroshah" class="w-full min-h-[40px] px-3 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+            </div>
+          </div>
+
+          <div id="editClassError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
+
+          <div class="pt-1 pb-2 safe-bottom flex gap-2.5">
+            <button id="cancelEditClassBtn" type="button" class="flex-1 min-h-[46px] rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm">Cancel</button>
+            <button id="saveEditClassBtn" type="submit" class="flex-[1.5] min-h-[46px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm flex items-center justify-center gap-2 disabled:opacity-60">
+              <span id="saveEditClassLabel">Save Changes</span>
+              <svg id="saveEditClassSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 16: PROMOTE CLASS (END-OF-SESSION SAFE PROMOTION)   -->
+    <!-- ========================================================= -->
+    <div id="promoteClassModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/35 backdrop-blur-[3px] p-0 sm:p-4" role="dialog" aria-modal="true">
+      <div class="w-full max-w-lg bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-200/80 overflow-hidden animate-fade-up max-h-[92vh] flex flex-col">
+        <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3 shrink-0">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Promote Class</h3>
+            <p id="promoteClassSubtitle" class="text-xs text-slate-500 mt-0.5">Copy promoted students with blank marks — source class stays untouched.</p>
+          </div>
+          <button id="closePromoteClassBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+        </div>
+
+        <form id="promoteClassForm" class="px-5 py-4 space-y-4 overflow-y-auto flex-1">
+          <!-- Destination Mode Toggle -->
+          <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 text-xs font-semibold">
+            <button id="promoteModeNewBtn" type="button" class="py-1.5 rounded-lg bg-white text-slate-900 shadow-2xs transition">Create New Class Tab</button>
+            <button id="promoteModeExistingBtn" type="button" class="py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">Existing Class Tab</button>
+          </div>
+
+          <div id="promoteNewTargetGroup" class="space-y-2.5">
+            <div>
+              <label for="promoteNewClassNameInput" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">New Class Tab Name *</label>
+              <input id="promoteNewClassNameInput" type="text" placeholder="e.g. 7th-A (2027)" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+            </div>
+            <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+              <input id="promoteEnableTwoSemCb" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-600" />
+              <span>Use 2-Semester (45/55%) layout for new class</span>
+            </label>
+          </div>
+
+          <div id="promoteExistingTargetGroup" class="hidden space-y-2.5">
+            <div>
+              <label for="promoteExistingClassSelect" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Destination Class Tab *</label>
+              <select id="promoteExistingClassSelect" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"></select>
+            </div>
+            <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+              <input id="promoteReplaceExistingCb" type="checkbox" class="w-4 h-4 rounded accent-amber-600" />
+              <span>Replace destination class student list (otherwise append)</span>
+            </label>
+          </div>
+
+          <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+            <input id="promoteRenumberCb" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-600" />
+            <span>Auto-assign fresh sequential Roll Numbers (1, 2, 3...)</span>
+          </label>
+
+          <!-- Student Selection with Pass/Fail Auto-Check -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-semibold text-slate-700">Students to Promote (<span id="promoteSelectedCount" class="tabular-nums text-emerald-700 font-bold">0</span>)</span>
+              <div class="flex items-center gap-1.5 text-[11px] font-semibold">
+                <button id="promoteSelectPassedBtn" type="button" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 transition">Passed</button>
+                <button id="promoteSelectAllBtn" type="button" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">All</button>
+                <button id="promoteSelectNoneBtn" type="button" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 transition">None</button>
+              </div>
+            </div>
+            <div id="promoteLoadingHint" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-4 text-center text-xs text-slate-500">Checking pass/fail results...</div>
+            <div id="promoteStudentsList" class="space-y-1.5 max-h-56 overflow-y-auto pr-0.5"></div>
+          </div>
+
+          <div id="promoteClassError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
+
+          <div class="pt-1 pb-2 safe-bottom flex gap-2.5">
+            <button id="cancelPromoteClassBtn" type="button" class="flex-1 min-h-[46px] rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm">Cancel</button>
+            <button id="confirmPromoteClassBtn" type="submit" class="flex-[1.5] min-h-[46px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 disabled:opacity-50">
+              <span id="confirmPromoteClassLabel">Promote Students</span>
+              <svg id="confirmPromoteClassSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
     <!-- MODAL 13: IOS / SAFARI PWA INSTALL GUIDE                  -->
     <!-- ========================================================= -->
     <div id="iosInstallModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/35 backdrop-blur-[3px] p-0 sm:p-4" role="dialog" aria-modal="true">
@@ -1439,8 +1782,13 @@
               return JSON.parse(JSON.stringify(Object.assign({}, s, { isOwnSubject: isOwn, canEditMaxMarks: isAdmin || isCT || isOwn, canEditAssignedTeacher: isAdmin })));
             });
           if (matchedSubjects.length > 0) {
+            const ctUser = DEMO_USERS.find(function (u) {
+              return u.role === 'Class Teacher' && String(u.assignedClass || '').split(',').map(function (s) { return s.trim(); }).indexOf(cls.className) !== -1;
+            });
             result.push({
-              className: cls.className, examTitle: cls.examTitle,
+              className: cls.className, classHeading: cls.classHeading || cls.className,
+              classTeacherName: ctUser ? ctUser.userName : '',
+              examTitle: cls.examTitle,
               isPrimary: Boolean(cls.isPrimary), primarySchoolName: cls.primarySchoolName || '',
               isTwoSemester: Boolean(cls.isTwoSemester), sem1Weight: cls.sem1Weight || 45, sem2Weight: cls.sem2Weight || 55,
               sem1ColIndex: cls.isTwoSemester ? 15 : null, sem1MaxMarks: cls.sem1MaxMarks || 0,
@@ -1513,7 +1861,21 @@
           wakeLock: null
         },
         usersRoleFilter: 'ALL',
-        resumeDraftTarget: null
+        resumeDraftTarget: null,
+        classesSearch: '',
+        classesFilter: 'ALL',
+        classesSelectMode: false,
+        openClassesPageMenu: '',
+        detailClassName: '',
+        detailActiveTab: 'overview',
+        detailStudentSearch: '',
+        detailReturnScreen: 'classes',
+        marksReturnScreen: 'dashboard',
+        assignTeacherClassName: '',
+        editClassOriginalName: '',
+        promoteSourceClassName: '',
+        promoteTargetMode: 'new',
+        promoteRows: []
       };
 
       // =========================================================================
@@ -1533,6 +1895,8 @@
         screenDashboard: document.getElementById('screen-dashboard'),
         screenMarks: document.getElementById('screen-marks'),
         screenUsers: document.getElementById('screen-users'),
+        screenClasses: document.getElementById('screen-classes'),
+        screenClassDetail: document.getElementById('screen-class-detail'),
 
         loginSchoolName: document.getElementById('loginSchoolName'),
         loginForm: document.getElementById('loginForm'),
@@ -1562,6 +1926,8 @@
         overviewPctCircle: document.getElementById('overviewPctCircle'),
         overviewProgressTitle: document.getElementById('overviewProgressTitle'),
         overviewProgressMeta: document.getElementById('overviewProgressMeta'),
+        overviewStudentsCount: document.getElementById('overviewStudentsCount'),
+        overviewReadyPdfCount: document.getElementById('overviewReadyPdfCount'),
         overviewProgressBar: document.getElementById('overviewProgressBar'),
         dashResumeDraftWrap: document.getElementById('dashResumeDraftWrap'),
         dashResumeDraftBtn: document.getElementById('dashResumeDraftBtn'),
@@ -1573,6 +1939,8 @@
         adminControlsBar: document.getElementById('adminControlsBar'),
         openUsersMgmtBtn: document.getElementById('openUsersMgmtBtn'),
         openBasicDataBtn: document.getElementById('openBasicDataBtn'),
+        policyTabInfoBtn: document.getElementById('policyTabInfoBtn'),
+        policyTabBulkBtn: document.getElementById('policyTabBulkBtn'),
         openManageClassesBtn: document.getElementById('openManageClassesBtn'),
         openBulkMaxMarksBtn: document.getElementById('openBulkMaxMarksBtn'),
         openGoogleSheetLink: document.getElementById('openGoogleSheetLink'),
@@ -1584,6 +1952,101 @@
         refreshDataBtn: document.getElementById('refreshDataBtn'),
         refreshIcon: document.getElementById('refreshIcon'),
         logoutBtn: document.getElementById('logoutBtn'),
+
+        backFromClassesBtn: document.getElementById('backFromClassesBtn'),
+        classesCountPill: document.getElementById('classesCountPill'),
+        classesSearchInput: document.getElementById('classesSearchInput'),
+        classesFilterTabs: document.getElementById('classesFilterTabs'),
+        toggleSelectClassesBtn: document.getElementById('toggleSelectClassesBtn'),
+        classesPageGrid: document.getElementById('classesPageGrid'),
+
+        backFromClassDetailBtn: document.getElementById('backFromClassDetailBtn'),
+        detailClassTitle: document.getElementById('detailClassTitle'),
+        detailFormatBadge: document.getElementById('detailFormatBadge'),
+        detailClassSubtitle: document.getElementById('detailClassSubtitle'),
+        detailExportPdfBtn: document.getElementById('detailExportPdfBtn'),
+        detailMenuToggleBtn: document.getElementById('detailMenuToggleBtn'),
+        detailMenuDropdown: document.getElementById('detailMenuDropdown'),
+        detailMenuEditBtn: document.getElementById('detailMenuEditBtn'),
+        detailMenuAssignBtn: document.getElementById('detailMenuAssignBtn'),
+        detailMenuPromoteBtn: document.getElementById('detailMenuPromoteBtn'),
+        detailMenuUpgradeBtn: document.getElementById('detailMenuUpgradeBtn'),
+        detailMenuDeleteBtn: document.getElementById('detailMenuDeleteBtn'),
+        detailTabsBar: document.getElementById('detailTabsBar'),
+        detailTabStudentsCount: document.getElementById('detailTabStudentsCount'),
+        detailTabSubjectsCount: document.getElementById('detailTabSubjectsCount'),
+        detailPanelOverview: document.getElementById('detailPanelOverview'),
+        detailPanelStudents: document.getElementById('detailPanelStudents'),
+        detailPanelSubjects: document.getElementById('detailPanelSubjects'),
+        detailStatStudents: document.getElementById('detailStatStudents'),
+        detailStatSubjects: document.getElementById('detailStatSubjects'),
+        detailStatPct: document.getElementById('detailStatPct'),
+        detailStatFormat: document.getElementById('detailStatFormat'),
+        detailClassTeacherValue: document.getElementById('detailClassTeacherValue'),
+        detailPrimarySchoolLine: document.getElementById('detailPrimarySchoolLine'),
+        detailAssignTeacherBtn: document.getElementById('detailAssignTeacherBtn'),
+        detailPromoteCardBtn: document.getElementById('detailPromoteCardBtn'),
+        detailEditCardBtn: document.getElementById('detailEditCardBtn'),
+        detailUpgradeCardBtn: document.getElementById('detailUpgradeCardBtn'),
+        detailStudentSearchInput: document.getElementById('detailStudentSearchInput'),
+        detailSwapRollBtn: document.getElementById('detailSwapRollBtn'),
+        detailEditStudentsBtn: document.getElementById('detailEditStudentsBtn'),
+        detailStudentsList: document.getElementById('detailStudentsList'),
+        detailAddSubjectBtn: document.getElementById('detailAddSubjectBtn'),
+        detailDeleteSubjectsBtn: document.getElementById('detailDeleteSubjectsBtn'),
+        detailSubjectsList: document.getElementById('detailSubjectsList'),
+
+        assignClassTeacherModal: document.getElementById('assignClassTeacherModal'),
+        assignTeacherSubtitle: document.getElementById('assignTeacherSubtitle'),
+        closeAssignTeacherBtn: document.getElementById('closeAssignTeacherBtn'),
+        assignClassTeacherForm: document.getElementById('assignClassTeacherForm'),
+        assignTeacherSelect: document.getElementById('assignTeacherSelect'),
+        assignTeacherError: document.getElementById('assignTeacherError'),
+        cancelAssignTeacherBtn: document.getElementById('cancelAssignTeacherBtn'),
+        saveAssignTeacherBtn: document.getElementById('saveAssignTeacherBtn'),
+        saveAssignTeacherLabel: document.getElementById('saveAssignTeacherLabel'),
+        saveAssignTeacherSpinner: document.getElementById('saveAssignTeacherSpinner'),
+
+        editClassModal: document.getElementById('editClassModal'),
+        editClassSubtitle: document.getElementById('editClassSubtitle'),
+        closeEditClassBtn: document.getElementById('closeEditClassBtn'),
+        editClassForm: document.getElementById('editClassForm'),
+        editClassNameInput: document.getElementById('editClassNameInput'),
+        editClassHeadingInput: document.getElementById('editClassHeadingInput'),
+        editClassExamTitleInput: document.getElementById('editClassExamTitleInput'),
+        editClassIsPrimaryCb: document.getElementById('editClassIsPrimaryCb'),
+        editClassPrimaryGroup: document.getElementById('editClassPrimaryGroup'),
+        editClassSchoolInput: document.getElementById('editClassSchoolInput'),
+        editClassError: document.getElementById('editClassError'),
+        cancelEditClassBtn: document.getElementById('cancelEditClassBtn'),
+        saveEditClassBtn: document.getElementById('saveEditClassBtn'),
+        saveEditClassLabel: document.getElementById('saveEditClassLabel'),
+        saveEditClassSpinner: document.getElementById('saveEditClassSpinner'),
+
+        promoteClassModal: document.getElementById('promoteClassModal'),
+        promoteClassSubtitle: document.getElementById('promoteClassSubtitle'),
+        closePromoteClassBtn: document.getElementById('closePromoteClassBtn'),
+        promoteClassForm: document.getElementById('promoteClassForm'),
+        promoteModeNewBtn: document.getElementById('promoteModeNewBtn'),
+        promoteModeExistingBtn: document.getElementById('promoteModeExistingBtn'),
+        promoteNewTargetGroup: document.getElementById('promoteNewTargetGroup'),
+        promoteNewClassNameInput: document.getElementById('promoteNewClassNameInput'),
+        promoteEnableTwoSemCb: document.getElementById('promoteEnableTwoSemCb'),
+        promoteExistingTargetGroup: document.getElementById('promoteExistingTargetGroup'),
+        promoteExistingClassSelect: document.getElementById('promoteExistingClassSelect'),
+        promoteReplaceExistingCb: document.getElementById('promoteReplaceExistingCb'),
+        promoteRenumberCb: document.getElementById('promoteRenumberCb'),
+        promoteSelectedCount: document.getElementById('promoteSelectedCount'),
+        promoteSelectPassedBtn: document.getElementById('promoteSelectPassedBtn'),
+        promoteSelectAllBtn: document.getElementById('promoteSelectAllBtn'),
+        promoteSelectNoneBtn: document.getElementById('promoteSelectNoneBtn'),
+        promoteLoadingHint: document.getElementById('promoteLoadingHint'),
+        promoteStudentsList: document.getElementById('promoteStudentsList'),
+        promoteClassError: document.getElementById('promoteClassError'),
+        cancelPromoteClassBtn: document.getElementById('cancelPromoteClassBtn'),
+        confirmPromoteClassBtn: document.getElementById('confirmPromoteClassBtn'),
+        confirmPromoteClassLabel: document.getElementById('confirmPromoteClassLabel'),
+        confirmPromoteClassSpinner: document.getElementById('confirmPromoteClassSpinner'),
 
         backToDashBtn: document.getElementById('backToDashBtn'),
         entryClassSubject: document.getElementById('entryClassSubject'),
@@ -1905,10 +2368,14 @@
         el.screenDashboard.classList.add('hidden');
         el.screenMarks.classList.add('hidden');
         el.screenUsers.classList.add('hidden');
+        if (el.screenClasses) el.screenClasses.classList.add('hidden');
+        if (el.screenClassDetail) el.screenClassDetail.classList.add('hidden');
         if (name === 'login') el.screenLogin.classList.remove('hidden');
         if (name === 'dashboard') el.screenDashboard.classList.remove('hidden');
         if (name === 'marks') el.screenMarks.classList.remove('hidden');
         if (name === 'users') el.screenUsers.classList.remove('hidden');
+        if (name === 'classes' && el.screenClasses) el.screenClasses.classList.remove('hidden');
+        if (name === 'class-detail' && el.screenClassDetail) el.screenClassDetail.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
@@ -2406,9 +2873,70 @@
             const rem = DEMO_SHEETS.filter(function (c) { return !delSet[c.className]; });
             if (rem.length < 1) return { ok: false, error: 'At least one class must remain.' };
             DEMO_SHEETS = rem;
+          } else if (payload.subAction === 'edit') {
+            const target = DEMO_SHEETS.find(function (c) { return c.className === payload.oldClassName; });
+            if (!target) return { ok: false, error: 'Class not found.' };
+            if (payload.newClassName && payload.newClassName !== payload.oldClassName) {
+              if (DEMO_SHEETS.some(function (c) { return c.className === payload.newClassName; })) return { ok: false, error: 'Class already exists.' };
+              DEMO_USERS.forEach(function (u) {
+                if (u.assignedClass === payload.oldClassName) u.assignedClass = payload.newClassName;
+              });
+              target.className = payload.newClassName;
+            }
+            target.classHeading = payload.classHeading || target.className;
+            if (payload.examTitle) target.examTitle = payload.examTitle;
+            target.isPrimary = Boolean(payload.isPrimary);
+            target.primarySchoolName = target.isPrimary ? (payload.schoolName || '') : '';
+          } else if (payload.subAction === 'assignClassTeacher') {
+            const cname = payload.className;
+            const tname = String(payload.classTeacherName || '').trim();
+            DEMO_USERS.forEach(function (u) {
+              const parts = String(u.assignedClass || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+              if (u.userName !== tname && parts.indexOf(cname) !== -1) {
+                const next = parts.filter(function (c) { return c !== cname; });
+                u.assignedClass = next.join(', ');
+                if (u.role === 'Class Teacher' && next.length === 0) u.role = 'Teacher';
+              }
+              if (tname && u.userName === tname) {
+                if (parts.indexOf(cname) === -1) parts.push(cname);
+                u.assignedClass = parts.join(', ');
+                if (u.role !== 'Admin' && u.role !== 'Headmaster') u.role = 'Class Teacher';
+              }
+            });
+          } else if (payload.subAction === 'promote') {
+            const src = DEMO_SHEETS.find(function (c) { return c.className === payload.sourceClassName; });
+            if (!src) return { ok: false, error: 'Source class not found.' };
+            const promoted = (payload.students || []).map(function (st, idx) {
+              return { rowNumber: 7 + idx, rollNo: payload.renumberRolls !== false ? String(idx + 1) : String(st.rollNo), name: st.name, mark: '' };
+            });
+            if (payload.targetMode === 'new') {
+              if (DEMO_SHEETS.some(function (c) { return c.className === payload.targetClassName; })) return { ok: false, error: 'Destination class already exists.' };
+              const copy = JSON.parse(JSON.stringify(src));
+              copy.className = payload.targetClassName;
+              copy.isPrimary = false; copy.primarySchoolName = '';
+              copy.isTwoSemester = payload.enableTwoSemester !== false;
+              copy.subjects.forEach(function (s) { s.students = JSON.parse(JSON.stringify(promoted)); });
+              copy.sem1MaxMarks = copy.subjects.length * 45;
+              copy.sem1Students = copy.isTwoSemester ? JSON.parse(JSON.stringify(promoted)) : null;
+              DEMO_SHEETS.push(copy);
+            } else {
+              const dst = DEMO_SHEETS.find(function (c) { return c.className === payload.targetClassName; });
+              if (!dst) return { ok: false, error: 'Destination class not found.' };
+              dst.subjects.forEach(function (s) {
+                const base = payload.replaceExisting ? [] : s.students.slice();
+                const offset = base.length;
+                promoted.forEach(function (st, idx) {
+                  base.push({ rowNumber: 7 + offset + idx, rollNo: payload.renumberRolls !== false ? String(offset + idx + 1) : st.rollNo, name: st.name, mark: '' });
+                });
+                s.students = base;
+              });
+              if (dst.isTwoSemester && Array.isArray(dst.sem1Students)) {
+                dst.sem1Students = dst.subjects[0].students.map(function (st) { return { rowNumber: st.rowNumber, rollNo: st.rollNo, name: st.name, mark: '' }; });
+              }
+            }
           }
           const user = DEMO_USERS.find(function (u) { return u.userName === payload.teacherName; });
-          return { ok: true, importedCount: (payload.students || []).length, classTabs: DEMO_SHEETS.map(function (c) { return c.className; }), assignments: buildDemoAssignmentsForUser(user) };
+          return { ok: true, promotedCount: (payload.students || []).length, importedCount: (payload.students || []).length, classTabs: DEMO_SHEETS.map(function (c) { return c.className; }), assignments: buildDemoAssignmentsForUser(user) };
         }
         return await apiPost(Object.assign({ action: 'manageClass' }, payload));
       }
@@ -2845,9 +3373,10 @@
         el.dashRoleBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide shrink-0 ' + getRoleBadgeStyle(state.session.role);
 
         el.adminControlsBar.classList.toggle('hidden', !state.session.isAdmin);
+        if (el.openGoogleSheetLink) el.openGoogleSheetLink.classList.toggle('hidden', !state.session.isAdmin);
         if (state.session.isAdmin) {
-          el.dashHeading.textContent = 'Classes & Subjects';
-          el.dashSubheading.textContent = 'Tap any subject to enter marks, or use ⋮ on a class for students, subjects & PDF';
+          el.dashHeading.textContent = 'Marks & Results';
+          el.dashSubheading.textContent = 'Tap any subject to enter marks, download PDF, or open Manage for full class tools';
         } else if (state.session.role === 'Class Teacher') {
           el.dashHeading.textContent = 'Your Class & Subjects';
           el.dashSubheading.textContent = 'Enter marks, update paper max marks, or tap ⋮ to manage students & PDF';
@@ -2858,6 +3387,8 @@
 
         const assignments = state.session.assignments || [];
         let totalSubjects = 0;
+        let totalStudentsAll = 0;
+        let readyPdfClasses = 0;
         let globalEnteredCells = 0;
         let globalTotalCells = 0;
         let firstDraftFound = null;
@@ -2865,6 +3396,10 @@
         assignments.forEach(function (c, cIdx) {
           const subjs = c.subjects || [];
           totalSubjects += subjs.length;
+          const stuCount = subjs[0] ? subjs[0].students.length : (c.sem1Students ? c.sem1Students.length : 0);
+          totalStudentsAll += stuCount;
+          let cEntered = 0;
+          let cTotal = 0;
           subjs.forEach(function (subj, sIdx) {
             const draft = loadDraft(state.session.teacherName, c.className, subj.colIndex);
             const hasDraft = draft && hasDraftDiff(subj.students, draft.marks);
@@ -2872,24 +3407,27 @@
               firstDraftFound = { classIdx: cIdx, subjIdx: sIdx, label: c.className + ' · ' + subj.subjectName };
             }
             subj.students.forEach(function (st) {
-              globalTotalCells++;
+              globalTotalCells++; cTotal++;
               const val = hasDraft && draft.marks[st.rowNumber] !== undefined ? String(draft.marks[st.rowNumber]).trim() : String(st.mark || '').trim();
-              if (val !== '') globalEnteredCells++;
+              if (val !== '') { globalEnteredCells++; cEntered++; }
             });
           });
+          if (cTotal > 0 && cEntered === cTotal) readyPdfClasses++;
         });
 
         el.dashCountBadge.textContent = totalSubjects + (totalSubjects === 1 ? ' subject' : ' subjects');
 
-        // Update calm Workspace Overview & Resume Draft Strip
+        // Update calm Executive Readiness & Resume Draft Strip
         if (totalSubjects > 0) {
           const overallPct = globalTotalCells > 0 ? Math.round((globalEnteredCells / globalTotalCells) * 100) : 0;
           el.dashOverviewStrip.classList.remove('hidden');
           el.overviewPctCircle.textContent = overallPct + '%';
-          el.overviewPctCircle.className = 'w-9 h-9 rounded-xl flex items-center justify-center text-xs font-bold tabular-nums shrink-0 ' +
+          el.overviewPctCircle.className = 'w-10 h-10 rounded-xl flex items-center justify-center text-xs font-bold tabular-nums shrink-0 ' +
             (overallPct === 100 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80' : 'bg-indigo-50 text-indigo-700 border border-indigo-200/70');
-          el.overviewProgressTitle.textContent = overallPct === 100 ? 'All Marks Entered' : 'Overall Marks Progress';
-          el.overviewProgressMeta.textContent = assignments.length + (assignments.length === 1 ? ' class' : ' classes') + ' · ' + totalSubjects + (totalSubjects === 1 ? ' subject' : ' subjects') + ' · ' + globalEnteredCells + '/' + globalTotalCells + ' entries';
+          el.overviewProgressTitle.textContent = overallPct === 100 ? 'All Marks Ready for Publishing' : 'Overall Marks Readiness';
+          el.overviewProgressMeta.textContent = assignments.length + (assignments.length === 1 ? ' class' : ' classes') + ' · ' + totalStudentsAll + ' students · ' + globalEnteredCells + '/' + globalTotalCells + ' entries';
+          if (el.overviewStudentsCount) el.overviewStudentsCount.textContent = String(totalStudentsAll);
+          if (el.overviewReadyPdfCount) el.overviewReadyPdfCount.textContent = readyPdfClasses + '/' + assignments.length;
           el.overviewProgressBar.style.width = overallPct + '%';
           el.overviewProgressBar.className = 'h-full rounded-full transition-all duration-300 ' + (overallPct === 100 ? 'bg-emerald-500' : 'bg-indigo-500');
 
@@ -3116,28 +3654,34 @@
                       '</div>' +
                     '</div>' +
                   '</div>' +
-                  '<div class="flex items-center gap-2 shrink-0">' +
+                  '<div class="flex items-center gap-1.5 shrink-0">' +
                     '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums ' +
                       (classPct === 100 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80' : 'bg-slate-100 text-slate-600') + '">' +
                       (classPct === 100 ? 'Done' : classPct + '%') +
                     '</span>' +
-                    (hasMenu
-                      ? '<div class="relative class-menu-wrap">' +
-                          '<button type="button" data-class-menu-btn="' + escapeHtml(cls.className) + '" aria-label="More options for Class ' + escapeHtml(cls.className) + '" aria-expanded="' + isMenuOpen + '" title="Class Actions" ' +
-                          'class="class-menu-toggle-btn w-8 h-8 rounded-xl border flex items-center justify-center transition ' + (isMenuOpen ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white hover:bg-slate-100 border-slate-200/90 text-slate-500 hover:text-slate-900') + '">' +
-                            '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 6a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 5.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 5.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg>' +
-                          '</button>' +
-                          '<div class="' + (isMenuOpen ? '' : 'hidden ') + 'class-menu-dropdown absolute right-0 top-full mt-1.5 w-56 rounded-2xl bg-white border border-slate-200/90 shadow-xl py-1.5 z-30">' +
-                            menuItemsHtml +
-                          '</div>' +
-                        '</div>'
-                      : '') +
+                    (state.session.isAdmin
+                      ? (hasPdfItem
+                          ? '<button type="button" data-pdf-class="' + escapeHtml(cls.className) + '" title="Download PDF Result" class="export-pdf-btn min-h-[30px] px-2.5 rounded-lg bg-white hover:bg-emerald-50 border border-slate-200/90 hover:border-emerald-200 text-slate-600 hover:text-emerald-700 text-[11px] font-semibold transition disabled:opacity-50">PDF</button>'
+                          : '') +
+                        '<button type="button" data-open-detail-class="' + escapeHtml(cls.className) + '" title="Manage class students, subjects &amp; teacher" class="open-class-detail-btn min-h-[30px] px-2.5 rounded-lg bg-slate-100/90 hover:bg-indigo-50 border border-transparent hover:border-indigo-200 text-slate-700 hover:text-indigo-700 text-[11px] font-semibold transition">Manage</button>'
+                      : (hasMenu
+                          ? '<div class="relative class-menu-wrap">' +
+                              '<button type="button" data-class-menu-btn="' + escapeHtml(cls.className) + '" aria-label="More options for Class ' + escapeHtml(cls.className) + '" aria-expanded="' + isMenuOpen + '" title="Class Actions" ' +
+                              'class="class-menu-toggle-btn w-8 h-8 rounded-xl border flex items-center justify-center transition ' + (isMenuOpen ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white hover:bg-slate-100 border-slate-200/90 text-slate-500 hover:text-slate-900') + '">' +
+                                '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 6a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 5.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 5.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg>' +
+                              '</button>' +
+                              '<div class="' + (isMenuOpen ? '' : 'hidden ') + 'class-menu-dropdown absolute right-0 top-full mt-1.5 w-56 rounded-2xl bg-white border border-slate-200/90 shadow-xl py-1.5 z-30">' +
+                                menuItemsHtml +
+                              '</div>' +
+                            '</div>'
+                          : '')) +
                   '</div>' +
                 '</div>' +
                 '<div class="' + (isExpanded ? '' : 'hidden ') + 'px-3.5 pb-3.5 pt-2.5 border-t border-slate-100 rounded-b-2xl grid grid-cols-1 md:grid-cols-2 gap-2.5">' + sem1CardHtml + subjectCardsHtml + '</div>' +
               '</div>'
             );
           }).join('');
+        syncClassesAndDetailViews();
       }
 
       el.toggleAllClassesBtn.addEventListener('click', function () {
@@ -3182,6 +3726,13 @@
       });
 
       el.assignmentsContainer.addEventListener('click', async function (e) {
+        const openDetailBtn = e.target.closest('.open-class-detail-btn');
+        if (openDetailBtn) {
+          e.stopPropagation();
+          openClassDetailScreen(openDetailBtn.getAttribute('data-open-detail-class'), 'overview', 'dashboard');
+          return;
+        }
+
         // Direct Edit Students pencil button on class header
         const editStuDirectBtn = e.target.closest('.edit-students-direct-btn');
         if (editStuDirectBtn) {
@@ -3191,6 +3742,7 @@
           const cls = state.session && state.session.assignments[cIdx];
           if (!cls) return;
           const targetSubj = cls.subjects && cls.subjects.length > 0 ? 0 : 'SEM1';
+          state.marksReturnScreen = 'dashboard';
           openMarksEntry(cIdx, targetSubj, true);
           return;
         }
@@ -3608,14 +4160,26 @@
       function attemptLeaveEditStudents() {
         if (state.voice && state.voice.open) closeVoiceModal();
         if (!state.editStudentsMode) {
-          renderDashboard();
-          showScreen('dashboard');
+          if (state.marksReturnScreen === 'class-detail' && state.detailClassName) {
+            state.marksReturnScreen = 'dashboard';
+            renderClassDetailScreen();
+            showScreen('class-detail');
+          } else {
+            renderDashboard();
+            showScreen('dashboard');
+          }
           return;
         }
         const changes = getPendingStudentChanges();
         const total = changes.updates.length + changes.newStudents.length;
         if (total === 0) {
-          leaveEditStudentsToDashboard();
+          if (state.marksReturnScreen === 'class-detail' && state.detailClassName) {
+            state.editStudentsMode = false; state.studentEdits = {}; state.newStudentsDraft = []; state.selectedStudentRows = {};
+            state.marksReturnScreen = 'dashboard';
+            renderClassDetailScreen(); showScreen('class-detail');
+          } else {
+            leaveEditStudentsToDashboard();
+          }
           return;
         }
         const parts = [];
@@ -3627,7 +4191,13 @@
           detailsHtml: '<div><strong>Pending Changes:</strong> ' + escapeHtml(parts.join(' and ')) + '</div>',
           confirmLabel: 'Discard & Leave',
           onConfirm: async function () {
-            leaveEditStudentsToDashboard();
+            if (state.marksReturnScreen === 'class-detail' && state.detailClassName) {
+              state.editStudentsMode = false; state.studentEdits = {}; state.newStudentsDraft = []; state.selectedStudentRows = {};
+              state.marksReturnScreen = 'dashboard';
+              renderClassDetailScreen(); showScreen('class-detail');
+            } else {
+              leaveEditStudentsToDashboard();
+            }
             return { ok: true };
           }
         });
@@ -4671,20 +5241,64 @@
       });
 
       // =========================================================================
-      // MODAL 3: BULK MAX MARKS
+      // UNIFIED MODAL: EXAM & POLICY (TAB 1: SCHOOL & WEIGHTS | TAB 2: BULK MAX)
       // =========================================================================
-      function openBulkMaxModal() {
-        if (!state.session || !state.session.isAdmin) return;
-        const tabs = state.session.classTabs || [];
+      function setPolicyModalTab(tab) {
+        const isBulk = tab === 'bulk';
+        el.basicDataForm.classList.toggle('hidden', isBulk);
+        el.bulkMaxForm.classList.toggle('hidden', !isBulk);
+        if (el.policyTabInfoBtn) {
+          el.policyTabInfoBtn.className = 'py-1.5 rounded-lg transition ' + (!isBulk ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900');
+        }
+        if (el.policyTabBulkBtn) {
+          el.policyTabBulkBtn.className = 'py-1.5 rounded-lg transition ' + (isBulk ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900');
+        }
+      }
+
+      function populateBulkMaxScope() {
+        const tabs = (state.session && state.session.classTabs) || [];
         el.bulkMaxScope.innerHTML = '<option value="ALL">ALL Classes &amp; ALL Subjects (' + tabs.length + ' classes)</option>' +
           tabs.map(function (t) { return '<option value="' + escapeHtml(t) + '">Class ' + escapeHtml(t) + ' only</option>'; }).join('');
-        el.bulkMaxInput.value = ''; el.bulkMaxError.classList.add('hidden'); el.bulkMaxModal.classList.remove('hidden'); el.bulkMaxInput.focus();
+        el.bulkMaxInput.value = '';
+        el.bulkMaxError.classList.add('hidden');
       }
-      function closeBulkMaxModal() { if (!el.saveBulkMaxBtn.disabled) el.bulkMaxModal.classList.add('hidden'); }
-      el.openBulkMaxMarksBtn.addEventListener('click', openBulkMaxModal);
-      el.closeBulkMaxBtn.addEventListener('click', closeBulkMaxModal);
-      el.cancelBulkMaxBtn.addEventListener('click', closeBulkMaxModal);
-      el.bulkMaxModal.addEventListener('click', function (e) { if (e.target === el.bulkMaxModal) closeBulkMaxModal(); });
+
+      function openBasicDataModal(initialTab) {
+        if (!state.session || !state.session.isAdmin) return;
+        const bd = state.session.basicData || {};
+        el.bdSchoolName.value = bd.schoolName || ''; el.bdSchoolAddress.value = bd.schoolAddress || '';
+        el.bdEmisCode.value = bd.emisCode || ''; el.bdPassPct.value = String(bd.passPercentage || 33);
+        el.bdExamName.value = bd.examName || ''; el.bdSession.value = bd.academicSession || '';
+        el.bdResultDate.value = bd.resultDate || ''; el.bdHeadmaster.value = bd.headmasterName || '';
+        el.bdSem1Weight.value = String(bd.sem1Weight || 45); el.bdSem2Weight.value = String(bd.sem2Weight || 55);
+        el.basicDataError.classList.add('hidden');
+        populateBulkMaxScope();
+        setPolicyModalTab(initialTab === 'bulk' ? 'bulk' : 'info');
+        el.basicDataModal.classList.remove('hidden');
+      }
+
+      function openBulkMaxModal() {
+        openBasicDataModal('bulk');
+      }
+
+      function closeBasicDataModal() {
+        if (!el.saveBasicDataBtn.disabled && !el.saveBulkMaxBtn.disabled) {
+          el.basicDataModal.classList.add('hidden');
+        }
+      }
+
+      el.openBasicDataBtn.addEventListener('click', function () { openBasicDataModal('info'); });
+      el.openBulkMaxMarksBtn.addEventListener('click', function () { openBasicDataModal('bulk'); });
+      if (el.policyTabInfoBtn) el.policyTabInfoBtn.addEventListener('click', function () { setPolicyModalTab('info'); });
+      if (el.policyTabBulkBtn) el.policyTabBulkBtn.addEventListener('click', function () { setPolicyModalTab('bulk'); el.bulkMaxInput.focus(); });
+      el.closeBasicDataBtn.addEventListener('click', closeBasicDataModal);
+      el.cancelBasicDataBtn.addEventListener('click', closeBasicDataModal);
+      el.cancelBulkMaxBtn.addEventListener('click', closeBasicDataModal);
+      el.closeBulkMaxBtn.addEventListener('click', closeBasicDataModal);
+      el.basicDataModal.addEventListener('click', function (e) { if (e.target === el.basicDataModal) closeBasicDataModal(); });
+      el.bdPassPct.addEventListener('input', function () { el.bdPassPct.value = el.bdPassPct.value.replace(/[^0-9.]/g, ''); });
+      el.bdSem1Weight.addEventListener('input', function () { el.bdSem1Weight.value = el.bdSem1Weight.value.replace(/[^0-9.]/g, ''); });
+      el.bdSem2Weight.addEventListener('input', function () { el.bdSem2Weight.value = el.bdSem2Weight.value.replace(/[^0-9.]/g, ''); });
       el.bulkMaxInput.addEventListener('input', function () { el.bulkMaxInput.value = el.bulkMaxInput.value.replace(/[^0-9.]/g, ''); });
 
       el.bulkMaxForm.addEventListener('submit', async function (e) {
@@ -4696,7 +5310,8 @@
           const res = await apiBulkMaxMarks({ teacherName: state.session.teacherName, pin: state.session.pin, scope: el.bulkMaxScope.value, maxMarks: maxMarks });
           if (!res.ok) { el.bulkMaxError.textContent = res.error || 'Could not apply bulk Max Marks.'; el.bulkMaxError.classList.remove('hidden'); return; }
           if (Array.isArray(res.assignments)) state.session.assignments = res.assignments;
-          el.bulkMaxModal.classList.add('hidden'); renderDashboard();
+          el.basicDataModal.classList.add('hidden');
+          renderDashboard(); syncClassesAndDetailViews();
           showToast('Set Max Marks to ' + maxMarks + ' across ' + (res.updatedCells || 0) + ' subjects!', 'success');
         } catch (err) {
           el.bulkMaxError.textContent = 'Network error.'; el.bulkMaxError.classList.remove('hidden');
@@ -4704,28 +5319,6 @@
           el.saveBulkMaxBtn.disabled = false; el.cancelBulkMaxBtn.disabled = false; el.saveBulkMaxLabel.textContent = 'Apply Max Marks'; el.saveBulkMaxSpinner.classList.add('hidden');
         }
       });
-
-      // =========================================================================
-      // MODAL 4: SCHOOL & EXAM INFO (Basic_Data)
-      // =========================================================================
-      function openBasicDataModal() {
-        if (!state.session || !state.session.isAdmin) return;
-        const bd = state.session.basicData || {};
-        el.bdSchoolName.value = bd.schoolName || ''; el.bdSchoolAddress.value = bd.schoolAddress || '';
-        el.bdEmisCode.value = bd.emisCode || ''; el.bdPassPct.value = String(bd.passPercentage || 33);
-        el.bdExamName.value = bd.examName || ''; el.bdSession.value = bd.academicSession || '';
-        el.bdResultDate.value = bd.resultDate || ''; el.bdHeadmaster.value = bd.headmasterName || '';
-        el.bdSem1Weight.value = String(bd.sem1Weight || 45); el.bdSem2Weight.value = String(bd.sem2Weight || 55);
-        el.basicDataError.classList.add('hidden'); el.basicDataModal.classList.remove('hidden');
-      }
-      function closeBasicDataModal() { if (!el.saveBasicDataBtn.disabled) el.basicDataModal.classList.add('hidden'); }
-      el.openBasicDataBtn.addEventListener('click', openBasicDataModal);
-      el.closeBasicDataBtn.addEventListener('click', closeBasicDataModal);
-      el.cancelBasicDataBtn.addEventListener('click', closeBasicDataModal);
-      el.basicDataModal.addEventListener('click', function (e) { if (e.target === el.basicDataModal) closeBasicDataModal(); });
-      el.bdPassPct.addEventListener('input', function () { el.bdPassPct.value = el.bdPassPct.value.replace(/[^0-9.]/g, ''); });
-      el.bdSem1Weight.addEventListener('input', function () { el.bdSem1Weight.value = el.bdSem1Weight.value.replace(/[^0-9.]/g, ''); });
-      el.bdSem2Weight.addEventListener('input', function () { el.bdSem2Weight.value = el.bdSem2Weight.value.replace(/[^0-9.]/g, ''); });
 
       el.basicDataForm.addEventListener('submit', async function (e) {
         e.preventDefault();
@@ -4742,7 +5335,8 @@
           if (!res.ok) { el.basicDataError.textContent = res.error || 'Could not save School Info.'; el.basicDataError.classList.remove('hidden'); return; }
           state.session.basicData = res.basicData || {};
           if (state.session.basicData.schoolName) { el.loginSchoolName.textContent = state.session.basicData.schoolName; el.loginSchoolName.classList.remove('hidden'); }
-          el.basicDataModal.classList.add('hidden'); renderDashboard();
+          el.basicDataModal.classList.add('hidden');
+          renderDashboard(); syncClassesAndDetailViews();
           showToast('Saved School & Exam Info to Basic_Data sheet!', 'success');
         } catch (err) {
           el.basicDataError.textContent = 'Network error.'; el.basicDataError.classList.remove('hidden');
@@ -4752,68 +5346,296 @@
       });
 
       // =========================================================================
-      // MODAL 5: MANAGE CLASSES (LIST + UPGRADE 45/55 + RENAME + DELETE)
+      // SCREEN 5: DEDICATED "CLASSES" PAGE & SCREEN 6: "CLASS DETAIL" PAGE
       // =========================================================================
+      function getClassStatsHelper(cls) {
+        const subjs = (cls && cls.subjects) || [];
+        const studentCount = subjs[0] ? subjs[0].students.length : (cls && cls.sem1Students ? cls.sem1Students.length : 0);
+        let entered = 0; let total = 0;
+        subjs.forEach(function (subj) {
+          const draft = state.session ? loadDraft(state.session.teacherName, cls.className, subj.colIndex) : null;
+          const hasDraft = draft && hasDraftDiff(subj.students, draft.marks);
+          subj.students.forEach(function (st) {
+            total++;
+            const val = hasDraft && draft.marks[st.rowNumber] !== undefined ? String(draft.marks[st.rowNumber]).trim() : String(st.mark || '').trim();
+            if (val !== '') entered++;
+          });
+        });
+        const pct = total > 0 ? Math.round((entered / total) * 100) : 0;
+        return { studentCount: studentCount, subjectCount: subjs.length, entered: entered, total: total, pct: pct };
+      }
+
+      function syncClassesAndDetailViews() {
+        if (el.screenClasses && !el.screenClasses.classList.contains('hidden')) {
+          renderClassesPage();
+        }
+        if (el.screenClassDetail && !el.screenClassDetail.classList.contains('hidden')) {
+          const exists = state.session && (state.session.assignments || []).some(function (c) { return c.className === state.detailClassName; });
+          if (exists) renderClassDetailScreen();
+          else { renderClassesPage(); showScreen('classes'); }
+        }
+      }
+
+      // Compatibility alias for Add New Class wizard
+      function renderManageClassesList() {
+        renderClassesPage();
+        syncClassesAndDetailViews();
+      }
+      function closeManageClassesModal() { /* no-op: Classes is now a full page */ }
+
       function updateClassesBulkDeleteUI() {
         const tabs = (state.session && state.session.classTabs) || [];
         const selected = tabs.filter(function (t) { return Boolean(state.selectedClasses[t]); });
-        el.bulkDeleteClassesLabel.textContent = 'Delete Selected (' + selected.length + ')';
-        el.bulkDeleteClassesBtn.classList.toggle('hidden', selected.length === 0);
+        el.bulkDeleteClassesLabel.textContent = 'Delete (' + selected.length + ')';
+        el.bulkDeleteClassesBtn.classList.toggle('hidden', !state.classesSelectMode || selected.length === 0);
+        if (el.toggleSelectClassesBtn) {
+          el.toggleSelectClassesBtn.textContent = state.classesSelectMode ? 'Done' : 'Select';
+          el.toggleSelectClassesBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition ' +
+            (state.classesSelectMode ? 'bg-indigo-600 text-white shadow-2xs' : 'bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900');
+        }
       }
 
-      function renderManageClassesList() {
-        const tabs = (state.session && state.session.classTabs) || [];
-        const assignments = (state.session && state.session.assignments) || [];
-        const allowBulk = tabs.length >= 2;
+      function renderClassesPage() {
+        if (!state.session || !el.classesPageGrid) return;
+        const assignments = state.session.assignments || [];
+        const q = (state.classesSearch || '').trim().toLowerCase();
+        const flt = state.classesFilter || 'ALL';
 
-        el.manageClassesList.innerHTML = tabs.map(function (tab) {
-          const clsObj = assignments.find(function (a) { return a.className === tab; });
-          const is2Sem = clsObj && clsObj.isTwoSemester;
-          const isPrim = clsObj && clsObj.isPrimary && clsObj.primarySchoolName;
-          const isSel = Boolean(state.selectedClasses[tab]);
+        if (el.classesCountPill) el.classesCountPill.textContent = String(assignments.length);
+
+        const visible = assignments.filter(function (cls) {
+          if (flt === 'TWO_SEM' && !cls.isTwoSemester) return false;
+          if (flt === 'ONE_SEM' && cls.isTwoSemester) return false;
+          if (flt === 'PRIMARY' && !cls.isPrimary) return false;
+          if (!q) return true;
+          return cls.className.toLowerCase().indexOf(q) !== -1 ||
+            String(cls.primarySchoolName || '').toLowerCase().indexOf(q) !== -1 ||
+            String(cls.classTeacherName || '').toLowerCase().indexOf(q) !== -1;
+        });
+
+        if (visible.length === 0) {
+          el.classesPageGrid.innerHTML =
+            '<div class="md:col-span-2 bg-white rounded-2xl border border-slate-200/80 p-10 text-center">' +
+              '<p class="text-sm font-semibold text-slate-700">No classes match your filter</p>' +
+              '<p class="text-xs text-slate-500 mt-1">Try clearing your search or tap + Add Class to create one.</p>' +
+            '</div>';
+          updateClassesBulkDeleteUI();
+          return;
+        }
+
+        const allowBulk = assignments.length >= 2;
+
+        el.classesPageGrid.innerHTML = visible.map(function (cls) {
+          const stats = getClassStatsHelper(cls);
+          const isSel = Boolean(state.selectedClasses[cls.className]);
+          const isMenuOpen = state.openClassesPageMenu === cls.className;
+          const teacherLabel = cls.classTeacherName
+            ? '<span class="text-slate-700 font-medium">' + escapeHtml(cls.classTeacherName) + '</span>'
+            : '<span class="text-slate-400 italic">No Class Teacher</span>';
 
           return (
-            '<div class="rounded-xl border ' + (isSel ? 'border-rose-300 bg-rose-50/50' : 'border-slate-200 bg-slate-50/70') + ' p-2.5 space-y-2">' +
-              '<div class="flex items-center gap-1.5">' +
-                (allowBulk ? '<input type="checkbox" data-select-class="' + escapeHtml(tab) + '" ' + (isSel ? 'checked ' : '') + 'aria-label="Select class ' + escapeHtml(tab) + '" class="class-select-cb w-4 h-4 rounded accent-rose-600 shrink-0 cursor-pointer" />' : '') +
-                '<input type="text" data-rename-input="' + escapeHtml(tab) + '" value="' + escapeHtml(tab) + '" class="flex-1 min-w-0 min-h-[38px] px-2.5 rounded-lg border border-slate-300 bg-white text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />' +
-                '<button type="button" data-rename-save="' + escapeHtml(tab) + '" class="rename-class-btn min-h-[38px] px-3 rounded-lg bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold shrink-0 transition">Rename</button>' +
-                '<button type="button" data-delete-class="' + escapeHtml(tab) + '" ' + (tabs.length <= 1 ? 'disabled ' : '') + 'aria-label="Delete class ' + escapeHtml(tab) + '" class="delete-class-btn min-h-[38px] w-9 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 transition disabled:opacity-40"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>' +
-              '</div>' +
-              '<div class="flex items-center justify-between gap-2 text-[11px]">' +
-                '<div class="flex items-center gap-1.5 flex-wrap">' +
-                  (is2Sem ? '<span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-bold">2-Sem 45/55% Active</span>' : '<span class="px-2 py-0.5 rounded bg-slate-200 text-slate-600 font-semibold">1-Sem Legacy</span>') +
-                  (isPrim ? '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold truncate max-w-[160px]">' + escapeHtml(clsObj.primarySchoolName) + '</span>' : '') +
+            '<div data-open-class-card="' + escapeHtml(cls.className) + '" role="button" tabindex="0" ' +
+            'class="classes-page-card group relative bg-white rounded-2xl border ' + (isSel ? 'border-rose-300 bg-rose-50/30 ring-1 ring-rose-200' : 'border-slate-200/80 hover:border-indigo-300/90 hover:shadow-[0_4px_16px_rgba(15,23,42,0.05)]') + ' p-4 transition cursor-pointer flex flex-col justify-between gap-3">' +
+              '<div class="flex items-start justify-between gap-2.5">' +
+                '<div class="flex items-start gap-2.5 min-w-0 flex-1">' +
+                  (state.classesSelectMode && allowBulk
+                    ? '<input type="checkbox" data-select-class="' + escapeHtml(cls.className) + '" ' + (isSel ? 'checked ' : '') + 'aria-label="Select Class ' + escapeHtml(cls.className) + '" class="class-select-cb w-4 h-4 mt-1 rounded accent-rose-600 shrink-0 cursor-pointer" />'
+                    : '') +
+                  '<div class="min-w-0 flex-1">' +
+                    '<div class="flex items-center gap-1.5 flex-wrap">' +
+                      '<span class="text-base font-bold text-slate-900 group-hover:text-indigo-700 tracking-tight transition">Class ' + escapeHtml(cls.className) + '</span>' +
+                      (cls.isTwoSemester
+                        ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-sky-50 border border-sky-200/80 text-sky-700 text-[10px] font-semibold tabular-nums">' + (cls.sem1Weight || 45) + '/' + (cls.sem2Weight || 55) + '%</span>'
+                        : '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-semibold">1-Sem</span>') +
+                      (cls.isPrimary && cls.primarySchoolName
+                        ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-[10px] font-semibold truncate max-w-[150px]">' + escapeHtml(cls.primarySchoolName) + '</span>'
+                        : '') +
+                    '</div>' +
+                    '<div class="text-xs text-slate-500 mt-1 flex items-center gap-1.5 flex-wrap tabular-nums">' +
+                      '<span>' + stats.studentCount + ' students</span>' +
+                      '<span class="text-slate-300">·</span>' +
+                      '<span>' + stats.subjectCount + ' subjects</span>' +
+                      '<span class="text-slate-300">·</span>' +
+                      '<span class="truncate">Incharge: ' + teacherLabel + '</span>' +
+                    '</div>' +
+                  '</div>' +
                 '</div>' +
-                (!is2Sem
-                  ? '<button type="button" data-upgrade-class="' + escapeHtml(tab) + '" class="upgrade-2sem-btn px-2.5 py-1 rounded-md bg-sky-600 hover:bg-sky-700 text-white font-bold text-[11px] shrink-0 transition">Upgrade 45/55%</button>'
-                  : '') +
+
+                '<div class="relative classes-page-menu-wrap shrink-0">' +
+                  '<button type="button" data-cp-menu-btn="' + escapeHtml(cls.className) + '" aria-label="Actions for Class ' + escapeHtml(cls.className) + '" class="cp-menu-toggle-btn w-8 h-8 rounded-xl border flex items-center justify-center transition ' + (isMenuOpen ? 'bg-slate-900 border-slate-900 text-white' : 'bg-slate-50 hover:bg-slate-100 border-slate-200/80 text-slate-500 hover:text-slate-900') + '">' +
+                    '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 6a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 5.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 5.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg>' +
+                  '</button>' +
+                  '<div class="' + (isMenuOpen ? '' : 'hidden ') + 'absolute right-0 top-full mt-1.5 w-52 rounded-2xl bg-white border border-slate-200/90 shadow-xl py-1.5 z-30">' +
+                    '<button type="button" data-cp-action="detail" data-cp-class="' + escapeHtml(cls.className) + '" class="cp-action-btn w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-indigo-50/80 hover:text-indigo-700 flex items-center gap-2.5 transition"><span>Open Detail</span></button>' +
+                    '<button type="button" data-cp-action="assign" data-cp-class="' + escapeHtml(cls.className) + '" class="cp-action-btn w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-indigo-50/80 hover:text-indigo-700 flex items-center gap-2.5 transition"><span>Assign Class Teacher</span></button>' +
+                    '<button type="button" data-cp-action="edit" data-cp-class="' + escapeHtml(cls.className) + '" class="cp-action-btn w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-indigo-50/80 hover:text-indigo-700 flex items-center gap-2.5 transition"><span>Edit / Rename</span></button>' +
+                    '<button type="button" data-cp-action="promote" data-cp-class="' + escapeHtml(cls.className) + '" class="cp-action-btn w-full px-3.5 py-2 text-left text-xs font-medium text-emerald-700 hover:bg-emerald-50/80 flex items-center gap-2.5 transition"><span>Promote Class</span></button>' +
+                    (!cls.isTwoSemester
+                      ? '<button type="button" data-cp-action="upgrade" data-cp-class="' + escapeHtml(cls.className) + '" class="cp-action-btn w-full px-3.5 py-2 text-left text-xs font-medium text-sky-700 hover:bg-sky-50/80 flex items-center gap-2.5 transition"><span>Upgrade to 45/55%</span></button>'
+                      : '') +
+                    '<div class="my-1 border-t border-slate-100"></div>' +
+                    '<button type="button" data-cp-action="delete" data-cp-class="' + escapeHtml(cls.className) + '" ' + (assignments.length <= 1 ? 'disabled ' : '') + 'class="cp-action-btn w-full px-3.5 py-2 text-left text-xs font-medium text-rose-600 hover:bg-rose-50 flex items-center gap-2.5 transition disabled:opacity-40"><span>Delete Class</span></button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="flex items-center gap-3 pt-1 border-t border-slate-100">' +
+                '<div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full rounded-full transition-all ' + (stats.pct === 100 ? 'bg-emerald-500' : 'bg-indigo-500') + '" style="width:' + stats.pct + '%"></div></div>' +
+                '<span class="text-[11px] font-semibold tabular-nums ' + (stats.pct === 100 ? 'text-emerald-700' : 'text-slate-500') + '">' + stats.pct + '% entered</span>' +
               '</div>' +
             '</div>'
           );
         }).join('');
+
         updateClassesBulkDeleteUI();
       }
 
-      function openManageClassesModal() {
+      function openClassesScreen() {
         if (!state.session || !state.session.isAdmin) return;
         state.selectedClasses = {};
+        state.classesSelectMode = false;
+        state.openClassesPageMenu = '';
         el.manageClassesError.classList.add('hidden');
-        renderManageClassesList();
-        el.manageClassesModal.classList.remove('hidden');
+        renderClassesPage();
+        showScreen('classes');
       }
-      function closeManageClassesModal() { el.manageClassesModal.classList.add('hidden'); }
-      el.openManageClassesBtn.addEventListener('click', openManageClassesModal);
-      el.closeManageClassesBtn.addEventListener('click', closeManageClassesModal);
-      el.manageClassesModal.addEventListener('click', function (e) { if (e.target === el.manageClassesModal) closeManageClassesModal(); });
 
-      el.manageClassesList.addEventListener('change', function (e) {
-        const cb = e.target.closest('.class-select-cb');
-        if (!cb) return;
-        const cname = cb.getAttribute('data-select-class');
-        if (cb.checked) state.selectedClasses[cname] = true;
-        else delete state.selectedClasses[cname];
-        renderManageClassesList();
+      function openManageClassesModal() { openClassesScreen(); }
+      el.openManageClassesBtn.addEventListener('click', openClassesScreen);
+      if (el.backFromClassesBtn) {
+        el.backFromClassesBtn.addEventListener('click', function () {
+          state.openClassesPageMenu = '';
+          renderDashboard();
+          showScreen('dashboard');
+        });
+      }
+      if (el.classesSearchInput) {
+        el.classesSearchInput.addEventListener('input', function () {
+          state.classesSearch = el.classesSearchInput.value;
+          renderClassesPage();
+        });
+      }
+      if (el.classesFilterTabs) {
+        el.classesFilterTabs.addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-classes-filter]');
+          if (!btn) return;
+          state.classesFilter = btn.getAttribute('data-classes-filter') || 'ALL';
+          el.classesFilterTabs.querySelectorAll('[data-classes-filter]').forEach(function (b) {
+            const active = b.getAttribute('data-classes-filter') === state.classesFilter;
+            b.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition ' +
+              (active ? 'bg-slate-900 text-white shadow-2xs' : 'bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900');
+          });
+          renderClassesPage();
+        });
+      }
+      if (el.toggleSelectClassesBtn) {
+        el.toggleSelectClassesBtn.addEventListener('click', function () {
+          state.classesSelectMode = !state.classesSelectMode;
+          if (!state.classesSelectMode) state.selectedClasses = {};
+          state.openClassesPageMenu = '';
+          renderClassesPage();
+        });
+      }
+
+      async function runUpgradeClassToTwoSem(targetClass) {
+        el.manageClassesError.classList.add('hidden');
+        showToast('Upgrading Class ' + targetClass + ' to 45/55%...', 'info');
+        try {
+          const res = await apiManageClass({ teacherName: state.session.teacherName, pin: state.session.pin, subAction: 'upgradeTwoSemester', className: targetClass });
+          if (!res.ok) { showToast(res.error || 'Upgrade failed.', 'error'); return; }
+          state.session.classTabs = res.classTabs || state.session.classTabs;
+          state.session.assignments = res.assignments || state.session.assignments;
+          renderDashboard(); syncClassesAndDetailViews();
+          showToast('Upgraded Class ' + targetClass + ' to 2-Semester (45/55%)!', 'success');
+        } catch (err) {
+          showToast('Network error during upgrade.', 'error');
+        }
+      }
+
+      function promptDeleteSingleClass(targetClass) {
+        const tabs = (state.session && state.session.classTabs) || [];
+        if (tabs.length <= 1) { showToast('Cannot delete the last remaining class.', 'error'); return; }
+        openDeleteConfirmDialog({
+          title: 'Delete Class "' + targetClass + '"?',
+          message: 'This permanently deletes the Google Sheet tab "' + targetClass + '" including all students and marks inside it.',
+          detailsHtml: '<div><strong>Class Tab:</strong> ' + escapeHtml(targetClass) + '</div>',
+          confirmLabel: 'Delete Class Tab',
+          onConfirm: async function () {
+            const res = await apiManageClass({ teacherName: state.session.teacherName, pin: state.session.pin, subAction: 'delete', className: targetClass });
+            if (!res.ok) return { error: res.error || 'Could not delete class tab.' };
+            clearAllDraftsForClass(targetClass);
+            state.session.classTabs = res.classTabs || state.session.classTabs;
+            state.session.assignments = res.assignments || state.session.assignments;
+            if (state.selectedClassFilter === targetClass) state.selectedClassFilter = 'ALL';
+            renderDashboard(); syncClassesAndDetailViews();
+            showToast('Deleted class tab "' + targetClass + '".', 'info');
+            return { ok: true };
+          }
+        });
+      }
+
+      if (el.classesPageGrid) {
+        el.classesPageGrid.addEventListener('change', function (e) {
+          const cb = e.target.closest('.class-select-cb');
+          if (!cb) return;
+          e.stopPropagation();
+          const cname = cb.getAttribute('data-select-class');
+          if (cb.checked) state.selectedClasses[cname] = true;
+          else delete state.selectedClasses[cname];
+          renderClassesPage();
+        });
+
+        el.classesPageGrid.addEventListener('click', function (e) {
+          if (e.target.closest('.class-select-cb')) return;
+
+          const menuBtn = e.target.closest('.cp-menu-toggle-btn');
+          if (menuBtn) {
+            e.stopPropagation();
+            const cname = menuBtn.getAttribute('data-cp-menu-btn');
+            state.openClassesPageMenu = state.openClassesPageMenu === cname ? '' : cname;
+            renderClassesPage();
+            return;
+          }
+
+          const actBtn = e.target.closest('.cp-action-btn');
+          if (actBtn && !actBtn.disabled) {
+            e.stopPropagation();
+            const action = actBtn.getAttribute('data-cp-action');
+            const cname = actBtn.getAttribute('data-cp-class');
+            state.openClassesPageMenu = '';
+            renderClassesPage();
+            if (action === 'detail') openClassDetailScreen(cname, 'overview', 'classes');
+            else if (action === 'assign') openAssignClassTeacherModal(cname);
+            else if (action === 'edit') openEditClassModal(cname);
+            else if (action === 'promote') openPromoteClassModal(cname);
+            else if (action === 'upgrade') runUpgradeClassToTwoSem(cname);
+            else if (action === 'delete') promptDeleteSingleClass(cname);
+            return;
+          }
+
+          const card = e.target.closest('.classes-page-card');
+          if (card) {
+            const cname = card.getAttribute('data-open-class-card');
+            if (state.classesSelectMode) {
+              if (state.selectedClasses[cname]) delete state.selectedClasses[cname];
+              else state.selectedClasses[cname] = true;
+              renderClassesPage();
+            } else {
+              state.openClassesPageMenu = '';
+              openClassDetailScreen(cname, 'overview', 'classes');
+            }
+          }
+        });
+      }
+
+      document.addEventListener('click', function (e) {
+        if (state.openClassesPageMenu && !e.target.closest('.classes-page-menu-wrap')) {
+          state.openClassesPageMenu = '';
+          if (el.screenClasses && !el.screenClasses.classList.contains('hidden')) renderClassesPage();
+        }
+        if (el.detailMenuDropdown && !el.detailMenuDropdown.classList.contains('hidden') && !e.target.closest('.detail-menu-wrap')) {
+          el.detailMenuDropdown.classList.add('hidden');
+        }
       });
 
       el.bulkDeleteClassesBtn.addEventListener('click', function () {
@@ -4839,79 +5661,492 @@
             if (!res.ok) return { error: res.error || 'Could not delete selected classes.' };
             selected.forEach(clearAllDraftsForClass);
             state.selectedClasses = {};
+            state.classesSelectMode = false;
             state.session.classTabs = res.classTabs || state.session.classTabs;
             state.session.assignments = res.assignments || state.session.assignments;
             if (selected.indexOf(state.selectedClassFilter) !== -1) state.selectedClassFilter = 'ALL';
-            renderManageClassesList(); renderDashboard();
+            renderDashboard(); renderClassesPage();
             showToast('Deleted ' + (res.deletedCount || selected.length) + ' class tab' + (selected.length === 1 ? '' : 's') + '.', 'info');
             return { ok: true };
           }
         });
       });
 
-      el.manageClassesList.addEventListener('click', async function (e) {
-        const upgBtn = e.target.closest('.upgrade-2sem-btn');
-        if (upgBtn) {
-          const targetClass = upgBtn.getAttribute('data-upgrade-class');
-          upgBtn.disabled = true; upgBtn.textContent = 'Upgrading...'; el.manageClassesError.classList.add('hidden');
-          try {
-            const res = await apiManageClass({ teacherName: state.session.teacherName, pin: state.session.pin, subAction: 'upgradeTwoSemester', className: targetClass });
-            if (!res.ok) { el.manageClassesError.textContent = res.error || 'Upgrade failed.'; el.manageClassesError.classList.remove('hidden'); return; }
-            state.session.classTabs = res.classTabs || state.session.classTabs;
-            state.session.assignments = res.assignments || state.session.assignments;
-            renderManageClassesList(); renderDashboard();
-            showToast('Upgraded Class ' + targetClass + ' to 2-Semester (45% Sem-I / 55% Sem-II)!', 'success');
-          } catch (err) {
-            el.manageClassesError.textContent = 'Network error during upgrade.'; el.manageClassesError.classList.remove('hidden');
-          } finally {
-            upgBtn.disabled = false; upgBtn.textContent = 'Upgrade 45/55%';
-          }
-          return;
-        }
-
-        const renameBtn = e.target.closest('.rename-class-btn');
-        if (renameBtn) {
-          const oldName = renameBtn.getAttribute('data-rename-save');
-          const input = el.manageClassesList.querySelector('[data-rename-input="' + CSS.escape(oldName) + '"]');
-          const newName = input ? input.value.trim() : '';
-          if (!newName || newName === oldName) { showToast('Type a different name before tapping Rename.', 'info'); return; }
-          renameBtn.disabled = true; renameBtn.textContent = '...'; el.manageClassesError.classList.add('hidden');
-          try {
-            const res = await apiManageClass({ teacherName: state.session.teacherName, pin: state.session.pin, subAction: 'rename', oldClassName: oldName, newClassName: newName });
-            if (!res.ok) { el.manageClassesError.textContent = res.error || 'Rename failed.'; el.manageClassesError.classList.remove('hidden'); return; }
-            state.session.classTabs = res.classTabs || state.session.classTabs;
-            state.session.assignments = res.assignments || state.session.assignments;
-            if (state.selectedClassFilter === oldName) state.selectedClassFilter = newName;
-            renderManageClassesList(); renderDashboard();
-            showToast('Renamed "' + oldName + '" to "' + newName + '".', 'success');
-          } catch (err) {
-            el.manageClassesError.textContent = 'Network error while renaming.'; el.manageClassesError.classList.remove('hidden');
-          } finally {
-            renameBtn.disabled = false; renameBtn.textContent = 'Rename';
-          }
-          return;
-        }
-
-        const deleteBtn = e.target.closest('.delete-class-btn');
-        if (deleteBtn && !deleteBtn.disabled) {
-          const targetClass = deleteBtn.getAttribute('data-delete-class');
-          openDeleteConfirmDialog({
-            title: 'Delete Class Tab "' + targetClass + '"?',
-            message: 'This permanently deletes the Google Sheet tab "' + targetClass + '" including all students and marks inside it.',
-            detailsHtml: '<div><strong>Class Tab:</strong> ' + escapeHtml(targetClass) + '</div>',
-            confirmLabel: 'Delete Class Tab',
-            onConfirm: async function () {
-              const res = await apiManageClass({ teacherName: state.session.teacherName, pin: state.session.pin, subAction: 'delete', className: targetClass });
-              if (!res.ok) return { error: res.error || 'Could not delete class tab.' };
-              clearAllDraftsForClass(targetClass);
-              state.session.classTabs = res.classTabs || state.session.classTabs;
-              state.session.assignments = res.assignments || state.session.assignments;
-              if (state.selectedClassFilter === targetClass) state.selectedClassFilter = 'ALL';
-              renderManageClassesList(); renderDashboard();
-              showToast('Deleted class tab "' + targetClass + '".', 'info');
-              return { ok: true };
-            }
+      // =========================================================================
+      // SCREEN 6: CLASS DETAIL PAGE (OVERVIEW / STUDENTS / SUBJECTS)
+      // =========================================================================
+      function setDetailTab(tab) {
+        state.detailActiveTab = tab || 'overview';
+        el.detailPanelOverview.classList.toggle('hidden', state.detailActiveTab !== 'overview');
+        el.detailPanelStudents.classList.toggle('hidden', state.detailActiveTab !== 'students');
+        el.detailPanelSubjects.classList.toggle('hidden', state.detailActiveTab !== 'subjects');
+        if (el.detailTabsBar) {
+          el.detailTabsBar.querySelectorAll('[data-detail-tab]').forEach(function (b) {
+            const active = b.getAttribute('data-detail-tab') === state.detailActiveTab;
+            b.className = 'px-3.5 py-2.5 text-xs font-semibold border-b-2 transition ' +
+              (active ? 'border-indigo-600 text-indigo-700' : 'border-transparent text-slate-500 hover:text-slate-800');
           });
+        }
+      }
+
+      function renderClassDetailScreen() {
+        if (!state.session) return;
+        const assignments = state.session.assignments || [];
+        const classIdx = assignments.findIndex(function (c) { return c.className === state.detailClassName; });
+        if (classIdx === -1) { openClassesScreen(); return; }
+        const cls = assignments[classIdx];
+        const stats = getClassStatsHelper(cls);
+
+        el.detailClassTitle.textContent = 'Class ' + cls.className;
+        el.detailFormatBadge.textContent = cls.isTwoSemester ? ((cls.sem1Weight || 45) + '/' + (cls.sem2Weight || 55) + '%') : '1-Sem';
+        el.detailFormatBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold ' +
+          (cls.isTwoSemester ? 'bg-sky-50 border border-sky-200/80 text-sky-700' : 'bg-slate-100 text-slate-600');
+        el.detailClassSubtitle.textContent = stats.studentCount + ' students · ' + stats.subjectCount + ' subjects' + (cls.examTitle ? ' · ' + cls.examTitle : '');
+
+        el.detailTabStudentsCount.textContent = String(stats.studentCount);
+        el.detailTabSubjectsCount.textContent = String(stats.subjectCount);
+
+        el.detailStatStudents.textContent = String(stats.studentCount);
+        el.detailStatSubjects.textContent = String(stats.subjectCount);
+        el.detailStatPct.textContent = stats.pct + '%';
+        el.detailStatFormat.textContent = cls.isTwoSemester ? '2-Sem (' + (cls.sem1Weight || 45) + '/' + (cls.sem2Weight || 55) + '%)' : '1-Sem Legacy';
+
+        el.detailClassTeacherValue.textContent = cls.classTeacherName || 'Unassigned';
+        el.detailClassTeacherValue.className = 'text-sm font-bold mt-0.5 truncate ' + (cls.classTeacherName ? 'text-slate-900' : 'text-slate-400 italic');
+        if (cls.isPrimary && cls.primarySchoolName) {
+          el.detailPrimarySchoolLine.textContent = 'External Primary School: ' + cls.primarySchoolName;
+          el.detailPrimarySchoolLine.classList.remove('hidden');
+        } else {
+          el.detailPrimarySchoolLine.classList.add('hidden');
+        }
+
+        el.detailUpgradeCardBtn.classList.toggle('hidden', cls.isTwoSemester);
+        el.detailMenuUpgradeBtn.classList.toggle('hidden', cls.isTwoSemester);
+        el.detailMenuDeleteBtn.disabled = assignments.length <= 1;
+        el.detailSwapRollBtn.classList.toggle('hidden', stats.studentCount < 2);
+        el.detailDeleteSubjectsBtn.classList.toggle('hidden', stats.subjectCount < 2);
+
+        // Render Students Tab Roster
+        const baseStudents = cls.subjects[0] ? cls.subjects[0].students : (cls.sem1Students || []);
+        const sq = (state.detailStudentSearch || '').trim().toLowerCase();
+        const filteredStu = baseStudents.filter(function (st) {
+          if (!sq) return true;
+          return String(st.rollNo || '').toLowerCase().indexOf(sq) !== -1 || String(st.name || '').toLowerCase().indexOf(sq) !== -1;
+        });
+        if (filteredStu.length === 0) {
+          el.detailStudentsList.innerHTML = '<div class="sm:col-span-2 lg:col-span-3 bg-white rounded-2xl border border-slate-200/80 p-8 text-center text-xs text-slate-500">No students found. Tap <strong>Add / Edit Students</strong> to add students to this class.</div>';
+        } else {
+          el.detailStudentsList.innerHTML = filteredStu.map(function (st) {
+            return (
+              '<div class="bg-white rounded-xl border border-slate-200/80 px-3 py-2.5 flex items-center gap-2.5">' +
+                '<span class="inline-flex items-center justify-center min-w-[32px] px-1.5 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold tabular-nums shrink-0">' + escapeHtml(st.rollNo || '—') + '</span>' +
+                '<span class="text-sm font-medium text-slate-800 truncate">' + escapeHtml(st.name || '(Blank Name)') + '</span>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        // Render Subjects Tab Grid
+        let sem1Html = '';
+        if (cls.isTwoSemester && Array.isArray(cls.sem1Students)) {
+          const s1Tot = cls.sem1Students.length;
+          const s1Ent = cls.sem1Students.filter(function (s) { return String(s.mark || '').trim() !== ''; }).length;
+          const s1Pct = s1Tot > 0 ? Math.round((s1Ent / s1Tot) * 100) : 0;
+          sem1Html =
+            '<button type="button" data-detail-open-subj="SEM1" class="detail-subj-card md:col-span-2 w-full text-left p-3.5 bg-sky-50/70 hover:bg-sky-50 rounded-2xl border border-sky-200/80 transition flex items-center justify-between gap-3">' +
+              '<div class="min-w-0 flex-1">' +
+                '<div class="flex items-center gap-2"><span class="font-semibold text-sm text-sky-950">Sem-I (' + (cls.sem1Weight || 45) + '%)</span><span class="px-2 py-0.5 rounded-md bg-white border border-sky-200/80 text-[11px] font-medium text-sky-800 tabular-nums">Max ' + escapeHtml(cls.sem1MaxMarks) + '</span></div>' +
+                '<div class="mt-2 flex items-center gap-2.5"><div class="flex-1 h-1.5 bg-sky-200/60 rounded-full overflow-hidden"><div class="h-full rounded-full bg-sky-500" style="width:' + s1Pct + '%"></div></div><span class="text-[11px] font-semibold text-sky-800 tabular-nums">' + s1Ent + '/' + s1Tot + '</span></div>' +
+              '</div>' +
+              '<svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>' +
+            '</button>';
+        }
+
+        el.detailSubjectsList.innerHTML = sem1Html + cls.subjects.map(function (subj, sIdx) {
+          const tot = subj.students.length;
+          let ent = 0;
+          subj.students.forEach(function (st) { if (String(st.mark || '').trim() !== '') ent++; });
+          const pct = tot > 0 ? Math.round((ent / tot) * 100) : 0;
+          return (
+            '<div role="button" tabindex="0" data-detail-open-subj="' + sIdx + '" class="detail-subj-card group bg-white hover:border-indigo-300/90 rounded-2xl border border-slate-200/80 p-3.5 transition flex items-center justify-between gap-2.5 cursor-pointer">' +
+              '<div class="min-w-0 flex-1">' +
+                '<div class="flex items-center gap-1.5 flex-wrap">' +
+                  '<span class="font-semibold text-sm text-slate-900 group-hover:text-indigo-700 transition">' + escapeHtml(subj.subjectName) + '</span>' +
+                  '<span class="px-1.5 py-0.5 rounded-md bg-slate-50 border border-slate-200/80 text-[11px] font-medium text-slate-600 tabular-nums">Max ' + escapeHtml(subj.maxMarks) + '</span>' +
+                '</div>' +
+                '<p class="text-[11px] text-slate-500 mt-0.5 truncate">' + (subj.assignedTeacher ? escapeHtml(subj.assignedTeacher) : '<span class="italic text-slate-400">No teacher assigned</span>') + '</p>' +
+                '<div class="mt-2 flex items-center gap-2.5">' +
+                  '<div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full rounded-full ' + (pct === 100 ? 'bg-emerald-500' : 'bg-indigo-500') + '" style="width:' + pct + '%"></div></div>' +
+                  '<span class="text-[11px] font-semibold tabular-nums ' + (pct === 100 ? 'text-emerald-700' : 'text-slate-500') + '">' + ent + '/' + tot + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex items-center gap-1 shrink-0">' +
+                '<button type="button" data-detail-edit-subj="' + sIdx + '" title="Edit Subject, Max Marks &amp; Teacher" class="detail-edit-subj-btn w-8 h-8 rounded-lg bg-slate-50 hover:bg-indigo-50 border border-slate-200/80 hover:border-indigo-200 text-slate-500 hover:text-indigo-600 flex items-center justify-center transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg></button>' +
+                '<svg class="w-4 h-4 text-slate-300 group-hover:text-indigo-500 transition shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        setDetailTab(state.detailActiveTab);
+      }
+
+      function openClassDetailScreen(className, initialTab, returnTo) {
+        if (!state.session || !state.session.isAdmin) return;
+        state.detailClassName = className;
+        state.detailActiveTab = initialTab || 'overview';
+        state.detailStudentSearch = '';
+        state.detailReturnScreen = returnTo || 'classes';
+        if (el.detailStudentSearchInput) el.detailStudentSearchInput.value = '';
+        if (el.detailMenuDropdown) el.detailMenuDropdown.classList.add('hidden');
+        renderClassDetailScreen();
+        showScreen('class-detail');
+      }
+
+      if (el.backFromClassDetailBtn) {
+        el.backFromClassDetailBtn.addEventListener('click', function () {
+          if (el.detailMenuDropdown) el.detailMenuDropdown.classList.add('hidden');
+          if (state.detailReturnScreen === 'dashboard') {
+            renderDashboard(); showScreen('dashboard');
+          } else {
+            renderClassesPage(); showScreen('classes');
+          }
+        });
+      }
+      if (el.detailTabsBar) {
+        el.detailTabsBar.addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-detail-tab]');
+          if (btn) setDetailTab(btn.getAttribute('data-detail-tab'));
+        });
+      }
+      if (el.detailMenuToggleBtn) {
+        el.detailMenuToggleBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          el.detailMenuDropdown.classList.toggle('hidden');
+        });
+      }
+      if (el.detailExportPdfBtn) {
+        el.detailExportPdfBtn.addEventListener('click', function () {
+          if (state.detailClassName) generateClassResultPdf(state.detailClassName, el.detailExportPdfBtn);
+        });
+      }
+      if (el.detailAssignTeacherBtn) el.detailAssignTeacherBtn.addEventListener('click', function () { openAssignClassTeacherModal(state.detailClassName); });
+      if (el.detailMenuAssignBtn) el.detailMenuAssignBtn.addEventListener('click', function () { el.detailMenuDropdown.classList.add('hidden'); openAssignClassTeacherModal(state.detailClassName); });
+      if (el.detailEditCardBtn) el.detailEditCardBtn.addEventListener('click', function () { openEditClassModal(state.detailClassName); });
+      if (el.detailMenuEditBtn) el.detailMenuEditBtn.addEventListener('click', function () { el.detailMenuDropdown.classList.add('hidden'); openEditClassModal(state.detailClassName); });
+      if (el.detailPromoteCardBtn) el.detailPromoteCardBtn.addEventListener('click', function () { openPromoteClassModal(state.detailClassName); });
+      if (el.detailMenuPromoteBtn) el.detailMenuPromoteBtn.addEventListener('click', function () { el.detailMenuDropdown.classList.add('hidden'); openPromoteClassModal(state.detailClassName); });
+      if (el.detailUpgradeCardBtn) el.detailUpgradeCardBtn.addEventListener('click', function () { runUpgradeClassToTwoSem(state.detailClassName); });
+      if (el.detailMenuUpgradeBtn) el.detailMenuUpgradeBtn.addEventListener('click', function () { el.detailMenuDropdown.classList.add('hidden'); runUpgradeClassToTwoSem(state.detailClassName); });
+      if (el.detailMenuDeleteBtn) el.detailMenuDeleteBtn.addEventListener('click', function () { el.detailMenuDropdown.classList.add('hidden'); promptDeleteSingleClass(state.detailClassName); });
+
+      if (el.detailStudentSearchInput) {
+        el.detailStudentSearchInput.addEventListener('input', function () {
+          state.detailStudentSearch = el.detailStudentSearchInput.value;
+          renderClassDetailScreen();
+        });
+      }
+      if (el.detailSwapRollBtn) {
+        el.detailSwapRollBtn.addEventListener('click', function () { openSwapRollModal(state.detailClassName); });
+      }
+      if (el.detailEditStudentsBtn) {
+        el.detailEditStudentsBtn.addEventListener('click', function () {
+          const assignments = (state.session && state.session.assignments) || [];
+          const cIdx = assignments.findIndex(function (c) { return c.className === state.detailClassName; });
+          if (cIdx === -1) return;
+          const cls = assignments[cIdx];
+          state.marksReturnScreen = 'class-detail';
+          openMarksEntry(cIdx, (cls.subjects && cls.subjects.length > 0 ? 0 : 'SEM1'), true);
+        });
+      }
+      if (el.detailAddSubjectBtn) el.detailAddSubjectBtn.addEventListener('click', function () { openAddSubjectModal(state.detailClassName); });
+      if (el.detailDeleteSubjectsBtn) el.detailDeleteSubjectsBtn.addEventListener('click', function () { openDeleteSubjectsModal(state.detailClassName); });
+      if (el.detailSubjectsList) {
+        el.detailSubjectsList.addEventListener('click', function (e) {
+          const assignments = (state.session && state.session.assignments) || [];
+          const cIdx = assignments.findIndex(function (c) { return c.className === state.detailClassName; });
+          if (cIdx === -1) return;
+
+          const editBtn = e.target.closest('.detail-edit-subj-btn');
+          if (editBtn) {
+            e.stopPropagation();
+            openSubjectSettingsModal(cIdx, parseInt(editBtn.getAttribute('data-detail-edit-subj'), 10));
+            return;
+          }
+          const card = e.target.closest('.detail-subj-card');
+          if (card) {
+            const raw = card.getAttribute('data-detail-open-subj');
+            state.marksReturnScreen = 'class-detail';
+            openMarksEntry(cIdx, raw === 'SEM1' ? 'SEM1' : parseInt(raw, 10), false);
+          }
+        });
+      }
+
+      // =========================================================================
+      // MODAL 14: ASSIGN CLASS TEACHER
+      // =========================================================================
+      function openAssignClassTeacherModal(className) {
+        if (!state.session || !state.session.isAdmin) return;
+        const cls = (state.session.assignments || []).find(function (c) { return c.className === className; });
+        if (!cls) return;
+        state.assignTeacherClassName = className;
+        el.assignTeacherSubtitle.textContent = 'Select Class Teacher (Incharge) for Class ' + className;
+        const names = (state.session.allTeacherNames && state.session.allTeacherNames.length ? state.session.allTeacherNames : state.teachers).slice();
+        el.assignTeacherSelect.innerHTML =
+          '<option value="">— Unassigned (No Class Teacher) —</option>' +
+          names.map(function (n) { return '<option value="' + escapeHtml(n) + '">' + escapeHtml(n) + '</option>'; }).join('');
+        el.assignTeacherSelect.value = cls.classTeacherName || '';
+        el.assignTeacherError.classList.add('hidden');
+        el.assignClassTeacherModal.classList.remove('hidden');
+      }
+      function closeAssignClassTeacherModal() { if (!el.saveAssignTeacherBtn.disabled) el.assignClassTeacherModal.classList.add('hidden'); }
+      el.closeAssignTeacherBtn.addEventListener('click', closeAssignClassTeacherModal);
+      el.cancelAssignTeacherBtn.addEventListener('click', closeAssignClassTeacherModal);
+      el.assignClassTeacherModal.addEventListener('click', function (e) { if (e.target === el.assignClassTeacherModal) closeAssignClassTeacherModal(); });
+
+      el.assignClassTeacherForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const targetTeacher = el.assignTeacherSelect.value.trim();
+        el.saveAssignTeacherBtn.disabled = true; el.cancelAssignTeacherBtn.disabled = true;
+        el.saveAssignTeacherLabel.textContent = 'Saving...'; el.saveAssignTeacherSpinner.classList.remove('hidden');
+        el.assignTeacherError.classList.add('hidden');
+        try {
+          const res = await apiManageClass({
+            teacherName: state.session.teacherName, pin: state.session.pin,
+            subAction: 'assignClassTeacher', className: state.assignTeacherClassName, classTeacherName: targetTeacher
+          });
+          if (!res.ok) { el.assignTeacherError.textContent = res.error || 'Could not assign Class Teacher.'; el.assignTeacherError.classList.remove('hidden'); return; }
+          if (Array.isArray(res.assignments)) state.session.assignments = res.assignments;
+          el.assignClassTeacherModal.classList.add('hidden');
+          renderDashboard(); syncClassesAndDetailViews();
+          showToast(targetTeacher ? ('Assigned ' + targetTeacher + ' as Class Teacher of ' + state.assignTeacherClassName + '.') : ('Cleared Class Teacher for ' + state.assignTeacherClassName + '.'), 'success');
+        } catch (err) {
+          el.assignTeacherError.textContent = 'Network error.'; el.assignTeacherError.classList.remove('hidden');
+        } finally {
+          el.saveAssignTeacherBtn.disabled = false; el.cancelAssignTeacherBtn.disabled = false;
+          el.saveAssignTeacherLabel.textContent = 'Save Assignment'; el.saveAssignTeacherSpinner.classList.add('hidden');
+        }
+      });
+
+      // =========================================================================
+      // MODAL 15: EDIT / RENAME CLASS INFO
+      // =========================================================================
+      function openEditClassModal(className) {
+        if (!state.session || !state.session.isAdmin) return;
+        const cls = (state.session.assignments || []).find(function (c) { return c.className === className; });
+        if (!cls) return;
+        state.editClassOriginalName = className;
+        el.editClassSubtitle.textContent = 'Editing Class ' + className;
+        el.editClassNameInput.value = cls.className;
+        el.editClassHeadingInput.value = cls.classHeading || cls.className;
+        el.editClassExamTitleInput.value = cls.examTitle || '';
+        el.editClassIsPrimaryCb.checked = Boolean(cls.isPrimary);
+        el.editClassSchoolInput.value = cls.primarySchoolName || '';
+        el.editClassPrimaryGroup.classList.toggle('hidden', !cls.isPrimary);
+        el.editClassError.classList.add('hidden');
+        el.editClassModal.classList.remove('hidden');
+        el.editClassNameInput.focus();
+      }
+      function closeEditClassModal() { if (!el.saveEditClassBtn.disabled) el.editClassModal.classList.add('hidden'); }
+      el.closeEditClassBtn.addEventListener('click', closeEditClassModal);
+      el.cancelEditClassBtn.addEventListener('click', closeEditClassModal);
+      el.editClassModal.addEventListener('click', function (e) { if (e.target === el.editClassModal) closeEditClassModal(); });
+      el.editClassIsPrimaryCb.addEventListener('change', function () {
+        el.editClassPrimaryGroup.classList.toggle('hidden', !el.editClassIsPrimaryCb.checked);
+      });
+
+      el.editClassForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const oldName = state.editClassOriginalName;
+        const newName = el.editClassNameInput.value.trim();
+        const isPrimary = el.editClassIsPrimaryCb.checked;
+        const schoolName = isPrimary ? el.editClassSchoolInput.value.trim() : '';
+        if (!newName) { el.editClassError.textContent = 'Class Tab Name is required.'; el.editClassError.classList.remove('hidden'); return; }
+        if (isPrimary && !schoolName) { el.editClassError.textContent = 'Primary School Name is required.'; el.editClassError.classList.remove('hidden'); return; }
+
+        el.saveEditClassBtn.disabled = true; el.cancelEditClassBtn.disabled = true;
+        el.saveEditClassLabel.textContent = 'Saving...'; el.saveEditClassSpinner.classList.remove('hidden');
+        el.editClassError.classList.add('hidden');
+        try {
+          const res = await apiManageClass({
+            teacherName: state.session.teacherName, pin: state.session.pin, subAction: 'edit',
+            oldClassName: oldName, newClassName: newName,
+            classHeading: el.editClassHeadingInput.value.trim() || newName,
+            examTitle: el.editClassExamTitleInput.value.trim(),
+            isPrimary: isPrimary, schoolName: schoolName
+          });
+          if (!res.ok) { el.editClassError.textContent = res.error || 'Could not save class changes.'; el.editClassError.classList.remove('hidden'); return; }
+          state.session.classTabs = res.classTabs || state.session.classTabs;
+          state.session.assignments = res.assignments || state.session.assignments;
+          if (state.selectedClassFilter === oldName) state.selectedClassFilter = newName;
+          if (state.detailClassName === oldName) state.detailClassName = newName;
+          el.editClassModal.classList.add('hidden');
+          renderDashboard(); syncClassesAndDetailViews();
+          showToast('Updated Class ' + newName + '.', 'success');
+        } catch (err) {
+          el.editClassError.textContent = 'Network error.'; el.editClassError.classList.remove('hidden');
+        } finally {
+          el.saveEditClassBtn.disabled = false; el.cancelEditClassBtn.disabled = false;
+          el.saveEditClassLabel.textContent = 'Save Changes'; el.saveEditClassSpinner.classList.add('hidden');
+        }
+      });
+
+      // =========================================================================
+      // MODAL 16: PROMOTE CLASS (PASS-AWARE SAFE PROMOTION)
+      // =========================================================================
+      function setPromoteTargetMode(mode) {
+        state.promoteTargetMode = mode === 'existing' ? 'existing' : 'new';
+        const isExisting = state.promoteTargetMode === 'existing';
+        el.promoteNewTargetGroup.classList.toggle('hidden', isExisting);
+        el.promoteExistingTargetGroup.classList.toggle('hidden', !isExisting);
+        el.promoteModeNewBtn.className = 'py-1.5 rounded-lg transition ' + (!isExisting ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900');
+        el.promoteModeExistingBtn.className = 'py-1.5 rounded-lg transition ' + (isExisting ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900');
+      }
+
+      function renderPromoteStudentsList() {
+        const selectedCount = state.promoteRows.filter(function (r) { return r.selected; }).length;
+        el.promoteSelectedCount.textContent = String(selectedCount);
+        el.confirmPromoteClassBtn.disabled = selectedCount === 0;
+        el.confirmPromoteClassLabel.textContent = 'Promote ' + selectedCount + (selectedCount === 1 ? ' Student' : ' Students');
+
+        if (state.promoteRows.length === 0) {
+          el.promoteStudentsList.innerHTML = '<div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-center text-xs text-slate-500">No students found in this class.</div>';
+          return;
+        }
+        el.promoteStudentsList.innerHTML = state.promoteRows.map(function (r, idx) {
+          const badge = r.status === 'Pass'
+            ? '<span class="px-1.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-[10px] font-semibold tabular-nums">Pass' + (r.percent !== null ? ' · ' + r.percent + '%' : '') + '</span>'
+            : (r.status === 'Fail'
+                ? '<span class="px-1.5 py-0.5 rounded-md bg-rose-50 border border-rose-200/80 text-rose-700 text-[10px] font-semibold tabular-nums">Fail' + (r.percent !== null ? ' · ' + r.percent + '%' : '') + '</span>'
+                : '<span class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500 text-[10px] font-semibold">Pending</span>');
+          return (
+            '<label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ' + (r.selected ? 'border-emerald-200 bg-emerald-50/35' : 'border-slate-200/80 bg-white') + ' cursor-pointer transition">' +
+              '<div class="flex items-center gap-2.5 min-w-0">' +
+                '<input type="checkbox" data-promote-idx="' + idx + '" ' + (r.selected ? 'checked ' : '') + 'class="promote-stu-cb w-4 h-4 rounded accent-emerald-600 shrink-0" />' +
+                '<span class="text-xs font-mono font-bold text-slate-500 w-7 shrink-0 tabular-nums">' + escapeHtml(r.rollNo || '—') + '</span>' +
+                '<span class="text-xs font-semibold text-slate-800 truncate">' + escapeHtml(r.name) + '</span>' +
+              '</div>' +
+              '<div class="shrink-0">' + badge + '</div>' +
+            '</label>'
+          );
+        }).join('');
+      }
+
+      function suggestNextClassName(sourceName) {
+        const m = String(sourceName || '').match(/^(\d+)(st|nd|rd|th)(.*)$/i);
+        if (m) {
+          const nextNum = parseInt(m[1], 10) + 1;
+          const suf = nextNum === 1 ? 'st' : (nextNum === 2 ? 'nd' : (nextNum === 3 ? 'rd' : 'th'));
+          return nextNum + suf + m[3] + ' (New)';
+        }
+        return sourceName + ' - Promoted';
+      }
+
+      async function openPromoteClassModal(sourceClassName) {
+        if (!state.session || !state.session.isAdmin) return;
+        const assignments = state.session.assignments || [];
+        const cls = assignments.find(function (c) { return c.className === sourceClassName; });
+        if (!cls) return;
+
+        state.promoteSourceClassName = sourceClassName;
+        el.promoteClassSubtitle.textContent = 'Promote students from Class ' + sourceClassName + ' — original marks remain untouched.';
+        el.promoteNewClassNameInput.value = suggestNextClassName(sourceClassName);
+        el.promoteEnableTwoSemCb.checked = true;
+        el.promoteReplaceExistingCb.checked = false;
+        el.promoteRenumberCb.checked = true;
+        el.promoteClassError.classList.add('hidden');
+
+        const otherTabs = (state.session.classTabs || []).filter(function (t) { return t !== sourceClassName; });
+        el.promoteExistingClassSelect.innerHTML = otherTabs.length
+          ? otherTabs.map(function (t) { return '<option value="' + escapeHtml(t) + '">Class ' + escapeHtml(t) + '</option>'; }).join('')
+          : '<option value="">No other class tabs available</option>';
+
+        setPromoteTargetMode('new');
+
+        // Pre-populate students immediately from local state, then enrich with pass/fail via getClassResult
+        const baseStudents = (cls.subjects[0] ? cls.subjects[0].students : (cls.sem1Students || [])).filter(function (s) { return s.name; });
+        state.promoteRows = baseStudents.map(function (s) {
+          return { rollNo: s.rollNo, name: s.name, status: '—', percent: null, selected: true };
+        });
+        renderPromoteStudentsList();
+        el.promoteLoadingHint.classList.remove('hidden');
+        el.promoteClassModal.classList.remove('hidden');
+
+        try {
+          const res = await apiGetClassResult(state.session.teacherName, state.session.pin, sourceClassName);
+          if (res && res.ok && Array.isArray(res.students) && res.students.length > 0) {
+            const hasAnyStatus = res.students.some(function (s) { return s.status === 'Pass' || s.status === 'Fail'; });
+            state.promoteRows = res.students.map(function (s) {
+              return {
+                rollNo: s.rollNo, name: s.name, status: s.status || '—',
+                percent: s.percent !== undefined ? s.percent : null,
+                selected: hasAnyStatus ? (s.status === 'Pass') : true
+              };
+            });
+            renderPromoteStudentsList();
+          }
+        } catch (err) {} finally {
+          el.promoteLoadingHint.classList.add('hidden');
+        }
+      }
+
+      function closePromoteClassModal() { if (!el.confirmPromoteClassBtn.disabled || el.confirmPromoteClassSpinner.classList.contains('hidden')) el.promoteClassModal.classList.add('hidden'); }
+      el.closePromoteClassBtn.addEventListener('click', closePromoteClassModal);
+      el.cancelPromoteClassBtn.addEventListener('click', closePromoteClassModal);
+      el.promoteClassModal.addEventListener('click', function (e) { if (e.target === el.promoteClassModal) closePromoteClassModal(); });
+      el.promoteModeNewBtn.addEventListener('click', function () { setPromoteTargetMode('new'); });
+      el.promoteModeExistingBtn.addEventListener('click', function () { setPromoteTargetMode('existing'); });
+      el.promoteSelectPassedBtn.addEventListener('click', function () {
+        state.promoteRows.forEach(function (r) { r.selected = (r.status === 'Pass'); });
+        renderPromoteStudentsList();
+      });
+      el.promoteSelectAllBtn.addEventListener('click', function () {
+        state.promoteRows.forEach(function (r) { r.selected = true; });
+        renderPromoteStudentsList();
+      });
+      el.promoteSelectNoneBtn.addEventListener('click', function () {
+        state.promoteRows.forEach(function (r) { r.selected = false; });
+        renderPromoteStudentsList();
+      });
+      el.promoteStudentsList.addEventListener('change', function (e) {
+        const cb = e.target.closest('.promote-stu-cb');
+        if (!cb) return;
+        const idx = parseInt(cb.getAttribute('data-promote-idx'), 10);
+        if (state.promoteRows[idx]) state.promoteRows[idx].selected = cb.checked;
+        renderPromoteStudentsList();
+      });
+
+      el.promoteClassForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const chosen = state.promoteRows.filter(function (r) { return r.selected; }).map(function (r) { return { rollNo: r.rollNo, name: r.name }; });
+        if (chosen.length === 0) { el.promoteClassError.textContent = 'Select at least one student to promote.'; el.promoteClassError.classList.remove('hidden'); return; }
+        const targetClass = state.promoteTargetMode === 'new' ? el.promoteNewClassNameInput.value.trim() : el.promoteExistingClassSelect.value.trim();
+        if (!targetClass) { el.promoteClassError.textContent = 'Enter or choose a destination class.'; el.promoteClassError.classList.remove('hidden'); return; }
+
+        el.confirmPromoteClassBtn.disabled = true; el.cancelPromoteClassBtn.disabled = true;
+        el.confirmPromoteClassLabel.textContent = 'Promoting...'; el.confirmPromoteClassSpinner.classList.remove('hidden');
+        el.promoteClassError.classList.add('hidden');
+        try {
+          const res = await apiManageClass({
+            teacherName: state.session.teacherName, pin: state.session.pin, subAction: 'promote',
+            sourceClassName: state.promoteSourceClassName, targetMode: state.promoteTargetMode,
+            targetClassName: targetClass, replaceExisting: el.promoteReplaceExistingCb.checked,
+            renumberRolls: el.promoteRenumberCb.checked, enableTwoSemester: el.promoteEnableTwoSemCb.checked,
+            students: chosen
+          });
+          if (!res.ok) { el.promoteClassError.textContent = res.error || 'Promotion failed.'; el.promoteClassError.classList.remove('hidden'); return; }
+          state.session.classTabs = res.classTabs || state.session.classTabs;
+          state.session.assignments = res.assignments || state.session.assignments;
+          el.promoteClassModal.classList.add('hidden');
+          renderDashboard();
+          openClassDetailScreen(targetClass, 'students', 'classes');
+          showToast('Promoted ' + (res.promotedCount || chosen.length) + ' students into Class ' + targetClass + '!', 'success');
+        } catch (err) {
+          el.promoteClassError.textContent = 'Network error during promotion.'; el.promoteClassError.classList.remove('hidden');
+        } finally {
+          el.confirmPromoteClassBtn.disabled = false; el.cancelPromoteClassBtn.disabled = false;
+          el.confirmPromoteClassSpinner.classList.add('hidden');
+          renderPromoteStudentsList();
         }
       });
 
