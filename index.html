@@ -38,6 +38,8 @@
     html, body {
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: contain;
+      overflow-x: clip;
+      max-width: 100%;
       background-color: #F4F7FA;
     }
     input::-webkit-outer-spin-button,
@@ -232,9 +234,9 @@
         </div>
       </div>
 
-      <!-- Desktop / Tablet Subtle Underline Top Navigation Tabs -->
+      <!-- Desktop / Tablet Subtle Underline Top Navigation Tabs (md+ ONLY) -->
       <nav id="desktopTabBar" aria-label="Primary sections" class="hidden md:block border-t border-slate-100 bg-white/95">
-        <div id="desktopTabList" class="max-w-5xl mx-auto px-6 flex items-center gap-1"></div>
+        <div id="desktopTabList" class="max-w-5xl mx-auto px-6 flex items-center gap-1 overflow-x-auto no-scrollbar"></div>
       </nav>
     </header>
 
@@ -890,8 +892,8 @@
     <!-- ========================================================= -->
     <!-- MOBILE FIXED BOTTOM NAVIGATION BAR (< md, NATIVE PWA)     -->
     <!-- ========================================================= -->
-    <nav id="mobileBottomNav" aria-label="Mobile navigation" class="hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/80 shadow-[0_-2px_16px_rgba(15,23,42,0.05)]" style="padding-bottom: env(safe-area-inset-bottom);">
-      <div id="mobileBottomNavList" class="flex items-stretch justify-around h-14 px-1"></div>
+    <nav id="mobileBottomNav" aria-label="Mobile navigation" class="hidden md:hidden fixed bottom-0 left-0 right-0 w-full z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/80 shadow-[0_-2px_16px_rgba(15,23,42,0.05)]" style="padding-bottom: env(safe-area-inset-bottom);">
+      <div id="mobileBottomNavList" class="flex items-stretch w-full h-14 px-0.5"></div>
     </nav>
 
     <!-- ========================================================= -->
@@ -2544,7 +2546,7 @@
           : activeScreen;
 
         if (el.desktopTabBar) {
-          el.desktopTabBar.classList.toggle('hidden', tabs.length === 0);
+          el.desktopTabBar.classList.add('hidden');
           el.desktopTabBar.classList.toggle('md:block', tabs.length > 0);
         }
         if (el.desktopTabList && tabs.length > 0) {
@@ -2566,10 +2568,10 @@
           el.mobileBottomNavList.innerHTML = tabs.map(function (t) {
             const active = t.id === activeTabId;
             return '<button type="button" data-nav-tab="' + escapeHtml(t.id) + '" ' + (t.className ? 'data-nav-class="' + escapeHtml(t.className) + '" ' : '') +
-              'class="flex-1 flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition ' +
+              'class="flex-1 min-w-0 px-0.5 flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition ' +
               (active ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-700') + '">' +
-              '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="' + (active ? '2.2' : '1.8') + '" viewBox="0 0 24 24">' + t.icon + '</svg>' +
-              '<span class="truncate max-w-[68px]">' + escapeHtml(t.shortLabel) + '</span>' +
+              '<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="' + (active ? '2.2' : '1.8') + '" viewBox="0 0 24 24">' + t.icon + '</svg>' +
+              '<span class="truncate max-w-full leading-tight">' + escapeHtml(t.shortLabel) + '</span>' +
             '</button>';
           }).join('');
         }
@@ -3969,22 +3971,22 @@
             return (
               '<div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)] relative">' +
                 '<div data-toggle-class="' + escapeHtml(cls.className) + '" role="button" tabindex="0" aria-expanded="' + isExpanded + '" ' +
-                'class="class-accordion-header px-4 py-3.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/60 transition select-none ' + (isExpanded ? 'rounded-t-2xl' : 'rounded-2xl') + '">' +
-                  '<div class="flex items-center gap-3 min-w-0 flex-1">' +
+                'class="class-accordion-header px-3.5 sm:px-4 py-3 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-3 cursor-pointer hover:bg-slate-50/60 transition select-none ' + (isExpanded ? 'rounded-t-2xl' : 'rounded-2xl') + '">' +
+                  '<div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">' +
                     '<svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ' + (isExpanded ? 'rotate-90 text-indigo-600' : '') + '" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>' +
                     '<div class="min-w-0">' +
-                      '<div class="flex items-center gap-2 flex-wrap">' +
-                        '<span class="text-sm sm:text-[15px] font-bold text-slate-900 tracking-tight">Class ' + escapeHtml(cls.className) + '</span>' +
-                        (cls.isClassTeacherHere ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200/70 text-indigo-700 text-[10px] font-semibold">Your Class</span>' : '') +
+                      '<div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">' +
+                        '<span class="text-sm sm:text-[15px] font-bold text-slate-900 tracking-tight truncate">Class ' + escapeHtml(cls.className) + '</span>' +
+                        (cls.isClassTeacherHere ? '<span class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200/70 text-indigo-700 text-[10px] font-semibold">Your Class</span>' : '') +
                         (cls.isTwoSemester ? '<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-sky-50 border border-sky-200/70 text-sky-700 text-[10px] font-semibold tabular-nums">' + (cls.sem1Weight || 45) + '/' + (cls.sem2Weight || 55) + '%</span>' : '') +
                         (classDraftCount > 0 ? '<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-amber-50 border border-amber-200/70 text-amber-800 text-[10px] font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>' + classDraftCount + ' draft</span>' : '') +
                       '</div>' +
-                      '<div class="text-[11px] text-slate-500 font-medium flex items-center gap-1.5 flex-wrap mt-0.5 tabular-nums">' +
-                        '<span>' + cls.subjects.length + (cls.subjects.length === 1 ? ' subject' : ' subjects') + '</span>' +
+                      '<div class="text-[11px] text-slate-500 font-medium flex items-center gap-1.5 mt-0.5 tabular-nums whitespace-nowrap overflow-hidden text-ellipsis">' +
+                        '<span>' + cls.subjects.length + ' <span class="sm:hidden">subj</span><span class="hidden sm:inline">' + (cls.subjects.length === 1 ? 'subject' : 'subjects') + '</span></span>' +
                         '<span class="text-slate-300">·</span>' +
                         '<span>' + studentCount + ' students</span>' +
                         (cls.isPrimary && cls.primarySchoolName
-                          ? '<span class="text-slate-300">·</span><span class="text-amber-700 font-medium truncate max-w-[200px]">' + escapeHtml(cls.primarySchoolName) + '</span>'
+                          ? '<span class="text-slate-300">·</span><span class="text-amber-700 font-medium truncate">' + escapeHtml(cls.primarySchoolName) + '</span>'
                           : '') +
                       '</div>' +
                     '</div>' +
@@ -3995,7 +3997,7 @@
                       (classPct === 100 ? 'Done' : classPct + '%') +
                     '</span>' +
                     (hasPdfItem
-                      ? '<button type="button" data-pdf-class="' + escapeHtml(cls.className) + '" title="Export Class Result PDF" class="export-pdf-btn min-h-[30px] px-2.5 rounded-lg bg-white hover:bg-emerald-50 border border-slate-200/90 hover:border-emerald-200 text-slate-700 hover:text-emerald-800 text-[11px] font-semibold inline-flex items-center gap-1 transition disabled:opacity-50">' +
+                      ? '<button type="button" data-pdf-class="' + escapeHtml(cls.className) + '" title="Export Class Result PDF" class="export-pdf-btn min-h-[30px] px-2 sm:px-2.5 rounded-lg bg-white hover:bg-emerald-50 border border-slate-200/90 hover:border-emerald-200 text-slate-700 hover:text-emerald-800 text-[11px] font-semibold inline-flex items-center gap-1 transition disabled:opacity-50 whitespace-nowrap">' +
                           '<svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>' +
                           '<span class="sm:hidden">Result PDF</span><span class="hidden sm:inline">Export Result PDF</span>' +
                         '</button>'
