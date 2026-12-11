@@ -83,17 +83,17 @@
 
     <!-- Demo Mode Banner -->
     <div id="demoBanner" class="hidden bg-indigo-600 text-white text-xs px-4 py-2">
-      <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+      <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <span class="inline-flex h-2 w-2 rounded-full bg-amber-300 shrink-0"></span>
-          <span class="truncate"><strong>Preview Mode</strong> · PINs: <code class="bg-indigo-700/80 px-1.5 py-0.5 rounded font-mono">1001</code> Admin · <code class="bg-indigo-700/80 px-1.5 py-0.5 rounded font-mono">1003</code> Class Teacher</span>
+          <span class="truncate"><strong>Preview Mode</strong> · PINs: <code class="bg-indigo-700/80 px-1.5 py-0.5 rounded font-mono">1001</code> Admin · <code class="bg-indigo-700/80 px-1.5 py-0.5 rounded font-mono">1006</code> Exam Incharge · <code class="bg-indigo-700/80 px-1.5 py-0.5 rounded font-mono">1003</code> Class Teacher</span>
         </div>
       </div>
     </div>
 
     <!-- Offline Mode Status Strip -->
     <div id="offlineBanner" class="hidden bg-amber-50 border-b border-amber-200/80 text-amber-900 text-xs px-4 py-2">
-      <div class="max-w-5xl mx-auto flex items-center justify-center gap-2 font-medium">
+      <div class="max-w-6xl mx-auto flex items-center justify-center gap-2 font-medium">
         <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
         <span>You are offline — your marks drafts remain safely saved on this device until internet returns.</span>
       </div>
@@ -101,7 +101,7 @@
 
     <!-- PWA Update Available Strip -->
     <div id="pwaUpdateBanner" class="hidden bg-slate-900 text-white text-xs px-4 py-2">
-      <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
         <span class="font-medium">A newer version of Exam Marks Entry is ready.</span>
         <button id="pwaReloadBtn" type="button" class="px-3 py-1 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white font-semibold shrink-0 transition">Update Now</button>
       </div>
@@ -187,7 +187,7 @@
     <!-- PERSISTENT APP SHELL: FROSTED HEADER + DESKTOP TOP TABS   -->
     <!-- ========================================================= -->
     <header id="appShellHeader" class="hidden sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 safe-top">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 min-h-[56px] py-2 flex items-center justify-between gap-2.5">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-[56px] py-2 flex items-center justify-between gap-2.5">
         <!-- Brand / Context -->
         <div class="flex items-center gap-2.5 min-w-0 flex-1">
           <img src="./icon-192.png" alt="" class="w-8 h-8 rounded-xl shadow-2xs ring-1 ring-slate-900/5 shrink-0" onerror="this.style.display='none'" />
@@ -239,7 +239,7 @@
 
       <!-- Desktop / Tablet Subtle Underline Top Navigation Tabs (md+ ONLY) -->
       <nav id="desktopTabBar" aria-label="Primary sections" class="hidden md:block border-t border-slate-100 bg-white/95">
-        <div id="desktopTabList" class="max-w-5xl mx-auto px-6 flex items-center gap-1 overflow-x-auto no-scrollbar"></div>
+        <div id="desktopTabList" class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto no-scrollbar"></div>
       </nav>
     </header>
 
@@ -247,7 +247,7 @@
     <!-- TAB 1: MARKS & RESULTS (ALL ROLES — CLEAN & NOISE-FREE)   -->
     <!-- ========================================================= -->
     <section id="screen-dashboard" class="hidden flex-1 flex flex-col">
-      <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-3.5 bottom-nav-pad">
+      <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-3.5 bottom-nav-pad">
         <!-- Compact Single-Row Readiness Strip + Inline Draft Resume -->
         <div id="dashOverviewStrip" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex items-center gap-2.5 min-w-0">
@@ -374,6 +374,11 @@
       </header>
 
       <div class="w-full max-w-3xl mx-auto flex-1 flex flex-col">
+        <div id="marksLockedBanner" class="hidden mx-4 sm:mx-5 mt-3 rounded-xl bg-amber-50 border border-amber-300/80 px-3.5 py-2.5 text-xs text-amber-950 flex items-center gap-2">
+          <span class="text-sm shrink-0">🔒</span>
+          <span id="marksLockedBannerText" class="leading-snug font-semibold">This class result is locked by the Exam Office (Read-Only). Contact Exam Incharge to make changes.</span>
+        </div>
+
         <div id="weightScalingBanner" class="hidden mx-4 sm:mx-5 mt-3 rounded-xl bg-sky-50/90 border border-sky-200/80 px-3.5 py-2 text-xs text-sky-900 flex items-center gap-2">
           <svg class="w-4 h-4 text-sky-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           <span id="weightScalingText" class="leading-snug font-medium">Enter raw marks — sheet auto-scales to policy weight.</span>
@@ -455,7 +460,7 @@
     <!-- TAB 3: STAFF & PINS (CLEAN UNIFIED LIST)                  -->
     <!-- ========================================================= -->
     <section id="screen-users" class="hidden flex-1 flex flex-col">
-      <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-3.5 bottom-nav-pad">
+      <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-3.5 bottom-nav-pad">
         <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex items-center gap-2 min-w-0">
             <button id="backFromUsersBtn" type="button" class="hidden" aria-hidden="true"></button>
@@ -477,6 +482,7 @@
             <div id="usersRoleFilterTabs" class="flex items-center gap-1.5 whitespace-nowrap">
               <button type="button" data-role-filter="ALL" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">All</button>
               <button type="button" data-role-filter="ADMIN" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 transition">Admin / HM</button>
+              <button type="button" data-role-filter="Exam Incharge" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 transition">Exam Incharge</button>
               <button type="button" data-role-filter="Class Teacher" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 transition">Class Teacher</button>
               <button type="button" data-role-filter="Teacher" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 transition">Teacher</button>
             </div>
@@ -503,7 +509,7 @@
     <!-- TAB 2: CLASSES DIRECTORY (ADMIN / HEADMASTER)             -->
     <!-- ========================================================= -->
     <section id="screen-classes" class="hidden flex-1 flex flex-col">
-      <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-3.5 bottom-nav-pad">
+      <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-3.5 bottom-nav-pad">
         <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex items-center gap-2 min-w-0">
             <button id="backFromClassesBtn" type="button" class="hidden" aria-hidden="true"></button>
@@ -547,7 +553,7 @@
     <!-- CLASS DETAIL VIEW (ZERO-DUPLICATION, STRUCTURED LISTS)    -->
     <!-- ========================================================= -->
     <section id="screen-class-detail" class="hidden flex-1 flex flex-col">
-      <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-4 bottom-nav-pad">
+      <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-4 bottom-nav-pad">
         <!-- Primary Class Header (Clean, Zero Breadcrumb Clutter) -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-2.5 min-w-0">
@@ -558,16 +564,15 @@
               <div class="flex items-center gap-2 flex-wrap">
                 <h2 id="detailClassTitle" class="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-snug break-words">Class</h2>
                 <span id="detailFormatBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600 whitespace-nowrap">Single Term</span>
+                <span id="detailLockBadge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 border border-amber-200/80 text-amber-800 whitespace-nowrap">🔒 Result Locked</span>
               </div>
               <p id="detailClassSubtitle" class="hidden"></p>
             </div>
           </div>
 
-          <div class="flex items-center gap-2 shrink-0">
-            <button id="detailExportPdfBtn" type="button" class="min-h-[36px] px-3 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200/90 hover:border-emerald-200 text-slate-700 hover:text-emerald-800 text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition disabled:opacity-50">
-              <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              <span class="sm:hidden">Result PDF</span>
-              <span class="hidden sm:inline">Export Result PDF</span>
+          <div class="flex items-center gap-2 shrink-0 flex-wrap">
+            <button id="detailToggleLockBtn" type="button" class="hidden min-h-[36px] px-3 rounded-xl bg-white hover:bg-amber-50 border border-slate-200/90 hover:border-amber-200 text-slate-700 hover:text-amber-800 text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition disabled:opacity-50">
+              <span id="detailToggleLockLabel">🔒 Lock Result</span>
             </button>
             <button id="detailHeaderEditClassBtn" type="button" class="min-h-[36px] px-3 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200/90 hover:border-indigo-200 text-slate-700 hover:text-indigo-700 text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition">
               <svg class="w-3.5 h-3.5 text-indigo-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
@@ -732,7 +737,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="min-w-0">
             <h2 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-snug">Reports &amp; Exports</h2>
-            <p class="text-xs text-slate-500 mt-0.5 leading-snug">Generate official Award Lists in PDF, Excel (.xlsx), Word (.docx) &amp; PNG Image, plus Student DMCs &amp; Slips</p>
+            <p id="repHeaderSubtitle" class="text-xs text-slate-500 mt-0.5 leading-snug">Official Award Lists, Student DMCs, Result Sharing &amp; Teacher Alerts</p>
           </div>
           <button id="repExportWholeSchoolBtn" type="button" class="hidden w-full sm:w-auto min-h-[38px] px-3.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200/90 hover:border-emerald-200 text-slate-700 hover:text-emerald-800 text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs shrink-0 transition disabled:opacity-50">
             <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
@@ -740,27 +745,36 @@
           </button>
         </div>
 
-        <!-- Clean Sub-Tabs: Award List Studio | Student DMCs & Slips -->
+        <!-- Clean Sub-Tabs: Award List Studio | Student DMCs & Slips | Teacher Alerts -->
         <div id="reportsTabsBar" class="flex items-center gap-1 border-b border-slate-200/80 overflow-x-auto no-scrollbar">
-          <button type="button" data-report-tab="award" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 flex items-center gap-1.5 whitespace-nowrap transition">
+          <button id="repTabAwardBtn" type="button" data-report-tab="award" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 flex items-center gap-1.5 whitespace-nowrap transition">
             <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            <span>Award List Studio (4 Formats)</span>
+            <span id="repTabAwardLabel">Award List Studio</span>
           </button>
-          <button type="button" data-report-tab="dmcs" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
+          <button id="repTabDmcsBtn" type="button" data-report-tab="dmcs" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
             <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
             <span>Student DMCs &amp; Slips</span>
           </button>
+          <button id="repTabAlertsBtn" type="button" data-report-tab="alerts" class="hidden px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+            <span>Teacher Alerts</span>
+            <span id="repAlertsPendingBadge" class="hidden inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 tabular-nums">0</span>
+          </button>
         </div>
 
-        <!-- Role-Scoped Target Class Selector + Quick Refresh -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+        <!-- Role-Scoped Target Class Selector + Quick Refresh (hidden on Teacher Alerts tab) -->
+        <div id="repClassToolbar" class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 min-w-0 flex-1 flex-wrap">
             <label for="repClassSelect" class="text-xs font-semibold text-slate-500 whitespace-nowrap shrink-0">Class:</label>
-            <select id="repClassSelect" class="flex-1 sm:max-w-xs min-h-[38px] px-3 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"></select>
+            <select id="repClassSelect" class="flex-1 min-w-[180px] sm:max-w-xs min-h-[38px] px-3 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"></select>
             <span id="repSingleClassBadge" class="hidden inline-flex items-center px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200/80 text-indigo-800 text-xs font-bold"></span>
+            <span id="repClassLockedPill" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-[11px] font-semibold">🔒 Locked</span>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
+          <div class="flex items-center gap-2 shrink-0 flex-wrap">
             <span id="repStatusMeta" class="text-[11px] font-medium text-slate-500 tabular-nums"></span>
+            <button id="repToggleLockBtn" type="button" class="hidden min-h-[34px] px-3 rounded-xl bg-white hover:bg-amber-50 border border-slate-200/90 hover:border-amber-200 text-slate-700 hover:text-amber-800 text-xs font-semibold flex items-center gap-1 transition disabled:opacity-50">
+              <span id="repToggleLockLabel">🔒 Lock</span>
+            </button>
             <button id="repReloadBtn" type="button" title="Reload live result from Google Sheet" class="min-h-[34px] px-3 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
               <svg id="repReloadIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
               <span>Reload</span>
@@ -771,30 +785,47 @@
         <div id="repLoadingBox" class="hidden bg-white rounded-2xl border border-slate-200/80 p-10 text-center text-xs font-medium text-slate-500">Loading official Award List from Google Sheet...</div>
         <div id="repErrorBox" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs font-medium text-rose-700"></div>
 
-        <!-- PANEL 1: AWARD LIST STUDIO (4 FORMATS + LIVE PREVIEW) -->
+        <!-- PANEL 1: AWARD LIST STUDIO (ROLE-SCOPED EXPORTS + WHATSAPP SHARE + LIVE PREVIEW) -->
         <div id="repPanelAward" class="space-y-3.5">
-          <!-- 4 Format Download Buttons -->
+          <!-- Clean Action Bar (No Verbose Hint Text) -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <p class="text-[11px] text-slate-500 leading-snug">
-              <strong>Excel (.xlsx):</strong> Styled with live formulas &amp; A4 fit · <strong>Word (.docx):</strong> Editable A4 Landscape · <strong>Image (.png):</strong> Crisp 2× for WhatsApp
-            </p>
-            <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 shrink-0">
-              <button id="repExportPdfBtn" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition disabled:opacity-50">
+            <div id="repProvisionalNotice" class="hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50/90 border border-amber-200/80 text-amber-900 text-[11px] font-medium">
+              <span>🛡️</span>
+              <span>Provisional verification copy (PDF &amp; Image only). Official editable files are managed by the Exam Office.</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 sm:ml-auto">
+              <button id="repExportPdfBtn" type="button" class="flex-1 sm:flex-none min-h-[38px] px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition disabled:opacity-50">
                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                 <span>PDF</span>
               </button>
-              <button id="repExportExcelBtn" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition disabled:opacity-50">
+              <button id="repExportExcelBtn" type="button" class="flex-1 sm:flex-none min-h-[38px] px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition disabled:opacity-50">
                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                 <span>Excel (.xlsx)</span>
               </button>
-              <button id="repExportWordBtn" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-white hover:bg-sky-50 border border-slate-200/90 hover:border-sky-300 text-slate-700 hover:text-sky-800 text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition disabled:opacity-50">
+              <button id="repExportWordBtn" type="button" class="flex-1 sm:flex-none min-h-[38px] px-3.5 rounded-xl bg-white hover:bg-sky-50 border border-slate-200/90 hover:border-sky-300 text-slate-700 hover:text-sky-800 text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition disabled:opacity-50">
                 <svg class="w-3.5 h-3.5 text-sky-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                 <span>Word (.docx)</span>
               </button>
-              <button id="repExportPngBtn" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition disabled:opacity-50">
+              <button id="repExportPngBtn" type="button" class="flex-1 sm:flex-none min-h-[38px] px-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition disabled:opacity-50">
                 <svg class="w-3.5 h-3.5 text-indigo-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                 <span>Image (.png)</span>
               </button>
+              <!-- WhatsApp Share Dropdown (Exam Incharge / Admin / Headmaster ONLY) -->
+              <div id="repShareWaWrap" class="hidden relative w-full sm:w-auto">
+                <button id="repShareWaBtn" type="button" class="w-full sm:w-auto min-h-[38px] px-3.5 rounded-xl bg-[#25D366] hover:bg-[#1fb857] text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition disabled:opacity-50">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2C6.508 2 2.022 6.486 2.022 12.008c0 1.766.461 3.489 1.337 5.008L2 22l5.125-1.344a9.975 9.975 0 004.906 1.281h.004c5.522 0 10.008-4.486 10.008-10.008S17.553 2 12.031 2zm5.822 14.129c-.246.691-1.43 1.321-1.979 1.401-.503.074-1.158.106-1.87-.12-.431-.137-.984-.321-1.691-.627-2.976-1.285-4.918-4.294-5.067-4.492-.148-.198-1.209-1.608-1.209-3.068 0-1.459.764-2.177 1.036-2.473.271-.296.592-.37.79-.37.198 0 .395.002.568.011.182.009.427-.069.668.509.247.593.84 2.052.914 2.201.074.148.124.321.025.519-.099.198-.148.321-.296.494-.148.173-.312.386-.445.519-.148.148-.303.309-.13.606.173.296.768 1.267 1.649 2.052 1.134 1.011 2.09 1.324 2.386 1.472.296.148.469.124.642-.074.173-.198.741-.865.939-1.161.198-.296.395-.247.667-.148.272.099 1.729.815 2.025.963.296.148.494.222.568.346.074.123.074.716-.173 1.407z"/></svg>
+                  <span>WhatsApp</span>
+                  <svg class="w-3 h-3 opacity-90" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <div id="repShareWaMenu" class="hidden absolute right-0 top-full mt-1.5 w-52 rounded-2xl bg-white border border-slate-200/90 shadow-xl py-1.5 z-30 animate-fade-up">
+                  <button type="button" data-wa-share-fmt="png" class="w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-2 transition"><span>🖼️</span><span>Share Image (.png)</span></button>
+                  <button type="button" data-wa-share-fmt="pdf" class="w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-2 transition"><span>📄</span><span>Share PDF (.pdf)</span></button>
+                  <button type="button" data-wa-share-fmt="xlsx" class="w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-2 transition"><span>📊</span><span>Share Excel (.xlsx)</span></button>
+                  <button type="button" data-wa-share-fmt="docx" class="w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-2 transition"><span>📝</span><span>Share Word (.docx)</span></button>
+                  <div class="my-1 border-t border-slate-100"></div>
+                  <button type="button" data-wa-share-fmt="text" class="w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-2 transition"><span>💬</span><span>Share Summary Text</span></button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -858,6 +889,76 @@
             </button>
           </div>
         </div>
+
+        <!-- PANEL 3: WHATSAPP TEACHER ALERTS & REMINDERS (EXAM INCHARGE / ADMIN / HM ONLY) -->
+        <div id="repPanelAlerts" class="hidden space-y-4">
+          <!-- Controls & Language Toggle -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-semibold text-slate-600">Language:</span>
+                <div id="alertsLangToggle" class="inline-flex rounded-xl border border-slate-200 bg-slate-100/80 p-0.5">
+                  <button type="button" data-alert-lang="en" class="px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition">English</button>
+                  <button type="button" data-alert-lang="ur" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">اردو</button>
+                </div>
+                <select id="alertsTemplateSelect" class="min-h-[34px] px-3 rounded-xl border border-slate-200 bg-slate-50/70 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                  <option value="pending">Pending Marks Reminder</option>
+                  <option value="deadline">Submission Deadline Notice</option>
+                  <option value="verify">Result Verification / Correction</option>
+                  <option value="custom">Custom Teacher Notice</option>
+                </select>
+              </div>
+              <button id="alertsBroadcastGroupBtn" type="button" class="min-h-[36px] px-3.5 rounded-xl bg-[#25D366] hover:bg-[#1fb857] text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs shrink-0 transition">
+                <span>📢</span>
+                <span>Staff Group Broadcast</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="alertsDeadlineInput" class="block text-[11px] font-semibold text-slate-500 mb-1">Deadline / Date &amp; Time (Optional)</label>
+                <input id="alertsDeadlineInput" type="text" placeholder="e.g. Tomorrow 12:00 PM / کل دوپہر 12 بجے تک" class="w-full min-h-[38px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20" />
+              </div>
+              <div>
+                <label for="alertsFilterSelect" class="block text-[11px] font-semibold text-slate-500 mb-1">Show Teachers</label>
+                <select id="alertsFilterSelect" class="w-full min-h-[38px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                  <option value="PENDING">Pending Marks Only</option>
+                  <option value="ALL">All Assigned Teachers</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Split View: Auto-Scanned Teachers List + Live Editable WhatsApp Composer -->
+          <div class="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] overflow-hidden">
+              <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Teachers Progress Scan</h3>
+                  <p id="alertsScanSummary" class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Scanning classes...</p>
+                </div>
+              </div>
+              <div id="alertsTeachersList" class="divide-y divide-slate-100 max-h-[460px] overflow-y-auto"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] p-4 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold uppercase tracking-wider text-slate-400">WhatsApp Message Preview</div>
+                  <div id="alertsComposerRecipient" class="text-sm font-bold text-slate-900 mt-0.5 break-words">Select a teacher or Staff Group</div>
+                </div>
+                <span id="alertsComposerPhonePill" class="hidden inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80 shrink-0"></span>
+              </div>
+              <textarea id="alertsComposerText" rows="9" placeholder="Click any teacher on the left or 'Staff Group Broadcast' to draft a ready-to-send WhatsApp message..." class="w-full p-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-xs sm:text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 resize-y"></textarea>
+              <div class="flex items-center gap-2 pt-1">
+                <button id="alertsCopyMsgBtn" type="button" class="min-h-[40px] px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-semibold transition">Copy Text</button>
+                <button id="alertsSendWaBtn" type="button" class="flex-1 min-h-[40px] px-4 rounded-xl bg-[#25D366] hover:bg-[#1fb857] text-white text-xs font-bold shadow-2xs flex items-center justify-center gap-1.5 transition disabled:opacity-50">
+                  <span>Open in WhatsApp ↗</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </main>
     </section>
 
@@ -865,14 +966,14 @@
     <!-- TAB 4: EXAM POLICY (FULL DEDICATED PAGE — ADMIN/HM)       -->
     <!-- ========================================================= -->
     <section id="screen-exam-policy" class="hidden flex-1 flex flex-col">
-      <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-4 bottom-nav-pad">
+      <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-4 bottom-nav-pad">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">Settings</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Examination rules, Spring/Autumn weights &amp; bulk paper max marks</p>
+            <h2 id="examPolicyHeading" class="text-base sm:text-lg font-bold tracking-tight text-slate-900">Settings</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Examination rules, Spring/Autumn weights, result locks &amp; bulk paper max marks</p>
           </div>
         </div>
-        <div class="flex items-center gap-1 border-b border-slate-200/80">
+        <div id="examPolicySettingsSubtabs" class="flex items-center gap-1 border-b border-slate-200/80">
           <button type="button" data-settings-subtab="exam-policy" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 transition">Exam Policy</button>
           <button type="button" data-settings-subtab="school" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">School Profile</button>
         </div>
@@ -957,6 +1058,25 @@
             </button>
           </div>
         </form>
+
+        <!-- Card 3: Result Protection & Global Locks -->
+        <div id="resultLocksPolicyCard" class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] p-5 space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Result Protection &amp; Class Locks</div>
+              <p class="text-xs text-slate-500 mt-0.5">Locked classes become read-only for Teachers and Class Teachers. Only Exam Incharge, Admin &amp; Headmaster can edit or unlock.</p>
+            </div>
+            <span id="policyLockSummaryPill" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 whitespace-nowrap shrink-0">0 locked</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button id="lockAllClassesBtn" type="button" class="flex-1 sm:flex-none min-h-[40px] px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-2xs flex items-center justify-center gap-1.5 transition disabled:opacity-50">
+              <span>🔒 Lock All Classes</span>
+            </button>
+            <button id="unlockAllClassesBtn" type="button" class="flex-1 sm:flex-none min-h-[40px] px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-700 text-xs font-semibold shadow-2xs flex items-center justify-center gap-1.5 transition disabled:opacity-50">
+              <span>🔓 Unlock All Classes</span>
+            </button>
+          </div>
+        </div>
       </main>
     </section>
 
@@ -964,7 +1084,7 @@
     <!-- TAB 5: SCHOOL PROFILE (FULL DEDICATED PAGE — ADMIN/HM)    -->
     <!-- ========================================================= -->
     <section id="screen-school" class="hidden flex-1 flex flex-col">
-      <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-4 bottom-nav-pad">
+      <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-4 bottom-nav-pad">
         <div>
           <h2 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">Settings</h2>
           <p class="text-xs text-slate-500 mt-0.5">Saved to the Basic_Data tab and printed automatically on Award Lists &amp; DMCs</p>
@@ -1427,9 +1547,16 @@
             <select id="userEditRole" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="Teacher">Teacher (Own subjects only)</option>
               <option value="Class Teacher">Class Teacher (All subjects + edit students in assigned class)</option>
-              <option value="Headmaster">Headmaster (Full access to all classes &amp; users)</option>
-              <option value="Admin">Admin (Full access to all classes &amp; users)</option>
+              <option value="Exam Incharge">Exam Incharge (Full exam access: marks, classes, reports, locks &amp; alerts)</option>
+              <option value="Headmaster">Headmaster (Full access to all classes &amp; staff)</option>
+              <option value="Admin">Admin (Full access to all classes &amp; staff)</option>
             </select>
+          </div>
+
+          <div>
+            <label for="userEditPhone" class="block text-sm font-semibold text-slate-700 mb-1">WhatsApp / Mobile Number <span class="font-normal text-slate-400">(Optional)</span></label>
+            <input id="userEditPhone" type="tel" inputmode="tel" placeholder="e.g. 0300-1234567" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <p class="text-[11px] text-slate-500 mt-1">Used for 1-tap WhatsApp reminders from the Exam Office.</p>
           </div>
 
           <div id="assignedClassGroup" class="hidden">
@@ -1964,11 +2091,12 @@
       };
 
       let DEMO_USERS = [
-        { rowNumber: 2, userName: 'Admin', pin: '1001', role: 'Admin', assignedClass: '' },
-        { rowNumber: 3, userName: 'Headmaster', pin: '1002', role: 'Headmaster', assignedClass: '' },
-        { rowNumber: 4, userName: 'Fazal Ghaffar', pin: '1003', role: 'Class Teacher', assignedClass: '7th-B' },
-        { rowNumber: 5, userName: 'Ghulam Sher', pin: '1004', role: 'Teacher', assignedClass: '' },
-        { rowNumber: 6, userName: 'M. Nazir', pin: '1005', role: 'Class Teacher', assignedClass: '6th-B' }
+        { rowNumber: 2, userName: 'Admin', pin: '1001', role: 'Admin', assignedClass: '', phone: '923001110001' },
+        { rowNumber: 3, userName: 'Headmaster', pin: '1002', role: 'Headmaster', assignedClass: '', phone: '923001110002' },
+        { rowNumber: 4, userName: 'Fazal Ghaffar', pin: '1003', role: 'Class Teacher', assignedClass: '7th-B', phone: '923001234567' },
+        { rowNumber: 5, userName: 'Ghulam Sher', pin: '1004', role: 'Teacher', assignedClass: '', phone: '923019876543' },
+        { rowNumber: 6, userName: 'M. Nazir', pin: '1005', role: 'Class Teacher', assignedClass: '6th-A', phone: '923331234567' },
+        { rowNumber: 7, userName: 'Siddiq Akbar', pin: '1006', role: 'Exam Incharge', assignedClass: '', phone: '923001110006' }
       ];
 
       function buildDemoStudents(count) {
@@ -2011,17 +2139,18 @@
       ];
 
       function buildDemoAssignmentsForUser(user) {
-        const isAdmin = user.role === 'Admin' || user.role === 'Headmaster';
+        const isExamManager = user.role === 'Admin' || user.role === 'Headmaster' || user.role === 'Exam Incharge';
         const assignedClasses = String(user.assignedClass || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
         const result = [];
         DEMO_SHEETS.forEach(function (cls) {
           const isCT = user.role === 'Class Teacher' && assignedClasses.indexOf(cls.className) !== -1;
-          const canSeeAll = isAdmin || isCT;
+          const canSeeAll = isExamManager || isCT;
+          const isLocked = Boolean(cls.isLocked);
           const matchedSubjects = cls.subjects
             .filter(function (s) { return canSeeAll || s.assignedTeacher === user.userName; })
             .map(function (s) {
               const isOwn = s.assignedTeacher === user.userName;
-              return JSON.parse(JSON.stringify(Object.assign({}, s, { isOwnSubject: isOwn, canEditMaxMarks: isAdmin || isCT || isOwn, canEditAssignedTeacher: isAdmin })));
+              return JSON.parse(JSON.stringify(Object.assign({}, s, { isOwnSubject: isOwn, canEditMaxMarks: isExamManager || ((!isLocked) && (isCT || isOwn)), canEditAssignedTeacher: isExamManager })));
             });
           if (matchedSubjects.length > 0) {
             const ctUser = DEMO_USERS.find(function (u) {
@@ -2032,10 +2161,12 @@
               classTeacherName: ctUser ? ctUser.userName : '',
               examTitle: cls.examTitle,
               isPrimary: Boolean(cls.isPrimary), primarySchoolName: cls.primarySchoolName || '',
+              isLocked: isLocked,
+              hasFatherName: cls.hasFatherName !== false,
               isTwoSemester: Boolean(cls.isTwoSemester), sem1Weight: cls.sem1Weight || 45, sem2Weight: cls.sem2Weight || 55,
               sem1ColIndex: cls.isTwoSemester ? 15 : null, sem1MaxMarks: cls.sem1MaxMarks || 0,
               sem1Students: (cls.isTwoSemester && canSeeAll) ? JSON.parse(JSON.stringify(cls.sem1Students || [])) : null,
-              isClassTeacherHere: isCT, canEditStudents: canSeeAll, canEditSubjectSettings: isAdmin, canManageSubjects: isAdmin, canExportPdf: canSeeAll,
+              isClassTeacherHere: isCT, canEditStudents: isExamManager || (isCT && !isLocked), canEditSubjectSettings: isExamManager, canManageSubjects: isExamManager, canExportPdf: canSeeAll,
               subjects: matchedSubjects
             });
           }
@@ -2227,8 +2358,10 @@
         backFromClassDetailBtn: document.getElementById('backFromClassDetailBtn'),
         detailClassTitle: document.getElementById('detailClassTitle'),
         detailFormatBadge: document.getElementById('detailFormatBadge'),
+        detailLockBadge: document.getElementById('detailLockBadge'),
         detailClassSubtitle: document.getElementById('detailClassSubtitle'),
-        detailExportPdfBtn: document.getElementById('detailExportPdfBtn'),
+        detailToggleLockBtn: document.getElementById('detailToggleLockBtn'),
+        detailToggleLockLabel: document.getElementById('detailToggleLockLabel'),
         detailHeaderEditClassBtn: document.getElementById('detailHeaderEditClassBtn'),
         detailTabsBar: document.getElementById('detailTabsBar'),
         detailTabStudentsCount: document.getElementById('detailTabStudentsCount'),
@@ -2263,34 +2396,67 @@
         detailSelectAllSubjectsCb: document.getElementById('detailSelectAllSubjectsCb'),
         detailSubjectsList: document.getElementById('detailSubjectsList'),
 
+        repHeaderSubtitle: document.getElementById('repHeaderSubtitle'),
         repExportWholeSchoolBtn: document.getElementById('repExportWholeSchoolBtn'),
         repExportWholeSchoolLabel: document.getElementById('repExportWholeSchoolLabel'),
         reportsTabsBar: document.getElementById('reportsTabsBar'),
+        repTabAwardBtn: document.getElementById('repTabAwardBtn'),
+        repTabAwardLabel: document.getElementById('repTabAwardLabel'),
+        repTabDmcsBtn: document.getElementById('repTabDmcsBtn'),
+        repTabAlertsBtn: document.getElementById('repTabAlertsBtn'),
+        repAlertsPendingBadge: document.getElementById('repAlertsPendingBadge'),
+        repClassToolbar: document.getElementById('repClassToolbar'),
         repClassSelect: document.getElementById('repClassSelect'),
         repSingleClassBadge: document.getElementById('repSingleClassBadge'),
+        repClassLockedPill: document.getElementById('repClassLockedPill'),
         repStatusMeta: document.getElementById('repStatusMeta'),
+        repToggleLockBtn: document.getElementById('repToggleLockBtn'),
+        repToggleLockLabel: document.getElementById('repToggleLockLabel'),
         repReloadBtn: document.getElementById('repReloadBtn'),
         repReloadIcon: document.getElementById('repReloadIcon'),
         repLoadingBox: document.getElementById('repLoadingBox'),
         repErrorBox: document.getElementById('repErrorBox'),
         repPanelAward: document.getElementById('repPanelAward'),
+        repProvisionalNotice: document.getElementById('repProvisionalNotice'),
         repPanelDmcs: document.getElementById('repPanelDmcs'),
+        repPanelAlerts: document.getElementById('repPanelAlerts'),
         repExportPdfBtn: document.getElementById('repExportPdfBtn'),
         repExportExcelBtn: document.getElementById('repExportExcelBtn'),
         repExportWordBtn: document.getElementById('repExportWordBtn'),
         repExportPngBtn: document.getElementById('repExportPngBtn'),
+        repShareWaWrap: document.getElementById('repShareWaWrap'),
+        repShareWaBtn: document.getElementById('repShareWaBtn'),
+        repShareWaMenu: document.getElementById('repShareWaMenu'),
         repAwardSheetCapture: document.getElementById('repAwardSheetCapture'),
         repDmcStudentSelect: document.getElementById('repDmcStudentSelect'),
         repDownloadDmcsBtn: document.getElementById('repDownloadDmcsBtn'),
         repDownloadSlipsBtn: document.getElementById('repDownloadSlipsBtn'),
         repDownloadAttendanceBtn: document.getElementById('repDownloadAttendanceBtn'),
+        alertsLangToggle: document.getElementById('alertsLangToggle'),
+        alertsTemplateSelect: document.getElementById('alertsTemplateSelect'),
+        alertsBroadcastGroupBtn: document.getElementById('alertsBroadcastGroupBtn'),
+        alertsDeadlineInput: document.getElementById('alertsDeadlineInput'),
+        alertsFilterSelect: document.getElementById('alertsFilterSelect'),
+        alertsScanSummary: document.getElementById('alertsScanSummary'),
+        alertsTeachersList: document.getElementById('alertsTeachersList'),
+        alertsComposerRecipient: document.getElementById('alertsComposerRecipient'),
+        alertsComposerPhonePill: document.getElementById('alertsComposerPhonePill'),
+        alertsComposerText: document.getElementById('alertsComposerText'),
+        alertsCopyMsgBtn: document.getElementById('alertsCopyMsgBtn'),
+        alertsSendWaBtn: document.getElementById('alertsSendWaBtn'),
 
+        examPolicyHeading: document.getElementById('examPolicyHeading'),
+        examPolicySettingsSubtabs: document.getElementById('examPolicySettingsSubtabs'),
         examPolicyForm: document.getElementById('examPolicyForm'),
         policyWeightSumBadge: document.getElementById('policyWeightSumBadge'),
         examPolicyError: document.getElementById('examPolicyError'),
         saveExamPolicyBtn: document.getElementById('saveExamPolicyBtn'),
         saveExamPolicyLabel: document.getElementById('saveExamPolicyLabel'),
         saveExamPolicySpinner: document.getElementById('saveExamPolicySpinner'),
+        resultLocksPolicyCard: document.getElementById('resultLocksPolicyCard'),
+        policyLockSummaryPill: document.getElementById('policyLockSummaryPill'),
+        lockAllClassesBtn: document.getElementById('lockAllClassesBtn'),
+        unlockAllClassesBtn: document.getElementById('unlockAllClassesBtn'),
 
         schoolProfileForm: document.getElementById('schoolProfileForm'),
         schoolProfileError: document.getElementById('schoolProfileError'),
@@ -2391,6 +2557,8 @@
         autoSaveBadge: document.getElementById('autoSaveBadge'),
         weightScalingBanner: document.getElementById('weightScalingBanner'),
         weightScalingText: document.getElementById('weightScalingText'),
+        marksLockedBanner: document.getElementById('marksLockedBanner'),
+        marksLockedBannerText: document.getElementById('marksLockedBannerText'),
         editStudentsToolbar: document.getElementById('editStudentsToolbar'),
         editModeHint: document.getElementById('editModeHint'),
         bulkDeleteStudentsBtn: document.getElementById('bulkDeleteStudentsBtn'),
@@ -2585,6 +2753,7 @@
         userEditPin: document.getElementById('userEditPin'),
         generateRandomPinBtn: document.getElementById('generateRandomPinBtn'),
         userEditRole: document.getElementById('userEditRole'),
+        userEditPhone: document.getElementById('userEditPhone'),
         assignedClassGroup: document.getElementById('assignedClassGroup'),
         assignedClassCheckboxes: document.getElementById('assignedClassCheckboxes'),
         userModalError: document.getElementById('userModalError'),
@@ -2684,23 +2853,49 @@
         toastTimer = setTimeout(function () { el.toastContainer.classList.add('hidden'); }, 4000);
       }
 
+      function isExamManagerSession() {
+        return Boolean(state.session && (state.session.isExamManager || state.session.isAdmin));
+      }
+
+      function normalizeClientPhone(raw) {
+        let digits = String(raw || '').replace(/[^\d]/g, '');
+        if (!digits) return '';
+        if (digits.indexOf('00') === 0) digits = digits.slice(2);
+        if (digits.length === 11 && digits.indexOf('03') === 0) digits = '92' + digits.slice(1);
+        else if (digits.length === 10 && digits.indexOf('3') === 0) digits = '92' + digits;
+        return digits;
+      }
+
       function getAppNavTabsForUser() {
         if (!state.session) return [];
+        const marksIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>';
+        const classesIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>';
         const reportsIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>';
+        const staffIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>';
+        const policyIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>';
+
         if (state.session.isAdmin) {
           return [
-            { id: 'dashboard', hash: '#marks', label: 'Marks & Results', shortLabel: 'Marks', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>' },
-            { id: 'classes', hash: '#classes', label: 'Classes', shortLabel: 'Classes', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>' },
+            { id: 'dashboard', hash: '#marks', label: 'Marks & Results', shortLabel: 'Marks', icon: marksIcon },
+            { id: 'classes', hash: '#classes', label: 'Classes', shortLabel: 'Classes', icon: classesIcon },
             { id: 'reports', hash: '#reports', label: 'Reports', shortLabel: 'Reports', icon: reportsIcon },
-            { id: 'users', hash: '#staff', label: 'Staff', shortLabel: 'Staff', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>' },
-            { id: 'settings', hash: '#exam-policy', label: 'Settings', shortLabel: 'Settings', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>' }
+            { id: 'users', hash: '#staff', label: 'Staff', shortLabel: 'Staff', icon: staffIcon },
+            { id: 'settings', hash: '#exam-policy', label: 'Settings', shortLabel: 'Settings', icon: policyIcon }
+          ];
+        }
+        if (isExamManagerSession()) {
+          return [
+            { id: 'dashboard', hash: '#marks', label: 'Marks & Results', shortLabel: 'Marks', icon: marksIcon },
+            { id: 'classes', hash: '#classes', label: 'Classes', shortLabel: 'Classes', icon: classesIcon },
+            { id: 'reports', hash: '#reports', label: 'Reports', shortLabel: 'Reports', icon: reportsIcon },
+            { id: 'settings', hash: '#exam-policy', label: 'Exam Policy', shortLabel: 'Policy', icon: policyIcon }
           ];
         }
         const ownClass = (state.session.assignments || []).find(function (c) { return c.isClassTeacherHere; });
         if (state.session.role === 'Class Teacher' && ownClass) {
           return [
-            { id: 'dashboard', hash: '#marks', label: 'Marks & Results', shortLabel: 'Marks', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>' },
-            { id: 'my-class', hash: '#classes/' + encodeURIComponent(ownClass.className) + '/overview', label: 'My Class (' + ownClass.className + ')', shortLabel: 'My Class', className: ownClass.className, icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>' },
+            { id: 'dashboard', hash: '#marks', label: 'Marks & Results', shortLabel: 'Marks', icon: marksIcon },
+            { id: 'my-class', hash: '#classes/' + encodeURIComponent(ownClass.className) + '/overview', label: 'My Class (' + ownClass.className + ')', shortLabel: 'My Class', className: ownClass.className, icon: classesIcon },
             { id: 'reports', hash: '#reports', label: 'Reports', shortLabel: 'Reports', icon: reportsIcon }
           ];
         }
@@ -2732,7 +2927,7 @@
 
         const tabs = getAppNavTabsForUser();
         const activeTabId = activeScreen === 'class-detail'
-          ? (state.session.isAdmin ? 'classes' : 'my-class')
+          ? (isExamManagerSession() ? 'classes' : 'my-class')
           : ((activeScreen === 'exam-policy' || activeScreen === 'school') ? 'settings' : activeScreen);
 
         if (el.desktopTabBar) {
@@ -2872,7 +3067,7 @@
           const targetClass = parts[1];
           const tab = (parts[2] === 'students' || parts[2] === 'subjects') ? parts[2] : 'overview';
           const cls = (state.session.assignments || []).find(function (c) { return c.className === targetClass; });
-          if (cls && (state.session.isAdmin || cls.isClassTeacherHere)) {
+          if (cls && (isExamManagerSession() || cls.isClassTeacherHere)) {
             state.detailClassName = targetClass;
             state.detailActiveTab = tab;
             state.detailSelectedStudents = {};
@@ -2882,16 +3077,16 @@
             return;
           }
         }
-        if (root === 'classes' && state.session.isAdmin) {
+        if (root === 'classes' && isExamManagerSession()) {
           renderClassesPage(); showScreen('classes', { skipHistory: true }); return;
         }
-        if (root === 'reports' && (state.session.isAdmin || state.session.role === 'Class Teacher')) {
+        if (root === 'reports' && (isExamManagerSession() || state.session.role === 'Class Teacher')) {
           openReportsScreen({ skipHistory: true }); return;
         }
         if (root === 'staff' && state.session.isAdmin) {
           openUsersManagementScreen({ skipHistory: true }); return;
         }
-        if (root === 'exam-policy' && state.session.isAdmin) {
+        if (root === 'exam-policy' && isExamManagerSession()) {
           renderExamPolicyPage(); showScreen('exam-policy', { skipHistory: true }); return;
         }
         if (root === 'school' && state.session.isAdmin) {
@@ -2919,6 +3114,7 @@
       function getRoleBadgeStyle(role) {
         if (role === 'Admin') return 'bg-violet-50 text-violet-700 border border-violet-200/80';
         if (role === 'Headmaster') return 'bg-purple-50 text-purple-700 border border-purple-200/80';
+        if (role === 'Exam Incharge') return 'bg-teal-50 text-teal-700 border border-teal-200/80';
         if (role === 'Class Teacher') return 'bg-indigo-50 text-indigo-700 border border-indigo-200/80';
         return 'bg-slate-100 text-slate-700 border border-slate-200/80';
       }
@@ -2926,6 +3122,7 @@
       function getRolePillStyleLight(role) {
         if (role === 'Admin') return 'bg-violet-100 text-violet-800 border-violet-200';
         if (role === 'Headmaster') return 'bg-purple-100 text-purple-800 border-purple-200';
+        if (role === 'Exam Incharge') return 'bg-teal-100 text-teal-800 border-teal-200';
         if (role === 'Class Teacher') return 'bg-indigo-100 text-indigo-800 border-indigo-200';
         return 'bg-slate-100 text-slate-700 border-slate-200';
       }
@@ -3132,15 +3329,19 @@
           await new Promise(function (r) { setTimeout(r, 150); });
           const user = DEMO_USERS.find(function (u) { return u.userName === teacherName; });
           if (!user) return { ok: false, error: 'User not found.' };
-          if (user.pin !== pin) return { ok: false, error: 'Incorrect PIN. Demo PINs: Admin=1001, Fazal Ghaffar=1003, Ghulam Sher=1004.' };
+          if (user.pin !== pin) return { ok: false, error: 'Incorrect PIN. Demo PINs: Admin=1001, Siddiq Akbar=1006, Fazal Ghaffar=1003, Ghulam Sher=1004.' };
           const isAdmin = user.role === 'Admin' || user.role === 'Headmaster';
+          const isExamManager = isAdmin || user.role === 'Exam Incharge';
+          const phoneMap = {};
+          if (isExamManager) { DEMO_USERS.forEach(function (u) { if (u.phone) phoneMap[u.userName] = u.phone; }); }
           return {
-            ok: true, teacherName: user.userName, role: user.role, assignedClass: user.assignedClass, isAdmin: isAdmin,
+            ok: true, teacherName: user.userName, role: user.role, assignedClass: user.assignedClass, isAdmin: isAdmin, isExamManager: isExamManager,
             examTitle: DEMO_BASIC_DATA.examName + ' · ' + DEMO_BASIC_DATA.academicSession,
             basicData: JSON.parse(JSON.stringify(DEMO_BASIC_DATA)),
             classTabs: DEMO_SHEETS.map(function (s) { return s.className; }),
-            allTeacherNames: DEMO_USERS.map(function (u) { return u.userName; }).sort(),
-            spreadsheetUrl: SPREADSHEET_URL,
+            allTeacherNames: isExamManager ? DEMO_USERS.map(function (u) { return u.userName; }).sort() : [],
+            teacherPhones: phoneMap,
+            spreadsheetUrl: isAdmin ? SPREADSHEET_URL : '',
             assignments: buildDemoAssignmentsForUser(user)
           };
         }
@@ -3366,7 +3567,12 @@
       async function apiManageClass(payload) {
         if (isDemoMode) {
           await new Promise(function (r) { setTimeout(r, 220); });
-          if (payload.subAction === 'add') {
+          if (payload.subAction === 'setLock') {
+            const target = DEMO_SHEETS.find(function (c) { return c.className === payload.className; });
+            if (target) target.isLocked = Boolean(payload.locked);
+          } else if (payload.subAction === 'setLockAll') {
+            DEMO_SHEETS.forEach(function (c) { c.isLocked = Boolean(payload.locked); });
+          } else if (payload.subAction === 'add') {
             if (DEMO_SHEETS.some(function (c) { return c.className === payload.newClassName; })) {
               return { ok: false, error: 'Class "' + payload.newClassName + '" already exists.' };
             }
@@ -3589,13 +3795,16 @@
           await new Promise(function (r) { setTimeout(r, 160); });
           const conflictPin = DEMO_USERS.find(function (u) { return u.pin === payload.newPin && u.userName !== payload.originalUserName; });
           if (conflictPin) return { ok: false, error: 'PIN ' + payload.newPin + ' is already assigned to "' + conflictPin.userName + '".' };
+          const cleanPhone = normalizeClientPhone(payload.phone || '');
           if (payload.originalUserName) {
             const t = DEMO_USERS.find(function (u) { return u.userName === payload.originalUserName; });
-            if (t) { t.userName = payload.userName; t.pin = payload.newPin; t.role = payload.role; t.assignedClass = payload.role === 'Class Teacher' ? payload.assignedClass : ''; }
+            if (t) { t.userName = payload.userName; t.pin = payload.newPin; t.role = payload.role; t.assignedClass = payload.role === 'Class Teacher' ? payload.assignedClass : ''; t.phone = cleanPhone; }
           } else {
-            DEMO_USERS.push({ rowNumber: DEMO_USERS.length + 2, userName: payload.userName, pin: payload.newPin, role: payload.role, assignedClass: payload.role === 'Class Teacher' ? payload.assignedClass : '' });
+            DEMO_USERS.push({ rowNumber: DEMO_USERS.length + 2, userName: payload.userName, pin: payload.newPin, role: payload.role, assignedClass: payload.role === 'Class Teacher' ? payload.assignedClass : '', phone: cleanPhone });
           }
-          return { ok: true, users: JSON.parse(JSON.stringify(DEMO_USERS)), allTeacherNames: DEMO_USERS.map(function (u) { return u.userName; }).sort() };
+          const phoneMap = {};
+          DEMO_USERS.forEach(function (u) { if (u.phone) phoneMap[u.userName] = u.phone; });
+          return { ok: true, users: JSON.parse(JSON.stringify(DEMO_USERS)), teacherPhones: phoneMap, allTeacherNames: DEMO_USERS.map(function (u) { return u.userName; }).sort() };
         }
         return await apiPost(Object.assign({ action: 'saveUser' }, payload));
       }
@@ -3690,11 +3899,26 @@
         });
       }
 
+      function computeResultRefCode(data) {
+        const cls = String((data && data.className) || 'CLS').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 4) || 'CLS';
+        const studs = (data && data.students) || [];
+        let seed = cls + '|' + studs.length + '|' + ((data && data.stats && data.stats.passedCount) || 0) + '|';
+        for (let i = 0; i < studs.length; i++) {
+          seed += String(studs[i].rollNo || '') + ':' + String(studs[i].total === null || studs[i].total === undefined ? '' : studs[i].total) + ';';
+        }
+        let hash = 2166136261;
+        for (let j = 0; j < seed.length; j++) {
+          hash ^= seed.charCodeAt(j);
+          hash = Math.imul(hash, 16777619);
+        }
+        return cls + '-' + ((hash >>> 0).toString(16).toUpperCase().padStart(6, '0').slice(0, 5));
+      }
+
       // 1) OFFICIAL AWARD LIST PDF (Exact 3-Row Matrix: Max Marks / Teachers & Weights / Columns + Green Summary)
-      function generateClassResultPdf(data) {
+      function generateClassResultPdf(data, opts) {
         if (!window.jspdf || !window.jspdf.jsPDF) {
           showToast('PDF library still loading. Try again in 2 seconds.', 'error');
-          return;
+          return null;
         }
         const jsPDF = window.jspdf.jsPDF;
         const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
@@ -3857,16 +4081,37 @@
         doc.text('Class Teacher: ' + (data.classTeacherName || '____________________'), 51.5, sigY + 4.5, { align: 'center' });
         doc.text('Headmaster / Principal' + (bd.headmasterName ? ': ' + bd.headmasterName : ''), pageW - 51.5, sigY + 4.5, { align: 'center' });
 
+        const isProvisional = !isExamManagerSession();
+        const refCode = computeResultRefCode(data);
+        const nowStamp = new Date().toLocaleString([], { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
         const totalPages = doc.internal.getNumberOfPages();
         for (let p = 1; p <= totalPages; p++) {
           doc.setPage(p);
+          if (isProvisional) {
+            doc.saveGraphicsState && doc.saveGraphicsState();
+            doc.setTextColor(226, 232, 240);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(28);
+            doc.text('PROVISIONAL COPY · VERIFICATION ONLY', pageW / 2, pageH / 2 + 12, { align: 'center', angle: 28 });
+            doc.restoreGraphicsState && doc.restoreGraphicsState();
+          }
           doc.setFont('helvetica', 'normal');
-          doc.setFontSize(7.5);
+          doc.setFontSize(7.2);
           doc.setTextColor(148, 163, 184);
+          if (isProvisional) {
+            doc.text('PROVISIONAL COPY · Downloaded by ' + (state.session ? state.session.teacherName : 'Class Teacher') + ' on ' + nowStamp + ' · Ref: ' + refCode, 10, pageH - 5);
+          } else {
+            doc.text('OFFICIAL RECORD · Ref: ' + refCode + (data.isLocked ? ' · LOCKED' : ''), 10, pageH - 5);
+          }
           doc.text('Page ' + p + ' of ' + totalPages, pageW - 10, pageH - 5, { align: 'right' });
         }
 
-        doc.save('AwardList_' + slugFilePart(data.className) + '.pdf');
+        const pdfFilename = (isProvisional ? 'Provisional_AwardList_' : 'AwardList_') + slugFilePart(data.className) + '.pdf';
+        if (opts && opts.returnBlob) {
+          return { blob: doc.output('blob'), filename: pdfFilename, mime: 'application/pdf' };
+        }
+        doc.save(pdfFilename);
+        return null;
       }
 
       // 2) STYLED EXCEL (.xlsx) WITH LIVE FORMULAS (ExcelJS — Excel & Google Sheets compatible)
@@ -4059,8 +4304,9 @@
         ws.pageSetup = { orientation: 'landscape', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0 };
       }
 
-      async function exportAwardListExcel(data) {
-        showToast('Preparing styled Excel (.xlsx)...', 'info');
+      async function exportAwardListExcel(data, opts) {
+        if (!isExamManagerSession()) { showToast('Excel export is restricted to Exam Incharge, Admin & Headmaster.', 'error'); return null; }
+        if (!(opts && opts.silent)) showToast('Preparing styled Excel (.xlsx)...', 'info');
         await loadExternalScriptOnce('https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js');
         const wb = new window.ExcelJS.Workbook();
         wb.creator = 'Exam Marks Entry';
@@ -4068,8 +4314,12 @@
         const ws = wb.addWorksheet(tabTitle);
         populateExcelAwardSheet(ws, data);
         const buf = await wb.xlsx.writeBuffer();
-        triggerFileDownload(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'AwardList_' + slugFilePart(data.className) + '.xlsx');
+        const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        const filename = 'AwardList_' + slugFilePart(data.className) + '.xlsx';
+        if (opts && opts.returnBlob) return { blob: blob, filename: filename, mime: blob.type };
+        triggerFileDownload(blob, filename);
         showToast('Downloaded Excel Award List for Class ' + data.className + '!', 'success');
+        return null;
       }
 
       async function exportWholeSchoolExcel(allData) {
@@ -4107,8 +4357,9 @@
       }
 
       // 3) EDITABLE WORD (.docx) LANDSCAPE AWARD LIST
-      async function exportAwardListWord(data) {
-        showToast('Preparing Word (.docx) Award List...', 'info');
+      async function exportAwardListWord(data, opts) {
+        if (!isExamManagerSession()) { showToast('Word export is restricted to Exam Incharge, Admin & Headmaster.', 'error'); return null; }
+        if (!(opts && opts.silent)) showToast('Preparing Word (.docx) Award List...', 'info');
         await loadExternalScriptOnce('https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js');
         const D = window.docx;
         const bd = data.basicData || {};
@@ -4201,14 +4452,17 @@
         });
 
         const blob = await D.Packer.toBlob(doc);
-        triggerFileDownload(blob, 'AwardList_' + slugFilePart(data.className) + '.docx');
+        const filename = 'AwardList_' + slugFilePart(data.className) + '.docx';
+        if (opts && opts.returnBlob) return { blob: blob, filename: filename, mime: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
+        triggerFileDownload(blob, filename);
         showToast('Downloaded Word (.docx) Award List for Class ' + data.className + '!', 'success');
+        return null;
       }
 
       // 4) CRISP 2x PNG IMAGE (html2canvas — WhatsApp & Notice Board Ready)
-      async function exportAwardListPng(data) {
-        if (!el.repAwardSheetCapture) return;
-        showToast('Rendering 2× PNG image...', 'info');
+      async function exportAwardListPng(data, opts) {
+        if (!el.repAwardSheetCapture) return null;
+        if (!(opts && opts.silent)) showToast('Rendering 2× PNG image...', 'info');
         await loadExternalScriptOnce('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js');
         const canvas = await window.html2canvas(el.repAwardSheetCapture, {
           scale: 2,
@@ -4216,11 +4470,14 @@
           useCORS: true,
           windowWidth: Math.max(el.repAwardSheetCapture.scrollWidth + 40, 1080)
         });
-        canvas.toBlob(function (blob) {
-          if (!blob) { showToast('Could not capture PNG image.', 'error'); return; }
-          triggerFileDownload(blob, 'AwardList_' + slugFilePart(data.className) + '.png');
-          showToast('Downloaded PNG Award List for Class ' + data.className + '!', 'success');
-        }, 'image/png');
+        const isProv = !isExamManagerSession();
+        const filename = (isProv ? 'Provisional_AwardList_' : 'AwardList_') + slugFilePart(data.className) + '.png';
+        const blob = await new Promise(function (resolve) { canvas.toBlob(resolve, 'image/png'); });
+        if (!blob) { showToast('Could not capture PNG image.', 'error'); return null; }
+        if (opts && opts.returnBlob) return { blob: blob, filename: filename, mime: 'image/png' };
+        triggerFileDownload(blob, filename);
+        showToast('Downloaded PNG Award List for Class ' + data.className + '!', 'success');
+        return null;
       }
 
       // 5) STUDENT DMCs (2-UP A4 PORTRAIT PDF — All Students OR 1 Individual Student)
@@ -4458,28 +4715,58 @@
       }
 
       // =========================================================================
-      // ROLE-SCOPED REPORTS STUDIO CONTROLLER
+      // ROLE-SCOPED REPORTS STUDIO, WHATSAPP SHARING & ENGLISH/URDU TEACHER ALERTS
       // =========================================================================
       state.reports = { activeTab: 'award', selectedClass: '', data: null, loading: false };
+      state.alerts = { lang: 'en', template: 'pending', filter: 'PENDING', deadline: '', selectedKey: '', selectedPhone: '', selectedLabel: '' };
 
       function getReportableClassesForUser() {
         if (!state.session) return [];
-        const list = (state.session.assignments || []).filter(function (c) {
-          return Boolean(state.session.isAdmin || c.isClassTeacherHere || c.canExportPdf);
+        return (state.session.assignments || []).filter(function (c) {
+          return Boolean(isExamManagerSession() || c.isClassTeacherHere || c.canExportPdf);
         });
-        return list;
+      }
+
+      function updateReportLockUI() {
+        const isMgr = isExamManagerSession();
+        const clsObj = (state.session && state.session.assignments || []).find(function (c) { return c.className === state.reports.selectedClass; });
+        const locked = Boolean((state.reports.data && state.reports.data.isLocked) || (clsObj && clsObj.isLocked));
+        if (el.repClassLockedPill) el.repClassLockedPill.classList.toggle('hidden', !locked);
+        if (el.repToggleLockBtn) {
+          el.repToggleLockBtn.classList.toggle('hidden', !isMgr);
+          if (el.repToggleLockLabel) el.repToggleLockLabel.textContent = locked ? '🔓 Unlock' : '🔒 Lock';
+          el.repToggleLockBtn.className = 'min-h-[34px] px-3 rounded-xl text-xs font-semibold flex items-center gap-1 transition disabled:opacity-50 ' +
+            (locked
+              ? 'bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900'
+              : 'bg-white hover:bg-amber-50 border border-slate-200/90 hover:border-amber-200 text-slate-700 hover:text-amber-800');
+        }
       }
 
       function setReportTab(tab) {
-        state.reports.activeTab = tab === 'dmcs' ? 'dmcs' : 'award';
-        if (el.repPanelAward) el.repPanelAward.classList.toggle('hidden', state.reports.activeTab !== 'award');
-        if (el.repPanelDmcs) el.repPanelDmcs.classList.toggle('hidden', state.reports.activeTab !== 'dmcs');
+        const isMgr = isExamManagerSession();
+        let nextTab = 'award';
+        if (isMgr && (tab === 'dmcs' || tab === 'alerts')) nextTab = tab;
+        state.reports.activeTab = nextTab;
+
+        if (el.repClassToolbar) el.repClassToolbar.classList.toggle('hidden', nextTab === 'alerts');
+        if (el.repPanelAward) el.repPanelAward.classList.toggle('hidden', nextTab !== 'award' || !state.reports.data);
+        if (el.repPanelDmcs) el.repPanelDmcs.classList.toggle('hidden', !isMgr || nextTab !== 'dmcs' || !state.reports.data);
+        if (el.repPanelAlerts) el.repPanelAlerts.classList.toggle('hidden', !isMgr || nextTab !== 'alerts');
+
         if (el.reportsTabsBar) {
           el.reportsTabsBar.querySelectorAll('[data-report-tab]').forEach(function (b) {
-            const active = b.getAttribute('data-report-tab') === state.reports.activeTab;
-            b.className = 'px-3.5 py-2.5 text-xs font-semibold border-b-2 flex items-center gap-1.5 whitespace-nowrap transition ' +
+            const t = b.getAttribute('data-report-tab');
+            const active = t === state.reports.activeTab;
+            const hiddenCls = (!isMgr && (t === 'dmcs' || t === 'alerts')) ? 'hidden ' : '';
+            b.className = hiddenCls + 'px-3.5 py-2.5 text-xs font-semibold border-b-2 flex items-center gap-1.5 whitespace-nowrap transition ' +
               (active ? 'border-indigo-600 text-indigo-700' : 'border-transparent text-slate-500 hover:text-slate-800');
           });
+        }
+
+        if (nextTab === 'alerts' && isMgr) {
+          el.repLoadingBox.classList.add('hidden');
+          el.repErrorBox.classList.add('hidden');
+          renderTeacherAlertsPanel();
         }
       }
 
@@ -4497,10 +4784,21 @@
         const examLine = bd.examName ? (bd.examName + (bd.academicSession ? ' · Session: ' + bd.academicSession : '')) : (data.sheetExamTitle || 'Examination Result');
         const leadSpan = showFather ? 3 : 2;
         const s = data.stats || {};
+        const isProvisional = !isExamManagerSession();
+        const refCode = computeResultRefCode(data);
+        const nowStamp = new Date().toLocaleString([], { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+        const watermarkOverlay = isProvisional
+          ? '<div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden z-10">' +
+              '<div class="text-slate-400/20 font-extrabold tracking-[0.22em] text-3xl sm:text-4xl -rotate-12 whitespace-nowrap uppercase">Provisional Copy · Verification Only</div>' +
+            '</div>'
+          : '';
 
         let html =
+          '<div class="relative">' +
+          watermarkOverlay +
           '<div class="text-center space-y-0.5 mb-3">' +
-            '<div class="text-base font-extrabold tracking-wide text-slate-900">AWARD LIST</div>' +
+            '<div class="text-base font-extrabold tracking-wide text-slate-900">AWARD LIST' + (isProvisional ? ' <span class="text-xs font-bold text-amber-700 align-middle">(PROVISIONAL)</span>' : '') + '</div>' +
             '<div class="text-sm font-bold text-slate-800">' + escapeHtml(mainTitle) + '</div>' +
             (subCenter ? '<div class="text-[11px] text-slate-500">' + escapeHtml(subCenter) + '</div>' : '') +
           '</div>' +
@@ -4508,7 +4806,7 @@
             '<span>Exam: ' + escapeHtml(examLine) + '</span>' +
             '<span>Class: ' + escapeHtml(data.classHeading || data.className) + (bd.emisCode ? ' · EMIS: ' + escapeHtml(bd.emisCode) : '') + '</span>' +
           '</div>' +
-          '<table class="w-full border-collapse text-[11px] tabular-nums">' +
+          '<table class="w-full border-collapse text-[11px] tabular-nums relative z-0">' +
             '<thead>' +
               '<tr class="bg-slate-100/90 font-bold text-slate-800">' +
                 '<th colspan="' + leadSpan + '" class="border border-slate-300 px-2 py-1.5 text-left">Max. Marks</th>' +
@@ -4588,6 +4886,13 @@
             '<span>Class Teacher: ' + escapeHtml(data.classTeacherName || '____________________') + '</span>' +
             '<span>Result Date: ' + escapeHtml(bd.resultDate || '—') + '</span>' +
             '<span>Headmaster: ' + escapeHtml(bd.headmasterName || '____________________') + '</span>' +
+          '</div>' +
+          '<div class="mt-2 pt-1.5 border-t border-slate-200/80 flex items-center justify-between text-[9.5px] font-mono text-slate-400">' +
+            '<span>' + (isProvisional
+              ? ('PROVISIONAL COPY · Downloaded by ' + escapeHtml(state.session ? state.session.teacherName : 'Class Teacher') + ' · ' + escapeHtml(nowStamp))
+              : ('OFFICIAL RECORD' + (data.isLocked ? ' · LOCKED' : ''))) + '</span>' +
+            '<span>Ref: ' + escapeHtml(refCode) + '</span>' +
+          '</div>' +
           '</div>';
 
         el.repAwardSheetCapture.innerHTML = html;
@@ -4601,22 +4906,354 @@
         }
       }
 
+      // ---- WHATSAPP RESULT SHARING (ANY FORMAT — EXAM INCHARGE / ADMIN / HM) ----
+      function buildResultWhatsAppSummary(data) {
+        const bd = data.basicData || {};
+        const s = data.stats || {};
+        const school = data.isPrimary && data.primarySchoolName ? data.primarySchoolName : (bd.schoolName || 'School');
+        const exam = bd.examName ? (bd.examName + (bd.academicSession ? ' (' + bd.academicSession + ')' : '')) : (data.sheetExamTitle || 'Examination Result');
+        const top3 = (data.students || [])
+          .filter(function (st) { return st.position === '1st' || st.position === '2nd' || st.position === '3rd'; })
+          .slice(0, 5)
+          .map(function (st) { return '  • ' + st.position + ': ' + st.name + ' (' + st.percent + '%)'; });
+        const lines = [
+          '📋 *AWARD LIST — ' + school + '*',
+          '🏫 Class: *' + (data.classHeading || data.className) + '*',
+          '📝 Exam: ' + exam,
+          '📊 Enrolled: ' + (s.totalStudents || 0) + ' | Appeared: ' + (s.appearedCount || 0) + ' | Passed: ' + (s.passedCount || 0) + ' | Failed: ' + (s.failedCount || 0) + ' | Pass Rate: *' + (s.passRate || 0) + '%*'
+        ];
+        if (top3.length > 0) {
+          lines.push('🏆 *Position Holders:*');
+          lines.push(top3.join('\n'));
+        }
+        lines.push('🔖 Ref: ' + computeResultRefCode(data));
+        return lines.join('\n');
+      }
+
+      async function shareResultOnWhatsApp(fmt, data) {
+        if (!isExamManagerSession() || !data) return;
+        const summaryText = buildResultWhatsAppSummary(data);
+        if (fmt === 'text') {
+          window.open('https://wa.me/?text=' + encodeURIComponent(summaryText), '_blank', 'noopener,noreferrer');
+          return;
+        }
+        if (el.repShareWaBtn) el.repShareWaBtn.disabled = true;
+        try {
+          showToast('Preparing ' + fmt.toUpperCase() + ' for WhatsApp...', 'info');
+          let out = null;
+          if (fmt === 'pdf') out = generateClassResultPdf(data, { returnBlob: true });
+          else if (fmt === 'xlsx') out = await exportAwardListExcel(data, { returnBlob: true, silent: true });
+          else if (fmt === 'docx') out = await exportAwardListWord(data, { returnBlob: true, silent: true });
+          else if (fmt === 'png') out = await exportAwardListPng(data, { returnBlob: true, silent: true });
+          if (!out || !out.blob) return;
+
+          let sharedViaNative = false;
+          try {
+            const file = new File([out.blob], out.filename, { type: out.mime || out.blob.type });
+            if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                files: [file],
+                title: 'Award List — Class ' + data.className,
+                text: summaryText
+              });
+              sharedViaNative = true;
+            }
+          } catch (shareErr) {
+            if (shareErr && shareErr.name === 'AbortError') return;
+          }
+
+          if (!sharedViaNative) {
+            triggerFileDownload(out.blob, out.filename);
+            window.open('https://wa.me/?text=' + encodeURIComponent(summaryText), '_blank', 'noopener,noreferrer');
+            showToast('Downloaded ' + out.filename + ' — attach it in the opened WhatsApp chat!', 'success');
+          }
+        } catch (err) {
+          showToast('Could not prepare file for WhatsApp: ' + (err && err.message ? err.message : 'Error'), 'error');
+        } finally {
+          if (el.repShareWaBtn) el.repShareWaBtn.disabled = false;
+        }
+      }
+
+      // ---- ENGLISH / URDU TEACHER ALERTS ENGINE ----
+      function scanTeachersProgress() {
+        const assignments = (state.session && state.session.assignments) || [];
+        const phones = (state.session && state.session.teacherPhones) || {};
+        const map = {};
+        let totalSlots = 0;
+        let filledSlots = 0;
+
+        assignments.forEach(function (cls) {
+          (cls.subjects || []).forEach(function (subj) {
+            const tName = String(subj.assignedTeacher || '').trim() || '(Unassigned)';
+            const tot = (subj.students || []).length;
+            let ent = 0;
+            (subj.students || []).forEach(function (st) {
+              if (String(st.mark === null || st.mark === undefined ? '' : st.mark).trim() !== '') ent++;
+            });
+            totalSlots += tot;
+            filledSlots += ent;
+            const missing = Math.max(0, tot - ent);
+
+            if (!map[tName]) {
+              map[tName] = {
+                teacherName: tName,
+                phone: phones[tName] || '',
+                totalSubjects: 0,
+                completedSubjects: 0,
+                pendingSubjects: [],
+                allSubjects: [],
+                missingCount: 0,
+                totalMarksSlots: 0,
+                enteredMarksSlots: 0
+              };
+            }
+            const item = { className: cls.className, subjectName: subj.subjectName, entered: ent, total: tot, missing: missing };
+            map[tName].totalSubjects++;
+            map[tName].totalMarksSlots += tot;
+            map[tName].enteredMarksSlots += ent;
+            map[tName].allSubjects.push(item);
+            if (missing === 0 && tot > 0) map[tName].completedSubjects++;
+            else if (tot > 0) {
+              map[tName].pendingSubjects.push(item);
+              map[tName].missingCount += missing;
+            }
+          });
+        });
+
+        const list = Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) {
+          if (b.pendingSubjects.length !== a.pendingSubjects.length) return b.pendingSubjects.length - a.pendingSubjects.length;
+          return a.teacherName.localeCompare(b.teacherName);
+        });
+        const pendingTeachers = list.filter(function (t) { return t.pendingSubjects.length > 0 && t.teacherName !== '(Unassigned)'; });
+        const overallPct = totalSlots > 0 ? Math.round((filledSlots / totalSlots) * 100) : 0;
+        return { list: list, pendingTeachers: pendingTeachers, overallPct: overallPct, totalSlots: totalSlots, filledSlots: filledSlots };
+      }
+
+      function buildTeacherAlertMessage(teacherRec, lang, template, deadline) {
+        const bd = (state.session && state.session.basicData) || {};
+        const school = bd.schoolName || 'School';
+        const exam = bd.examName || 'Examination';
+        const sender = (state.session && state.session.teacherName) || 'Exam Incharge';
+        const senderRole = (state.session && state.session.role) || 'Exam Incharge';
+        const dl = String(deadline || '').trim();
+        const isUr = lang === 'ur';
+
+        if (!teacherRec) return '';
+        const pendingLines = (teacherRec.pendingSubjects || []).map(function (p) {
+          return isUr
+            ? ('• کلاس ' + p.className + ' — ' + p.subjectName + ' (' + p.missing + ' طلباء کے نمبر باقی، ' + p.entered + '/' + p.total + ')')
+            : ('• Class ' + p.className + ' — ' + p.subjectName + ' (' + p.missing + ' missing, ' + p.entered + '/' + p.total + ')');
+        });
+        const allLines = (teacherRec.allSubjects || []).map(function (p) {
+          return isUr
+            ? ('• کلاس ' + p.className + ' — ' + p.subjectName + ' (' + p.entered + '/' + p.total + ')')
+            : ('• Class ' + p.className + ' — ' + p.subjectName + ' (' + p.entered + '/' + p.total + ')');
+        });
+
+        if (isUr) {
+          if (template === 'deadline') {
+            return 'السلام علیکم ' + teacherRec.teacherName + ' صاحب،\n\n' +
+              '📢 *رزلٹ جمع کرانے کی آخری تاریخ کی اطلاع* (' + school + ' — ' + exam + ')\n' +
+              'براہِ کرم اپنے تمام مضامین کے نمبر' + (dl ? (' *' + dl + '* تک') : ' جلد از جلد') + ' لازمی مکمل کریں تاکہ حتمی ایوارڈ لسٹ اور ڈی ایم سی تیار کی جا سکیں:\n' +
+              (pendingLines.length ? pendingLines.join('\n') : allLines.join('\n')) + '\n\n' +
+              'تعاون کا شکریہ۔\n— ' + sender + ' (' + senderRole + ')';
+          }
+          if (template === 'verify') {
+            return 'السلام علیکم ' + teacherRec.teacherName + ' صاحب،\n\n' +
+              '🔍 *رزلٹ تصدیق / درستی کی درخواست* (' + school + ' — ' + exam + ')\n' +
+              'براہِ کرم ایپ میں درج کردہ اپنے درج ذیل مضامین کے نمبروں کی تصدیق فرما لیں' + (dl ? (' (' + dl + ' تک)') : '') + ' تاکہ رزلٹ لاک کرنے سے پہلے کوئی غلطی باقی نہ رہے:\n' +
+              allLines.join('\n') + '\n\n' +
+              'جزاک اللہ۔\n— ' + sender + ' (' + senderRole + ')';
+          }
+          if (template === 'custom') {
+            return 'السلام علیکم ' + teacherRec.teacherName + ' صاحب،\n\n' +
+              '📌 *امتحانی دفتر کی اطلاع* (' + school + ')\n' +
+              (dl ? ('مقررہ وقت: ' + dl + '\n') : '') +
+              '[یہاں اپنا پیغام لکھیں]\n\n' +
+              '— ' + sender + ' (' + senderRole + ')';
+          }
+          return 'السلام علیکم ' + teacherRec.teacherName + ' صاحب،\n\n' +
+            '📝 *باقی ماندہ نمبروں کی یاددہانی* (' + school + ' — ' + exam + ')\n' +
+            'آپ کے درج ذیل مضامین کے نمبر ابھی نامکمل ہیں:\n' +
+            (pendingLines.length ? pendingLines.join('\n') : 'تمام مضامین مکمل ہیں۔') + '\n\n' +
+            'براہِ کرم' + (dl ? (' *' + dl + '* تک') : ' جلد از جلد') + ' مارکس انٹری ایپ میں نمبر درج فرما دیں۔\n' +
+            'شکریہ!\n— ' + sender + ' (' + senderRole + ')';
+        }
+
+        if (template === 'deadline') {
+          return 'Assalam-o-Alaikum ' + teacherRec.teacherName + ',\n\n' +
+            '⏰ *Marks Submission Deadline Notice* (' + school + ' — ' + exam + ')\n' +
+            'Please ensure all subject marks are finalized' + (dl ? (' by *' + dl + '*') : ' at the earliest') + ' so Award Lists & DMCs can be locked:\n' +
+            (pendingLines.length ? pendingLines.join('\n') : allLines.join('\n')) + '\n\n' +
+            'Thank you.\n— ' + sender + ' (' + senderRole + ')';
+        }
+        if (template === 'verify') {
+          return 'Assalam-o-Alaikum ' + teacherRec.teacherName + ',\n\n' +
+            '🔍 *Result Verification Request* (' + school + ' — ' + exam + ')\n' +
+            'Please review and verify the entered marks for your subjects' + (dl ? (' before *' + dl + '*') : '') + ' prior to final result locking:\n' +
+            allLines.join('\n') + '\n\n' +
+            'Regards,\n— ' + sender + ' (' + senderRole + ')';
+        }
+        if (template === 'custom') {
+          return 'Assalam-o-Alaikum ' + teacherRec.teacherName + ',\n\n' +
+            '📌 *Exam Office Notice* (' + school + ')\n' +
+            (dl ? ('Deadline / Note: ' + dl + '\n') : '') +
+            '[Type your message here]\n\n' +
+            '— ' + sender + ' (' + senderRole + ')';
+        }
+        return 'Assalam-o-Alaikum ' + teacherRec.teacherName + ',\n\n' +
+          '📝 *Pending Marks Reminder* (' + school + ' — ' + exam + ')\n' +
+          'The following subjects still have pending marks:\n' +
+          (pendingLines.length ? pendingLines.join('\n') : 'All assigned subjects are complete.') + '\n\n' +
+          'Kindly complete entry in the Marks Portal' + (dl ? (' by *' + dl + '*') : ' at your earliest convenience') + '.\n' +
+          'Thank you!\n— ' + sender + ' (' + senderRole + ')';
+      }
+
+      function buildStaffGroupBroadcastMessage(scan, lang, deadline) {
+        const bd = (state.session && state.session.basicData) || {};
+        const school = bd.schoolName || 'School';
+        const exam = bd.examName || 'Examination';
+        const sender = (state.session && state.session.teacherName) || 'Exam Incharge';
+        const senderRole = (state.session && state.session.role) || 'Exam Incharge';
+        const dl = String(deadline || '').trim();
+        const isUr = lang === 'ur';
+
+        const pendingLines = scan.pendingTeachers.map(function (t) {
+          const subs = t.pendingSubjects.map(function (p) { return p.className + ' ' + p.subjectName; }).join(', ');
+          return '• *' + t.teacherName + '*: ' + subs;
+        });
+
+        if (isUr) {
+          return '📢 *رزلٹ انٹری کی تازہ صورتحال — ' + school + '*\n' +
+            '📝 امتحان: ' + exam + '\n' +
+            '📊 مجموعی پیش رفت: *' + scan.overallPct + '%* مکمل\n\n' +
+            (pendingLines.length
+              ? ('⏳ *باقی ماندہ مضامین:*\n' + pendingLines.join('\n') + '\n\nبراہِ کرم متعلقہ اساتذہ' + (dl ? (' *' + dl + '* تک') : ' جلد از جلد') + ' اپنے نمبر مکمل کر لیں۔')
+              : '✅ تمام کلاسز کے نمبر 100% مکمل ہو چکے ہیں! تمام اساتذہ کا شکریہ۔') +
+            '\n\n— ' + sender + ' (' + senderRole + ')';
+        }
+        return '📢 *Exam Marks Readiness Update — ' + school + '*\n' +
+          '📝 Exam: ' + exam + '\n' +
+          '📊 Overall Completion: *' + scan.overallPct + '%*\n\n' +
+          (pendingLines.length
+            ? ('⏳ *Pending Subjects by Teacher:*\n' + pendingLines.join('\n') + '\n\nKindly complete all pending entries' + (dl ? (' by *' + dl + '*') : ' as soon as possible') + '.')
+            : '✅ All classes are 100% complete! Thank you to all teachers.') +
+          '\n\n— ' + sender + ' (' + senderRole + ')';
+      }
+
+      function updateAlertsPendingBadge() {
+        if (!el.repAlertsPendingBadge) return;
+        if (!isExamManagerSession()) { el.repAlertsPendingBadge.classList.add('hidden'); return; }
+        const scan = scanTeachersProgress();
+        const cnt = scan.pendingTeachers.length;
+        el.repAlertsPendingBadge.textContent = String(cnt);
+        el.repAlertsPendingBadge.classList.toggle('hidden', cnt === 0);
+      }
+
+      function openWhatsAppChat(phone, text) {
+        const clean = normalizeClientPhone(phone || '');
+        const base = clean ? ('https://wa.me/' + clean + '?text=') : 'https://wa.me/?text=';
+        window.open(base + encodeURIComponent(text || ''), '_blank', 'noopener,noreferrer');
+      }
+
+      function selectAlertTargetInComposer(key, label, phone, messageText) {
+        state.alerts.selectedKey = key;
+        state.alerts.selectedLabel = label;
+        state.alerts.selectedPhone = phone || '';
+        if (el.alertsComposerRecipient) el.alertsComposerRecipient.textContent = label || 'Select a teacher or Staff Group';
+        if (el.alertsComposerPhonePill) {
+          el.alertsComposerPhonePill.textContent = phone ? ('+' + phone) : 'Select chat in WhatsApp';
+          el.alertsComposerPhonePill.classList.remove('hidden');
+        }
+        if (el.alertsComposerText) {
+          el.alertsComposerText.value = messageText || '';
+          el.alertsComposerText.dir = state.alerts.lang === 'ur' ? 'rtl' : 'ltr';
+        }
+      }
+
+      function renderTeacherAlertsPanel() {
+        if (!isExamManagerSession() || !el.alertsTeachersList) return;
+        const scan = scanTeachersProgress();
+        updateAlertsPendingBadge();
+
+        if (el.alertsScanSummary) {
+          el.alertsScanSummary.textContent = scan.pendingTeachers.length + ' teacher' + (scan.pendingTeachers.length === 1 ? '' : 's') + ' with pending marks · School progress ' + scan.overallPct + '%';
+        }
+
+        const visible = state.alerts.filter === 'PENDING'
+          ? scan.list.filter(function (t) { return t.pendingSubjects.length > 0; })
+          : scan.list;
+
+        if (visible.length === 0) {
+          el.alertsTeachersList.innerHTML =
+            '<div class="p-8 text-center text-xs text-emerald-700 font-medium bg-emerald-50/40">' +
+              'All assigned teachers have completed 100% of marks entry! You can switch "Show Teachers" to <strong>All Assigned Teachers</strong> to send verification or custom notices.' +
+            '</div>';
+        } else {
+          el.alertsTeachersList.innerHTML = visible.map(function (t) {
+            const isPending = t.pendingSubjects.length > 0;
+            const isSelected = state.alerts.selectedKey === t.teacherName;
+            const chips = (isPending ? t.pendingSubjects : t.allSubjects).slice(0, 4).map(function (p) {
+              return '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold ' +
+                (p.missing > 0 ? 'bg-amber-50 border border-amber-200/80 text-amber-800' : 'bg-emerald-50 border border-emerald-200/80 text-emerald-700') + '">' +
+                escapeHtml(p.className + ' · ' + p.subjectName) + (p.missing > 0 ? (' (' + p.missing + ' left)') : ' ✓') +
+              '</span>';
+            }).join('') + ((isPending ? t.pendingSubjects : t.allSubjects).length > 4 ? '<span class="text-[10px] text-slate-400 font-semibold">+' + ((isPending ? t.pendingSubjects : t.allSubjects).length - 4) + ' more</span>' : '');
+
+            return (
+              '<div data-alert-select-teacher="' + escapeHtml(t.teacherName) + '" class="alert-teacher-row px-4 py-3 flex items-start justify-between gap-3 cursor-pointer transition ' + (isSelected ? 'bg-indigo-50/60' : 'hover:bg-slate-50/80') + '">' +
+                '<div class="min-w-0 flex-1">' +
+                  '<div class="flex items-center gap-2 flex-wrap">' +
+                    '<span class="text-sm font-bold text-slate-900 leading-snug break-words">' + escapeHtml(t.teacherName) + '</span>' +
+                    (t.phone ? '<span class="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">+' + escapeHtml(t.phone) + '</span>' : '') +
+                    (isPending
+                      ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 tabular-nums">' + t.pendingSubjects.length + ' pending</span>'
+                      : '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">100% Done</span>') +
+                  '</div>' +
+                  '<div class="mt-1.5 flex items-center gap-1.5 flex-wrap">' + chips + '</div>' +
+                '</div>' +
+                '<button type="button" data-alert-quick-wa="' + escapeHtml(t.teacherName) + '" class="alert-quick-wa-btn min-h-[34px] px-3 rounded-xl bg-[#25D366] hover:bg-[#1fb857] text-white text-xs font-semibold shrink-0 shadow-2xs transition">WhatsApp</button>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        // Auto-populate composer if nothing selected yet or refresh currently selected target
+        if (state.alerts.selectedKey === '__GROUP__') {
+          selectAlertTargetInComposer('__GROUP__', '📢 Staff WhatsApp Group Broadcast', '', buildStaffGroupBroadcastMessage(scan, state.alerts.lang, state.alerts.deadline));
+        } else if (state.alerts.selectedKey) {
+          const matched = scan.list.find(function (t) { return t.teacherName === state.alerts.selectedKey; });
+          if (matched) {
+            selectAlertTargetInComposer(matched.teacherName, matched.teacherName, matched.phone, buildTeacherAlertMessage(matched, state.alerts.lang, state.alerts.template, state.alerts.deadline));
+          }
+        } else if (visible.length > 0) {
+          const first = visible[0];
+          selectAlertTargetInComposer(first.teacherName, first.teacherName, first.phone, buildTeacherAlertMessage(first, state.alerts.lang, state.alerts.template, state.alerts.deadline));
+        } else {
+          selectAlertTargetInComposer('__GROUP__', '📢 Staff WhatsApp Group Broadcast', '', buildStaffGroupBroadcastMessage(scan, state.alerts.lang, state.alerts.deadline));
+        }
+      }
+
       async function loadAndRenderSelectedReport(forceRefresh) {
         if (!state.session) return;
         const cname = state.reports.selectedClass;
         if (!cname) return;
 
         el.repErrorBox.classList.add('hidden');
-        el.repLoadingBox.classList.remove('hidden');
-        el.repPanelAward.classList.add('hidden');
-        el.repPanelDmcs.classList.add('hidden');
+        if (state.reports.activeTab !== 'alerts') {
+          el.repLoadingBox.classList.remove('hidden');
+          el.repPanelAward.classList.add('hidden');
+          el.repPanelDmcs.classList.add('hidden');
+        }
         if (el.repReloadIcon) el.repReloadIcon.classList.add('animate-spin');
 
         try {
           const res = await apiGetClassResult(state.session.teacherName, state.session.pin, cname);
           if (!res || !res.ok) {
-            el.repErrorBox.textContent = (res && res.error) || 'Could not load class result.';
-            el.repErrorBox.classList.remove('hidden');
+            if (state.reports.activeTab !== 'alerts') {
+              el.repErrorBox.textContent = (res && res.error) || 'Could not load class result.';
+              el.repErrorBox.classList.remove('hidden');
+            }
             state.reports.data = null;
             return;
           }
@@ -4624,11 +5261,14 @@
           if (el.repStatusMeta) {
             el.repStatusMeta.textContent = (res.students || []).length + ' students · ' + (res.subjects || []).length + ' subjects · Pass ' + ((res.stats && res.stats.passRate) || 0) + '%';
           }
+          updateReportLockUI();
           renderAwardListPreviewHtml(res);
           setReportTab(state.reports.activeTab);
         } catch (err) {
-          el.repErrorBox.textContent = 'Network error while loading Award List.';
-          el.repErrorBox.classList.remove('hidden');
+          if (state.reports.activeTab !== 'alerts') {
+            el.repErrorBox.textContent = 'Network error while loading Award List.';
+            el.repErrorBox.classList.remove('hidden');
+          }
         } finally {
           el.repLoadingBox.classList.add('hidden');
           if (el.repReloadIcon) el.repReloadIcon.classList.remove('animate-spin');
@@ -4640,7 +5280,23 @@
         const allowed = getReportableClassesForUser();
         if (allowed.length === 0) { showToast('No classes available for reports.', 'info'); return; }
 
-        if (el.repExportWholeSchoolBtn) el.repExportWholeSchoolBtn.classList.toggle('hidden', !state.session.isAdmin);
+        const isMgr = isExamManagerSession();
+        if (el.repHeaderSubtitle) {
+          el.repHeaderSubtitle.textContent = isMgr
+            ? 'Official Award Lists, Student DMCs, WhatsApp Result Sharing & Teacher Alerts'
+            : 'Provisional Award List for your assigned class (PDF & Image verification copy)';
+        }
+        if (el.repTabAwardLabel) el.repTabAwardLabel.textContent = isMgr ? 'Award List Studio' : 'Class Award List';
+        if (el.repTabDmcsBtn) el.repTabDmcsBtn.classList.toggle('hidden', !isMgr);
+        if (el.repTabAlertsBtn) el.repTabAlertsBtn.classList.toggle('hidden', !isMgr);
+        if (el.repExportWholeSchoolBtn) el.repExportWholeSchoolBtn.classList.toggle('hidden', !isMgr);
+        if (el.repExportExcelBtn) el.repExportExcelBtn.classList.toggle('hidden', !isMgr);
+        if (el.repExportWordBtn) el.repExportWordBtn.classList.toggle('hidden', !isMgr);
+        if (el.repShareWaWrap) el.repShareWaWrap.classList.toggle('hidden', !isMgr);
+        if (el.repProvisionalNotice) el.repProvisionalNotice.classList.toggle('hidden', isMgr);
+
+        if (!isMgr) state.reports.activeTab = 'award';
+        updateAlertsPendingBadge();
 
         if (allowed.length === 1) {
           state.reports.selectedClass = allowed[0].className;
@@ -4653,7 +5309,7 @@
           el.repSingleClassBadge.classList.add('hidden');
           el.repClassSelect.innerHTML = allowed.map(function (c) {
             const stuCount = c.subjects[0] ? c.subjects[0].students.length : 0;
-            return '<option value="' + escapeHtml(c.className) + '">Class ' + escapeHtml(c.className) + ' (' + stuCount + ' students)</option>';
+            return '<option value="' + escapeHtml(c.className) + '">Class ' + escapeHtml(c.className) + ' (' + stuCount + ' students)' + (c.isLocked ? ' 🔒' : '') + '</option>';
           }).join('');
           if (!state.reports.selectedClass || !allowed.some(function (c) { return c.className === state.reports.selectedClass; })) {
             state.reports.selectedClass = allowed[0].className;
@@ -4661,24 +5317,47 @@
           el.repClassSelect.value = state.reports.selectedClass;
         }
 
+        updateReportLockUI();
         showScreen('reports', opts);
-        loadAndRenderSelectedReport(true);
+        if (state.reports.activeTab === 'alerts' && isMgr) {
+          setReportTab('alerts');
+        } else {
+          loadAndRenderSelectedReport(true);
+        }
       }
 
       if (el.reportsTabsBar) {
         el.reportsTabsBar.addEventListener('click', function (e) {
           const btn = e.target.closest('[data-report-tab]');
-          if (btn && state.reports.data) setReportTab(btn.getAttribute('data-report-tab'));
+          if (!btn) return;
+          const tab = btn.getAttribute('data-report-tab');
+          if (tab === 'alerts') {
+            setReportTab('alerts');
+          } else if (state.reports.data) {
+            setReportTab(tab);
+          } else {
+            state.reports.activeTab = tab;
+            loadAndRenderSelectedReport(true);
+          }
         });
       }
       if (el.repClassSelect) {
         el.repClassSelect.addEventListener('change', function () {
           state.reports.selectedClass = el.repClassSelect.value;
+          updateReportLockUI();
           loadAndRenderSelectedReport(true);
         });
       }
       if (el.repReloadBtn) {
         el.repReloadBtn.addEventListener('click', function () { loadAndRenderSelectedReport(true); });
+      }
+      if (el.repToggleLockBtn) {
+        el.repToggleLockBtn.addEventListener('click', function () {
+          if (!isExamManagerSession() || !state.reports.selectedClass) return;
+          const clsObj = (state.session.assignments || []).find(function (c) { return c.className === state.reports.selectedClass; });
+          const curLocked = Boolean((state.reports.data && state.reports.data.isLocked) || (clsObj && clsObj.isLocked));
+          toggleClassResultLock(state.reports.selectedClass, !curLocked);
+        });
       }
       if (el.repExportPdfBtn) {
         el.repExportPdfBtn.addEventListener('click', function () {
@@ -4687,7 +5366,7 @@
       }
       if (el.repExportExcelBtn) {
         el.repExportExcelBtn.addEventListener('click', async function () {
-          if (!state.reports.data) return;
+          if (!state.reports.data || !isExamManagerSession()) return;
           el.repExportExcelBtn.disabled = true;
           try { await exportAwardListExcel(state.reports.data); }
           catch (err) { showToast('Could not generate Excel file: ' + err.message, 'error'); }
@@ -4696,7 +5375,7 @@
       }
       if (el.repExportWordBtn) {
         el.repExportWordBtn.addEventListener('click', async function () {
-          if (!state.reports.data) return;
+          if (!state.reports.data || !isExamManagerSession()) return;
           el.repExportWordBtn.disabled = true;
           try { await exportAwardListWord(state.reports.data); }
           catch (err) { showToast('Could not generate Word file: ' + err.message, 'error'); }
@@ -4712,9 +5391,26 @@
           finally { el.repExportPngBtn.disabled = false; }
         });
       }
+      if (el.repShareWaBtn && el.repShareWaMenu) {
+        el.repShareWaBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          el.repShareWaMenu.classList.toggle('hidden');
+        });
+        el.repShareWaMenu.addEventListener('click', function (e) {
+          const item = e.target.closest('[data-wa-share-fmt]');
+          if (!item || !state.reports.data) return;
+          el.repShareWaMenu.classList.add('hidden');
+          shareResultOnWhatsApp(item.getAttribute('data-wa-share-fmt'), state.reports.data);
+        });
+        document.addEventListener('click', function (e) {
+          if (!el.repShareWaMenu.classList.contains('hidden') && !e.target.closest('#repShareWaWrap')) {
+            el.repShareWaMenu.classList.add('hidden');
+          }
+        });
+      }
       if (el.repExportWholeSchoolBtn) {
         el.repExportWholeSchoolBtn.addEventListener('click', async function () {
-          if (!state.session || !state.session.isAdmin) return;
+          if (!isExamManagerSession()) return;
           el.repExportWholeSchoolBtn.disabled = true;
           el.repExportWholeSchoolLabel.textContent = 'Exporting...';
           try {
@@ -4731,17 +5427,101 @@
       }
       if (el.repDownloadDmcsBtn) {
         el.repDownloadDmcsBtn.addEventListener('click', function () {
-          if (state.reports.data) generateStudentDmcsPdf(state.reports.data, el.repDmcStudentSelect ? el.repDmcStudentSelect.value : 'ALL');
+          if (state.reports.data && isExamManagerSession()) generateStudentDmcsPdf(state.reports.data, el.repDmcStudentSelect ? el.repDmcStudentSelect.value : 'ALL');
         });
       }
       if (el.repDownloadSlipsBtn) {
         el.repDownloadSlipsBtn.addEventListener('click', function () {
-          if (state.reports.data) generateRollSlipsPdf(state.reports.data);
+          if (state.reports.data && isExamManagerSession()) generateRollSlipsPdf(state.reports.data);
         });
       }
       if (el.repDownloadAttendanceBtn) {
         el.repDownloadAttendanceBtn.addEventListener('click', function () {
-          if (state.reports.data) generateAttendanceSheetPdf(state.reports.data);
+          if (state.reports.data && isExamManagerSession()) generateAttendanceSheetPdf(state.reports.data);
+        });
+      }
+
+      // Teacher Alerts Event Listeners
+      if (el.alertsLangToggle) {
+        el.alertsLangToggle.addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-alert-lang]');
+          if (!btn) return;
+          state.alerts.lang = btn.getAttribute('data-alert-lang') === 'ur' ? 'ur' : 'en';
+          el.alertsLangToggle.querySelectorAll('[data-alert-lang]').forEach(function (b) {
+            const active = b.getAttribute('data-alert-lang') === state.alerts.lang;
+            b.className = 'px-3 py-1 rounded-lg text-xs font-semibold transition ' + (active ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900');
+          });
+          renderTeacherAlertsPanel();
+        });
+      }
+      if (el.alertsTemplateSelect) {
+        el.alertsTemplateSelect.addEventListener('change', function () {
+          state.alerts.template = el.alertsTemplateSelect.value || 'pending';
+          renderTeacherAlertsPanel();
+        });
+      }
+      if (el.alertsFilterSelect) {
+        el.alertsFilterSelect.addEventListener('change', function () {
+          state.alerts.filter = el.alertsFilterSelect.value || 'PENDING';
+          renderTeacherAlertsPanel();
+        });
+      }
+      if (el.alertsDeadlineInput) {
+        el.alertsDeadlineInput.addEventListener('input', function () {
+          state.alerts.deadline = el.alertsDeadlineInput.value;
+          renderTeacherAlertsPanel();
+        });
+      }
+      if (el.alertsBroadcastGroupBtn) {
+        el.alertsBroadcastGroupBtn.addEventListener('click', function () {
+          const scan = scanTeachersProgress();
+          const msg = buildStaffGroupBroadcastMessage(scan, state.alerts.lang, state.alerts.deadline);
+          selectAlertTargetInComposer('__GROUP__', '📢 Staff WhatsApp Group Broadcast', '', msg);
+          renderTeacherAlertsPanel();
+        });
+      }
+      if (el.alertsTeachersList) {
+        el.alertsTeachersList.addEventListener('click', function (e) {
+          const scan = scanTeachersProgress();
+          const quickBtn = e.target.closest('.alert-quick-wa-btn');
+          if (quickBtn) {
+            e.stopPropagation();
+            const tName = quickBtn.getAttribute('data-alert-quick-wa');
+            const rec = scan.list.find(function (t) { return t.teacherName === tName; });
+            if (!rec) return;
+            const msg = buildTeacherAlertMessage(rec, state.alerts.lang, state.alerts.template, state.alerts.deadline);
+            selectAlertTargetInComposer(rec.teacherName, rec.teacherName, rec.phone, msg);
+            openWhatsAppChat(rec.phone, msg);
+            return;
+          }
+          const row = e.target.closest('.alert-teacher-row');
+          if (row) {
+            const tName = row.getAttribute('data-alert-select-teacher');
+            const rec = scan.list.find(function (t) { return t.teacherName === tName; });
+            if (!rec) return;
+            const msg = buildTeacherAlertMessage(rec, state.alerts.lang, state.alerts.template, state.alerts.deadline);
+            selectAlertTargetInComposer(rec.teacherName, rec.teacherName, rec.phone, msg);
+            renderTeacherAlertsPanel();
+          }
+        });
+      }
+      if (el.alertsCopyMsgBtn) {
+        el.alertsCopyMsgBtn.addEventListener('click', async function () {
+          const txt = el.alertsComposerText ? el.alertsComposerText.value.trim() : '';
+          if (!txt) return;
+          try {
+            await navigator.clipboard.writeText(txt);
+            showToast('Message copied to clipboard!', 'success');
+          } catch (e) {
+            showToast('Select and copy the text from the box.', 'info');
+          }
+        });
+      }
+      if (el.alertsSendWaBtn) {
+        el.alertsSendWaBtn.addEventListener('click', function () {
+          const txt = el.alertsComposerText ? el.alertsComposerText.value.trim() : '';
+          if (!txt) { showToast('Select a teacher or broadcast first.', 'info'); return; }
+          openWhatsAppChat(state.alerts.selectedPhone, txt);
         });
       }
 
@@ -4850,16 +5630,20 @@
       el.retryTeachersBtn.addEventListener('click', loadTeachersList);
 
       function applyLoginResponse(res, pin) {
+        const isAdmin = Boolean(res.isAdmin);
+        const isExamManager = Boolean(res.isExamManager || isAdmin || res.role === 'Exam Incharge');
         state.session = {
           apiVersion: Number(res.apiVersion || (isDemoMode ? 4 : 3)),
           teacherName: res.teacherName, pin: pin, role: res.role || 'Teacher', assignedClass: res.assignedClass || '',
-          isAdmin: Boolean(res.isAdmin), examTitle: res.examTitle || 'Exam Marks Entry', basicData: res.basicData || {},
+          isAdmin: isAdmin, isExamManager: isExamManager,
+          examTitle: res.examTitle || 'Exam Marks Entry', basicData: res.basicData || {},
           classTabs: Array.isArray(res.classTabs) && res.classTabs.length ? res.classTabs : DEFAULT_CLASS_TABS.slice(),
           allTeacherNames: Array.isArray(res.allTeacherNames) ? res.allTeacherNames : state.teachers.slice(),
+          teacherPhones: (res.teacherPhones && typeof res.teacherPhones === 'object') ? res.teacherPhones : {},
           spreadsheetUrl: res.spreadsheetUrl || SPREADSHEET_URL,
           assignments: Array.isArray(res.assignments) ? res.assignments : []
         };
-        if (state.session.spreadsheetUrl) el.openGoogleSheetLink.href = state.session.spreadsheetUrl;
+        if (state.session.spreadsheetUrl && el.openGoogleSheetLink) el.openGoogleSheetLink.href = state.session.spreadsheetUrl;
         state.selectedClassFilter = 'ALL';
         persistSessionStorage();
       }
@@ -4902,14 +5686,14 @@
         el.dashRoleBadge.textContent = roleLabel;
         el.dashRoleBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide shrink-0 ' + getRoleBadgeStyle(state.session.role);
 
-        el.adminControlsBar.classList.toggle('hidden', !state.session.isAdmin);
+        el.adminControlsBar.classList.toggle('hidden', !isExamManagerSession());
         if (el.openGoogleSheetLink) el.openGoogleSheetLink.classList.toggle('hidden', !state.session.isAdmin);
-        if (state.session.isAdmin) {
+        if (isExamManagerSession()) {
           el.dashHeading.textContent = 'Marks & Results';
-          el.dashSubheading.textContent = 'Tap any subject to enter marks, download PDF, or open Manage for full class tools';
+          el.dashSubheading.textContent = 'Tap any subject to enter marks, or use Classes & Reports for full exam controls';
         } else if (state.session.role === 'Class Teacher') {
           el.dashHeading.textContent = 'Your Class & Subjects';
-          el.dashSubheading.textContent = 'Enter marks, update paper max marks, or tap ⋮ to manage students & PDF';
+          el.dashSubheading.textContent = 'Enter marks, manage your class students, or view your class Award List in Reports';
         } else {
           el.dashHeading.textContent = 'Your Assigned Subjects';
           el.dashSubheading.textContent = 'Tap any subject to enter marks or edit its paper max marks';
@@ -5071,7 +5855,7 @@
                 });
                 const pct = totalStudents > 0 ? Math.round((enteredCount / totalStudents) * 100) : 0;
                 const isComplete = totalStudents > 0 && enteredCount === totalStudents;
-                const showAssignedTeacher = (state.session.isAdmin || cls.isClassTeacherHere) && subj.assignedTeacher;
+                const showAssignedTeacher = (isExamManagerSession() || cls.isClassTeacherHere) && subj.assignedTeacher;
                 const canEditSubj = subj.canEditMaxMarks !== false;
 
                 return (
@@ -5190,16 +5974,13 @@
                     '</div>' +
                   '</div>' +
                   '<div class="flex items-center gap-1.5 shrink-0">' +
+                    (cls.isLocked
+                      ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 border border-amber-200/80 text-amber-800 whitespace-nowrap">🔒 Locked</span>'
+                      : '') +
                     '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums ' +
                       (classPct === 100 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80' : 'bg-slate-100 text-slate-600') + '">' +
                       (classPct === 100 ? 'Done' : classPct + '%') +
                     '</span>' +
-                    (hasPdfItem
-                      ? '<button type="button" data-pdf-class="' + escapeHtml(cls.className) + '" title="Export Class Result PDF" class="export-pdf-btn min-h-[30px] px-2 sm:px-2.5 rounded-lg bg-white hover:bg-emerald-50 border border-slate-200/90 hover:border-emerald-200 text-slate-700 hover:text-emerald-800 text-[11px] font-semibold inline-flex items-center gap-1 transition disabled:opacity-50 whitespace-nowrap">' +
-                          '<svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>' +
-                          '<span class="sm:hidden">Result PDF</span><span class="hidden sm:inline">Export Result PDF</span>' +
-                        '</button>'
-                      : '') +
                   '</div>' +
                 '</div>' +
                 '<div class="' + (isExpanded ? '' : 'hidden ') + 'px-3.5 pb-3.5 pt-2.5 border-t border-slate-100 rounded-b-2xl grid grid-cols-1 md:grid-cols-2 gap-2.5">' + sem1CardHtml + subjectCardsHtml + '</div>' +
@@ -5456,7 +6237,12 @@
           }
         }
 
-        const canEditMax = !isSem1 && subj.canEditMaxMarks !== false;
+        const isReadOnlyLocked = Boolean(cls.isLocked && !isExamManagerSession());
+        if (el.marksLockedBanner) el.marksLockedBanner.classList.toggle('hidden', !isReadOnlyLocked);
+        if (el.openVoiceModeBtn) el.openVoiceModeBtn.classList.toggle('hidden', isReadOnlyLocked);
+        if (el.clearAllMarksBtn) el.clearAllMarksBtn.classList.toggle('hidden', isReadOnlyLocked);
+
+        const canEditMax = !isSem1 && !isReadOnlyLocked && subj.canEditMaxMarks !== false;
         el.entryMaxMarksBtn.disabled = !canEditMax;
         el.entryMaxEditIcon.classList.toggle('hidden', !canEditMax);
 
@@ -5898,6 +6684,7 @@
 
         const targetWeight = cls.sem2Weight || 55;
         const showScalingChip = !isSem1 && cls.isTwoSemester && Number(subj.maxMarks) > 0 && Number(subj.maxMarks) !== targetWeight;
+        const isLockedRO = Boolean(cls.isLocked && !isExamManagerSession());
 
         el.studentListContainer.innerHTML = visibleStudents.map(function (st) {
           const val = state.workingMarks[st.rowNumber] !== undefined ? state.workingMarks[st.rowNumber] : '';
@@ -5905,7 +6692,8 @@
           const errMsg = state.validationErrors[st.rowNumber] || '';
           const scaledText = showScalingChip && !errMsg ? computeScaledPreview(val, subj.maxMarks, targetWeight) : '';
 
-          const inputClasses = isAbsent ? 'border-amber-300 bg-amber-50 text-amber-800'
+          const inputClasses = isLockedRO ? 'border-slate-200 bg-slate-100 text-slate-600 cursor-not-allowed'
+            : isAbsent ? 'border-amber-300 bg-amber-50 text-amber-800'
             : errMsg ? 'border-rose-500 bg-rose-50 text-rose-800 ring-1 ring-rose-400'
             : val !== '' ? 'border-emerald-300 bg-emerald-50/40 text-slate-900'
             : 'border-slate-300 bg-white text-slate-900';
@@ -5924,9 +6712,9 @@
                   '<p data-row-scaled="' + st.rowNumber + '" class="' + (scaledText ? '' : 'hidden ') + 'text-[11px] font-medium text-sky-700 mt-0.5 pl-1 tabular-nums">' + escapeHtml(scaledText) + '</p>' +
                 '</div>' +
                 '<div class="flex items-center gap-2 shrink-0">' +
-                  '<input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-mark-input="' + st.rowNumber + '" value="' + escapeHtml(val) + '" ' + (isAbsent ? 'readonly ' : '') + 'placeholder="0–' + escapeHtml(subj.maxMarks) + '" class="mark-input w-[84px] min-h-[44px] px-2 rounded-xl border text-center text-base font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition ' + inputClasses + '" />' +
+                  '<input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-mark-input="' + st.rowNumber + '" value="' + escapeHtml(val) + '" ' + ((isAbsent || isLockedRO) ? 'readonly ' : '') + (isLockedRO ? 'disabled ' : '') + 'placeholder="0–' + escapeHtml(subj.maxMarks) + '" class="mark-input w-[84px] min-h-[44px] px-2 rounded-xl border text-center text-base font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition ' + inputClasses + '" />' +
                   (!isSem1
-                    ? '<button type="button" data-absent-btn="' + st.rowNumber + '" aria-pressed="' + isAbsent + '" class="absent-btn w-[52px] min-h-[44px] rounded-xl border text-xs font-bold flex flex-col items-center justify-center leading-none transition active:scale-95 ' + absentBtnClasses + '"><span>A</span><span class="text-[9px] font-semibold opacity-75 mt-0.5">' + (isAbsent ? 'ABS' : 'Abs') + '</span></button>'
+                    ? '<button type="button" data-absent-btn="' + st.rowNumber + '" ' + (isLockedRO ? 'disabled ' : '') + 'aria-pressed="' + isAbsent + '" class="absent-btn w-[52px] min-h-[44px] rounded-xl border text-xs font-bold flex flex-col items-center justify-center leading-none transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed ' + absentBtnClasses + '"><span>A</span><span class="text-[9px] font-semibold opacity-75 mt-0.5">' + (isAbsent ? 'ABS' : 'Abs') + '</span></button>'
                     : '') +
                 '</div>' +
               '</div>' +
@@ -5993,6 +6781,8 @@
       }
 
       function updateEntryStatsAndFooter() {
+        const active = getActiveClassAndTarget();
+        const isLockedRO = Boolean(active && active.cls && active.cls.isLocked && !isExamManagerSession());
         const summary = computeEntrySummary();
         el.statEntered.textContent = summary.entered + '/' + summary.total;
         el.statAbsent.textContent = String(summary.absent);
@@ -6002,7 +6792,13 @@
           el.marksProgressFill.style.width = pct + '%';
           el.marksProgressFill.className = 'h-full transition-all duration-300 ' + (pct === 100 ? 'bg-emerald-500' : 'bg-indigo-500');
         }
-        if (el.clearAllMarksBtn) el.clearAllMarksBtn.disabled = summary.entered === 0;
+        if (el.clearAllMarksBtn) el.clearAllMarksBtn.disabled = isLockedRO || summary.entered === 0;
+        if (isLockedRO) {
+          el.submitBarLabel.textContent = '🔒 Result Locked (Read-Only)';
+          el.validationSummaryBar.classList.add('hidden');
+          el.openConfirmModalBtn.disabled = true;
+          return;
+        }
         el.submitBarLabel.textContent = 'Submit Result (' + summary.entered + '/' + summary.total + ')';
         if (summary.errors > 0) {
           el.validationSummaryText.textContent = summary.errors + (summary.errors === 1 ? ' mark exceeds Max Marks or is invalid' : ' marks exceed Max Marks or are invalid');
@@ -6414,7 +7210,7 @@
 
       // Unified Subject Dialog: also handles "+ Add Subject" in the exact same modal!
       function openAddSubjectModal(className) {
-        if (!state.session || !state.session.isAdmin) return;
+        if (!isExamManagerSession()) return;
         const cls = (state.session.assignments || []).find(function (c) { return c.className === className; });
         const bd = state.session.basicData || {};
         state.subjectModalMode = 'add';
@@ -6791,7 +7587,7 @@
       }
 
       function openDeleteSubjectsModal(className) {
-        if (!state.session || !state.session.isAdmin) return;
+        if (!isExamManagerSession()) return;
         const cls = (state.session.assignments || []).find(function (c) { return c.className === className; });
         if (!cls || cls.subjects.length < 2) {
           showToast('At least 1 subject must remain in a class.', 'info');
@@ -6910,15 +7706,85 @@
         updatePdfHeaderPreview();
       }
 
+      function updatePolicyLockSummaryUI() {
+        const assignments = (state.session && state.session.assignments) || [];
+        const lockedCount = assignments.filter(function (c) { return Boolean(c.isLocked); }).length;
+        if (el.policyLockSummaryPill) {
+          el.policyLockSummaryPill.textContent = lockedCount + ' of ' + assignments.length + ' locked';
+          el.policyLockSummaryPill.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap shrink-0 ' +
+            (lockedCount > 0 ? 'bg-amber-50 border border-amber-200/80 text-amber-800' : 'bg-slate-100 text-slate-700');
+        }
+      }
+
+      async function toggleClassResultLock(className, shouldLock) {
+        if (!isExamManagerSession() || !className) return;
+        if (el.detailToggleLockBtn) el.detailToggleLockBtn.disabled = true;
+        if (el.repToggleLockBtn) el.repToggleLockBtn.disabled = true;
+        try {
+          const res = await apiManageClass({
+            teacherName: state.session.teacherName, pin: state.session.pin,
+            subAction: 'setLock', className: className, locked: Boolean(shouldLock)
+          });
+          if (!res || !res.ok) { showToast((res && res.error) || 'Could not update result lock.', 'error'); return; }
+          if (Array.isArray(res.assignments)) state.session.assignments = res.assignments;
+          if (state.reports && state.reports.data && state.reports.data.className === className) {
+            state.reports.data.isLocked = Boolean(shouldLock);
+            updateReportLockUI();
+          }
+          renderDashboard();
+          syncClassesAndDetailViews();
+          updatePolicyLockSummaryUI();
+          showToast((shouldLock ? '🔒 Locked ' : '🔓 Unlocked ') + 'Class ' + className + '.', 'success');
+        } catch (err) {
+          showToast('Network error while updating result lock.', 'error');
+        } finally {
+          if (el.detailToggleLockBtn) el.detailToggleLockBtn.disabled = false;
+          if (el.repToggleLockBtn) el.repToggleLockBtn.disabled = false;
+        }
+      }
+
+      async function toggleAllClassResultLocks(shouldLock) {
+        if (!isExamManagerSession()) return;
+        if (el.lockAllClassesBtn) el.lockAllClassesBtn.disabled = true;
+        if (el.unlockAllClassesBtn) el.unlockAllClassesBtn.disabled = true;
+        try {
+          const res = await apiManageClass({
+            teacherName: state.session.teacherName, pin: state.session.pin,
+            subAction: 'setLockAll', locked: Boolean(shouldLock)
+          });
+          if (!res || !res.ok) { showToast((res && res.error) || 'Could not update class locks.', 'error'); return; }
+          if (Array.isArray(res.assignments)) state.session.assignments = res.assignments;
+          if (state.reports && state.reports.data) {
+            state.reports.data.isLocked = Boolean(shouldLock);
+            updateReportLockUI();
+          }
+          renderDashboard();
+          syncClassesAndDetailViews();
+          updatePolicyLockSummaryUI();
+          showToast((shouldLock ? '🔒 Locked all ' : '🔓 Unlocked all ') + (res.count || state.session.assignments.length) + ' classes.', 'success');
+        } catch (err) {
+          showToast('Network error while updating class locks.', 'error');
+        } finally {
+          if (el.lockAllClassesBtn) el.lockAllClassesBtn.disabled = false;
+          if (el.unlockAllClassesBtn) el.unlockAllClassesBtn.disabled = false;
+        }
+      }
+
+      if (el.lockAllClassesBtn) el.lockAllClassesBtn.addEventListener('click', function () { toggleAllClassResultLocks(true); });
+      if (el.unlockAllClassesBtn) el.unlockAllClassesBtn.addEventListener('click', function () { toggleAllClassResultLocks(false); });
+
       function renderExamPolicyPage() {
-        if (!state.session || !state.session.isAdmin) return;
+        if (!isExamManagerSession()) return;
         syncBasicDataInputsFromState();
         populateBulkMaxScope();
+        updatePolicyLockSummaryUI();
+        if (el.examPolicyHeading) el.examPolicyHeading.textContent = state.session.isAdmin ? 'Settings' : 'Exam Policy';
+        if (el.examPolicySettingsSubtabs) el.examPolicySettingsSubtabs.classList.toggle('hidden', !state.session.isAdmin);
         if (el.examPolicyError) el.examPolicyError.classList.add('hidden');
       }
 
       function openExamPolicyScreen(opts) {
-        if (!state.session || !state.session.isAdmin) return;
+        if (!isExamManagerSession()) return;
         renderExamPolicyPage();
         showScreen('exam-policy', opts);
       }
@@ -7053,7 +7919,7 @@
         if (el.screenClassDetail && !el.screenClassDetail.classList.contains('hidden')) {
           const exists = state.session && (state.session.assignments || []).some(function (c) { return c.className === state.detailClassName; });
           if (exists) renderClassDetailScreen();
-          else if (state.session && state.session.isAdmin) { renderClassesPage(); showScreen('classes', { replace: true }); }
+          else if (state.session && isExamManagerSession()) { renderClassesPage(); showScreen('classes', { replace: true }); }
           else { renderDashboard(); showScreen('dashboard', { replace: true }); }
         }
         if (el.screenExamPolicy && !el.screenExamPolicy.classList.contains('hidden')) {
@@ -7138,6 +8004,9 @@
                       (cls.isTwoSemester
                         ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-sky-50 border border-sky-200/80 text-sky-700 text-[10px] font-semibold tabular-nums">' + (cls.sem1Weight || 45) + '/' + (cls.sem2Weight || 55) + '%</span>'
                         : '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-semibold">Single Term</span>') +
+                      (cls.isLocked
+                        ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-[10px] font-semibold">🔒 Locked</span>'
+                        : '') +
                       (cls.isPrimary && cls.primarySchoolName
                         ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-[10px] font-semibold leading-snug break-words">' + escapeHtml(cls.primarySchoolName) + '</span>'
                         : '') +
@@ -7164,6 +8033,7 @@
                     (!cls.isTwoSemester
                       ? '<button type="button" data-cp-action="upgrade" data-cp-class="' + escapeHtml(cls.className) + '" class="cp-action-btn w-full px-3.5 py-2 text-left text-xs font-medium text-sky-700 hover:bg-sky-50/80 flex items-center gap-2.5 transition"><span>Upgrade to 45/55%</span></button>'
                       : '') +
+                    '<button type="button" data-cp-action="toggleLock" data-cp-class="' + escapeHtml(cls.className) + '" class="cp-action-btn w-full px-3.5 py-2 text-left text-xs font-medium text-amber-800 hover:bg-amber-50 flex items-center gap-2.5 transition"><span>' + (cls.isLocked ? '🔓 Unlock Result' : '🔒 Lock Result') + '</span></button>' +
                     '<div class="my-1 border-t border-slate-100"></div>' +
                     '<button type="button" data-cp-action="delete" data-cp-class="' + escapeHtml(cls.className) + '" ' + (assignments.length <= 1 ? 'disabled ' : '') + 'class="cp-action-btn w-full px-3.5 py-2 text-left text-xs font-medium text-rose-600 hover:bg-rose-50 flex items-center gap-2.5 transition disabled:opacity-40"><span>Delete Class</span></button>' +
                   '</div>' +
@@ -7182,7 +8052,7 @@
       }
 
       function openClassesScreen() {
-        if (!state.session || !state.session.isAdmin) return;
+        if (!isExamManagerSession()) return;
         state.selectedClasses = {};
         state.classesSelectMode = false;
         state.openClassesPageMenu = '';
@@ -7300,6 +8170,10 @@
             else if (action === 'edit') openEditClassModal(cname);
             else if (action === 'promote') openPromoteClassModal(cname);
             else if (action === 'upgrade') runUpgradeClassToTwoSem(cname);
+            else if (action === 'toggleLock') {
+              const targetCls = (state.session.assignments || []).find(function (c) { return c.className === cname; });
+              if (targetCls) toggleClassResultLock(cname, !targetCls.isLocked);
+            }
             else if (action === 'delete') promptDeleteSingleClass(cname);
             return;
           }
@@ -7397,19 +8271,19 @@
       }
 
       function updateDetailBulkSubjectsUI(visibleSubjects, totalSubjectsCount) {
-        const isAdmin = Boolean(state.session && state.session.isAdmin);
+        const isExamManager = isExamManagerSession();
         const selectedCols = Object.keys(state.detailSelectedSubjects || {}).filter(function (k) { return state.detailSelectedSubjects[k]; });
         const count = selectedCols.length;
         if (el.detailBulkDeleteSubjectsBtn) {
-          el.detailBulkDeleteSubjectsBtn.classList.toggle('hidden', !isAdmin || count === 0);
+          el.detailBulkDeleteSubjectsBtn.classList.toggle('hidden', !isExamManager || count === 0);
         }
         if (el.detailBulkDeleteSubjectsLabel) {
           el.detailBulkDeleteSubjectsLabel.textContent = 'Delete Selected (' + count + ')';
         }
         if (el.detailSelectAllSubjectsCb) {
           const vis = Array.isArray(visibleSubjects) ? visibleSubjects : [];
-          el.detailSelectAllSubjectsCb.disabled = !isAdmin || totalSubjectsCount < 2 || vis.length === 0;
-          el.detailSelectAllSubjectsCb.checked = isAdmin && vis.length > 0 && vis.every(function (s) { return Boolean(state.detailSelectedSubjects[s.colIndex]); });
+          el.detailSelectAllSubjectsCb.disabled = !isExamManager || totalSubjectsCount < 2 || vis.length === 0;
+          el.detailSelectAllSubjectsCb.checked = isExamManager && vis.length > 0 && vis.every(function (s) { return Boolean(state.detailSelectedSubjects[s.colIndex]); });
         }
       }
 
@@ -7450,28 +8324,36 @@
         const assignments = state.session.assignments || [];
         const classIdx = assignments.findIndex(function (c) { return c.className === state.detailClassName; });
         if (classIdx === -1) {
-          if (state.session.isAdmin) openClassesScreen();
+          if (isExamManagerSession()) openClassesScreen();
           else { renderDashboard(); showScreen('dashboard', { replace: true }); }
           return;
         }
         const cls = assignments[classIdx];
-        const isAdmin = Boolean(state.session.isAdmin);
-        if (!isAdmin && !cls.isClassTeacherHere) {
+        const isExamManager = isExamManagerSession();
+        if (!isExamManager && !cls.isClassTeacherHere) {
           renderDashboard(); showScreen('dashboard', { replace: true }); return;
         }
         const canEditStudents = Boolean(cls.canEditStudents);
         const stats = getClassStatsHelper(cls);
 
-        // Header (no redundant breadcrumbs; Back button shown only for Admin drilling in from Classes)
-        if (el.backFromClassDetailBtn) el.backFromClassDetailBtn.classList.toggle('hidden', !isAdmin);
+        // Header (no redundant breadcrumbs; Back button shown only for Exam Manager drilling in from Classes)
+        if (el.backFromClassDetailBtn) el.backFromClassDetailBtn.classList.toggle('hidden', !isExamManager);
         el.detailClassTitle.textContent = 'Class ' + cls.className;
         el.detailFormatBadge.textContent = cls.isTwoSemester ? ('Spring ' + (cls.sem1Weight || 45) + '% / Autumn ' + (cls.sem2Weight || 55) + '%') : 'Single Term';
         el.detailFormatBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold whitespace-nowrap ' +
           (cls.isTwoSemester ? 'bg-sky-50 border border-sky-200/80 text-sky-700' : 'bg-slate-100 text-slate-600');
         el.detailClassSubtitle.textContent = stats.studentCount + ' students · ' + stats.subjectCount + ' subjects' + (cls.examTitle ? ' · ' + cls.examTitle : '');
 
-        if (el.detailExportPdfBtn) el.detailExportPdfBtn.classList.toggle('hidden', !cls.canExportPdf);
-        if (el.detailHeaderEditClassBtn) el.detailHeaderEditClassBtn.classList.toggle('hidden', !isAdmin);
+        if (el.detailLockBadge) el.detailLockBadge.classList.toggle('hidden', !cls.isLocked);
+        if (el.detailToggleLockBtn) {
+          el.detailToggleLockBtn.classList.toggle('hidden', !isExamManager);
+          if (el.detailToggleLockLabel) el.detailToggleLockLabel.textContent = cls.isLocked ? '🔓 Unlock Result' : '🔒 Lock Result';
+          el.detailToggleLockBtn.className = 'min-h-[36px] px-3 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition disabled:opacity-50 ' +
+            (cls.isLocked
+              ? 'bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900'
+              : 'bg-white hover:bg-amber-50 border border-slate-200/90 hover:border-amber-200 text-slate-700 hover:text-amber-800');
+        }
+        if (el.detailHeaderEditClassBtn) el.detailHeaderEditClassBtn.classList.toggle('hidden', !isExamManager);
 
         // Overview stats & cards
         el.detailTabStudentsCount.textContent = String(stats.studentCount);
@@ -7490,10 +8372,10 @@
           el.detailPrimarySchoolLine.classList.add('hidden');
         }
 
-        // Role-scoped Admin lifecycle visibility
-        if (el.detailAssignTeacherBtn) el.detailAssignTeacherBtn.classList.toggle('hidden', !isAdmin);
-        if (el.detailAdminLifecycleSection) el.detailAdminLifecycleSection.classList.toggle('hidden', !isAdmin);
-        if (el.detailUpgradeCardBtn) el.detailUpgradeCardBtn.classList.toggle('hidden', !isAdmin || cls.isTwoSemester);
+        // Role-scoped Exam Manager lifecycle visibility
+        if (el.detailAssignTeacherBtn) el.detailAssignTeacherBtn.classList.toggle('hidden', !isExamManager);
+        if (el.detailAdminLifecycleSection) el.detailAdminLifecycleSection.classList.toggle('hidden', !isExamManager);
+        if (el.detailUpgradeCardBtn) el.detailUpgradeCardBtn.classList.toggle('hidden', !isExamManager || cls.isTwoSemester);
         if (el.detailDeleteClassBtn) el.detailDeleteClassBtn.disabled = assignments.length <= 1;
 
         // Students Tab controls & structured list (Roll · Student Name · Father Name · Actions)
@@ -7555,8 +8437,8 @@
         updateDetailBulkStudentsUI(filteredStu);
 
         // Subjects Tab controls, optional Spring (45%) strip & structured table/list
-        if (el.detailAddSubjectBtn) el.detailAddSubjectBtn.classList.toggle('hidden', !isAdmin);
-        if (el.detailSelectAllSubjWrap) el.detailSelectAllSubjWrap.classList.toggle('opacity-0', !isAdmin);
+        if (el.detailAddSubjectBtn) el.detailAddSubjectBtn.classList.toggle('hidden', !isExamManager);
+        if (el.detailSelectAllSubjWrap) el.detailSelectAllSubjWrap.classList.toggle('opacity-0', !isExamManager);
 
         if (el.detailSem1QuickWrap) {
           if (cls.isTwoSemester && Array.isArray(cls.sem1Students)) {
@@ -7595,7 +8477,7 @@
               String(entry.subj.assignedTeacher || '').toLowerCase().indexOf(subjq) !== -1;
           });
 
-        const canDeleteAnySubj = isAdmin && cls.subjects.length >= 2;
+        const canDeleteAnySubj = isExamManager && cls.subjects.length >= 2;
 
         if (visibleSubjs.length === 0) {
           el.detailSubjectsList.innerHTML =
@@ -7681,7 +8563,7 @@
       function openClassDetailScreen(className, initialTab, returnTo) {
         if (!state.session) return;
         const cls = (state.session.assignments || []).find(function (c) { return c.className === className; });
-        if (!cls || (!state.session.isAdmin && !cls.isClassTeacherHere)) return;
+        if (!cls || (!isExamManagerSession() && !cls.isClassTeacherHere)) return;
 
         state.detailClassName = className;
         state.detailActiveTab = initialTab || 'overview';
@@ -7689,7 +8571,7 @@
         state.detailSubjectSearch = '';
         state.detailSelectedStudents = {};
         state.detailSelectedSubjects = {};
-        state.detailReturnScreen = returnTo || (state.session.isAdmin ? 'classes' : 'dashboard');
+        state.detailReturnScreen = returnTo || (isExamManagerSession() ? 'classes' : 'dashboard');
         if (el.detailStudentSearchInput) el.detailStudentSearchInput.value = '';
         if (el.detailSubjectSearchInput) el.detailSubjectSearchInput.value = '';
         renderClassDetailScreen();
@@ -7697,7 +8579,7 @@
       }
 
       function leaveClassDetailScreen() {
-        if (state.session && state.session.isAdmin && state.detailReturnScreen !== 'dashboard') {
+        if (isExamManagerSession() && state.detailReturnScreen !== 'dashboard') {
           renderClassesPage(); showScreen('classes');
         } else {
           renderDashboard(); showScreen('dashboard');
@@ -7713,22 +8595,12 @@
         });
       }
 
-      if (el.detailExportPdfBtn) {
-        el.detailExportPdfBtn.addEventListener('click', async function () {
+      if (el.detailToggleLockBtn) {
+        el.detailToggleLockBtn.addEventListener('click', function () {
           if (!state.session || !state.detailClassName) return;
-          const cname = state.detailClassName;
-          el.detailExportPdfBtn.disabled = true;
-          showToast('Generating Result PDF for Class ' + cname + '...', 'info');
-          try {
-            const res = await apiGetClassResult(state.session.teacherName, state.session.pin, cname);
-            if (!res.ok) { showToast(res.error || 'Could not load class result for PDF.', 'error'); return; }
-            generateClassResultPdf(res);
-            showToast('Downloaded Result PDF for Class ' + cname + '!', 'success');
-          } catch (err) {
-            showToast('Network error while generating Result PDF.', 'error');
-          } finally {
-            el.detailExportPdfBtn.disabled = false;
-          }
+          const cls = (state.session.assignments || []).find(function (c) { return c.className === state.detailClassName; });
+          if (!cls) return;
+          toggleClassResultLock(cls.className, !cls.isLocked);
         });
       }
 
@@ -7884,7 +8756,7 @@
       if (el.detailSelectAllSubjectsCb) {
         el.detailSelectAllSubjectsCb.addEventListener('change', function () {
           const cls = (state.session && state.session.assignments || []).find(function (c) { return c.className === state.detailClassName; });
-          if (!cls || !state.session.isAdmin) return;
+          if (!cls || !isExamManagerSession()) return;
           const subjq = (state.detailSubjectSearch || '').trim().toLowerCase();
           const vis = cls.subjects.filter(function (s) {
             if (!subjq) return true;
@@ -7922,7 +8794,7 @@
           const delBtn = e.target.closest('.detail-del-subj-btn');
           if (delBtn) {
             e.stopPropagation();
-            if (!state.session.isAdmin || cls.subjects.length < 2) {
+            if (!isExamManagerSession() || cls.subjects.length < 2) {
               showToast('At least 1 subject must remain in a class.', 'info');
               return;
             }
@@ -7972,7 +8844,7 @@
       }
       if (el.detailBulkDeleteSubjectsBtn) {
         el.detailBulkDeleteSubjectsBtn.addEventListener('click', function () {
-          if (!state.session || !state.session.isAdmin) return;
+          if (!isExamManagerSession()) return;
           const cls = (state.session.assignments || []).find(function (c) { return c.className === state.detailClassName; });
           if (!cls) return;
           const selected = cls.subjects.filter(function (s) { return Boolean(state.detailSelectedSubjects[s.colIndex]); });
@@ -8011,7 +8883,7 @@
       // MODAL 14: ASSIGN CLASS TEACHER
       // =========================================================================
       function openAssignClassTeacherModal(className) {
-        if (!state.session || !state.session.isAdmin) return;
+        if (!isExamManagerSession()) return;
         const cls = (state.session.assignments || []).find(function (c) { return c.className === className; });
         if (!cls) return;
         state.assignTeacherClassName = className;
@@ -8057,7 +8929,7 @@
       // MODAL 15: EDIT / RENAME CLASS INFO
       // =========================================================================
       function openEditClassModal(className) {
-        if (!state.session || !state.session.isAdmin) return;
+        if (!isExamManagerSession()) return;
         const cls = (state.session.assignments || []).find(function (c) { return c.className === className; });
         if (!cls) return;
         state.editClassOriginalName = className;
@@ -8168,7 +9040,7 @@
       }
 
       async function openPromoteClassModal(sourceClassName) {
-        if (!state.session || !state.session.isAdmin) return;
+        if (!isExamManagerSession()) return;
         const assignments = state.session.assignments || [];
         const cls = assignments.find(function (c) { return c.className === sourceClassName; });
         if (!cls) return;
@@ -8353,7 +9225,7 @@
       }
 
       function openAddClassWizard() {
-        if (!state.session || !state.session.isAdmin) return;
+        if (!isExamManagerSession()) return;
         closeManageClassesModal();
 
         const tabs = state.session.classTabs || [];
@@ -8843,7 +9715,7 @@
                 (!isSelf
                   ? '<input type="checkbox" data-select-user="' + escapeHtml(u.userName) + '" ' + (isSel ? 'checked ' : '') + 'aria-label="Select ' + escapeHtml(u.userName) + '" class="user-select-cb w-4 h-4 rounded accent-rose-600 shrink-0 cursor-pointer" />'
                   : '<span class="w-4 shrink-0"></span>') +
-                '<div class="min-w-0 flex-1 sm:grid sm:grid-cols-[minmax(140px,1.2fr)_minmax(140px,1fr)_90px] sm:items-center sm:gap-3">' +
+                '<div class="min-w-0 flex-1 sm:grid sm:grid-cols-[minmax(140px,1.15fr)_minmax(140px,1fr)_130px_90px] sm:items-center sm:gap-3">' +
                   '<div class="flex items-center gap-1.5 min-w-0">' +
                     '<span class="font-semibold text-sm text-slate-900 leading-snug break-words">' + escapeHtml(u.userName) + '</span>' +
                     (isSelf ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 shrink-0">You</span>' : '') +
@@ -8851,7 +9723,9 @@
                   '<div class="mt-1 sm:mt-0 flex items-center gap-1.5 flex-wrap">' +
                     '<span class="inline-flex items-center px-2 py-0.5 rounded-full border text-[11px] font-medium ' + getRolePillStyleLight(u.role) + '">' + escapeHtml(roleText) + '</span>' +
                     '<span class="sm:hidden inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-mono font-semibold tabular-nums">PIN ' + escapeHtml(u.pin) + '</span>' +
+                    (u.phone ? '<span class="sm:hidden inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-mono tabular-nums">+' + escapeHtml(u.phone) + '</span>' : '') +
                   '</div>' +
+                  '<div class="hidden sm:block text-xs font-mono tabular-nums ' + (u.phone ? 'text-emerald-700 font-medium' : 'text-slate-400 italic') + '">' + (u.phone ? ('+' + escapeHtml(u.phone)) : 'No phone') + '</div>' +
                   '<div class="hidden sm:block text-xs font-mono font-semibold text-slate-600 tabular-nums">PIN ' + escapeHtml(u.pin) + '</div>' +
                 '</div>' +
               '</div>' +
@@ -8883,6 +9757,7 @@
         el.userEditName.value = isEdit ? userObj.userName : '';
         el.userEditPin.value = isEdit ? userObj.pin : generateUniqueClientPin('');
         el.userEditRole.value = isEdit ? userObj.role : 'Teacher';
+        if (el.userEditPhone) el.userEditPhone.value = isEdit ? (userObj.phone || '') : '';
         renderAssignedClassCheckboxes(isEdit ? userObj.assignedClass : '');
         el.assignedClassGroup.classList.toggle('hidden', el.userEditRole.value !== 'Class Teacher');
         el.userModalError.classList.add('hidden');
@@ -8978,6 +9853,7 @@
         const newName = el.userEditName.value.trim();
         const targetPin = el.userEditPin.value.trim();
         const newRole = el.userEditRole.value;
+        const phoneVal = el.userEditPhone ? el.userEditPhone.value.trim() : '';
         const checkedClasses = Array.prototype.slice.call(el.assignedClassCheckboxes.querySelectorAll('.assigned-class-cb:checked')).map(function (cb) { return cb.value; });
         const assignedClassStr = newRole === 'Class Teacher' ? checkedClasses.join(', ') : '';
 
@@ -8989,10 +9865,11 @@
 
         el.saveUserSubmitBtn.disabled = true; el.cancelUserModalBtn.disabled = true; el.saveUserLabel.textContent = 'Saving...'; el.saveUserSpinner.classList.remove('hidden'); el.userModalError.classList.add('hidden');
         try {
-          const res = await apiSaveUser({ teacherName: state.session.teacherName, pin: state.session.pin, originalUserName: state.editingUserOriginalName, userName: newName, newPin: targetPin, role: newRole, assignedClass: assignedClassStr });
+          const res = await apiSaveUser({ teacherName: state.session.teacherName, pin: state.session.pin, originalUserName: state.editingUserOriginalName, userName: newName, newPin: targetPin, role: newRole, assignedClass: assignedClassStr, phone: phoneVal });
           if (!res.ok) { el.userModalError.textContent = res.error || 'Could not save user.'; el.userModalError.classList.remove('hidden'); return; }
           if (state.editingUserOriginalName === state.session.teacherName) { state.session.teacherName = newName; state.session.pin = targetPin; state.session.role = newRole; persistSessionStorage(); }
           state.usersList = Array.isArray(res.users) ? res.users : state.usersList;
+          if (res.teacherPhones && typeof res.teacherPhones === 'object') state.session.teacherPhones = res.teacherPhones;
           if (Array.isArray(res.allTeacherNames)) { state.session.allTeacherNames = res.allTeacherNames; state.teachers = res.allTeacherNames; }
           el.userEditorModal.classList.add('hidden'); renderUsersList();
           showToast('Saved user "' + newName + '" to UsersManagement.', 'success');
