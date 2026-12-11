@@ -532,8 +532,8 @@
           <div class="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto no-scrollbar shrink-0">
             <div id="classesFilterTabs" class="flex items-center gap-1.5 whitespace-nowrap">
               <button type="button" data-classes-filter="ALL" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">All</button>
-              <button type="button" data-classes-filter="TWO_SEM" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 transition">45/55%</button>
-              <button type="button" data-classes-filter="ONE_SEM" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 transition">1-Sem</button>
+              <button type="button" data-classes-filter="TWO_SEM" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 transition">Spring + Autumn</button>
+              <button type="button" data-classes-filter="ONE_SEM" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 transition">Single Term</button>
               <button type="button" data-classes-filter="PRIMARY" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 transition">Primary</button>
             </div>
           </div>
@@ -548,21 +548,16 @@
     <!-- ========================================================= -->
     <section id="screen-class-detail" class="hidden flex-1 flex flex-col">
       <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-4 bottom-nav-pad">
-        <!-- Breadcrumb & Primary Class Header (No Redundant 3-Dot Menu!) -->
+        <!-- Primary Class Header (Clean, Zero Breadcrumb Clutter) -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-2.5 min-w-0">
             <button id="backFromClassDetailBtn" type="button" aria-label="Back to classes" class="min-h-[36px] min-w-[36px] rounded-xl bg-white hover:bg-slate-100 border border-slate-200/90 flex items-center justify-center text-slate-700 shrink-0 transition">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
             </button>
             <div class="min-w-0">
-              <div id="detailBreadcrumb" class="text-[11px] font-medium text-slate-400 flex items-center gap-1.5 flex-wrap">
-                <button id="detailBreadcrumbRootBtn" type="button" class="hover:text-indigo-600 transition">Classes</button>
-                <span>/</span>
-                <span id="detailBreadcrumbCurrent" class="text-slate-600 font-semibold break-words">Class</span>
-              </div>
-              <div class="flex items-center gap-2 flex-wrap mt-0.5">
+              <div class="flex items-center gap-2 flex-wrap">
                 <h2 id="detailClassTitle" class="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-snug break-words">Class</h2>
-                <span id="detailFormatBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600 whitespace-nowrap">1-Sem</span>
+                <span id="detailFormatBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600 whitespace-nowrap">Single Term</span>
               </div>
               <p id="detailClassSubtitle" class="hidden"></p>
             </div>
@@ -605,7 +600,7 @@
             </div>
             <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5">
               <div class="text-[11px] font-medium text-slate-500">Sheet Format</div>
-              <div id="detailStatFormat" class="text-sm font-bold text-slate-800 mt-2 leading-snug">1-Sem</div>
+              <div id="detailStatFormat" class="text-sm font-bold text-slate-800 mt-2 leading-snug">Single Term</div>
             </div>
           </div>
 
@@ -642,8 +637,8 @@
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
                 </div>
                 <div class="min-w-0">
-                  <div class="font-semibold text-sm text-slate-900">Upgrade to 45/55%</div>
-                  <div class="text-xs text-slate-500 mt-0.5">Add Sem-I &amp; Sem-II weighted columns without losing marks</div>
+                  <div class="font-semibold text-sm text-slate-900">Upgrade to Spring + Autumn</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Add Spring (45%) &amp; Autumn (55%) weighted columns without losing marks</div>
                 </div>
               </button>
             </div>
@@ -660,7 +655,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div class="relative flex-1">
               <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
-              <input id="detailStudentSearchInput" type="search" placeholder="Search by Roll No. or Student Name..." class="w-full min-h-[40px] pl-10 pr-3 py-2 rounded-xl border border-slate-200/90 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+              <input id="detailStudentSearchInput" type="search" placeholder="Search by Roll No., Student Name, or Father Name..." class="w-full min-h-[40px] pl-10 pr-3 py-2 rounded-xl border border-slate-200/90 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button id="detailBulkDeleteStudentsBtn" type="button" class="hidden min-h-[38px] px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition">
@@ -683,7 +678,10 @@
                 <input id="detailSelectAllStudentsCb" type="checkbox" class="w-4 h-4 rounded accent-rose-600 cursor-pointer" />
               </label>
               <span class="w-12">Roll</span>
-              <span class="flex-1">Student Name</span>
+              <div class="flex-1 sm:grid sm:grid-cols-2 sm:gap-3">
+                <span>Student Name</span>
+                <span class="hidden sm:inline">Father Name</span>
+              </div>
               <span class="w-[74px] text-right">Actions</span>
             </div>
             <div id="detailStudentsList" class="divide-y divide-slate-100"></div>
@@ -726,13 +724,157 @@
     </section>
 
     <!-- ========================================================= -->
+    <!-- REPORTS & EXPORTS STUDIO (ROLE-SCOPED AWARD LISTS & DMCS) -->
+    <!-- ========================================================= -->
+    <section id="screen-reports" class="hidden flex-1 flex flex-col">
+      <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-4 bottom-nav-pad">
+        <!-- Header Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <h2 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-snug">Reports &amp; Exports</h2>
+            <p class="text-xs text-slate-500 mt-0.5 leading-snug">Generate official Award Lists in PDF, Excel (.xlsx), Word (.docx) &amp; PNG Image, plus Student DMCs &amp; Slips</p>
+          </div>
+          <button id="repExportWholeSchoolBtn" type="button" class="hidden w-full sm:w-auto min-h-[38px] px-3.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200/90 hover:border-emerald-200 text-slate-700 hover:text-emerald-800 text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs shrink-0 transition disabled:opacity-50">
+            <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span id="repExportWholeSchoolLabel">Export Whole School (.xlsx)</span>
+          </button>
+        </div>
+
+        <!-- Clean Sub-Tabs: Award List Studio | Student DMCs & Slips -->
+        <div id="reportsTabsBar" class="flex items-center gap-1 border-b border-slate-200/80 overflow-x-auto no-scrollbar">
+          <button type="button" data-report-tab="award" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 flex items-center gap-1.5 whitespace-nowrap transition">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>Award List Studio (4 Formats)</span>
+          </button>
+          <button type="button" data-report-tab="dmcs" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+            <span>Student DMCs &amp; Slips</span>
+          </button>
+        </div>
+
+        <!-- Role-Scoped Target Class Selector + Quick Refresh -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <label for="repClassSelect" class="text-xs font-semibold text-slate-500 whitespace-nowrap shrink-0">Class:</label>
+            <select id="repClassSelect" class="flex-1 sm:max-w-xs min-h-[38px] px-3 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"></select>
+            <span id="repSingleClassBadge" class="hidden inline-flex items-center px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200/80 text-indigo-800 text-xs font-bold"></span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="repStatusMeta" class="text-[11px] font-medium text-slate-500 tabular-nums"></span>
+            <button id="repReloadBtn" type="button" title="Reload live result from Google Sheet" class="min-h-[34px] px-3 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+              <svg id="repReloadIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span>Reload</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="repLoadingBox" class="hidden bg-white rounded-2xl border border-slate-200/80 p-10 text-center text-xs font-medium text-slate-500">Loading official Award List from Google Sheet...</div>
+        <div id="repErrorBox" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs font-medium text-rose-700"></div>
+
+        <!-- PANEL 1: AWARD LIST STUDIO (4 FORMATS + LIVE PREVIEW) -->
+        <div id="repPanelAward" class="space-y-3.5">
+          <!-- 4 Format Download Buttons -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <p class="text-[11px] text-slate-500 leading-snug">
+              <strong>Excel (.xlsx):</strong> Styled with live formulas &amp; A4 fit · <strong>Word (.docx):</strong> Editable A4 Landscape · <strong>Image (.png):</strong> Crisp 2× for WhatsApp
+            </p>
+            <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 shrink-0">
+              <button id="repExportPdfBtn" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition disabled:opacity-50">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span>PDF</span>
+              </button>
+              <button id="repExportExcelBtn" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition disabled:opacity-50">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <span>Excel (.xlsx)</span>
+              </button>
+              <button id="repExportWordBtn" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-white hover:bg-sky-50 border border-slate-200/90 hover:border-sky-300 text-slate-700 hover:text-sky-800 text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition disabled:opacity-50">
+                <svg class="w-3.5 h-3.5 text-sky-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span>Word (.docx)</span>
+              </button>
+              <button id="repExportPngBtn" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition disabled:opacity-50">
+                <svg class="w-3.5 h-3.5 text-indigo-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <span>Image (.png)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live On-Screen Award List Sheet Preview -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] overflow-x-auto">
+            <div id="repAwardSheetCapture" class="min-w-[820px] bg-white p-5 sm:p-6 text-slate-900"></div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: STUDENT DMCS & SLIPS -->
+        <div id="repPanelDmcs" class="hidden grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <!-- Card 1: Student DMCs (2-Up A4 PDF) -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)] p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Student DMCs (2-Up A4 PDF)</h3>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Official Detailed Marks Certificates formatted 2 per A4 sheet with Father Name, subject scaling, Spring/Autumn totals, grade, rank, dashed cut line &amp; signature lines.</p>
+              </div>
+              <div>
+                <label for="repDmcStudentSelect" class="block text-[11px] font-semibold text-slate-500 mb-1">Scope</label>
+                <select id="repDmcStudentSelect" class="w-full min-h-[38px] px-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"></select>
+              </div>
+            </div>
+            <button id="repDownloadDmcsBtn" type="button" class="w-full min-h-[42px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs flex items-center justify-center gap-2 transition disabled:opacity-50">
+              <span>Download 2-Up DMCs PDF</span>
+            </button>
+          </div>
+
+          <!-- Card 2: Roll Number Slips (4-Up A4 PDF) -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)] p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 text-sky-600 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0"/></svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Roll Number Slips (4-Up A4)</h3>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Pre-exam student admit cards formatted 4 per A4 page with Roll No., Student Name, Father Name, subject list, and Headmaster signature.</p>
+              </div>
+            </div>
+            <button id="repDownloadSlipsBtn" type="button" class="w-full min-h-[42px] rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-800 text-xs font-semibold shadow-2xs flex items-center justify-center gap-2 transition disabled:opacity-50">
+              <span>Download Roll Slips PDF</span>
+            </button>
+          </div>
+
+          <!-- Card 3: Exam Hall Attendance Sheet -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)] p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Exam Hall Attendance Sheet</h3>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Invigilator attendance register with Roll No., Student Name, Father Name, Answer Sheet No., and Student Signature boxes.</p>
+              </div>
+            </div>
+            <button id="repDownloadAttendanceBtn" type="button" class="w-full min-h-[42px] rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-800 text-xs font-semibold shadow-2xs flex items-center justify-center gap-2 transition disabled:opacity-50">
+              <span>Download Attendance PDF</span>
+            </button>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- ========================================================= -->
     <!-- TAB 4: EXAM POLICY (FULL DEDICATED PAGE — ADMIN/HM)       -->
     <!-- ========================================================= -->
     <section id="screen-exam-policy" class="hidden flex-1 flex flex-col">
       <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-4 bottom-nav-pad">
-        <div>
-          <h2 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">Exam Policy</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Examination details, pass criteria, semester weights &amp; bulk paper max marks</p>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">Settings</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Examination rules, Spring/Autumn weights &amp; bulk paper max marks</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 border-b border-slate-200/80">
+          <button type="button" data-settings-subtab="exam-policy" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 transition">Exam Policy</button>
+          <button type="button" data-settings-subtab="school" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">School Profile</button>
         </div>
 
         <!-- Card 1: Exam & Weighting Rules -->
@@ -741,7 +883,7 @@
 
           <div>
             <label for="bdExamName" class="block text-xs font-semibold text-slate-600 mb-1">Exam Name</label>
-            <input id="bdExamName" type="text" placeholder="e.g. Semester II Examination" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+            <input id="bdExamName" type="text" placeholder="e.g. Autumn Examination" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -761,20 +903,20 @@
 
           <div class="rounded-xl bg-sky-50/70 border border-sky-200/80 p-3.5 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-sky-950 leading-snug">System-Wide Semester Weighting</span>
+              <span class="text-xs font-semibold text-sky-950 leading-snug">System-Wide Term Weighting (Spring + Autumn)</span>
               <span id="policyWeightSumBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 tabular-nums whitespace-nowrap shrink-0">Total: 100%</span>
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label for="bdSem1Weight" class="block text-[11px] font-semibold text-sky-800 mb-1">Sem-I Weight (%)</label>
+                <label for="bdSem1Weight" class="block text-[11px] font-semibold text-sky-800 mb-1">Spring Weight (%)</label>
                 <input id="bdSem1Weight" type="text" inputmode="numeric" placeholder="45" class="w-full min-h-[40px] px-3 rounded-xl border border-sky-200 bg-white text-sm font-bold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500" />
               </div>
               <div>
-                <label for="bdSem2Weight" class="block text-[11px] font-semibold text-sky-800 mb-1">Sem-II Weight (%)</label>
+                <label for="bdSem2Weight" class="block text-[11px] font-semibold text-sky-800 mb-1">Autumn Weight (%)</label>
                 <input id="bdSem2Weight" type="text" inputmode="numeric" placeholder="55" class="w-full min-h-[40px] px-3 rounded-xl border border-sky-200 bg-white text-sm font-bold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500" />
               </div>
             </div>
-            <p class="text-[11px] text-sky-800/80">Teachers can enter raw paper marks out of any custom Paper Max — the sheet automatically scales marks to the Sem-II policy weight.</p>
+            <p class="text-[11px] text-sky-800/80">Teachers can enter raw paper marks out of any custom Paper Max — the sheet automatically scales marks to the Autumn policy weight.</p>
           </div>
 
           <div id="examPolicyError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
@@ -824,8 +966,12 @@
     <section id="screen-school" class="hidden flex-1 flex flex-col">
       <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-4 bottom-nav-pad">
         <div>
-          <h2 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">School Profile</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Saved to the Basic_Data tab and printed automatically on every Class Result PDF</p>
+          <h2 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">Settings</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Saved to the Basic_Data tab and printed automatically on Award Lists &amp; DMCs</p>
+        </div>
+        <div class="flex items-center gap-1 border-b border-slate-200/80">
+          <button type="button" data-settings-subtab="exam-policy" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">Exam Policy</button>
+          <button type="button" data-settings-subtab="school" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 transition">School Profile</button>
         </div>
 
         <!-- Card 1: School Identity Form -->
@@ -869,7 +1015,7 @@
           <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-4 py-4 text-center space-y-1">
             <div id="pdfPreviewSchoolName" class="text-sm font-bold text-slate-900">Your School Name</div>
             <div id="pdfPreviewAddress" class="text-xs text-slate-500">Address / District · EMIS —</div>
-            <div id="pdfPreviewExam" class="text-xs font-semibold text-indigo-700 pt-0.5">Semester II Examination · Session —</div>
+            <div id="pdfPreviewExam" class="text-xs font-semibold text-indigo-700 pt-0.5">Autumn Examination · Session —</div>
             <div id="pdfPreviewHeadmaster" class="text-[11px] text-slate-400 pt-1">Headmaster: —</div>
           </div>
         </div>
@@ -970,7 +1116,7 @@
             <label for="settingsMaxMarksInput" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Paper Max Marks (Row 4)</label>
             <input id="settingsMaxMarksInput" type="text" inputmode="numeric" required placeholder="55" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-base font-bold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
             <p id="settingsWeightHint" class="hidden text-[11px] text-sky-800 bg-sky-50/80 border border-sky-200/80 rounded-xl px-3 py-2 mt-2">
-              Keep 55 or set your paper's max marks (e.g. 75, 100) for easy entry — the sheet automatically scales marks to the <strong>Sem-II policy weight</strong>.
+              Keep 55 or set your paper's max marks (e.g. 75, 100) for easy entry — the sheet automatically scales marks to the <strong>Autumn policy weight</strong>.
             </p>
           </div>
 
@@ -1007,8 +1153,8 @@
           <button id="closeStudentModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
         </div>
 
-        <form id="studentEditorForm" class="px-5 py-4 space-y-4">
-          <div class="grid grid-cols-[108px_1fr] gap-2.5">
+        <form id="studentEditorForm" class="px-5 py-4 space-y-3.5">
+          <div class="grid grid-cols-[100px_1fr] gap-2.5">
             <div>
               <label for="studentEditRollInput" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Roll No. *</label>
               <input id="studentEditRollInput" type="text" required placeholder="e.g. 41" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-center text-sm font-bold font-mono tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
@@ -1017,6 +1163,11 @@
               <label for="studentEditNameInput" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Student Full Name *</label>
               <input id="studentEditNameInput" type="text" required placeholder="e.g. Muhammad Bilal" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
             </div>
+          </div>
+
+          <div>
+            <label for="studentEditFatherInput" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Father Name</label>
+            <input id="studentEditFatherInput" type="text" placeholder="e.g. Muhammad Amin (printed on Award Lists &amp; DMCs)" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
           </div>
 
           <div id="studentModalError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
@@ -1107,14 +1258,14 @@
 
             <div>
               <label for="wizExamTitle" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Exam Title Heading (Row 3)</label>
-              <input id="wizExamTitle" type="text" placeholder="e.g. Semester II Examination, 2026" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input id="wizExamTitle" type="text" placeholder="e.g. Autumn Examination, 2026" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
 
             <!-- Options checkboxes -->
             <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2.5 text-xs">
               <label class="flex items-start gap-2.5 cursor-pointer">
                 <input id="wizEnableTwoSem" type="checkbox" checked class="w-4 h-4 mt-0.5 rounded accent-indigo-600 shrink-0" />
-                <span><strong class="text-slate-800">2-Semester Auto-Weighting (45% Sem-I + 55% Sem-II)</strong><br/><span class="text-slate-500">Adds Sem-II (55% formula), Sem-I (45%), Total &amp; Percent columns.</span></span>
+                <span><strong class="text-slate-800">Spring + Autumn Auto-Weighting (45% Spring + 55% Autumn)</strong><br/><span class="text-slate-500">Adds Autumn (55% formula), Spring (45%), Total &amp; Percent columns.</span></span>
               </label>
               <label class="flex items-start gap-2.5 cursor-pointer">
                 <input id="wizClearTeachers" type="checkbox" checked class="w-4 h-4 mt-0.5 rounded accent-indigo-600 shrink-0" />
@@ -1132,7 +1283,7 @@
             </details>
           </div>
 
-          <!-- STEP 2: IMPORT STUDENTS & SEM-I RESULT -->
+          <!-- STEP 2: IMPORT STUDENTS & SPRING RESULT -->
           <div id="wizStep2" class="hidden space-y-3.5">
             <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-100 text-xs font-bold">
               <button type="button" data-imp-tab="file" class="wiz-imp-tab py-2 rounded-lg bg-white text-slate-900 shadow-2xs">Excel / CSV</button>
@@ -1146,23 +1297,23 @@
                 <input id="wizFileInput" type="file" accept=".xlsx,.xls,.csv,.txt" class="hidden" />
                 <svg class="w-8 h-8 text-indigo-500 mx-auto mb-1.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
                 <div class="text-sm font-bold text-indigo-900">Tap to choose Excel (.xlsx) or CSV file</div>
-                <div id="wizFileNameHint" class="text-[11px] text-slate-500 mt-0.5">Columns: Roll No., Student Name, Sem-I Marks</div>
+                <div id="wizFileNameHint" class="text-[11px] text-slate-500 mt-0.5">Columns: Roll No., Student Name, Father Name, Spring Marks</div>
               </label>
             </div>
 
             <!-- Paste Panel -->
             <div id="wizImpPastePanel" class="hidden space-y-2">
               <label for="wizPasteTextarea" class="block text-xs font-bold text-slate-700">Paste rows from Excel, Google Sheets, or CSV:</label>
-              <textarea id="wizPasteTextarea" rows="5" placeholder="1&#9;Ahmad Khan&#9;285&#10;2&#9;Usman Ali&#9;310&#10;3&#9;Bilal Shah&#9;260" class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+              <textarea id="wizPasteTextarea" rows="5" placeholder="1&#9;Ahmad Khan&#9;Muhammad Amin&#9;285&#10;2&#9;Usman Ali&#9;Abdul Rehman&#9;310" class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
               <button id="wizParsePasteBtn" type="button" class="w-full min-h-[40px] rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Parse Pasted Rows</button>
             </div>
 
             <!-- Blank Skip Panel -->
             <div id="wizImpBlankPanel" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-4 text-center text-xs text-slate-600">
-              No students will be imported now. You can add students later anytime via <strong>Edit Students</strong>.
+              No students will be imported now. You can add students later anytime via <strong>Students</strong>.
             </div>
 
-            <!-- Column Mapping & Sem-I Scaling (shown once raw rows are loaded) -->
+            <!-- Column Mapping & Spring Scaling (shown once raw rows are loaded) -->
             <div id="wizMapperBox" class="hidden rounded-xl border border-slate-200 bg-slate-50/80 p-3 space-y-3">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-800" id="wizParsedRowsCount">0 rows loaded</span>
@@ -1172,7 +1323,7 @@
                 </label>
               </div>
 
-              <div class="grid grid-cols-3 gap-2">
+              <div class="grid grid-cols-2 gap-2">
                 <div>
                   <label for="wizMapRoll" class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Roll No.</label>
                   <select id="wizMapRoll" class="w-full min-h-[36px] px-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold"></select>
@@ -1182,21 +1333,25 @@
                   <select id="wizMapName" class="w-full min-h-[36px] px-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold"></select>
                 </div>
                 <div>
-                  <label for="wizMapSem1" class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Sem-I Marks</label>
+                  <label for="wizMapFather" class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Father Name (Opt.)</label>
+                  <select id="wizMapFather" class="w-full min-h-[36px] px-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold"></select>
+                </div>
+                <div>
+                  <label for="wizMapSem1" class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Spring Marks (45%)</label>
                   <select id="wizMapSem1" class="w-full min-h-[36px] px-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold"></select>
                 </div>
               </div>
 
-              <!-- Sem-I Scaling Mode -->
+              <!-- Spring Scaling Mode -->
               <div id="wizSem1ScalingBox" class="pt-2 border-t border-slate-200 space-y-2 text-xs">
-                <div class="font-bold text-slate-700">Semester I Marks Scaling (Target 45% Max: <span id="wizSem1TargetMaxLabel" class="text-indigo-700">495</span>)</div>
+                <div class="font-bold text-slate-700">Spring Marks Scaling (Target 45% Max: <span id="wizSem1TargetMaxLabel" class="text-indigo-700">495</span>)</div>
                 <label class="flex items-center gap-2 cursor-pointer">
                   <input type="radio" name="wizSem1ScaleMode" value="as_is" checked class="accent-indigo-600" />
                   <span>Already out of 45% (import exact numbers)</span>
                 </label>
                 <label class="flex items-center gap-2 cursor-pointer flex-wrap">
                   <input type="radio" name="wizSem1ScaleMode" value="scale" class="accent-indigo-600" />
-                  <span>Raw Sem-I marks out of</span>
+                  <span>Raw Spring marks out of</span>
                   <input id="wizSem1RawMaxInput" type="text" inputmode="numeric" placeholder="e.g. 500" class="w-20 min-h-[32px] px-2 rounded-lg border border-slate-300 bg-white text-xs font-bold text-center" />
                   <span class="text-slate-500">→ auto-scale to 45%</span>
                 </label>
@@ -1209,16 +1364,16 @@
             <div class="rounded-xl bg-slate-50 border border-slate-200/90 text-slate-900 px-3.5 py-2.5 flex items-center justify-between text-xs">
               <div>
                 <div id="wizSummaryClass" class="font-bold text-slate-900">Class 5th</div>
-                <div id="wizSummaryMeta" class="text-[11px] text-slate-500">0 students · Sem-I Max: 495</div>
+                <div id="wizSummaryMeta" class="text-[11px] text-slate-500">0 students · Spring Max: 495</div>
               </div>
               <span id="wizPreviewErrorBadge" class="hidden px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold text-[11px]">0 errors</span>
             </div>
 
             <div class="flex items-center gap-1.5 px-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-              <span class="w-[60px] text-center">Roll</span>
-              <span class="flex-1">Student Name</span>
-              <span class="w-[74px] text-center">Sem-I (45%)</span>
-              <span class="w-[34px]"></span>
+              <span class="w-[50px] text-center">Roll</span>
+              <span class="flex-1">Name &amp; Father Name</span>
+              <span class="w-[68px] text-center">Spring</span>
+              <span class="w-[32px]"></span>
             </div>
 
             <div id="wizPreviewList" class="space-y-1.5 max-h-64 overflow-y-auto pr-0.5"></div>
@@ -1344,7 +1499,7 @@
         <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3">
           <div>
             <h3 class="text-lg font-bold text-slate-900">Swap Roll Numbers</h3>
-            <p id="swapRollSubtitle" class="text-xs text-slate-500 mt-0.5">Moves each student's name, all subject marks &amp; Sem-I to the other Roll No.</p>
+            <p id="swapRollSubtitle" class="text-xs text-slate-500 mt-0.5">Moves each student's name, father name, all subject marks &amp; Spring marks to the other Roll No.</p>
           </div>
           <button id="closeSwapRollBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
         </div>
@@ -1630,7 +1785,7 @@
 
           <div>
             <label for="editClassExamTitleInput" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Exam Title (Row 3)</label>
-            <input id="editClassExamTitleInput" type="text" placeholder="e.g. Semester II, 2026" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+            <input id="editClassExamTitleInput" type="text" placeholder="e.g. Autumn, 2026" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
           </div>
 
           <div class="rounded-xl border border-slate-200/90 bg-slate-50/60 p-3 space-y-2.5">
@@ -1687,7 +1842,7 @@
             </div>
             <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
               <input id="promoteEnableTwoSemCb" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-600" />
-              <span>Use 2-Semester (45/55%) layout for new class</span>
+              <span>Use Spring + Autumn (45/55%) layout for new class</span>
             </label>
           </div>
 
@@ -1799,7 +1954,7 @@
         schoolName: 'Govt. High School Model Campus',
         schoolAddress: 'Peshawar, Khyber Pakhtunkhwa',
         emisCode: '41205',
-        examName: 'Semester II Examination',
+        examName: 'Autumn Examination',
         academicSession: '2025–2026',
         resultDate: '2026-04-15',
         headmasterName: 'M. Tariq Khan',
@@ -1817,32 +1972,40 @@
       ];
 
       function buildDemoStudents(count) {
-        const pool = ['Anas Khan', 'Hammad Khan', 'Sohail Khan', 'Muhammad Huzaifa', 'Farhan Khan', 'Arman Ali'];
+        const pool = [
+          { name: 'Anas Khan', fatherName: 'Muhammad Amin' },
+          { name: 'Hammad Khan', fatherName: 'Abdul Rehman' },
+          { name: 'Sohail Khan', fatherName: 'Bakhtiar Khan' },
+          { name: 'Muhammad Huzaifa', fatherName: 'Nisar Ahmad' },
+          { name: 'Farhan Khan', fatherName: 'Sher Bahadar' },
+          { name: 'Arman Ali', fatherName: 'Fazal Karim' }
+        ];
         const out = [];
         for (let i = 0; i < count; i++) {
-          out.push({ rowNumber: 7 + i, rollNo: String(i + 1), name: pool[i % pool.length], mark: i === 0 ? '60' : i === 1 ? '45' : i === 2 ? 'A' : '' });
+          const p = pool[i % pool.length];
+          out.push({ rowNumber: 7 + i, rollNo: String(i + 1), name: p.name, fatherName: p.fatherName, mark: i === 0 ? '60' : i === 1 ? '45' : i === 2 ? 'A' : '' });
         }
         return out;
       }
 
       let DEMO_SHEETS = [
         {
-          className: '7th-B', examTitle: 'Semester II, 2026', isPrimary: false, primarySchoolName: '',
-          isTwoSemester: true, sem1Weight: 45, sem2Weight: 55, sem1MaxMarks: 135,
+          className: '7th-B', examTitle: 'Autumn Examination, 2026', isPrimary: false, primarySchoolName: '',
+          hasFatherName: true, isTwoSemester: true, sem1Weight: 45, sem2Weight: 55, sem1MaxMarks: 135,
           sem1Students: buildDemoStudents(5).map(function (s, idx) { return Object.assign({}, s, { mark: String(105 - idx * 8) }); }),
           subjects: [
-            { subjectName: 'English', colIndex: 3, colLetter: 'C', maxMarks: 75, assignedTeacher: 'Fazal Ghaffar', students: buildDemoStudents(5) },
+            { subjectName: 'English', colIndex: 4, colLetter: 'D', maxMarks: 75, assignedTeacher: 'Fazal Ghaffar', students: buildDemoStudents(5) },
             { subjectName: 'Math', colIndex: 5, colLetter: 'E', maxMarks: 55, assignedTeacher: 'Ghulam Sher', students: buildDemoStudents(5) },
-            { subjectName: 'Urdu', colIndex: 11, colLetter: 'K', maxMarks: 55, assignedTeacher: 'M. Nazir', students: buildDemoStudents(5) }
+            { subjectName: 'Urdu', colIndex: 6, colLetter: 'F', maxMarks: 55, assignedTeacher: 'M. Nazir', students: buildDemoStudents(5) }
           ]
         },
         {
-          className: '6th-A', examTitle: 'Semester II, 2026', isPrimary: false, primarySchoolName: '',
-          isTwoSemester: false, sem1Weight: 45, sem2Weight: 55, sem1MaxMarks: 0, sem1Students: null,
+          className: '6th-A', examTitle: 'Autumn Examination, 2026', isPrimary: false, primarySchoolName: '',
+          hasFatherName: true, isTwoSemester: false, sem1Weight: 45, sem2Weight: 55, sem1MaxMarks: 0, sem1Students: null,
           subjects: [
-            { subjectName: 'English', colIndex: 3, colLetter: 'C', maxMarks: 55, assignedTeacher: 'Fazal Ghaffar', students: buildDemoStudents(5) },
+            { subjectName: 'English', colIndex: 4, colLetter: 'D', maxMarks: 55, assignedTeacher: 'Fazal Ghaffar', students: buildDemoStudents(5) },
             { subjectName: 'Math', colIndex: 5, colLetter: 'E', maxMarks: 55, assignedTeacher: 'Ghulam Sher', students: buildDemoStudents(5) },
-            { subjectName: 'Urdu', colIndex: 11, colLetter: 'K', maxMarks: 55, assignedTeacher: 'M. Nazir', students: buildDemoStudents(5) }
+            { subjectName: 'Urdu', colIndex: 6, colLetter: 'F', maxMarks: 55, assignedTeacher: 'M. Nazir', students: buildDemoStudents(5) }
           ]
         }
       ];
@@ -1994,6 +2157,7 @@
         screenUsers: document.getElementById('screen-users'),
         screenClasses: document.getElementById('screen-classes'),
         screenClassDetail: document.getElementById('screen-class-detail'),
+        screenReports: document.getElementById('screen-reports'),
         screenExamPolicy: document.getElementById('screen-exam-policy'),
         screenSchool: document.getElementById('screen-school'),
 
@@ -2061,9 +2225,6 @@
         classesPageGrid: document.getElementById('classesPageGrid'),
 
         backFromClassDetailBtn: document.getElementById('backFromClassDetailBtn'),
-        detailBreadcrumb: document.getElementById('detailBreadcrumb'),
-        detailBreadcrumbRootBtn: document.getElementById('detailBreadcrumbRootBtn'),
-        detailBreadcrumbCurrent: document.getElementById('detailBreadcrumbCurrent'),
         detailClassTitle: document.getElementById('detailClassTitle'),
         detailFormatBadge: document.getElementById('detailFormatBadge'),
         detailClassSubtitle: document.getElementById('detailClassSubtitle'),
@@ -2102,6 +2263,28 @@
         detailSelectAllSubjectsCb: document.getElementById('detailSelectAllSubjectsCb'),
         detailSubjectsList: document.getElementById('detailSubjectsList'),
 
+        repExportWholeSchoolBtn: document.getElementById('repExportWholeSchoolBtn'),
+        repExportWholeSchoolLabel: document.getElementById('repExportWholeSchoolLabel'),
+        reportsTabsBar: document.getElementById('reportsTabsBar'),
+        repClassSelect: document.getElementById('repClassSelect'),
+        repSingleClassBadge: document.getElementById('repSingleClassBadge'),
+        repStatusMeta: document.getElementById('repStatusMeta'),
+        repReloadBtn: document.getElementById('repReloadBtn'),
+        repReloadIcon: document.getElementById('repReloadIcon'),
+        repLoadingBox: document.getElementById('repLoadingBox'),
+        repErrorBox: document.getElementById('repErrorBox'),
+        repPanelAward: document.getElementById('repPanelAward'),
+        repPanelDmcs: document.getElementById('repPanelDmcs'),
+        repExportPdfBtn: document.getElementById('repExportPdfBtn'),
+        repExportExcelBtn: document.getElementById('repExportExcelBtn'),
+        repExportWordBtn: document.getElementById('repExportWordBtn'),
+        repExportPngBtn: document.getElementById('repExportPngBtn'),
+        repAwardSheetCapture: document.getElementById('repAwardSheetCapture'),
+        repDmcStudentSelect: document.getElementById('repDmcStudentSelect'),
+        repDownloadDmcsBtn: document.getElementById('repDownloadDmcsBtn'),
+        repDownloadSlipsBtn: document.getElementById('repDownloadSlipsBtn'),
+        repDownloadAttendanceBtn: document.getElementById('repDownloadAttendanceBtn'),
+
         examPolicyForm: document.getElementById('examPolicyForm'),
         policyWeightSumBadge: document.getElementById('policyWeightSumBadge'),
         examPolicyError: document.getElementById('examPolicyError'),
@@ -2126,6 +2309,7 @@
         studentEditorForm: document.getElementById('studentEditorForm'),
         studentEditRollInput: document.getElementById('studentEditRollInput'),
         studentEditNameInput: document.getElementById('studentEditNameInput'),
+        studentEditFatherInput: document.getElementById('studentEditFatherInput'),
         studentModalError: document.getElementById('studentModalError'),
         cancelStudentModalBtn: document.getElementById('cancelStudentModalBtn'),
         saveStudentModalBtn: document.getElementById('saveStudentModalBtn'),
@@ -2378,6 +2562,7 @@
         wizHasHeaderRow: document.getElementById('wizHasHeaderRow'),
         wizMapRoll: document.getElementById('wizMapRoll'),
         wizMapName: document.getElementById('wizMapName'),
+        wizMapFather: document.getElementById('wizMapFather'),
         wizMapSem1: document.getElementById('wizMapSem1'),
         wizSem1ScalingBox: document.getElementById('wizSem1ScalingBox'),
         wizSem1TargetMaxLabel: document.getElementById('wizSem1TargetMaxLabel'),
@@ -2501,20 +2686,22 @@
 
       function getAppNavTabsForUser() {
         if (!state.session) return [];
+        const reportsIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>';
         if (state.session.isAdmin) {
           return [
             { id: 'dashboard', hash: '#marks', label: 'Marks & Results', shortLabel: 'Marks', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>' },
             { id: 'classes', hash: '#classes', label: 'Classes', shortLabel: 'Classes', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>' },
+            { id: 'reports', hash: '#reports', label: 'Reports', shortLabel: 'Reports', icon: reportsIcon },
             { id: 'users', hash: '#staff', label: 'Staff', shortLabel: 'Staff', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>' },
-            { id: 'exam-policy', hash: '#exam-policy', label: 'Exam Policy', shortLabel: 'Policy', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>' },
-            { id: 'school', hash: '#school', label: 'School', shortLabel: 'School', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>' }
+            { id: 'settings', hash: '#exam-policy', label: 'Settings', shortLabel: 'Settings', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>' }
           ];
         }
         const ownClass = (state.session.assignments || []).find(function (c) { return c.isClassTeacherHere; });
         if (state.session.role === 'Class Teacher' && ownClass) {
           return [
             { id: 'dashboard', hash: '#marks', label: 'Marks & Results', shortLabel: 'Marks', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>' },
-            { id: 'my-class', hash: '#classes/' + encodeURIComponent(ownClass.className) + '/overview', label: 'My Class (' + ownClass.className + ')', shortLabel: 'My Class', className: ownClass.className, icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>' }
+            { id: 'my-class', hash: '#classes/' + encodeURIComponent(ownClass.className) + '/overview', label: 'My Class (' + ownClass.className + ')', shortLabel: 'My Class', className: ownClass.className, icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>' },
+            { id: 'reports', hash: '#reports', label: 'Reports', shortLabel: 'Reports', icon: reportsIcon }
           ];
         }
         return [];
@@ -2546,7 +2733,7 @@
         const tabs = getAppNavTabsForUser();
         const activeTabId = activeScreen === 'class-detail'
           ? (state.session.isAdmin ? 'classes' : 'my-class')
-          : activeScreen;
+          : ((activeScreen === 'exam-policy' || activeScreen === 'school') ? 'settings' : activeScreen);
 
         if (el.desktopTabBar) {
           el.desktopTabBar.classList.add('hidden');
@@ -2597,6 +2784,7 @@
         el.screenUsers.classList.add('hidden');
         if (el.screenClasses) el.screenClasses.classList.add('hidden');
         if (el.screenClassDetail) el.screenClassDetail.classList.add('hidden');
+        if (el.screenReports) el.screenReports.classList.add('hidden');
         if (el.screenExamPolicy) el.screenExamPolicy.classList.add('hidden');
         if (el.screenSchool) el.screenSchool.classList.add('hidden');
 
@@ -2606,6 +2794,7 @@
         if (name === 'users') el.screenUsers.classList.remove('hidden');
         if (name === 'classes' && el.screenClasses) el.screenClasses.classList.remove('hidden');
         if (name === 'class-detail' && el.screenClassDetail) el.screenClassDetail.classList.remove('hidden');
+        if (name === 'reports' && el.screenReports) el.screenReports.classList.remove('hidden');
         if (name === 'exam-policy' && el.screenExamPolicy) el.screenExamPolicy.classList.remove('hidden');
         if (name === 'school' && el.screenSchool) el.screenSchool.classList.remove('hidden');
 
@@ -2615,6 +2804,7 @@
           if (name === 'dashboard') pushAppHash('#marks', opts && opts.replace);
           else if (name === 'classes') pushAppHash('#classes', opts && opts.replace);
           else if (name === 'class-detail' && state.detailClassName) pushAppHash('#classes/' + encodeURIComponent(state.detailClassName) + '/' + (state.detailActiveTab || 'overview'), opts && opts.replace);
+          else if (name === 'reports') pushAppHash('#reports', opts && opts.replace);
           else if (name === 'users') pushAppHash('#staff', opts && opts.replace);
           else if (name === 'exam-policy') pushAppHash('#exam-policy', opts && opts.replace);
           else if (name === 'school') pushAppHash('#school', opts && opts.replace);
@@ -2632,10 +2822,19 @@
         if (tabId === 'dashboard') { renderDashboard(); showScreen('dashboard'); }
         else if (tabId === 'classes') { openClassesScreen(); }
         else if (tabId === 'my-class' && className) { openClassDetailScreen(className, 'overview', 'dashboard'); }
+        else if (tabId === 'reports') { openReportsScreen(); }
         else if (tabId === 'users') { openUsersManagementScreen(); }
-        else if (tabId === 'exam-policy') { openExamPolicyScreen(); }
+        else if (tabId === 'settings' || tabId === 'exam-policy') { openExamPolicyScreen(); }
         else if (tabId === 'school') { openSchoolProfileScreen(); }
       }
+
+      document.addEventListener('click', function (e) {
+        const subBtn = e.target.closest('[data-settings-subtab]');
+        if (!subBtn || !state.session || !state.session.isAdmin) return;
+        const target = subBtn.getAttribute('data-settings-subtab');
+        if (target === 'school') openSchoolProfileScreen();
+        else openExamPolicyScreen();
+      });
 
       if (el.desktopTabList) {
         el.desktopTabList.addEventListener('click', function (e) {
@@ -2685,6 +2884,9 @@
         }
         if (root === 'classes' && state.session.isAdmin) {
           renderClassesPage(); showScreen('classes', { skipHistory: true }); return;
+        }
+        if (root === 'reports' && (state.session.isAdmin || state.session.role === 'Class Teacher')) {
+          openReportsScreen({ skipHistory: true }); return;
         }
         if (root === 'staff' && state.session.isAdmin) {
           openUsersManagementScreen({ skipHistory: true }); return;
@@ -2822,7 +3024,7 @@
             cls: cls,
             isSem1Mode: true,
             subj: {
-              subjectName: 'Sem-I (' + (cls.sem1Weight || 45) + '%)',
+              subjectName: 'Spring (' + (cls.sem1Weight || 45) + '%)',
               colIndex: cls.sem1ColIndex || 15,
               colLetter: cls.sem1ColLetter || 'O',
               maxMarks: cls.sem1MaxMarks || (cls.subjects.length * (cls.sem1Weight || 45)),
@@ -2984,10 +3186,10 @@
             lists.forEach(function (arr) {
               (payload.updates || []).forEach(function (u) {
                 const st = arr.find(function (s) { return s.rowNumber === u.rowNumber; });
-                if (st) { st.rollNo = u.rollNo; st.name = u.name; }
+                if (st) { st.rollNo = u.rollNo; st.name = u.name; if (u.fatherName !== undefined) st.fatherName = u.fatherName; }
               });
               let nextRow = arr.length > 0 ? arr[arr.length - 1].rowNumber + 1 : 7;
-              (payload.newStudents || []).forEach(function (ns) { arr.push({ rowNumber: nextRow++, rollNo: ns.rollNo, name: ns.name, mark: '' }); });
+              (payload.newStudents || []).forEach(function (ns) { arr.push({ rowNumber: nextRow++, rollNo: ns.rollNo, name: ns.name, fatherName: ns.fatherName || '', mark: '' }); });
             });
           }
           const user = DEMO_USERS.find(function (u) { return u.userName === payload.teacherName; });
@@ -3285,9 +3487,21 @@
         return await apiPost(Object.assign({ action: 'saveBasicData' }, payload));
       }
 
+      function computeDemoGrade(pct, status) {
+        if (pct === null || pct === undefined || status === '—') return '—';
+        if (status === 'Absent') return 'Abs';
+        if (status === 'Fail') return 'F';
+        if (pct >= 80) return 'A1';
+        if (pct >= 70) return 'A';
+        if (pct >= 60) return 'B';
+        if (pct >= 50) return 'C';
+        if (pct >= 40) return 'D';
+        return 'E';
+      }
+
       async function apiGetClassResult(teacherName, pin, className) {
         if (isDemoMode) {
-          await new Promise(function (r) { setTimeout(r, 200); });
+          await new Promise(function (r) { setTimeout(r, 180); });
           const cls = DEMO_SHEETS.find(function (c) { return c.className === className; });
           if (!cls) return { ok: false, error: 'Class not found.' };
           const ct = DEMO_USERS.filter(function (u) { return u.role === 'Class Teacher' && u.assignedClass === className; }).map(function (u) { return u.userName; }).join(', ');
@@ -3297,10 +3511,23 @@
           const base = (cls.subjects[0] ? cls.subjects[0].students : []).filter(function (s) { return s.name; });
           const rows = base.map(function (st, idx) {
             let s2 = 0; let entered = 0;
+            const subjectMarks = [];
+            const failedSubjects = [];
             const marks = cls.subjects.map(function (subj) {
               const s = subj.students[idx]; const m = s ? s.mark : '';
-              if (m && m !== 'A') { entered++; s2 += cls.isTwoSemester ? (Number(m) / subj.maxMarks) * 55 : Number(m); }
-              else if (m === 'A') { entered++; }
+              if (m && m !== 'A') {
+                const n = Number(m); entered++;
+                const sc = Math.round((n / subj.maxMarks) * 55 * 10) / 10;
+                s2 += cls.isTwoSemester ? (n / subj.maxMarks) * 55 : n;
+                const passS = (n / subj.maxMarks) * 100 >= DEMO_BASIC_DATA.passPercentage;
+                if (!passS) failedSubjects.push(subj.subjectName);
+                subjectMarks.push({ subjectName: subj.subjectName, paperMax: subj.maxMarks, raw: String(m), scaled: sc, passedSubject: passS });
+              } else if (m === 'A') {
+                entered++; failedSubjects.push(subj.subjectName);
+                subjectMarks.push({ subjectName: subj.subjectName, paperMax: subj.maxMarks, raw: 'A', scaled: null, passedSubject: false });
+              } else {
+                subjectMarks.push({ subjectName: subj.subjectName, paperMax: subj.maxMarks, raw: '', scaled: null, passedSubject: null });
+              }
               return m;
             });
             const sem2Val = entered > 0 ? Math.round(s2 * 10) / 10 : null;
@@ -3308,18 +3535,45 @@
             const sem1Val = s1Raw !== '' ? Math.round(Number(s1Raw) * 10) / 10 : null;
             const tot = (sem2Val !== null || sem1Val !== null) ? Math.round(((sem2Val || 0) + (sem1Val || 0)) * 10) / 10 : null;
             const pct = tot !== null && totalMax > 0 ? Math.round((tot / totalMax) * 1000) / 10 : null;
-            return { rollNo: st.rollNo, name: st.name, marks: marks, sem2Total: sem2Val, sem1Total: sem1Val, total: tot, percent: pct, status: tot === null ? '—' : (pct >= DEMO_BASIC_DATA.passPercentage ? 'Pass' : 'Fail'), position: idx === 0 && tot !== null ? '1st' : '' };
+            const status = tot === null ? '—' : (pct >= DEMO_BASIC_DATA.passPercentage ? 'Pass' : 'Fail');
+            return {
+              rollNo: st.rollNo, name: st.name, fatherName: st.fatherName || '',
+              marks: marks, subjectMarks: subjectMarks, failedSubjects: failedSubjects,
+              sem2Total: sem2Val, sem1Total: sem1Val, total: tot, percent: pct,
+              grade: computeDemoGrade(pct, status), status: status, position: idx === 0 && status === 'Pass' ? '1st' : ''
+            };
           });
           return {
-            ok: true, className: className, sheetExamTitle: cls.examTitle, isPrimary: Boolean(cls.isPrimary), primarySchoolName: cls.primarySchoolName || '',
+            ok: true, className: className, classHeading: cls.classHeading || className, sheetExamTitle: cls.examTitle,
+            hasFatherName: true, isPrimary: Boolean(cls.isPrimary), primarySchoolName: cls.primarySchoolName || '',
             isTwoSemester: Boolean(cls.isTwoSemester), sem1Weight: 45, sem2Weight: 55, sem2MaxMarks: sem2Max, sem1MaxMarks: sem1Max, totalMaxMarks: totalMax,
             classTeacherName: ct, basicData: DEMO_BASIC_DATA,
-            subjects: cls.subjects.map(function (s) { return { subjectName: s.subjectName, maxMarks: s.maxMarks }; }),
+            subjects: cls.subjects.map(function (s) { return { subjectName: s.subjectName, maxMarks: s.maxMarks, assignedTeacher: s.assignedTeacher || '' }; }),
             students: rows,
-            stats: { totalStudents: rows.length, appearedCount: rows.filter(function (r) { return r.total !== null; }).length, passedCount: rows.filter(function (r) { return r.status === 'Pass'; }).length, failedCount: rows.filter(function (r) { return r.status === 'Fail'; }).length, passRate: 100 }
+            stats: {
+              totalStudents: rows.length,
+              appearedCount: rows.filter(function (r) { return r.status === 'Pass' || r.status === 'Fail'; }).length,
+              passedCount: rows.filter(function (r) { return r.status === 'Pass'; }).length,
+              failedCount: rows.filter(function (r) { return r.status === 'Fail'; }).length,
+              passRate: rows.filter(function (r) { return r.status === 'Pass' || r.status === 'Fail'; }).length
+                ? Math.round((rows.filter(function (r) { return r.status === 'Pass'; }).length / rows.filter(function (r) { return r.status === 'Pass' || r.status === 'Fail'; }).length) * 1000) / 10
+                : 0
+            }
           };
         }
         return await apiGet({ action: 'getClassResult', teacher: teacherName, pin: pin, className: className });
+      }
+
+      async function apiGetAllClassResults(teacherName, pin) {
+        if (isDemoMode) {
+          const classes = [];
+          for (let i = 0; i < DEMO_SHEETS.length; i++) {
+            const r = await apiGetClassResult(teacherName, pin, DEMO_SHEETS[i].className);
+            if (r && r.ok) classes.push(r);
+          }
+          return { ok: true, basicData: DEMO_BASIC_DATA, classes: classes };
+        }
+        return await apiGet({ action: 'getAllClassResults', teacher: teacherName, pin: pin });
       }
 
       async function apiGetUsers(teacherName, pin) {
@@ -3366,11 +3620,80 @@
       }
 
       // =========================================================================
-      // PDF GENERATOR (Supports 1-Sem Legacy, 2-Sem 45%/55% & External Primary!)
+      // OFFICIAL REPORTS & 4-FORMAT EXPORT ENGINE (AWARD LISTS + DMCS + SLIPS)
       // =========================================================================
+      const _lazyScriptCache = {};
+      function loadExternalScriptOnce(url) {
+        if (_lazyScriptCache[url]) return _lazyScriptCache[url];
+        _lazyScriptCache[url] = new Promise(function (resolve, reject) {
+          const s = document.createElement('script');
+          s.src = url;
+          s.async = true;
+          s.onload = function () { resolve(); };
+          s.onerror = function () { delete _lazyScriptCache[url]; reject(new Error('Failed to load ' + url)); };
+          document.head.appendChild(s);
+        });
+        return _lazyScriptCache[url];
+      }
+
+      function slugFilePart(str) {
+        return String(str || 'Report').replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_|_$/g, '') || 'Report';
+      }
+
+      function colIndexToAlpha(n) {
+        let s = '';
+        let x = n;
+        while (x > 0) {
+          const r = (x - 1) % 26;
+          s = String.fromCharCode(65 + r) + s;
+          x = Math.floor((x - 1) / 26);
+        }
+        return s;
+      }
+
+      function triggerFileDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      }
+
+      function shouldShowFatherCol(data) {
+        if (data && data.hasFatherName) return true;
+        return Boolean(data && Array.isArray(data.students) && data.students.some(function (st) { return String(st.fatherName || '').trim() !== ''; }));
+      }
+
+      function getStudentGradeSafe(st) {
+        if (st.grade) return st.grade;
+        return computeDemoGrade(st.percent, st.status);
+      }
+
+      function getStudentSubjectBreakdown(data, st) {
+        if (Array.isArray(st.subjectMarks) && st.subjectMarks.length === (data.subjects || []).length) {
+          return st.subjectMarks;
+        }
+        const passPct = (data.basicData && data.basicData.passPercentage) || 33;
+        const w2 = Number(data.sem2Weight) || 55;
+        return (data.subjects || []).map(function (subj, idx) {
+          const raw = (st.marks && st.marks[idx] !== undefined) ? String(st.marks[idx]) : '';
+          if (raw === '') return { subjectName: subj.subjectName, paperMax: subj.maxMarks, raw: '', scaled: null, passedSubject: null };
+          if (raw.toUpperCase() === 'A') return { subjectName: subj.subjectName, paperMax: subj.maxMarks, raw: 'A', scaled: null, passedSubject: false };
+          const n = Number(raw);
+          if (isNaN(n)) return { subjectName: subj.subjectName, paperMax: subj.maxMarks, raw: raw, scaled: null, passedSubject: null };
+          const sc = subj.maxMarks > 0 ? Math.round((n / subj.maxMarks) * w2 * 10) / 10 : 0;
+          const passS = subj.maxMarks > 0 ? ((n / subj.maxMarks) * 100 >= passPct) : true;
+          return { subjectName: subj.subjectName, paperMax: subj.maxMarks, raw: String(n), scaled: sc, passedSubject: passS };
+        });
+      }
+
+      // 1) OFFICIAL AWARD LIST PDF (Exact 3-Row Matrix: Max Marks / Teachers & Weights / Columns + Green Summary)
       function generateClassResultPdf(data) {
         if (!window.jspdf || !window.jspdf.jsPDF) {
-          showToast('PDF library still loading. Tap PDF Result again in 2 seconds.', 'error');
+          showToast('PDF library still loading. Try again in 2 seconds.', 'error');
           return;
         }
         const jsPDF = window.jspdf.jsPDF;
@@ -3378,152 +3701,153 @@
         const pageW = doc.internal.pageSize.getWidth();
         const pageH = doc.internal.pageSize.getHeight();
         const bd = data.basicData || {};
+        const showFather = shouldShowFatherCol(data);
+        const subjects = data.subjects || [];
+        const is2Term = Boolean(data.isTwoSemester);
+        const w1 = Number(data.sem1Weight) || 45;
+        const w2 = Number(data.sem2Weight) || 55;
 
-        let y = 11.5;
+        const mainTitle = data.isPrimary && data.primarySchoolName ? data.primarySchoolName : (bd.schoolName || 'School Award List');
+        const subCenter = data.isPrimary && bd.schoolName ? ('Examination Center: ' + bd.schoolName + (bd.schoolAddress ? '  |  ' + bd.schoolAddress : '')) : (bd.schoolAddress || '');
+        const examLine = bd.examName
+          ? (bd.examName + (bd.academicSession ? ' · Session: ' + bd.academicSession : ''))
+          : (data.sheetExamTitle || 'Examination Result');
+
         doc.setTextColor(15, 23, 42);
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(15);
+        doc.setFontSize(13.5);
+        doc.text('AWARD LIST — ' + mainTitle.toUpperCase(), pageW / 2, 11.5, { align: 'center' });
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9);
+        doc.setTextColor(71, 85, 105);
+        if (subCenter) doc.text(subCenter, pageW / 2, 16.5, { align: 'center' });
 
-        // External Primary School header vs Main School header
-        if (data.isPrimary && data.primarySchoolName) {
-          doc.text(data.primarySchoolName, pageW / 2, y, { align: 'center' });
-          y += 5;
-          doc.setFont('helvetica', 'normal');
-          doc.setFontSize(9.5);
-          doc.setTextColor(71, 85, 105);
-          const centerLine = 'Examination Center: ' + (bd.schoolName || 'Host Examination Center') + (bd.schoolAddress ? '  |  ' + bd.schoolAddress : '');
-          doc.text(centerLine, pageW / 2, y, { align: 'center' });
-          y += 4.8;
-        } else {
-          doc.text(bd.schoolName || 'School Examination Result Gazette', pageW / 2, y, { align: 'center' });
-          y += 5;
-          const subParts = [];
-          if (bd.schoolAddress) subParts.push(bd.schoolAddress);
-          if (bd.emisCode) subParts.push('EMIS Code: ' + bd.emisCode);
-          if (subParts.length > 0) {
-            doc.setFont('helvetica', 'normal');
-            doc.setFontSize(9.5);
-            doc.setTextColor(71, 85, 105);
-            doc.text(subParts.join('  |  '), pageW / 2, y, { align: 'center' });
-            y += 4.8;
-          }
-        }
-
-        const examLine = bd.examName
-          ? bd.examName + (bd.academicSession ? ' (' + bd.academicSession + ')' : '')
-          : (data.sheetExamTitle || 'Examination Result Sheet');
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(10.8);
-        doc.setTextColor(30, 41, 59);
-        doc.text(examLine, pageW / 2, y, { align: 'center' });
-        y += 5.5;
-
-        // Class Info Strip
-        doc.setFillColor(241, 245, 249);
-        doc.setDrawColor(203, 213, 225);
-        doc.roundedRect(10, y, pageW - 20, 9, 1.5, 1.5, 'FD');
         doc.setFontSize(8.5);
         doc.setTextColor(15, 23, 42);
-        doc.setFont('helvetica', 'bold');
-        doc.text('Class: ' + data.className, 14, y + 5.7);
-        doc.text('Class Teacher: ' + (data.classTeacherName || '—'), 65, y + 5.7);
-        const maxInfo = data.isTwoSemester
-          ? 'Sem-II (55%): ' + (data.sem2MaxMarks || 0) + ' + Sem-I (45%): ' + (data.sem1MaxMarks || 0) + ' = ' + (data.totalMaxMarks || 0)
-          : 'Total Marks: ' + (data.totalMaxMarks || 0);
-        doc.text(maxInfo, 138, y + 5.7);
-        doc.text('Date: ' + (bd.resultDate || new Date().toISOString().slice(0, 10)), pageW - 14, y + 5.7, { align: 'right' });
-        y += 11.5;
+        doc.text('Exam: ' + examLine, 10, 22.5);
+        doc.text(
+          'Class: ' + (data.classHeading || data.className) +
+          (bd.emisCode ? '  |  EMIS: ' + bd.emisCode : '') +
+          (bd.resultDate ? '  |  Date: ' + bd.resultDate : ''),
+          pageW - 10, 22.5, { align: 'right' }
+        );
 
-        // Table headers & body (2-Sem vs 1-Sem)
-        const subjectHeaders = data.subjects.map(function (s) { return s.subjectName + '\n(' + s.maxMarks + ')'; });
-        const summaryHeaders = data.isTwoSemester
-          ? ['Sem-II\n(' + (data.sem2MaxMarks || 0) + ')', 'Sem-I\n(' + (data.sem1MaxMarks || 0) + ')', 'Total\n(' + (data.totalMaxMarks || 0) + ')', '%', 'Status', 'Pos']
-          : ['Total\n(' + (data.totalMaxMarks || 0) + ')', '%', 'Status', 'Pos'];
+        const leadSpan = showFather ? 3 : 2;
+        const headRow4 = [
+          { content: 'Max. Marks', colSpan: leadSpan, styles: { halign: 'left', fillColor: [241, 245, 249], fontStyle: 'bold' } }
+        ].concat(subjects.map(function (s) { return String(s.maxMarks || ''); }))
+         .concat(is2Term ? [String(data.sem2MaxMarks || ''), String(data.sem1MaxMarks || ''), String(data.totalMaxMarks || ''), '100', '', '', ''] : [String(data.totalMaxMarks || ''), '100', '', '', '']);
 
-        const headRow = ['Roll', 'Student Name'].concat(subjectHeaders).concat(summaryHeaders);
+        const headRow5 = [
+          { content: data.classTeacherName ? ('Class Teacher: ' + data.classTeacherName) : 'Teacher', colSpan: leadSpan, styles: { halign: 'left', fontStyle: 'normal', fontSize: 6.5 } }
+        ].concat(subjects.map(function (s) { return { content: s.assignedTeacher || '', styles: { fontStyle: 'normal', fontSize: 6.2 } }; }))
+         .concat(is2Term ? [w2 + '% Wt', w1 + '% Wt', '100%', '%', '', '', ''] : ['100%', '%', '', '', '']);
+
+        const headRow6 = (showFather ? ['Roll No.', 'Student Name', 'Father Name'] : ['Roll No.', 'Student Name'])
+          .concat(subjects.map(function (s) { return s.subjectName; }))
+          .concat(is2Term ? ['Autumn', 'Spring', 'Total', 'Percent', 'Grd', 'Status', 'Pos'] : ['Total', 'Percent', 'Grd', 'Status', 'Pos']);
 
         const bodyRows = (data.students || []).map(function (st) {
-          const tail = data.isTwoSemester
+          const lead = showFather ? [st.rollNo || '—', st.name || '', st.fatherName || ''] : [st.rollNo || '—', st.name || ''];
+          const grd = getStudentGradeSafe(st);
+          const tail = is2Term
             ? [
                 st.sem2Total !== null && st.sem2Total !== undefined ? String(st.sem2Total) : '',
                 st.sem1Total !== null && st.sem1Total !== undefined ? String(st.sem1Total) : '',
                 st.total !== null && st.total !== undefined ? String(st.total) : '',
                 st.percent !== null && st.percent !== undefined ? st.percent + '%' : '',
-                st.status || '—',
-                st.position || ''
+                grd, st.status || '—', st.position || ''
               ]
             : [
                 st.total !== null && st.total !== undefined ? String(st.total) : '',
                 st.percent !== null && st.percent !== undefined ? st.percent + '%' : '',
-                st.status || '—',
-                st.position || ''
+                grd, st.status || '—', st.position || ''
               ];
-          return [st.rollNo || '—', st.name || ''].concat(st.marks || []).concat(tail);
+          return lead.concat(st.marks || []).concat(tail);
         });
 
-        const baseIdx = 2 + data.subjects.length;
-        const totalColIdx = data.isTwoSemester ? baseIdx + 2 : baseIdx;
-        const pctColIdx = totalColIdx + 1;
-        const statusColIdx = totalColIdx + 2;
-        const posColIdx = totalColIdx + 3;
+        const sumStart = leadSpan + subjects.length;
+        const sumEnd = is2Term ? (sumStart + 3) : (sumStart + 1);
+        const grdIdx = sumEnd + 1;
+        const statusIdx = sumEnd + 2;
+        const posIdx = sumEnd + 3;
+        const totalColCount = headRow6.length;
+
+        const colStyles = {
+          0: { cellWidth: 11, fontStyle: 'bold' },
+          1: { cellWidth: showFather ? 32 : 38, halign: 'left', fontStyle: 'bold' }
+        };
+        if (showFather) colStyles[2] = { cellWidth: 28, halign: 'left' };
 
         doc.autoTable({
-          startY: y,
-          head: [headRow],
+          startY: 25,
+          head: [headRow4, headRow5, headRow6],
           body: bodyRows,
-          margin: { left: 10, right: 10, bottom: 26 },
+          margin: { left: 10, right: 10, bottom: 24 },
           theme: 'grid',
           styles: {
-            fontSize: (data.subjects.length + (data.isTwoSemester ? 2 : 0)) > 10 ? 6.8 : 7.8,
-            cellPadding: 1.6,
+            fontSize: totalColCount > 16 ? 6.4 : (totalColCount > 12 ? 7.0 : 7.6),
+            cellPadding: 1.4,
             textColor: [15, 23, 42],
-            lineColor: [203, 213, 225],
+            lineColor: [148, 163, 184],
             lineWidth: 0.2,
             halign: 'center',
             valign: 'middle'
           },
-          headStyles: { fillColor: [30, 41, 59], textColor: [255, 255, 255], fontStyle: 'bold', halign: 'center' },
-          alternateRowStyles: { fillColor: [248, 250, 252] },
-          columnStyles: { 0: { cellWidth: 11, fontStyle: 'bold' }, 1: { cellWidth: 38, halign: 'left', fontStyle: 'bold' } },
+          headStyles: { fillColor: [241, 245, 249], textColor: [15, 23, 42], fontStyle: 'bold', halign: 'center' },
+          columnStyles: colStyles,
           didParseCell: function (hookData) {
+            const ci = hookData.column.index;
+            if (hookData.section === 'head' && hookData.row.index === 2) {
+              hookData.cell.styles.fillColor = (ci >= sumStart && ci <= sumEnd) ? [217, 234, 211] : [226, 232, 240];
+            }
             if (hookData.section !== 'body') return;
             const val = String(hookData.cell.raw || '');
-            if (val === 'A') { hookData.cell.styles.textColor = [180, 83, 9]; hookData.cell.styles.fontStyle = 'bold'; }
-            if (hookData.column.index === totalColIdx || hookData.column.index === pctColIdx) hookData.cell.styles.fontStyle = 'bold';
-            if (hookData.column.index === statusColIdx) {
+            if (ci >= sumStart && ci <= sumEnd) {
+              hookData.cell.styles.fillColor = [217, 234, 211];
+              if (ci === sumEnd || ci === sumEnd - 1) hookData.cell.styles.fontStyle = 'bold';
+            }
+            if (val === 'A' && ci >= leadSpan && ci < sumStart) {
+              hookData.cell.styles.fillColor = [254, 243, 199];
+              hookData.cell.styles.textColor = [180, 83, 9];
+              hookData.cell.styles.fontStyle = 'bold';
+            }
+            if (ci === grdIdx) hookData.cell.styles.fontStyle = 'bold';
+            if (ci === statusIdx) {
               hookData.cell.styles.fontStyle = 'bold';
               if (val === 'Pass') hookData.cell.styles.textColor = [4, 120, 87];
               else if (val === 'Fail') hookData.cell.styles.textColor = [190, 18, 60];
               else if (val === 'Absent') hookData.cell.styles.textColor = [180, 83, 9];
             }
-            if (hookData.column.index === posColIdx && val) {
+            if (ci === posIdx && val) {
               hookData.cell.styles.fontStyle = 'bold';
               hookData.cell.styles.textColor = [67, 56, 202];
             }
           }
         });
 
-        let finalY = (doc.lastAutoTable && doc.lastAutoTable.finalY) ? doc.lastAutoTable.finalY + 7 : y + 20;
+        let finalY = (doc.lastAutoTable && doc.lastAutoTable.finalY) ? doc.lastAutoTable.finalY + 6 : 50;
         if (finalY + 24 > pageH) { doc.addPage(); finalY = 18; }
 
         const st = data.stats || {};
         doc.setFillColor(248, 250, 252);
         doc.setDrawColor(203, 213, 225);
-        doc.roundedRect(10, finalY, pageW - 20, 9, 1.5, 1.5, 'FD');
-        doc.setFontSize(8.3);
+        doc.roundedRect(10, finalY, pageW - 20, 8.5, 1.5, 1.5, 'FD');
+        doc.setFontSize(8.2);
         doc.setFont('helvetica', 'bold');
         doc.setTextColor(30, 41, 59);
         doc.text(
-          'Summary:   Total Students: ' + (st.totalStudents || 0) +
-          '    |    Appeared: ' + (st.appearedCount || 0) +
-          '    |    Passed: ' + (st.passedCount || 0) +
-          '    |    Failed: ' + (st.failedCount || 0) +
-          '    |    Pass %: ' + (st.passRate || 0) + '%' +
-          '    (Pass Criteria: ' + (bd.passPercentage || 33) + '%)',
-          14, finalY + 5.7
+          'Enrolled: ' + (st.totalStudents || 0) +
+          '   |   Appeared: ' + (st.appearedCount || 0) +
+          '   |   Passed: ' + (st.passedCount || 0) +
+          '   |   Failed: ' + (st.failedCount || 0) +
+          '   |   Pass Rate: ' + (st.passRate || 0) + '%' +
+          '   (Pass Criteria: ' + (bd.passPercentage || 33) + '%)',
+          pageW / 2, finalY + 5.5, { align: 'center' }
         );
 
-        const sigY = finalY + 21;
+        const sigY = finalY + 20;
         doc.setDrawColor(100, 116, 139);
         doc.line(18, sigY, 85, sigY);
         doc.line(pageW - 85, sigY, pageW - 18, sigY);
@@ -3542,9 +3866,883 @@
           doc.text('Page ' + p + ' of ' + totalPages, pageW - 10, pageH - 5, { align: 'right' });
         }
 
-        const safeClass = String(data.className || 'Class').replace(/[^a-zA-Z0-9_-]/g, '_');
-        const safeExam = String(bd.examName || 'Result').replace(/[^a-zA-Z0-9_-]/g, '_');
-        doc.save('Result_' + safeClass + '_' + safeExam + '.pdf');
+        doc.save('AwardList_' + slugFilePart(data.className) + '.pdf');
+      }
+
+      // 2) STYLED EXCEL (.xlsx) WITH LIVE FORMULAS (ExcelJS — Excel & Google Sheets compatible)
+      function populateExcelAwardSheet(ws, data) {
+        const bd = data.basicData || {};
+        const showFather = shouldShowFatherCol(data);
+        const subjects = data.subjects || [];
+        const students = data.students || [];
+        const is2Term = Boolean(data.isTwoSemester);
+        const w1 = Number(data.sem1Weight) || 45;
+        const w2 = Number(data.sem2Weight) || 55;
+        const passPct = Number(bd.passPercentage) || 33;
+
+        const mainTitle = data.isPrimary && data.primarySchoolName ? data.primarySchoolName : (bd.schoolName || 'School Award List');
+        const subCenter = data.isPrimary && bd.schoolName ? ('Examination Center: ' + bd.schoolName) : (bd.schoolAddress || '');
+        const examLine = bd.examName ? (bd.examName + (bd.academicSession ? ' · Session: ' + bd.academicSession : '')) : (data.sheetExamTitle || 'Examination Result');
+
+        const subjStartCol = showFather ? 4 : 3;
+        const subjEndCol = subjStartCol + subjects.length - 1;
+        const sumStart = subjEndCol + 1;
+        const autCol = is2Term ? sumStart : -1;
+        const sprCol = is2Term ? (sumStart + 1) : -1;
+        const totCol = is2Term ? (sumStart + 2) : sumStart;
+        const pctCol = totCol + 1;
+        const grdCol = pctCol + 1;
+        const statusCol = grdCol + 1;
+        const posCol = statusCol + 1;
+        const totalCols = posCol;
+
+        const thinBorder = {
+          top: { style: 'thin', color: { argb: 'FF64748B' } },
+          left: { style: 'thin', color: { argb: 'FF64748B' } },
+          bottom: { style: 'thin', color: { argb: 'FF64748B' } },
+          right: { style: 'thin', color: { argb: 'FF64748B' } }
+        };
+        const greenFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFD9EAD3' } };
+        const grayFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F5F9' } };
+        const absentFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFEF3C7' } };
+
+        ws.mergeCells(1, 1, 1, totalCols);
+        ws.getCell(1, 1).value = 'AWARD LIST — ' + mainTitle;
+        ws.getCell(1, 1).font = { name: 'Calibri', size: 14, bold: true, color: { argb: 'FF0F172A' } };
+        ws.getCell(1, 1).alignment = { horizontal: 'center', vertical: 'middle' };
+        ws.getRow(1).height = 24;
+
+        ws.mergeCells(2, 1, 2, totalCols);
+        ws.getCell(2, 1).value = (subCenter ? subCenter + '  |  ' : '') + 'Exam: ' + examLine + '  |  Class: ' + (data.classHeading || data.className) + (bd.emisCode ? '  |  EMIS: ' + bd.emisCode : '');
+        ws.getCell(2, 1).font = { name: 'Calibri', size: 10, color: { argb: 'FF475569' } };
+        ws.getCell(2, 1).alignment = { horizontal: 'center', vertical: 'middle' };
+        ws.getRow(2).height = 18;
+
+        // Row 4: Max Marks
+        ws.mergeCells(4, 1, 4, subjStartCol - 1);
+        ws.getCell(4, 1).value = 'Max. Marks';
+        ws.getCell(4, 1).font = { bold: true, size: 10 };
+        ws.getCell(4, 1).fill = grayFill;
+        subjects.forEach(function (s, idx) {
+          const c = ws.getCell(4, subjStartCol + idx);
+          c.value = Number(s.maxMarks) || 0;
+          c.font = { bold: true, size: 10 };
+          c.alignment = { horizontal: 'center', vertical: 'middle' };
+        });
+        const firstSubjL = colIndexToAlpha(subjStartCol);
+        const lastSubjL = colIndexToAlpha(subjEndCol);
+        if (is2Term) {
+          ws.getCell(4, autCol).value = { formula: 'COUNTA(' + firstSubjL + '6:' + lastSubjL + '6)*' + w2, result: Number(data.sem2MaxMarks) || 0 };
+          ws.getCell(4, sprCol).value = { formula: 'COUNTA(' + firstSubjL + '6:' + lastSubjL + '6)*' + w1, result: Number(data.sem1MaxMarks) || 0 };
+          ws.getCell(4, totCol).value = { formula: colIndexToAlpha(autCol) + '4+' + colIndexToAlpha(sprCol) + '4', result: Number(data.totalMaxMarks) || 0 };
+        } else {
+          ws.getCell(4, totCol).value = { formula: 'SUM(' + firstSubjL + '4:' + lastSubjL + '4)', result: Number(data.totalMaxMarks) || 0 };
+        }
+        ws.getCell(4, pctCol).value = 100;
+
+        // Row 5: Teachers & Weights
+        ws.mergeCells(5, 1, 5, subjStartCol - 1);
+        ws.getCell(5, 1).value = data.classTeacherName ? ('Class Teacher: ' + data.classTeacherName) : 'Teacher';
+        ws.getCell(5, 1).font = { size: 9, italic: true };
+        subjects.forEach(function (s, idx) {
+          const c = ws.getCell(5, subjStartCol + idx);
+          c.value = s.assignedTeacher || '';
+          c.font = { size: 8.5 };
+          c.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+        });
+        if (is2Term) {
+          ws.getCell(5, autCol).value = w2 + '% Wt';
+          ws.getCell(5, sprCol).value = w1 + '% Wt';
+        }
+        ws.getCell(5, totCol).value = '100%';
+        ws.getCell(5, pctCol).value = '%';
+
+        // Row 6: Column Headers
+        ws.getCell(6, 1).value = 'Roll No.';
+        ws.getCell(6, 2).value = 'Student Name';
+        if (showFather) ws.getCell(6, 3).value = 'Father Name';
+        subjects.forEach(function (s, idx) { ws.getCell(6, subjStartCol + idx).value = s.subjectName; });
+        if (is2Term) {
+          ws.getCell(6, autCol).value = 'Autumn';
+          ws.getCell(6, sprCol).value = 'Spring';
+        }
+        ws.getCell(6, totCol).value = 'Total';
+        ws.getCell(6, pctCol).value = 'Percent';
+        ws.getCell(6, grdCol).value = 'Grd';
+        ws.getCell(6, statusCol).value = 'Status';
+        ws.getCell(6, posCol).value = 'Pos';
+
+        for (let r = 4; r <= 6; r++) {
+          ws.getRow(r).height = r === 5 ? 20 : 21;
+          for (let c = 1; c <= totalCols; c++) {
+            const cell = ws.getCell(r, c);
+            cell.border = thinBorder;
+            if (!cell.alignment) cell.alignment = { horizontal: 'center', vertical: 'middle' };
+            if (r === 6) {
+              cell.font = { bold: true, size: 10 };
+              cell.fill = (c >= sumStart && c <= pctCol) ? greenFill : grayFill;
+            } else if (c >= sumStart && c <= pctCol) {
+              cell.font = { bold: true, size: 9.5 };
+            }
+          }
+        }
+
+        const subjLetters = subjects.map(function (_, idx) { return colIndexToAlpha(subjStartCol + idx); });
+        const totL = colIndexToAlpha(totCol);
+        const pctL = colIndexToAlpha(pctCol);
+
+        students.forEach(function (st, sIdx) {
+          const r = 7 + sIdx;
+          const rollNum = /^\d+$/.test(String(st.rollNo || '').trim()) ? Number(st.rollNo) : String(st.rollNo || '');
+          ws.getCell(r, 1).value = rollNum;
+          ws.getCell(r, 2).value = st.name || '';
+          if (showFather) ws.getCell(r, 3).value = st.fatherName || '';
+
+          subjects.forEach(function (_, idx) {
+            const raw = (st.marks && st.marks[idx] !== undefined) ? String(st.marks[idx]).trim() : '';
+            const cell = ws.getCell(r, subjStartCol + idx);
+            if (raw === '') cell.value = null;
+            else if (raw.toUpperCase() === 'A') {
+              cell.value = 'A';
+              cell.fill = absentFill;
+              cell.font = { bold: true, color: { argb: 'FFB45309' } };
+            } else if (!isNaN(Number(raw))) {
+              cell.value = Number(raw);
+            } else {
+              cell.value = raw;
+            }
+          });
+
+          if (is2Term) {
+            const autTerms = subjLetters.map(function (L) { return 'IF(ISNUMBER(' + L + r + '),IF($' + L + '$4>0,(' + L + r + '/$' + L + '$4)*' + w2 + ',0),0)'; });
+            const autFormula = 'IF(COUNTA(' + firstSubjL + r + ':' + lastSubjL + r + ')=0,"",ROUND(' + (autTerms.length ? autTerms.join('+') : '0') + ',1))';
+            ws.getCell(r, autCol).value = { formula: autFormula, result: st.sem2Total !== null ? st.sem2Total : '' };
+            ws.getCell(r, sprCol).value = (st.sem1Total !== null && st.sem1Total !== undefined) ? Number(st.sem1Total) : null;
+            const autL = colIndexToAlpha(autCol);
+            const sprL = colIndexToAlpha(sprCol);
+            ws.getCell(r, totCol).value = { formula: 'IF(AND(' + autL + r + '="",' + sprL + r + '=""),"",ROUND(N(' + autL + r + ')+N(' + sprL + r + '),1))', result: st.total !== null ? st.total : '' };
+          } else {
+            ws.getCell(r, totCol).value = { formula: 'IF(COUNTA(' + firstSubjL + r + ':' + lastSubjL + r + ')=0,"",SUM(' + firstSubjL + r + ':' + lastSubjL + r + '))', result: st.total !== null ? st.total : '' };
+          }
+
+          ws.getCell(r, pctCol).value = { formula: 'IF(' + totL + r + '="","",IFERROR(ROUND(' + totL + r + '/$' + totL + '$4*100,1),0))', result: st.percent !== null ? st.percent : '' };
+          ws.getCell(r, grdCol).value = getStudentGradeSafe(st);
+          ws.getCell(r, statusCol).value = { formula: 'IF(' + pctL + r + '="","—",IF(' + pctL + r + '>=' + passPct + ',"Pass","Fail"))', result: st.status || '—' };
+          ws.getCell(r, posCol).value = st.position || '';
+
+          ws.getRow(r).height = 19;
+          for (let c = 1; c <= totalCols; c++) {
+            const cell = ws.getCell(r, c);
+            cell.border = thinBorder;
+            cell.alignment = { horizontal: (c === 2 || (showFather && c === 3)) ? 'left' : 'center', vertical: 'middle' };
+            if (c >= sumStart && c <= pctCol) {
+              cell.fill = greenFill;
+              if (c === totCol || c === pctCol) cell.font = { bold: true };
+            }
+          }
+        });
+
+        const sumRow = 7 + students.length + 1;
+        const s = data.stats || {};
+        ws.mergeCells(sumRow, 1, sumRow, totalCols);
+        ws.getCell(sumRow, 1).value = 'Enrolled: ' + (s.totalStudents || 0) + '  |  Appeared: ' + (s.appearedCount || 0) + '  |  Passed: ' + (s.passedCount || 0) + '  |  Failed: ' + (s.failedCount || 0) + '  |  Pass Rate: ' + (s.passRate || 0) + '%';
+        ws.getCell(sumRow, 1).font = { bold: true, size: 10 };
+        ws.getCell(sumRow, 1).alignment = { horizontal: 'center', vertical: 'middle' };
+
+        ws.getColumn(1).width = 9;
+        ws.getColumn(2).width = 24;
+        if (showFather) ws.getColumn(3).width = 22;
+        for (let c = subjStartCol; c <= subjEndCol; c++) ws.getColumn(c).width = 11;
+        for (let c = sumStart; c <= totalCols; c++) ws.getColumn(c).width = 10;
+
+        ws.views = [{ state: 'frozen', xSplit: showFather ? 3 : 2, ySplit: 6 }];
+        ws.pageSetup = { orientation: 'landscape', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0 };
+      }
+
+      async function exportAwardListExcel(data) {
+        showToast('Preparing styled Excel (.xlsx)...', 'info');
+        await loadExternalScriptOnce('https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js');
+        const wb = new window.ExcelJS.Workbook();
+        wb.creator = 'Exam Marks Entry';
+        const tabTitle = String(data.className || 'AwardList').replace(/[\\/*?:[\]]/g, '-').slice(0, 28) || 'AwardList';
+        const ws = wb.addWorksheet(tabTitle);
+        populateExcelAwardSheet(ws, data);
+        const buf = await wb.xlsx.writeBuffer();
+        triggerFileDownload(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'AwardList_' + slugFilePart(data.className) + '.xlsx');
+        showToast('Downloaded Excel Award List for Class ' + data.className + '!', 'success');
+      }
+
+      async function exportWholeSchoolExcel(allData) {
+        showToast('Building Whole-School Excel workbook...', 'info');
+        await loadExternalScriptOnce('https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js');
+        const wb = new window.ExcelJS.Workbook();
+        wb.creator = 'Exam Marks Entry';
+        const bd = allData.basicData || {};
+
+        const sumWs = wb.addWorksheet('School Summary');
+        sumWs.mergeCells('A1:G1');
+        sumWs.getCell('A1').value = (bd.schoolName || 'School') + ' — Result Summary';
+        sumWs.getCell('A1').font = { bold: true, size: 14 };
+        sumWs.getCell('A1').alignment = { horizontal: 'center', vertical: 'middle' };
+        sumWs.getRow(1).height = 24;
+
+        sumWs.addRow(['Class', 'Class Teacher', 'Enrolled', 'Appeared', 'Passed', 'Failed', 'Pass %']);
+        sumWs.getRow(2).font = { bold: true };
+        const usedTabs = { 'school summary': true };
+        (allData.classes || []).forEach(function (clsData) {
+          const st = clsData.stats || {};
+          sumWs.addRow([clsData.className, clsData.classTeacherName || '—', st.totalStudents || 0, st.appearedCount || 0, st.passedCount || 0, st.failedCount || 0, (st.passRate || 0) + '%']);
+          let tName = String(clsData.className || 'Class').replace(/[\\/*?:[\]]/g, '-').slice(0, 28) || 'Class';
+          let suffix = 2;
+          while (usedTabs[tName.toLowerCase()]) tName = tName.slice(0, 24) + '_' + (suffix++);
+          usedTabs[tName.toLowerCase()] = true;
+          const ws = wb.addWorksheet(tName);
+          populateExcelAwardSheet(ws, clsData);
+        });
+        [18, 22, 11, 11, 11, 11, 11].forEach(function (w, i) { sumWs.getColumn(i + 1).width = w; });
+
+        const buf = await wb.xlsx.writeBuffer();
+        triggerFileDownload(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'WholeSchool_AwardLists_' + slugFilePart(bd.schoolName || 'School') + '.xlsx');
+        showToast('Downloaded Whole-School Excel (' + (allData.classes || []).length + ' classes)!', 'success');
+      }
+
+      // 3) EDITABLE WORD (.docx) LANDSCAPE AWARD LIST
+      async function exportAwardListWord(data) {
+        showToast('Preparing Word (.docx) Award List...', 'info');
+        await loadExternalScriptOnce('https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js');
+        const D = window.docx;
+        const bd = data.basicData || {};
+        const showFather = shouldShowFatherCol(data);
+        const subjects = data.subjects || [];
+        const is2Term = Boolean(data.isTwoSemester);
+        const w1 = Number(data.sem1Weight) || 45;
+        const w2 = Number(data.sem2Weight) || 55;
+        const mainTitle = data.isPrimary && data.primarySchoolName ? data.primarySchoolName : (bd.schoolName || 'School Award List');
+        const examLine = bd.examName ? (bd.examName + (bd.academicSession ? ' · Session: ' + bd.academicSession : '')) : (data.sheetExamTitle || 'Examination Result');
+
+        function mkCell(text, opts) {
+          opts = opts || {};
+          return new D.TableCell({
+            columnSpan: opts.colSpan || 1,
+            shading: opts.fill ? { fill: opts.fill } : undefined,
+            margins: { top: 60, bottom: 60, left: 60, right: 60 },
+            children: [new D.Paragraph({
+              alignment: opts.left ? D.AlignmentType.LEFT : D.AlignmentType.CENTER,
+              children: [new D.TextRun({ text: String(text === null || text === undefined ? '' : text), bold: Boolean(opts.bold), size: opts.size || 15 })]
+            })]
+          });
+        }
+
+        const leadSpan = showFather ? 3 : 2;
+        const row4Cells = [mkCell('Max. Marks', { colSpan: leadSpan, bold: true, left: true, fill: 'F1F5F9' })]
+          .concat(subjects.map(function (s) { return mkCell(s.maxMarks || '', { bold: true, fill: 'F8FAFC' }); }))
+          .concat(is2Term
+            ? [mkCell(data.sem2MaxMarks || '', { bold: true, fill: 'D9EAD3' }), mkCell(data.sem1MaxMarks || '', { bold: true, fill: 'D9EAD3' }), mkCell(data.totalMaxMarks || '', { bold: true, fill: 'D9EAD3' }), mkCell('100', { bold: true, fill: 'D9EAD3' }), mkCell(''), mkCell(''), mkCell('')]
+            : [mkCell(data.totalMaxMarks || '', { bold: true, fill: 'D9EAD3' }), mkCell('100', { bold: true, fill: 'D9EAD3' }), mkCell(''), mkCell(''), mkCell('')]);
+
+        const row5Cells = [mkCell(data.classTeacherName ? ('Class Teacher: ' + data.classTeacherName) : 'Teacher', { colSpan: leadSpan, left: true, size: 13 })]
+          .concat(subjects.map(function (s) { return mkCell(s.assignedTeacher || '', { size: 12 }); }))
+          .concat(is2Term
+            ? [mkCell(w2 + '% Wt', { bold: true, size: 13 }), mkCell(w1 + '% Wt', { bold: true, size: 13 }), mkCell('100%', { bold: true, size: 13 }), mkCell('%', { bold: true, size: 13 }), mkCell(''), mkCell(''), mkCell('')]
+            : [mkCell('100%', { bold: true, size: 13 }), mkCell('%', { bold: true, size: 13 }), mkCell(''), mkCell(''), mkCell('')]);
+
+        const hdrTitles = (showFather ? ['Roll', 'Student Name', 'Father Name'] : ['Roll', 'Student Name'])
+          .concat(subjects.map(function (s) { return s.subjectName; }))
+          .concat(is2Term ? ['Autumn', 'Spring', 'Total', '%', 'Grd', 'Status', 'Pos'] : ['Total', '%', 'Grd', 'Status', 'Pos']);
+        const sumStart = leadSpan + subjects.length;
+        const sumEnd = is2Term ? (sumStart + 3) : (sumStart + 1);
+        const row6Cells = hdrTitles.map(function (t, ci) {
+          return mkCell(t, { bold: true, fill: (ci >= sumStart && ci <= sumEnd) ? 'D9EAD3' : 'E2E8F0' });
+        });
+
+        const bodyTableRows = (data.students || []).map(function (st) {
+          const cells = [mkCell(st.rollNo || '—', { bold: true }), mkCell(st.name || '', { left: true, bold: true })];
+          if (showFather) cells.push(mkCell(st.fatherName || '', { left: true }));
+          subjects.forEach(function (_, idx) {
+            const m = (st.marks && st.marks[idx] !== undefined) ? String(st.marks[idx]) : '';
+            cells.push(mkCell(m, { fill: m === 'A' ? 'FEF3C7' : undefined, bold: m === 'A' }));
+          });
+          if (is2Term) {
+            cells.push(mkCell(st.sem2Total !== null ? st.sem2Total : '', { fill: 'D9EAD3' }));
+            cells.push(mkCell(st.sem1Total !== null ? st.sem1Total : '', { fill: 'D9EAD3' }));
+          }
+          cells.push(mkCell(st.total !== null ? st.total : '', { fill: 'D9EAD3', bold: true }));
+          cells.push(mkCell(st.percent !== null ? (st.percent + '%') : '', { fill: 'D9EAD3', bold: true }));
+          cells.push(mkCell(getStudentGradeSafe(st), { bold: true }));
+          cells.push(mkCell(st.status || '—', { bold: true }));
+          cells.push(mkCell(st.position || '', { bold: true }));
+          return new D.TableRow({ children: cells });
+        });
+
+        const st = data.stats || {};
+        const doc = new D.Document({
+          sections: [{
+            properties: { page: { size: { orientation: D.PageOrientation.LANDSCAPE }, margin: { top: 500, bottom: 500, left: 500, right: 500 } } },
+            children: [
+              new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: [new D.TextRun({ text: 'AWARD LIST — ' + mainTitle.toUpperCase(), bold: true, size: 26 })] }),
+              new D.Paragraph({ alignment: D.AlignmentType.CENTER, spacing: { after: 140 }, children: [new D.TextRun({ text: 'Exam: ' + examLine + '   |   Class: ' + (data.classHeading || data.className) + (bd.emisCode ? '   |   EMIS: ' + bd.emisCode : ''), size: 18 })] }),
+              new D.Table({
+                width: { size: 100, type: D.WidthType.PERCENTAGE },
+                rows: [
+                  new D.TableRow({ tableHeader: true, children: row4Cells }),
+                  new D.TableRow({ tableHeader: true, children: row5Cells }),
+                  new D.TableRow({ tableHeader: true, children: row6Cells })
+                ].concat(bodyTableRows)
+              }),
+              new D.Paragraph({
+                alignment: D.AlignmentType.CENTER, spacing: { before: 160, after: 260 },
+                children: [new D.TextRun({ text: 'Enrolled: ' + (st.totalStudents || 0) + '  |  Appeared: ' + (st.appearedCount || 0) + '  |  Passed: ' + (st.passedCount || 0) + '  |  Failed: ' + (st.failedCount || 0) + '  |  Pass Rate: ' + (st.passRate || 0) + '%', bold: true, size: 17 })]
+              }),
+              new D.Paragraph({
+                children: [new D.TextRun({ text: 'Class Teacher: ' + (data.classTeacherName || '____________________') + '                    Result Date: ' + (bd.resultDate || '____________') + '                    Headmaster: ' + (bd.headmasterName || '____________________'), bold: true, size: 17 })]
+              })
+            ]
+          }]
+        });
+
+        const blob = await D.Packer.toBlob(doc);
+        triggerFileDownload(blob, 'AwardList_' + slugFilePart(data.className) + '.docx');
+        showToast('Downloaded Word (.docx) Award List for Class ' + data.className + '!', 'success');
+      }
+
+      // 4) CRISP 2x PNG IMAGE (html2canvas — WhatsApp & Notice Board Ready)
+      async function exportAwardListPng(data) {
+        if (!el.repAwardSheetCapture) return;
+        showToast('Rendering 2× PNG image...', 'info');
+        await loadExternalScriptOnce('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js');
+        const canvas = await window.html2canvas(el.repAwardSheetCapture, {
+          scale: 2,
+          backgroundColor: '#ffffff',
+          useCORS: true,
+          windowWidth: Math.max(el.repAwardSheetCapture.scrollWidth + 40, 1080)
+        });
+        canvas.toBlob(function (blob) {
+          if (!blob) { showToast('Could not capture PNG image.', 'error'); return; }
+          triggerFileDownload(blob, 'AwardList_' + slugFilePart(data.className) + '.png');
+          showToast('Downloaded PNG Award List for Class ' + data.className + '!', 'success');
+        }, 'image/png');
+      }
+
+      // 5) STUDENT DMCs (2-UP A4 PORTRAIT PDF — All Students OR 1 Individual Student)
+      function generateStudentDmcsPdf(data, filterRollNo) {
+        if (!window.jspdf || !window.jspdf.jsPDF) { showToast('PDF library still loading.', 'error'); return; }
+        const jsPDF = window.jspdf.jsPDF;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const pageW = doc.internal.pageSize.getWidth();
+        const bd = data.basicData || {};
+        const mainTitle = data.isPrimary && data.primarySchoolName ? data.primarySchoolName : (bd.schoolName || 'School Examination Portal');
+        const examTitle = bd.examName || data.sheetExamTitle || 'Examination Result';
+        const is2Term = Boolean(data.isTwoSemester);
+        const w1 = Number(data.sem1Weight) || 45;
+        const w2 = Number(data.sem2Weight) || 55;
+
+        let list = data.students || [];
+        if (filterRollNo && filterRollNo !== 'ALL') {
+          list = list.filter(function (s) { return String(s.rowNumber) === String(filterRollNo) || String(s.rollNo) === String(filterRollNo); });
+        }
+        if (list.length === 0) { showToast('No students found to generate DMCs.', 'error'); return; }
+
+        list.forEach(function (st, idx) {
+          const slot = idx % 2;
+          if (idx > 0 && slot === 0) doc.addPage();
+          const y0 = slot === 0 ? 8 : 152;
+          const cardH = 136;
+
+          doc.setDrawColor(30, 41, 59);
+          doc.setLineWidth(0.55);
+          doc.rect(10, y0, pageW - 20, cardH);
+
+          doc.setFillColor(15, 23, 42);
+          doc.rect(10, y0, pageW - 20, 15, 'F');
+          doc.setTextColor(255, 255, 255);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(10.5);
+          doc.text(mainTitle.toUpperCase(), pageW / 2, y0 + 6.5, { align: 'center' });
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(7.8);
+          doc.text('DETAILED MARKS CERTIFICATE (DMC)  •  ' + examTitle + (bd.academicSession ? ' (' + bd.academicSession + ')' : ''), pageW / 2, y0 + 12, { align: 'center' });
+
+          doc.setTextColor(15, 23, 42);
+          doc.setFontSize(8.4);
+          doc.setFont('helvetica', 'bold');
+          doc.text('Student: ' + (st.name || '—'), 14, y0 + 21);
+          doc.text('Roll No: ' + (st.rollNo || '—'), 120, y0 + 21);
+          doc.text('Class: ' + (data.classHeading || data.className), 156, y0 + 21);
+
+          let tableStartY = y0 + 24;
+          if (String(st.fatherName || '').trim() !== '') {
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8);
+            doc.text('Father Name: ' + st.fatherName, 14, y0 + 25.5);
+            tableStartY = y0 + 28;
+          }
+
+          const breakdown = getStudentSubjectBreakdown(data, st);
+          const subjRows = breakdown.map(function (m) {
+            return is2Term
+              ? [m.subjectName, String(m.paperMax), m.raw || '—', m.scaled !== null ? String(m.scaled) : '—', m.passedSubject === null ? '—' : (m.passedSubject ? 'Pass' : 'Fail')]
+              : [m.subjectName, String(m.paperMax), m.raw || '—', m.passedSubject === null ? '—' : (m.passedSubject ? 'Pass' : 'Fail')];
+          });
+
+          doc.autoTable({
+            startY: tableStartY,
+            head: [is2Term ? ['Subject', 'Paper Max', 'Obtained', 'Autumn (' + w2 + '%)', 'Status'] : ['Subject', 'Max Marks', 'Obtained', 'Status']],
+            body: subjRows,
+            theme: 'grid',
+            margin: { left: 14, right: 14 },
+            styles: { fontSize: breakdown.length > 9 ? 6.6 : 7.3, cellPadding: breakdown.length > 9 ? 0.9 : 1.15, halign: 'center', lineColor: [180, 180, 180], lineWidth: 0.2 },
+            headStyles: { fillColor: [241, 245, 249], textColor: [15, 23, 42], fontStyle: 'bold' },
+            columnStyles: { 0: { halign: 'left' } }
+          });
+
+          const tableEndY = (doc.lastAutoTable && doc.lastAutoTable.finalY) ? doc.lastAutoTable.finalY : (y0 + 95);
+          const sumY = Math.min(tableEndY + 4.5, y0 + cardH - 22);
+          doc.setFillColor(248, 250, 252);
+          doc.rect(14, sumY - 3.5, pageW - 28, 11.5, 'F');
+          doc.setDrawColor(203, 213, 225);
+          doc.rect(14, sumY - 3.5, pageW - 28, 11.5);
+
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(8);
+          doc.setTextColor(15, 23, 42);
+          doc.text(
+            is2Term
+              ? ('Autumn (' + w2 + '%): ' + (st.sem2Total ?? '—') + '/' + (data.sem2MaxMarks || 0) + '   |   Spring (' + w1 + '%): ' + (st.sem1Total ?? '—') + '/' + (data.sem1MaxMarks || 0) + '   |   Total: ' + (st.total ?? '—') + '/' + (data.totalMaxMarks || 0) + '   |   %: ' + (st.percent !== null ? st.percent + '%' : '—'))
+              : ('Total: ' + (st.total ?? '—') + '/' + (data.totalMaxMarks || 0) + '   |   Percentage: ' + (st.percent !== null ? st.percent + '%' : '—')),
+            17, sumY + 1
+          );
+          const failList = Array.isArray(st.failedSubjects) && st.failedSubjects.length ? ('   |   Failed: ' + st.failedSubjects.slice(0, 4).join(', ')) : '';
+          doc.text(
+            'Grade: ' + getStudentGradeSafe(st) + '   |   Result: ' + (st.status || '—') + (st.position ? ('   |   Position: ' + st.position) : '') + (st.status === 'Fail' ? failList : ''),
+            17, sumY + 6
+          );
+
+          const sigY = y0 + cardH - 5.5;
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(7.6);
+          doc.text('Class Teacher: ' + (data.classTeacherName || '_______________'), 14, sigY);
+          doc.text('Date: ' + (bd.resultDate || new Date().toISOString().slice(0, 10)), pageW / 2, sigY, { align: 'center' });
+          doc.text('Headmaster: ' + (bd.headmasterName || '_______________'), pageW - 14, sigY, { align: 'right' });
+
+          if (slot === 0 && idx + 1 < list.length) {
+            doc.setDrawColor(148, 163, 184);
+            doc.setLineDashPattern([2, 2], 0);
+            doc.line(8, 148, pageW - 8, 148);
+            doc.setLineDashPattern([], 0);
+          }
+        });
+
+        doc.save('DMCs_' + slugFilePart(data.className) + (filterRollNo && filterRollNo !== 'ALL' ? '_Roll_' + slugFilePart(filterRollNo) : '') + '.pdf');
+        showToast('Downloaded Student DMCs PDF (' + list.length + (list.length === 1 ? ' DMC' : ' DMCs') + ')!', 'success');
+      }
+
+      // 6) ROLL NUMBER SLIPS (4-UP A4 PORTRAIT PDF)
+      function generateRollSlipsPdf(data) {
+        if (!window.jspdf || !window.jspdf.jsPDF) { showToast('PDF library still loading.', 'error'); return; }
+        const jsPDF = window.jspdf.jsPDF;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const pageW = doc.internal.pageSize.getWidth();
+        const bd = data.basicData || {};
+        const mainTitle = data.isPrimary && data.primarySchoolName ? data.primarySchoolName : (bd.schoolName || 'School Examination Portal');
+        const examTitle = bd.examName || data.sheetExamTitle || 'Examination';
+        const subjList = (data.subjects || []).map(function (s) { return s.subjectName; }).join(', ');
+        const students = data.students || [];
+        if (students.length === 0) { showToast('No students found.', 'error'); return; }
+
+        const cardW = (pageW - 26) / 2;
+        const cardH = 132;
+        students.forEach(function (st, idx) {
+          const slot = idx % 4;
+          if (idx > 0 && slot === 0) doc.addPage();
+          const col = slot % 2;
+          const row = Math.floor(slot / 2);
+          const x = 10 + col * (cardW + 6);
+          const y = 10 + row * (cardH + 8);
+
+          doc.setDrawColor(30, 41, 59);
+          doc.setLineWidth(0.5);
+          doc.rect(x, y, cardW, cardH);
+
+          doc.setFillColor(15, 23, 42);
+          doc.rect(x, y, cardW, 14, 'F');
+          doc.setTextColor(255, 255, 255);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(8.5);
+          doc.text(mainTitle.toUpperCase(), x + cardW / 2, y + 6, { align: 'center', maxWidth: cardW - 6 });
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(7.2);
+          doc.text('ROLL NUMBER SLIP  •  ' + examTitle, x + cardW / 2, y + 11.2, { align: 'center', maxWidth: cardW - 6 });
+
+          doc.setTextColor(15, 23, 42);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(11);
+          doc.text('Roll No: ' + (st.rollNo || '—'), x + 5, y + 23);
+          doc.setFontSize(8.5);
+          doc.text('Class: ' + (data.classHeading || data.className), x + cardW - 5, y + 23, { align: 'right' });
+
+          doc.setFontSize(9);
+          doc.text('Name: ' + (st.name || '—'), x + 5, y + 32, { maxWidth: cardW - 10 });
+          if (String(st.fatherName || '').trim()) {
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8.5);
+            doc.text('Father Name: ' + st.fatherName, x + 5, y + 39, { maxWidth: cardW - 10 });
+          }
+
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(8);
+          doc.text('Subjects:', x + 5, y + 50);
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(7.8);
+          doc.text(subjList || '—', x + 5, y + 55.5, { maxWidth: cardW - 10 });
+
+          doc.setFontSize(7.3);
+          doc.setTextColor(71, 85, 105);
+          doc.text('Instructions: Bring this Roll Number Slip daily to the Examination Hall.', x + 5, y + cardH - 22, { maxWidth: cardW - 10 });
+
+          doc.setTextColor(15, 23, 42);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(7.8);
+          doc.text('Class Teacher', x + 5, y + cardH - 6);
+          doc.text('Headmaster: ' + (bd.headmasterName || '________'), x + cardW - 5, y + cardH - 6, { align: 'right' });
+        });
+
+        doc.save('RollSlips_' + slugFilePart(data.className) + '.pdf');
+        showToast('Downloaded Roll Number Slips PDF (' + students.length + ' slips)!', 'success');
+      }
+
+      // 7) EXAM HALL ATTENDANCE SHEET PDF
+      function generateAttendanceSheetPdf(data) {
+        if (!window.jspdf || !window.jspdf.jsPDF) { showToast('PDF library still loading.', 'error'); return; }
+        const jsPDF = window.jspdf.jsPDF;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const pageW = doc.internal.pageSize.getWidth();
+        const bd = data.basicData || {};
+        const mainTitle = data.isPrimary && data.primarySchoolName ? data.primarySchoolName : (bd.schoolName || 'School Examination Portal');
+        const showFather = shouldShowFatherCol(data);
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(13);
+        doc.text(mainTitle.toUpperCase(), pageW / 2, 13, { align: 'center' });
+        doc.setFontSize(10);
+        doc.text('EXAMINATION HALL ATTENDANCE SHEET', pageW / 2, 19, { align: 'center' });
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.5);
+        doc.text('Class: ' + (data.classHeading || data.className) + '    |    Subject: ____________________    |    Date: ______________', 14, 27);
+        doc.text('Room / Hall: ______________    |    Invigilator: ________________________', 14, 33);
+
+        const head = showFather
+          ? [['Roll', 'Student Name', 'Father Name', 'Answer Sheet No.', 'Signature']]
+          : [['Roll', 'Student Name', 'Answer Sheet No.', 'Signature']];
+        const body = (data.students || []).map(function (st) {
+          return showFather ? [st.rollNo || '—', st.name || '', st.fatherName || '', '', ''] : [st.rollNo || '—', st.name || '', '', ''];
+        });
+
+        doc.autoTable({
+          startY: 37,
+          head: head,
+          body: body,
+          theme: 'grid',
+          margin: { left: 12, right: 12 },
+          styles: { fontSize: 8.5, cellPadding: 2.6, textColor: [15, 23, 42], lineColor: [148, 163, 184], lineWidth: 0.25 },
+          headStyles: { fillColor: [241, 245, 249], textColor: [15, 23, 42], fontStyle: 'bold', halign: 'center' },
+          columnStyles: { 0: { cellWidth: 14, halign: 'center', fontStyle: 'bold' } }
+        });
+
+        const fy = (doc.lastAutoTable && doc.lastAutoTable.finalY) ? doc.lastAutoTable.finalY + 14 : 250;
+        doc.setFontSize(8.5);
+        doc.text('Present: ______    Absent: ______    Total: ' + (data.students || []).length, 14, fy);
+        doc.text('Invigilator Signature: ____________________', pageW - 14, fy, { align: 'right' });
+
+        doc.save('Attendance_' + slugFilePart(data.className) + '.pdf');
+        showToast('Downloaded Exam Hall Attendance Sheet!', 'success');
+      }
+
+      // =========================================================================
+      // ROLE-SCOPED REPORTS STUDIO CONTROLLER
+      // =========================================================================
+      state.reports = { activeTab: 'award', selectedClass: '', data: null, loading: false };
+
+      function getReportableClassesForUser() {
+        if (!state.session) return [];
+        const list = (state.session.assignments || []).filter(function (c) {
+          return Boolean(state.session.isAdmin || c.isClassTeacherHere || c.canExportPdf);
+        });
+        return list;
+      }
+
+      function setReportTab(tab) {
+        state.reports.activeTab = tab === 'dmcs' ? 'dmcs' : 'award';
+        if (el.repPanelAward) el.repPanelAward.classList.toggle('hidden', state.reports.activeTab !== 'award');
+        if (el.repPanelDmcs) el.repPanelDmcs.classList.toggle('hidden', state.reports.activeTab !== 'dmcs');
+        if (el.reportsTabsBar) {
+          el.reportsTabsBar.querySelectorAll('[data-report-tab]').forEach(function (b) {
+            const active = b.getAttribute('data-report-tab') === state.reports.activeTab;
+            b.className = 'px-3.5 py-2.5 text-xs font-semibold border-b-2 flex items-center gap-1.5 whitespace-nowrap transition ' +
+              (active ? 'border-indigo-600 text-indigo-700' : 'border-transparent text-slate-500 hover:text-slate-800');
+          });
+        }
+      }
+
+      function renderAwardListPreviewHtml(data) {
+        if (!el.repAwardSheetCapture) return;
+        const bd = data.basicData || {};
+        const showFather = shouldShowFatherCol(data);
+        const subjects = data.subjects || [];
+        const students = data.students || [];
+        const is2Term = Boolean(data.isTwoSemester);
+        const w1 = Number(data.sem1Weight) || 45;
+        const w2 = Number(data.sem2Weight) || 55;
+        const mainTitle = data.isPrimary && data.primarySchoolName ? data.primarySchoolName : (bd.schoolName || 'School Award List');
+        const subCenter = data.isPrimary && bd.schoolName ? ('Examination Center: ' + bd.schoolName + (bd.schoolAddress ? ' · ' + bd.schoolAddress : '')) : (bd.schoolAddress || '');
+        const examLine = bd.examName ? (bd.examName + (bd.academicSession ? ' · Session: ' + bd.academicSession : '')) : (data.sheetExamTitle || 'Examination Result');
+        const leadSpan = showFather ? 3 : 2;
+        const s = data.stats || {};
+
+        let html =
+          '<div class="text-center space-y-0.5 mb-3">' +
+            '<div class="text-base font-extrabold tracking-wide text-slate-900">AWARD LIST</div>' +
+            '<div class="text-sm font-bold text-slate-800">' + escapeHtml(mainTitle) + '</div>' +
+            (subCenter ? '<div class="text-[11px] text-slate-500">' + escapeHtml(subCenter) + '</div>' : '') +
+          '</div>' +
+          '<div class="flex items-center justify-between gap-4 text-[11px] font-semibold text-slate-700 mb-2">' +
+            '<span>Exam: ' + escapeHtml(examLine) + '</span>' +
+            '<span>Class: ' + escapeHtml(data.classHeading || data.className) + (bd.emisCode ? ' · EMIS: ' + escapeHtml(bd.emisCode) : '') + '</span>' +
+          '</div>' +
+          '<table class="w-full border-collapse text-[11px] tabular-nums">' +
+            '<thead>' +
+              '<tr class="bg-slate-100/90 font-bold text-slate-800">' +
+                '<th colspan="' + leadSpan + '" class="border border-slate-300 px-2 py-1.5 text-left">Max. Marks</th>' +
+                subjects.map(function (subj) { return '<th class="border border-slate-300 px-1.5 py-1.5 text-center">' + escapeHtml(subj.maxMarks) + '</th>'; }).join('') +
+                (is2Term
+                  ? '<th class="border border-slate-300 px-1.5 py-1.5 text-center bg-slate-50">' + escapeHtml(data.sem2MaxMarks) + '</th>' +
+                    '<th class="border border-slate-300 px-1.5 py-1.5 text-center bg-slate-50">' + escapeHtml(data.sem1MaxMarks) + '</th>'
+                  : '') +
+                '<th class="border border-slate-300 px-1.5 py-1.5 text-center bg-slate-50">' + escapeHtml(data.totalMaxMarks) + '</th>' +
+                '<th class="border border-slate-300 px-1.5 py-1.5 text-center bg-slate-50">100</th>' +
+                '<th class="border border-slate-300 px-1.5 py-1.5"></th>' +
+                '<th class="border border-slate-300 px-1.5 py-1.5"></th>' +
+                '<th class="border border-slate-300 px-1.5 py-1.5"></th>' +
+              '</tr>' +
+              '<tr class="bg-white text-[10px] text-slate-600">' +
+                '<th colspan="' + leadSpan + '" class="border border-slate-300 px-2 py-1 text-left font-medium">' + escapeHtml(data.classTeacherName ? ('Class Teacher: ' + data.classTeacherName) : 'Teacher') + '</th>' +
+                subjects.map(function (subj) { return '<th class="border border-slate-300 px-1 py-1 text-center font-normal">' + escapeHtml(subj.assignedTeacher || '') + '</th>'; }).join('') +
+                (is2Term
+                  ? '<th class="border border-slate-300 px-1 py-1 text-center font-semibold">' + w2 + '% Wt</th>' +
+                    '<th class="border border-slate-300 px-1 py-1 text-center font-semibold">' + w1 + '% Wt</th>'
+                  : '') +
+                '<th class="border border-slate-300 px-1 py-1 text-center font-semibold">100%</th>' +
+                '<th class="border border-slate-300 px-1 py-1 text-center font-semibold">%</th>' +
+                '<th class="border border-slate-300 px-1 py-1"></th>' +
+                '<th class="border border-slate-300 px-1 py-1"></th>' +
+                '<th class="border border-slate-300 px-1 py-1"></th>' +
+              '</tr>' +
+              '<tr class="bg-slate-100 font-bold text-slate-900">' +
+                '<th class="border border-slate-300 px-1.5 py-1.5 text-center w-12">Roll No.</th>' +
+                '<th class="border border-slate-300 px-2 py-1.5 text-left">Student Name</th>' +
+                (showFather ? '<th class="border border-slate-300 px-2 py-1.5 text-left">Father Name</th>' : '') +
+                subjects.map(function (subj) { return '<th class="border border-slate-300 px-1.5 py-1.5 text-center">' + escapeHtml(subj.subjectName) + '</th>'; }).join('') +
+                (is2Term
+                  ? '<th class="border border-slate-300 px-1.5 py-1.5 text-center bg-[#D9EAD3]">Autumn</th>' +
+                    '<th class="border border-slate-300 px-1.5 py-1.5 text-center bg-[#D9EAD3]">Spring</th>'
+                  : '') +
+                '<th class="border border-slate-300 px-1.5 py-1.5 text-center bg-[#D9EAD3]">Total</th>' +
+                '<th class="border border-slate-300 px-1.5 py-1.5 text-center bg-[#D9EAD3]">Percent</th>' +
+                '<th class="border border-slate-300 px-1.5 py-1.5 text-center">Grd</th>' +
+                '<th class="border border-slate-300 px-1.5 py-1.5 text-center">Status</th>' +
+                '<th class="border border-slate-300 px-1.5 py-1.5 text-center">Pos</th>' +
+              '</tr>' +
+            '</thead>' +
+            '<tbody>' +
+              (students.length === 0
+                ? '<tr><td colspan="' + (leadSpan + subjects.length + (is2Term ? 7 : 5)) + '" class="border border-slate-300 py-8 text-center text-slate-400">No students in this class yet.</td></tr>'
+                : students.map(function (st) {
+                    const grd = getStudentGradeSafe(st);
+                    const statusCls = st.status === 'Pass' ? 'text-emerald-700 font-bold' : (st.status === 'Fail' ? 'text-rose-700 font-bold' : 'text-slate-500');
+                    return (
+                      '<tr class="hover:bg-slate-50/70">' +
+                        '<td class="border border-slate-300 px-1.5 py-1.5 text-center font-bold">' + escapeHtml(st.rollNo || '—') + '</td>' +
+                        '<td class="border border-slate-300 px-2 py-1.5 text-left font-semibold">' + escapeHtml(st.name || '') + '</td>' +
+                        (showFather ? '<td class="border border-slate-300 px-2 py-1.5 text-left text-slate-700">' + escapeHtml(st.fatherName || '') + '</td>' : '') +
+                        subjects.map(function (_, idx) {
+                          const m = (st.marks && st.marks[idx] !== undefined) ? String(st.marks[idx]) : '';
+                          return '<td class="border border-slate-300 px-1.5 py-1.5 text-center ' + (m === 'A' ? 'bg-[#FEF3C7] text-amber-800 font-bold' : '') + '">' + escapeHtml(m) + '</td>';
+                        }).join('') +
+                        (is2Term
+                          ? '<td class="border border-slate-300 px-1.5 py-1.5 text-center bg-[#D9EAD3]/80">' + escapeHtml(st.sem2Total !== null ? st.sem2Total : '') + '</td>' +
+                            '<td class="border border-slate-300 px-1.5 py-1.5 text-center bg-[#D9EAD3]/80">' + escapeHtml(st.sem1Total !== null ? st.sem1Total : '') + '</td>'
+                          : '') +
+                        '<td class="border border-slate-300 px-1.5 py-1.5 text-center bg-[#D9EAD3]/80 font-bold">' + escapeHtml(st.total !== null ? st.total : '') + '</td>' +
+                        '<td class="border border-slate-300 px-1.5 py-1.5 text-center bg-[#D9EAD3]/80 font-bold">' + escapeHtml(st.percent !== null ? (st.percent + '%') : '') + '</td>' +
+                        '<td class="border border-slate-300 px-1.5 py-1.5 text-center font-bold">' + escapeHtml(grd) + '</td>' +
+                        '<td class="border border-slate-300 px-1.5 py-1.5 text-center ' + statusCls + '">' + escapeHtml(st.status || '—') + '</td>' +
+                        '<td class="border border-slate-300 px-1.5 py-1.5 text-center font-bold text-indigo-700">' + escapeHtml(st.position || '') + '</td>' +
+                      '</tr>'
+                    );
+                  }).join('')) +
+            '</tbody>' +
+          '</table>' +
+          '<div class="mt-3 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-center text-[11px] font-bold text-slate-700">' +
+            'Enrolled: ' + (s.totalStudents || 0) + '  |  Appeared: ' + (s.appearedCount || 0) + '  |  Passed: ' + (s.passedCount || 0) + '  |  Failed: ' + (s.failedCount || 0) + '  |  Pass Rate: ' + (s.passRate || 0) + '%' +
+          '</div>' +
+          '<div class="mt-4 pt-2 flex items-center justify-between text-[11px] font-semibold text-slate-700">' +
+            '<span>Class Teacher: ' + escapeHtml(data.classTeacherName || '____________________') + '</span>' +
+            '<span>Result Date: ' + escapeHtml(bd.resultDate || '—') + '</span>' +
+            '<span>Headmaster: ' + escapeHtml(bd.headmasterName || '____________________') + '</span>' +
+          '</div>';
+
+        el.repAwardSheetCapture.innerHTML = html;
+
+        if (el.repDmcStudentSelect) {
+          el.repDmcStudentSelect.innerHTML =
+            '<option value="ALL">All Students (' + students.length + ' DMCs · 2 per A4)</option>' +
+            students.map(function (st) {
+              return '<option value="' + escapeHtml(st.rowNumber || st.rollNo) + '">Roll ' + escapeHtml(st.rollNo || '—') + ' — ' + escapeHtml(st.name) + '</option>';
+            }).join('');
+        }
+      }
+
+      async function loadAndRenderSelectedReport(forceRefresh) {
+        if (!state.session) return;
+        const cname = state.reports.selectedClass;
+        if (!cname) return;
+
+        el.repErrorBox.classList.add('hidden');
+        el.repLoadingBox.classList.remove('hidden');
+        el.repPanelAward.classList.add('hidden');
+        el.repPanelDmcs.classList.add('hidden');
+        if (el.repReloadIcon) el.repReloadIcon.classList.add('animate-spin');
+
+        try {
+          const res = await apiGetClassResult(state.session.teacherName, state.session.pin, cname);
+          if (!res || !res.ok) {
+            el.repErrorBox.textContent = (res && res.error) || 'Could not load class result.';
+            el.repErrorBox.classList.remove('hidden');
+            state.reports.data = null;
+            return;
+          }
+          state.reports.data = res;
+          if (el.repStatusMeta) {
+            el.repStatusMeta.textContent = (res.students || []).length + ' students · ' + (res.subjects || []).length + ' subjects · Pass ' + ((res.stats && res.stats.passRate) || 0) + '%';
+          }
+          renderAwardListPreviewHtml(res);
+          setReportTab(state.reports.activeTab);
+        } catch (err) {
+          el.repErrorBox.textContent = 'Network error while loading Award List.';
+          el.repErrorBox.classList.remove('hidden');
+        } finally {
+          el.repLoadingBox.classList.add('hidden');
+          if (el.repReloadIcon) el.repReloadIcon.classList.remove('animate-spin');
+        }
+      }
+
+      function openReportsScreen(opts) {
+        if (!state.session) return;
+        const allowed = getReportableClassesForUser();
+        if (allowed.length === 0) { showToast('No classes available for reports.', 'info'); return; }
+
+        if (el.repExportWholeSchoolBtn) el.repExportWholeSchoolBtn.classList.toggle('hidden', !state.session.isAdmin);
+
+        if (allowed.length === 1) {
+          state.reports.selectedClass = allowed[0].className;
+          const stuCount = allowed[0].subjects[0] ? allowed[0].subjects[0].students.length : 0;
+          el.repClassSelect.classList.add('hidden');
+          el.repSingleClassBadge.textContent = 'Class ' + allowed[0].className + ' (' + stuCount + ' students)';
+          el.repSingleClassBadge.classList.remove('hidden');
+        } else {
+          el.repClassSelect.classList.remove('hidden');
+          el.repSingleClassBadge.classList.add('hidden');
+          el.repClassSelect.innerHTML = allowed.map(function (c) {
+            const stuCount = c.subjects[0] ? c.subjects[0].students.length : 0;
+            return '<option value="' + escapeHtml(c.className) + '">Class ' + escapeHtml(c.className) + ' (' + stuCount + ' students)</option>';
+          }).join('');
+          if (!state.reports.selectedClass || !allowed.some(function (c) { return c.className === state.reports.selectedClass; })) {
+            state.reports.selectedClass = allowed[0].className;
+          }
+          el.repClassSelect.value = state.reports.selectedClass;
+        }
+
+        showScreen('reports', opts);
+        loadAndRenderSelectedReport(true);
+      }
+
+      if (el.reportsTabsBar) {
+        el.reportsTabsBar.addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-report-tab]');
+          if (btn && state.reports.data) setReportTab(btn.getAttribute('data-report-tab'));
+        });
+      }
+      if (el.repClassSelect) {
+        el.repClassSelect.addEventListener('change', function () {
+          state.reports.selectedClass = el.repClassSelect.value;
+          loadAndRenderSelectedReport(true);
+        });
+      }
+      if (el.repReloadBtn) {
+        el.repReloadBtn.addEventListener('click', function () { loadAndRenderSelectedReport(true); });
+      }
+      if (el.repExportPdfBtn) {
+        el.repExportPdfBtn.addEventListener('click', function () {
+          if (state.reports.data) { generateClassResultPdf(state.reports.data); showToast('Downloaded PDF Award List!', 'success'); }
+        });
+      }
+      if (el.repExportExcelBtn) {
+        el.repExportExcelBtn.addEventListener('click', async function () {
+          if (!state.reports.data) return;
+          el.repExportExcelBtn.disabled = true;
+          try { await exportAwardListExcel(state.reports.data); }
+          catch (err) { showToast('Could not generate Excel file: ' + err.message, 'error'); }
+          finally { el.repExportExcelBtn.disabled = false; }
+        });
+      }
+      if (el.repExportWordBtn) {
+        el.repExportWordBtn.addEventListener('click', async function () {
+          if (!state.reports.data) return;
+          el.repExportWordBtn.disabled = true;
+          try { await exportAwardListWord(state.reports.data); }
+          catch (err) { showToast('Could not generate Word file: ' + err.message, 'error'); }
+          finally { el.repExportWordBtn.disabled = false; }
+        });
+      }
+      if (el.repExportPngBtn) {
+        el.repExportPngBtn.addEventListener('click', async function () {
+          if (!state.reports.data) return;
+          el.repExportPngBtn.disabled = true;
+          try { await exportAwardListPng(state.reports.data); }
+          catch (err) { showToast('Could not capture PNG image: ' + err.message, 'error'); }
+          finally { el.repExportPngBtn.disabled = false; }
+        });
+      }
+      if (el.repExportWholeSchoolBtn) {
+        el.repExportWholeSchoolBtn.addEventListener('click', async function () {
+          if (!state.session || !state.session.isAdmin) return;
+          el.repExportWholeSchoolBtn.disabled = true;
+          el.repExportWholeSchoolLabel.textContent = 'Exporting...';
+          try {
+            const res = await apiGetAllClassResults(state.session.teacherName, state.session.pin);
+            if (!res || !res.ok) { showToast((res && res.error) || 'Could not load school results.', 'error'); return; }
+            await exportWholeSchoolExcel(res);
+          } catch (err) {
+            showToast('Could not export Whole School Excel.', 'error');
+          } finally {
+            el.repExportWholeSchoolBtn.disabled = false;
+            el.repExportWholeSchoolLabel.textContent = 'Export Whole School (.xlsx)';
+          }
+        });
+      }
+      if (el.repDownloadDmcsBtn) {
+        el.repDownloadDmcsBtn.addEventListener('click', function () {
+          if (state.reports.data) generateStudentDmcsPdf(state.reports.data, el.repDmcStudentSelect ? el.repDmcStudentSelect.value : 'ALL');
+        });
+      }
+      if (el.repDownloadSlipsBtn) {
+        el.repDownloadSlipsBtn.addEventListener('click', function () {
+          if (state.reports.data) generateRollSlipsPdf(state.reports.data);
+        });
+      }
+      if (el.repDownloadAttendanceBtn) {
+        el.repDownloadAttendanceBtn.addEventListener('click', function () {
+          if (state.reports.data) generateAttendanceSheetPdf(state.reports.data);
+        });
       }
 
       // =========================================================================
@@ -3847,7 +5045,7 @@
                 'class="subject-card md:col-span-2 w-full text-left p-3.5 bg-sky-50/60 hover:bg-sky-50 rounded-xl border border-sky-200/80 transition flex items-center justify-between gap-3">' +
                   '<div class="min-w-0 flex-1">' +
                     '<div class="flex items-center gap-2 flex-wrap">' +
-                      '<span class="font-semibold text-sky-950 text-sm">Sem-I (' + (cls.sem1Weight || 45) + '%)</span>' +
+                      '<span class="font-semibold text-sky-950 text-sm">Spring (' + (cls.sem1Weight || 45) + '%)</span>' +
                       '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-white/90 text-sky-800 border border-sky-200/80 tabular-nums">Max ' + escapeHtml(cls.sem1MaxMarks) + '</span>' +
                     '</div>' +
                     '<div class="mt-2 flex items-center gap-2.5">' +
@@ -4243,7 +5441,7 @@
         if (el.quickSubjectSelect) {
           const switchOpts = [];
           if (cls.isTwoSemester && Array.isArray(cls.sem1Students)) {
-            switchOpts.push({ val: 'SEM1', label: 'Sem-I (' + (cls.sem1Weight || 45) + '%)' });
+            switchOpts.push({ val: 'SEM1', label: 'Spring (' + (cls.sem1Weight || 45) + '%)' });
           }
           (cls.subjects || []).forEach(function (s, idx) {
             switchOpts.push({ val: String(idx), label: s.subjectName });
@@ -5329,16 +6527,18 @@
         if (isEdit) {
           el.studentEditRollInput.value = String(studentObj.rollNo || '');
           el.studentEditNameInput.value = String(studentObj.name || '');
+          if (el.studentEditFatherInput) el.studentEditFatherInput.value = String(studentObj.fatherName || '');
         } else {
           const base = cls.subjects[0] ? cls.subjects[0].students : (cls.sem1Students || []);
           const nums = base.map(function (s) { return parseInt(s.rollNo, 10); }).filter(function (n) { return !isNaN(n); });
           el.studentEditRollInput.value = nums.length ? String(Math.max.apply(null, nums) + 1) : '1';
           el.studentEditNameInput.value = '';
+          if (el.studentEditFatherInput) el.studentEditFatherInput.value = '';
         }
 
         el.studentModalError.classList.add('hidden');
         el.studentEditorModal.classList.remove('hidden');
-        (isEdit ? el.studentEditNameInput : el.studentEditNameInput).focus();
+        el.studentEditNameInput.focus();
       }
 
       function closeStudentEditorModal() { if (!el.saveStudentModalBtn.disabled) el.studentEditorModal.classList.add('hidden'); }
@@ -5351,13 +6551,14 @@
         if (!state.session || !state.studentModalTarget) return;
         const rollNo = el.studentEditRollInput.value.trim();
         const name = el.studentEditNameInput.value.trim();
+        const fatherName = el.studentEditFatherInput ? el.studentEditFatherInput.value.trim() : '';
         if (!name) { el.studentModalError.textContent = 'Student Name is required.'; el.studentModalError.classList.remove('hidden'); return; }
 
         const targetClass = state.studentModalTarget.className;
         const payload = {
           teacherName: state.session.teacherName, pin: state.session.pin, className: targetClass,
-          updates: state.studentModalMode === 'edit' ? [{ rowNumber: state.studentModalTarget.rowNumber, rollNo: rollNo, name: name }] : [],
-          newStudents: state.studentModalMode === 'add' ? [{ rollNo: rollNo, name: name }] : []
+          updates: state.studentModalMode === 'edit' ? [{ rowNumber: state.studentModalTarget.rowNumber, rollNo: rollNo, name: name, fatherName: fatherName }] : [],
+          newStudents: state.studentModalMode === 'add' ? [{ rollNo: rollNo, name: name, fatherName: fatherName }] : []
         };
 
         el.saveStudentModalBtn.disabled = true; el.cancelStudentModalBtn.disabled = true;
@@ -5420,7 +6621,7 @@
         const nA = escapeHtml(stA.name || '(Blank Name)');
         const nB = escapeHtml(stB.name || '(Blank Name)');
         el.swapPreviewBox.innerHTML =
-          '<div class="text-[11px] font-bold uppercase tracking-wide text-slate-500">After Swap (All Marks &amp; Sem-I Move With Student)</div>' +
+          '<div class="text-[11px] font-bold uppercase tracking-wide text-slate-500">After Swap (All Marks &amp; Spring Marks Move With Student)</div>' +
           '<div class="flex items-center justify-between gap-2 py-1 border-b border-slate-200/70">' +
             '<span class="font-bold text-slate-900">Roll ' + rA + '</span>' +
             '<span class="text-right"><span class="line-through text-slate-400 mr-1.5">' + nA + '</span><strong class="text-emerald-700">' + nB + '</strong></span>' +
@@ -5444,7 +6645,7 @@
           return;
         }
         state.swapTargetClassName = className;
-        el.swapRollSubtitle.textContent = 'Class ' + className + ' · Moves Name, all subject marks & Sem-I (keeps sheet sorted)';
+        el.swapRollSubtitle.textContent = 'Class ' + className + ' · Moves Name, Father Name, all subject marks & Spring marks (keeps sheet sorted)';
 
         const optionsHtml = students.map(function (st) {
           const label = 'Roll ' + (st.rollNo || '—') + ' — ' + (st.name || '(Blank Name)');
@@ -5861,6 +7062,9 @@
         if (el.screenSchool && !el.screenSchool.classList.contains('hidden')) {
           renderSchoolProfilePage();
         }
+        if (el.screenReports && !el.screenReports.classList.contains('hidden')) {
+          loadAndRenderSelectedReport(true);
+        }
       }
 
       // Compatibility alias for Add New Class wizard
@@ -5933,7 +7137,7 @@
                       '<span class="text-base font-bold text-slate-900 group-hover:text-indigo-700 tracking-tight transition">Class ' + escapeHtml(cls.className) + '</span>' +
                       (cls.isTwoSemester
                         ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-sky-50 border border-sky-200/80 text-sky-700 text-[10px] font-semibold tabular-nums">' + (cls.sem1Weight || 45) + '/' + (cls.sem2Weight || 55) + '%</span>'
-                        : '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-semibold">1-Sem</span>') +
+                        : '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-semibold">Single Term</span>') +
                       (cls.isPrimary && cls.primarySchoolName
                         ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-[10px] font-semibold leading-snug break-words">' + escapeHtml(cls.primarySchoolName) + '</span>'
                         : '') +
@@ -6033,7 +7237,7 @@
           state.session.classTabs = res.classTabs || state.session.classTabs;
           state.session.assignments = res.assignments || state.session.assignments;
           renderDashboard(); syncClassesAndDetailViews();
-          showToast('Upgraded Class ' + targetClass + ' to 2-Semester (45/55%)!', 'success');
+          showToast('Upgraded Class ' + targetClass + ' to Spring + Autumn (45/55%)!', 'success');
         } catch (err) {
           showToast('Network error during upgrade.', 'error');
         }
@@ -6258,12 +7462,11 @@
         const canEditStudents = Boolean(cls.canEditStudents);
         const stats = getClassStatsHelper(cls);
 
-        // Breadcrumb & Header
-        if (el.detailBreadcrumbRootBtn) el.detailBreadcrumbRootBtn.textContent = isAdmin ? 'Classes' : 'Marks & Results';
-        if (el.detailBreadcrumbCurrent) el.detailBreadcrumbCurrent.textContent = 'Class ' + cls.className;
+        // Header (no redundant breadcrumbs; Back button shown only for Admin drilling in from Classes)
+        if (el.backFromClassDetailBtn) el.backFromClassDetailBtn.classList.toggle('hidden', !isAdmin);
         el.detailClassTitle.textContent = 'Class ' + cls.className;
-        el.detailFormatBadge.textContent = cls.isTwoSemester ? ((cls.sem1Weight || 45) + '/' + (cls.sem2Weight || 55) + '%') : '1-Sem';
-        el.detailFormatBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold ' +
+        el.detailFormatBadge.textContent = cls.isTwoSemester ? ('Spring ' + (cls.sem1Weight || 45) + '% / Autumn ' + (cls.sem2Weight || 55) + '%') : 'Single Term';
+        el.detailFormatBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold whitespace-nowrap ' +
           (cls.isTwoSemester ? 'bg-sky-50 border border-sky-200/80 text-sky-700' : 'bg-slate-100 text-slate-600');
         el.detailClassSubtitle.textContent = stats.studentCount + ' students · ' + stats.subjectCount + ' subjects' + (cls.examTitle ? ' · ' + cls.examTitle : '');
 
@@ -6276,7 +7479,7 @@
         el.detailStatStudents.textContent = String(stats.studentCount);
         el.detailStatSubjects.textContent = String(stats.subjectCount);
         el.detailStatPct.textContent = stats.pct + '%';
-        el.detailStatFormat.textContent = cls.isTwoSemester ? '2-Sem (' + (cls.sem1Weight || 45) + '/' + (cls.sem2Weight || 55) + '%)' : '1-Sem Legacy';
+        el.detailStatFormat.textContent = cls.isTwoSemester ? 'Spring + Autumn (' + (cls.sem1Weight || 45) + '/' + (cls.sem2Weight || 55) + '%)' : 'Single Term';
 
         el.detailClassTeacherValue.textContent = cls.classTeacherName || (cls.isClassTeacherHere ? state.session.teacherName : 'Unassigned');
         el.detailClassTeacherValue.className = 'text-sm font-bold mt-0.5 leading-snug break-words ' + ((cls.classTeacherName || cls.isClassTeacherHere) ? 'text-slate-900' : 'text-slate-400 italic');
@@ -6293,7 +7496,7 @@
         if (el.detailUpgradeCardBtn) el.detailUpgradeCardBtn.classList.toggle('hidden', !isAdmin || cls.isTwoSemester);
         if (el.detailDeleteClassBtn) el.detailDeleteClassBtn.disabled = assignments.length <= 1;
 
-        // Students Tab controls & structured list
+        // Students Tab controls & structured list (Roll · Student Name · Father Name · Actions)
         if (el.detailAddStudentBtn) el.detailAddStudentBtn.classList.toggle('hidden', !canEditStudents);
         if (el.detailSwapRollBtn) el.detailSwapRollBtn.classList.toggle('hidden', !canEditStudents || stats.studentCount < 2);
 
@@ -6305,7 +7508,9 @@
         const sq = (state.detailStudentSearch || '').trim().toLowerCase();
         const filteredStu = baseStudents.filter(function (st) {
           if (!sq) return true;
-          return String(st.rollNo || '').toLowerCase().indexOf(sq) !== -1 || String(st.name || '').toLowerCase().indexOf(sq) !== -1;
+          return String(st.rollNo || '').toLowerCase().indexOf(sq) !== -1 ||
+            String(st.name || '').toLowerCase().indexOf(sq) !== -1 ||
+            String(st.fatherName || '').toLowerCase().indexOf(sq) !== -1;
         });
 
         if (filteredStu.length === 0) {
@@ -6318,6 +7523,7 @@
         } else {
           el.detailStudentsList.innerHTML = filteredStu.map(function (st) {
             const isSel = Boolean(state.detailSelectedStudents[st.rowNumber]);
+            const fName = String(st.fatherName || '').trim();
             return (
               '<div class="px-3.5 py-2.5 flex items-center gap-3 transition ' + (isSel ? 'bg-rose-50/50' : 'hover:bg-slate-50/80') + '">' +
                 '<label class="w-5 flex items-center justify-center shrink-0 cursor-pointer">' +
@@ -6326,10 +7532,15 @@
                     : '') +
                 '</label>' +
                 '<span class="w-12 text-xs font-mono font-bold text-slate-600 tabular-nums shrink-0">' + escapeHtml(st.rollNo || '—') + '</span>' +
-                '<span class="flex-1 min-w-0 text-sm font-medium text-slate-900 leading-snug break-words">' + escapeHtml(st.name || '(Blank Name)') + '</span>' +
+                '<div class="flex-1 min-w-0 sm:grid sm:grid-cols-2 sm:gap-3 sm:items-center">' +
+                  '<div class="text-sm font-medium text-slate-900 leading-snug break-words">' + escapeHtml(st.name || '(Blank Name)') + '</div>' +
+                  '<div class="text-xs sm:text-sm leading-snug break-words ' + (fName ? 'text-slate-600' : 'text-slate-400 italic') + '">' +
+                    (fName ? ('<span class="sm:hidden text-slate-400">S/o </span>' + escapeHtml(fName)) : '<span class="hidden sm:inline">—</span>') +
+                  '</div>' +
+                '</div>' +
                 '<div class="w-[74px] flex items-center justify-end gap-1 shrink-0">' +
                   (canEditStudents
-                    ? '<button type="button" data-detail-edit-stu="' + st.rowNumber + '" title="Edit Roll No. &amp; Student Name" aria-label="Edit ' + escapeHtml(st.name || 'student') + '" class="detail-edit-student-btn w-8 h-8 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200/80 hover:border-indigo-200 text-slate-500 hover:text-indigo-600 flex items-center justify-center transition">' +
+                    ? '<button type="button" data-detail-edit-stu="' + st.rowNumber + '" title="Edit Roll No., Name &amp; Father Name" aria-label="Edit ' + escapeHtml(st.name || 'student') + '" class="detail-edit-student-btn w-8 h-8 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200/80 hover:border-indigo-200 text-slate-500 hover:text-indigo-600 flex items-center justify-center transition">' +
                         '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>' +
                       '</button>' +
                       '<button type="button" data-detail-del-stu="' + st.rowNumber + '" title="Delete Student Row" aria-label="Delete ' + escapeHtml(st.name || 'student') + '" class="detail-delete-student-btn w-8 h-8 rounded-lg bg-white hover:bg-rose-50 border border-slate-200/80 hover:border-rose-200 text-slate-400 hover:text-rose-600 flex items-center justify-center transition">' +
@@ -6343,7 +7554,7 @@
         }
         updateDetailBulkStudentsUI(filteredStu);
 
-        // Subjects Tab controls, optional Sem-I strip & structured table/list
+        // Subjects Tab controls, optional Spring (45%) strip & structured table/list
         if (el.detailAddSubjectBtn) el.detailAddSubjectBtn.classList.toggle('hidden', !isAdmin);
         if (el.detailSelectAllSubjWrap) el.detailSelectAllSubjWrap.classList.toggle('opacity-0', !isAdmin);
 
@@ -6356,13 +7567,13 @@
               '<button type="button" data-detail-open-subj="SEM1" class="detail-enter-marks-btn w-full text-left px-4 py-3 bg-sky-50/75 hover:bg-sky-50 rounded-2xl border border-sky-200/80 transition flex items-center justify-between gap-3">' +
                 '<div class="min-w-0 flex-1">' +
                   '<div class="flex items-center gap-2 flex-wrap">' +
-                    '<span class="font-semibold text-sm text-sky-950">Sem-I (' + (cls.sem1Weight || 45) + '%)</span>' +
+                    '<span class="font-semibold text-sm text-sky-950">Spring (' + (cls.sem1Weight || 45) + '%)</span>' +
                     '<span class="px-2 py-0.5 rounded-md bg-white border border-sky-200/80 text-[11px] font-medium text-sky-800 tabular-nums">Max ' + escapeHtml(cls.sem1MaxMarks) + '</span>' +
                     '<span class="text-[11px] font-semibold text-sky-700 tabular-nums">' + s1Ent + '/' + s1Tot + ' entered</span>' +
                   '</div>' +
                   '<div class="mt-1.5 h-1.5 max-w-xs bg-sky-200/60 rounded-full overflow-hidden"><div class="h-full rounded-full bg-sky-500" style="width:' + s1Pct + '%"></div></div>' +
                 '</div>' +
-                '<span class="px-3 py-1.5 rounded-lg bg-white border border-sky-200/90 text-xs font-semibold text-sky-800 shrink-0">Enter Sem-I →</span>' +
+                '<span class="px-3 py-1.5 rounded-lg bg-white border border-sky-200/90 text-xs font-semibold text-sky-800 shrink-0">Enter Spring →</span>' +
               '</button>';
             el.detailSem1QuickWrap.classList.remove('hidden');
           } else {
@@ -6494,7 +7705,6 @@
       }
 
       if (el.backFromClassDetailBtn) el.backFromClassDetailBtn.addEventListener('click', leaveClassDetailScreen);
-      if (el.detailBreadcrumbRootBtn) el.detailBreadcrumbRootBtn.addEventListener('click', leaveClassDetailScreen);
 
       if (el.detailTabsBar) {
         el.detailTabsBar.addEventListener('click', function (e) {
@@ -7165,7 +8375,7 @@
 
         state.wiz = { step: 1, importTab: 'file', rawGrid: [], subjectsConfig: [], previewStudents: [] };
         el.wizFileInput.value = '';
-        el.wizFileNameHint.textContent = 'Columns: Roll No., Student Name, Sem-I Marks';
+        el.wizFileNameHint.textContent = 'Columns: Roll No., Student Name, Father Name, Spring Marks';
         el.wizPasteTextarea.value = '';
         el.wizMapperBox.classList.add('hidden');
         el.wizSem1RawMaxInput.value = '';
@@ -7269,7 +8479,7 @@
         const maxCols = state.wiz.rawGrid.reduce(function (m, r) { return Math.max(m, r.length); }, 0);
         const firstRow = state.wiz.rawGrid[0] || [];
         // Auto-detect if row 0 looks like a header
-        const looksLikeHeader = firstRow.some(function (c) { return /(roll|name|student|sem|mark|total)/i.test(String(c || '')); });
+        const looksLikeHeader = firstRow.some(function (c) { return /(roll|name|father|student|spring|sem|mark|total)/i.test(String(c || '')); });
         el.wizHasHeaderRow.checked = looksLikeHeader;
 
         const colOptions = [];
@@ -7281,20 +8491,24 @@
 
         el.wizMapRoll.innerHTML = noneOpt + colOptions.join('');
         el.wizMapName.innerHTML = colOptions.join('');
+        if (el.wizMapFather) el.wizMapFather.innerHTML = noneOpt + colOptions.join('');
         el.wizMapSem1.innerHTML = noneOpt + colOptions.join('');
 
         // Smart default column guess
-        let rollIdx = 0; let nameIdx = maxCols > 1 ? 1 : 0; let sem1Idx = maxCols > 2 ? 2 : -1;
+        let rollIdx = 0; let nameIdx = maxCols > 1 ? 1 : 0; let fatherIdx = maxCols >= 4 ? 2 : -1; let sem1Idx = maxCols >= 4 ? 3 : (maxCols > 2 ? 2 : -1);
         if (looksLikeHeader) {
+          fatherIdx = -1; sem1Idx = -1;
           firstRow.forEach(function (h, idx) {
             const lh = String(h || '').toLowerCase();
             if (/roll|r\.?no|sr|s\.?no/.test(lh)) rollIdx = idx;
+            else if (/father|f[\s\/\-_]*name|s\/o|guardian/.test(lh)) fatherIdx = idx;
             else if (/name|student/.test(lh)) nameIdx = idx;
-            else if (/sem|mark|total|obt|score|result/.test(lh)) sem1Idx = idx;
+            else if (/spring|sem|mark|total|obt|score|result/.test(lh)) sem1Idx = idx;
           });
         }
         el.wizMapRoll.value = String(rollIdx);
         el.wizMapName.value = String(nameIdx);
+        if (el.wizMapFather) el.wizMapFather.value = String(fatherIdx);
         el.wizMapSem1.value = String(sem1Idx);
 
         el.wizParsedRowsCount.textContent = state.wiz.rawGrid.length + ' raw row(s) loaded';
@@ -7339,6 +8553,7 @@
         const startIdx = el.wizHasHeaderRow.checked ? 1 : 0;
         const rCol = parseInt(el.wizMapRoll.value, 10);
         const nCol = parseInt(el.wizMapName.value, 10);
+        const fCol = el.wizMapFather ? parseInt(el.wizMapFather.value, 10) : -1;
         const s1Col = parseInt(el.wizMapSem1.value, 10);
 
         const scaleRadio = document.querySelector('input[name="wizSem1ScaleMode"]:checked');
@@ -7347,7 +8562,7 @@
         const targetSem1Max = getWizSem1TargetMax();
 
         if (el.wizEnableTwoSem.checked && scaleMode === 'scale' && (isNaN(rawMax) || rawMax <= 0)) {
-          setWizError('Please enter the raw Semester I total max marks (e.g. 500) to auto-scale to 45%.');
+          setWizError('Please enter the raw Spring total max marks (e.g. 500) to auto-scale to 45%.');
           return false;
         }
 
@@ -7356,9 +8571,10 @@
           const row = state.wiz.rawGrid[i];
           const rollVal = rCol >= 0 ? String(row[rCol] !== undefined ? row[rCol] : '').trim() : String(parsed.length + 1);
           const nameVal = nCol >= 0 ? String(row[nCol] !== undefined ? row[nCol] : '').trim() : '';
+          const fatherVal = fCol >= 0 ? String(row[fCol] !== undefined ? row[fCol] : '').trim() : '';
           let s1Str = s1Col >= 0 ? String(row[s1Col] !== undefined ? row[s1Col] : '').trim() : '';
 
-          if (!rollVal && !nameVal && !s1Str) continue;
+          if (!rollVal && !nameVal && !fatherVal && !s1Str) continue;
 
           if (s1Str !== '' && !isNaN(Number(s1Str)) && el.wizEnableTwoSem.checked && scaleMode === 'scale' && rawMax > 0) {
             const scaled = Math.round((Number(s1Str) / rawMax) * targetSem1Max * 10) / 10;
@@ -7369,6 +8585,7 @@
             id: 'p_' + i + '_' + Math.floor(Math.random() * 10000),
             rollNo: rollVal,
             name: nameVal,
+            fatherName: fatherVal,
             sem1Total: s1Str
           });
         }
@@ -7396,8 +8613,8 @@
           if (!n) errs.push('Name required');
           if (r && rollCounts[r] > 1) errs.push('Duplicate roll');
           if (is2Sem && s1 !== '') {
-            if (!/^\d+(\.\d+)?$/.test(s1)) errs.push('Invalid Sem-I');
-            else if (Number(s1) < 0 || Number(s1) > sem1Max) errs.push('Sem-I max ' + sem1Max);
+            if (!/^\d+(\.\d+)?$/.test(s1)) errs.push('Invalid Spring');
+            else if (Number(s1) < 0 || Number(s1) > sem1Max) errs.push('Spring max ' + sem1Max);
           }
           if (errs.length > 0) { rowErrors[st.id] = errs.join(' · '); errorCount++; }
         });
@@ -7411,7 +8628,7 @@
         const count = state.wiz.previewStudents.length;
 
         el.wizSummaryClass.textContent = el.wizClassName.value.trim() + (el.wizIsPrimary.checked ? ' · ' + el.wizPrimarySchoolName.value.trim() : '');
-        el.wizSummaryMeta.textContent = count + (count === 1 ? ' student' : ' students') + (is2Sem ? ' · Sem-I 45% Max: ' + sem1Max : ' · 1-Sem Mode');
+        el.wizSummaryMeta.textContent = count + (count === 1 ? ' student' : ' students') + (is2Sem ? ' · Spring 45% Max: ' + sem1Max : ' · Single Term');
 
         el.wizPreviewErrorBadge.classList.toggle('hidden', valRes.errorCount === 0);
         el.wizPreviewErrorBadge.textContent = valRes.errorCount + (valRes.errorCount === 1 ? ' issue' : ' issues');
@@ -7429,13 +8646,16 @@
           const err = valRes.rowErrors[st.id] || '';
           return (
             '<div class="rounded-xl border ' + (err ? 'border-rose-300 bg-rose-50/50' : 'border-slate-200 bg-white') + ' p-1.5 space-y-1">' +
-              '<div class="flex items-center gap-1.5">' +
-                '<input type="text" data-wp-roll="' + st.id + '" value="' + escapeHtml(st.rollNo) + '" placeholder="Roll" class="w-[60px] min-h-[38px] px-1.5 rounded-lg border border-slate-300 text-center text-xs font-bold font-mono" />' +
-                '<input type="text" data-wp-name="' + st.id + '" value="' + escapeHtml(st.name) + '" placeholder="Student Name" class="flex-1 min-w-0 min-h-[38px] px-2 rounded-lg border border-slate-300 text-xs font-semibold" />' +
+              '<div class="flex items-start gap-1.5">' +
+                '<input type="text" data-wp-roll="' + st.id + '" value="' + escapeHtml(st.rollNo) + '" placeholder="Roll" class="w-[50px] min-h-[38px] px-1 rounded-lg border border-slate-300 text-center text-xs font-bold font-mono" />' +
+                '<div class="flex-1 min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-1">' +
+                  '<input type="text" data-wp-name="' + st.id + '" value="' + escapeHtml(st.name) + '" placeholder="Student Name" class="w-full min-h-[38px] px-2 rounded-lg border border-slate-300 text-xs font-semibold" />' +
+                  '<input type="text" data-wp-father="' + st.id + '" value="' + escapeHtml(st.fatherName || '') + '" placeholder="Father Name" class="w-full min-h-[38px] px-2 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white text-xs text-slate-700" />' +
+                '</div>' +
                 (is2Sem
-                  ? '<input type="text" inputmode="numeric" data-wp-s1="' + st.id + '" value="' + escapeHtml(st.sem1Total) + '" placeholder="0–' + sem1Max + '" class="w-[74px] min-h-[38px] px-1.5 rounded-lg border border-slate-300 text-center text-xs font-bold" />'
+                  ? '<input type="text" inputmode="numeric" data-wp-s1="' + st.id + '" value="' + escapeHtml(st.sem1Total) + '" placeholder="0–' + sem1Max + '" class="w-[68px] min-h-[38px] px-1 rounded-lg border border-slate-300 text-center text-xs font-bold" />'
                   : '') +
-                '<button type="button" data-wp-del="' + st.id + '" aria-label="Remove row" class="w-[34px] min-h-[38px] rounded-lg text-rose-500 hover:bg-rose-100 flex items-center justify-center shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>' +
+                '<button type="button" data-wp-del="' + st.id + '" aria-label="Remove row" class="w-[32px] min-h-[38px] rounded-lg text-rose-500 hover:bg-rose-100 flex items-center justify-center shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>' +
               '</div>' +
               (err ? '<div class="text-[10px] font-bold text-rose-600 px-1">' + escapeHtml(err) + '</div>' : '') +
             '</div>'
@@ -7448,6 +8668,8 @@
         if (rIn) { const st = state.wiz.previewStudents.find(function (s) { return s.id === rIn.getAttribute('data-wp-roll'); }); if (st) { st.rollNo = rIn.value; renderWizPreviewList(); } return; }
         const nIn = e.target.closest('[data-wp-name]');
         if (nIn) { const st = state.wiz.previewStudents.find(function (s) { return s.id === nIn.getAttribute('data-wp-name'); }); if (st) { st.name = nIn.value; renderWizPreviewList(); } return; }
+        const fIn = e.target.closest('[data-wp-father]');
+        if (fIn) { const st = state.wiz.previewStudents.find(function (s) { return s.id === fIn.getAttribute('data-wp-father'); }); if (st) { st.fatherName = fIn.value; } return; }
         const sIn = e.target.closest('[data-wp-s1]');
         if (sIn) {
           sIn.value = sIn.value.replace(/[^0-9.]/g, '');
@@ -7467,7 +8689,7 @@
       el.wizAddPreviewRowBtn.addEventListener('click', function () {
         const rolls = state.wiz.previewStudents.map(function (s) { return parseInt(s.rollNo, 10); }).filter(function (n) { return !isNaN(n); });
         const nextRoll = rolls.length ? String(Math.max.apply(null, rolls) + 1) : '1';
-        state.wiz.previewStudents.push({ id: 'add_' + Date.now(), rollNo: nextRoll, name: '', sem1Total: '' });
+        state.wiz.previewStudents.push({ id: 'add_' + Date.now(), rollNo: nextRoll, name: '', fatherName: '', sem1Total: '' });
         renderWizPreviewList();
       });
 
@@ -7524,7 +8746,7 @@
             sem2Weight: (state.session.basicData && state.session.basicData.sem2Weight) || 55,
             subjects: state.wiz.subjectsConfig,
             students: state.wiz.previewStudents.map(function (s) {
-              return { rollNo: s.rollNo.trim(), name: s.name.trim(), sem1Total: s.sem1Total.trim() };
+              return { rollNo: s.rollNo.trim(), name: s.name.trim(), fatherName: (s.fatherName || '').trim(), sem1Total: s.sem1Total.trim() };
             })
           });
 

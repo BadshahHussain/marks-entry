@@ -1,5 +1,5 @@
 // Exam Marks Entry — Lightweight Offline-Ready Service Worker
-const CACHE_NAME = 'marks-entry-pwa-v5';
+const CACHE_NAME = 'marks-entry-pwa-v6';
 const APP_SHELL = [
   './',
   './index.html',
@@ -13,6 +13,7 @@ const RUNTIME_CDN_HOSTS = [
   'cdn.tailwindcss.com',
   'cdnjs.cloudflare.com',
   'cdn.sheetjs.com',
+  'cdn.jsdelivr.net',
   'fonts.googleapis.com',
   'fonts.gstatic.com'
 ];
