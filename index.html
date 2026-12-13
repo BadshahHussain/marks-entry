@@ -170,10 +170,10 @@
             </div>
 
             <div>
-              <label for="pinInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">4-Digit PIN</label>
+              <label for="pinInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Access PIN (6-Digit)</label>
               <div class="relative flex items-center">
                 <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                <input id="pinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" placeholder="••••" class="w-full min-h-[48px] pl-10 pr-12 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-xl font-bold tracking-[0.45em] text-slate-900 placeholder:text-slate-400 placeholder:tracking-[0.35em] focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+                <input id="pinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="••••••" class="w-full min-h-[48px] pl-10 pr-12 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-xl font-bold tracking-[0.35em] text-slate-900 placeholder:text-slate-400 placeholder:tracking-[0.25em] focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
                 <button id="togglePinVisibilityBtn" type="button" aria-label="Show or hide PIN" class="absolute right-2.5 p-2 text-slate-400 hover:text-slate-600 rounded-lg"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg></button>
               </div>
             </div>
@@ -489,6 +489,22 @@
         <div class="flex items-center gap-1 border-b border-slate-200/80">
           <button type="button" data-school-subtab="school" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">School Profile &amp; Database</button>
           <button type="button" data-school-subtab="users" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 transition">Staff &amp; PINs</button>
+        </div>
+
+        <!-- Compact 6-Digit PIN Security & WhatsApp Delivery Strip -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.02)] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2 flex-wrap min-w-0">
+            <span id="usersPinStatusPill" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">Checking PINs...</span>
+            <button id="toggleShowPinsBtn" type="button" class="min-h-[30px] px-2.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-[11px] font-semibold text-slate-600 transition">Show PINs</button>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <div class="inline-flex items-center rounded-lg border border-slate-200/90 bg-slate-50 p-0.5 text-[11px] font-semibold" title="WhatsApp PIN message language">
+              <button id="usersPinLangEnBtn" type="button" class="px-2 py-1 rounded-md bg-white text-slate-900 shadow-2xs transition">EN</button>
+              <button id="usersPinLangUrBtn" type="button" class="px-2 py-1 rounded-md text-slate-500 hover:text-slate-800 transition">اردو</button>
+            </div>
+            <button id="upgradeLegacyPinsBtn" type="button" class="hidden min-h-[32px] px-3 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-semibold shadow-2xs transition disabled:opacity-50">⚡ Upgrade 4→6 Digit</button>
+            <button id="rotateAllPinsBtn" type="button" class="min-h-[32px] px-3 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200/90 hover:border-indigo-200 text-slate-700 hover:text-indigo-700 text-[11px] font-semibold transition disabled:opacity-50">🎲 New 6-Digit PINs (All)</button>
+          </div>
         </div>
 
         <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
@@ -1754,7 +1770,7 @@
         <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3 shrink-0">
           <div>
             <h3 id="userModalTitle" class="text-lg font-bold text-slate-900">Edit User</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Every user must have a unique 4-digit PIN.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Every staff member gets a unique 6-digit PIN.</p>
           </div>
           <button id="closeUserModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
         </div>
@@ -1766,10 +1782,10 @@
           </div>
 
           <div>
-            <label for="userEditPin" class="block text-sm font-semibold text-slate-700 mb-1">Unique 4-Digit PIN</label>
+            <label for="userEditPin" class="block text-sm font-semibold text-slate-700 mb-1">Unique 6-Digit PIN</label>
             <div class="flex gap-2">
-              <input id="userEditPin" type="text" inputmode="numeric" maxlength="4" required placeholder="1234" class="flex-1 min-h-[46px] px-3.5 rounded-xl border border-slate-300 text-base font-bold font-mono tracking-[0.25em] text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-              <button id="generateRandomPinBtn" type="button" class="px-3.5 min-h-[46px] rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 shrink-0">Unique PIN</button>
+              <input id="userEditPin" type="text" inputmode="numeric" maxlength="6" required placeholder="482915" class="flex-1 min-h-[46px] px-3.5 rounded-xl border border-slate-300 text-base font-bold font-mono tracking-[0.22em] text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button id="generateRandomPinBtn" type="button" class="px-3.5 min-h-[46px] rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 shrink-0">🎲 6-Digit PIN</button>
             </div>
           </div>
 
@@ -3070,6 +3086,12 @@
         userEditName: document.getElementById('userEditName'),
         userEditPin: document.getElementById('userEditPin'),
         generateRandomPinBtn: document.getElementById('generateRandomPinBtn'),
+        usersPinStatusPill: document.getElementById('usersPinStatusPill'),
+        toggleShowPinsBtn: document.getElementById('toggleShowPinsBtn'),
+        usersPinLangEnBtn: document.getElementById('usersPinLangEnBtn'),
+        usersPinLangUrBtn: document.getElementById('usersPinLangUrBtn'),
+        upgradeLegacyPinsBtn: document.getElementById('upgradeLegacyPinsBtn'),
+        rotateAllPinsBtn: document.getElementById('rotateAllPinsBtn'),
         userEditRole: document.getElementById('userEditRole'),
         userEditPhone: document.getElementById('userEditPhone'),
         assignedClassGroup: document.getElementById('assignedClassGroup'),
@@ -3546,16 +3568,26 @@
         return '→ ' + scaled.toFixed(1) + ' / ' + targetWeight;
       }
 
-      function generateUniqueClientPin(excludeUserName) {
-        const used = {};
-        state.usersList.forEach(function (u) {
+      function isWeakClientPin6(pinStr) {
+        if (!/^\d{6}$/.test(pinStr)) return true;
+        if (/^(\d)\1{5}$/.test(pinStr)) return true;
+        if (/^(\d\d)\1\1$/.test(pinStr)) return true;
+        if (/^(\d)\1(\d)\2(\d)\3$/.test(pinStr)) return true;
+        if ('01234567890'.indexOf(pinStr) !== -1) return true;
+        if ('9876543210'.indexOf(pinStr) !== -1) return true;
+        return false;
+      }
+
+      function generateUniqueClientPin(excludeUserName, extraUsedMap) {
+        const used = Object.assign({}, extraUsedMap || {});
+        (state.usersList || []).forEach(function (u) {
           if (u.userName !== excludeUserName && u.pin) used[u.pin] = true;
         });
-        for (let i = 0; i < 400; i++) {
-          const candidate = String(Math.floor(1000 + Math.random() * 9000));
-          if (!used[candidate]) return candidate;
+        for (let i = 0; i < 600; i++) {
+          const candidate = String(Math.floor(100000 + Math.random() * 900000));
+          if (!used[candidate] && !isWeakClientPin6(candidate)) return candidate;
         }
-        return String(Math.floor(1000 + Math.random() * 9000));
+        return String(Math.floor(100000 + Math.random() * 900000));
       }
 
       function getActiveClassAndTarget() {
@@ -4212,6 +4244,36 @@
           return { ok: true, deletedCount: (payload.targetUserNames || []).length, users: JSON.parse(JSON.stringify(DEMO_USERS)), allTeacherNames: DEMO_USERS.map(function (u) { return u.userName; }).sort() };
         }
         return await apiPost(Object.assign({ action: 'deleteUsersBulk' }, payload));
+      }
+
+      async function apiRegeneratePins(payload) {
+        if (isDemoMode) {
+          await new Promise(function (r) { setTimeout(r, 180); });
+          const mode = String(payload.mode || 'legacy4').toLowerCase();
+          const used = {};
+          DEMO_USERS.forEach(function (u) { if (u.pin) used[u.pin] = true; });
+          let targets = [];
+          if (mode === 'single') {
+            targets = DEMO_USERS.filter(function (u) { return u.userName === payload.targetUserName; });
+          } else if (mode === 'all') {
+            targets = DEMO_USERS.filter(function (u) { return Boolean(payload.includeSelf) || u.userName !== payload.teacherName; });
+          } else {
+            targets = DEMO_USERS.filter(function (u) { return !/^\d{6}$/.test(String(u.pin || '')); });
+          }
+          const rotatedNames = [];
+          let selfNewPin = '';
+          targets.forEach(function (u) {
+            const fresh = generateUniqueClientPin('', used);
+            used[fresh] = true;
+            u.pin = fresh;
+            rotatedNames.push(u.userName);
+            if (u.userName === payload.teacherName) selfNewPin = fresh;
+          });
+          const phoneMap = {};
+          DEMO_USERS.forEach(function (u) { if (u.phone) phoneMap[u.userName] = u.phone; });
+          return { ok: true, count: rotatedNames.length, mode: mode, rotatedNames: rotatedNames, selfNewPin: selfNewPin, users: JSON.parse(JSON.stringify(DEMO_USERS)), teacherPhones: phoneMap, allTeacherNames: DEMO_USERS.map(function (u) { return u.userName; }).sort() };
+        }
+        return await apiPost(Object.assign({ action: 'regeneratePins' }, payload));
       }
 
       // =========================================================================
@@ -7486,7 +7548,7 @@
         if (item) selectTeacher(item.getAttribute('data-teacher'));
       });
       document.addEventListener('click', function (e) { if (!el.teacherCombobox.contains(e.target)) closeTeacherDropdown(); });
-      el.pinInput.addEventListener('input', function () { el.pinInput.value = el.pinInput.value.replace(/\D/g, '').slice(0, 4); });
+      el.pinInput.addEventListener('input', function () { el.pinInput.value = el.pinInput.value.replace(/\D/g, '').slice(0, 6); });
       el.togglePinVisibilityBtn.addEventListener('click', function () { el.pinInput.type = el.pinInput.type === 'password' ? 'text' : 'password'; });
       el.retryTeachersBtn.addEventListener('click', loadTeachersList);
 
@@ -7522,7 +7584,7 @@
         }
         if (!chosenTeacher) { setLoginError('Please select your name from the dropdown.'); el.teacherSearchInput.focus(); openTeacherDropdown(); return; }
         const pin = el.pinInput.value.trim();
-        if (!/^\d{4}$/.test(pin)) { setLoginError('Please enter your 4-digit PIN.'); el.pinInput.focus(); return; }
+        if (!/^\d{4}(\d{2})?$/.test(pin)) { setLoginError('Please enter your 6-digit PIN (or legacy 4-digit PIN).'); el.pinInput.focus(); return; }
 
         el.loginSubmitBtn.disabled = true; el.loginBtnLabel.textContent = 'Signing in...'; el.loginSpinner.classList.remove('hidden');
         try {
@@ -11715,8 +11777,123 @@
         }
       }
 
+      state.usersPinUi = { showPins: false, lang: 'en', sentMap: {} };
+
+      function getAppShareUrl() {
+        try {
+          if (window.location && /^https?:$/i.test(window.location.protocol)) {
+            return window.location.origin + window.location.pathname;
+          }
+        } catch (e) {}
+        return 'https://badshahhussain.github.io/marks-entry/';
+      }
+
+      function buildWhatsAppPinMessage(u, lang) {
+        const bd = (state.session && state.session.basicData) || {};
+        const school = bd.schoolName || 'School Exam Portal';
+        const exam = bd.examName || (state.session && state.session.examTitle) || 'Exam';
+        const sessionLbl = bd.session ? (' (' + bd.session + ')') : '';
+        const roleLine = u.role + (u.role === 'Class Teacher' && u.assignedClass ? (' — Class ' + u.assignedClass) : '');
+        const appUrl = getAppShareUrl();
+        const is6 = /^\d{6}$/.test(String(u.pin || ''));
+        if (lang === 'ur') {
+          return (
+            '*' + school + '*\n' +
+            exam + sessionLbl + '\n\n' +
+            'السلام علیکم محترم *' + u.userName + '* صاحب،\n' +
+            'آن لائن مارکس انٹری پورٹل کے لیے آپ کا ' + (is6 ? 'نیا 6 ہندسوں کا' : '') + ' *PIN* درج ذیل ہے:\n\n' +
+            '👤 نام: ' + u.userName + '\n' +
+            '🎓 عہدہ: ' + roleLine + '\n' +
+            '🔐 *PIN:* `' + u.pin + '`\n' +
+            '🔗 ایپ لنک: ' + appUrl + '\n\n' +
+            'براہ کرم اپنا PIN خفیہ رکھیں اور کسی کے ساتھ شیئر نہ کریں۔ شکریہ!'
+          );
+        }
+        return (
+          '*' + school + '*\n' +
+          exam + sessionLbl + '\n\n' +
+          'Assalam-o-Alaikum *' + u.userName + '*,\n' +
+          'Your ' + (is6 ? 'new 6-digit ' : '') + 'access PIN for the School Exam Portal is ready:\n\n' +
+          '👤 Name: ' + u.userName + '\n' +
+          '🎓 Role: ' + roleLine + '\n' +
+          '🔐 *PIN:* `' + u.pin + '`\n' +
+          '🔗 App Link: ' + appUrl + '\n\n' +
+          'Please keep your PIN confidential and do not share it with anyone.'
+        );
+      }
+
+      function updateUsersPinToolbarUI() {
+        const all = state.usersList || [];
+        const legacyCount = all.filter(function (u) { return !/^\d{6}$/.test(String(u.pin || '')); }).length;
+        if (el.usersPinStatusPill) {
+          if (all.length === 0) {
+            el.usersPinStatusPill.textContent = 'No staff loaded';
+            el.usersPinStatusPill.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600';
+          } else if (legacyCount > 0) {
+            el.usersPinStatusPill.textContent = '⚠ ' + legacyCount + ' of ' + all.length + ' on legacy 4-digit PINs';
+            el.usersPinStatusPill.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 border border-amber-200/80 text-amber-800';
+          } else {
+            el.usersPinStatusPill.textContent = '✓ All ' + all.length + ' staff on 6-digit PINs';
+            el.usersPinStatusPill.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 border border-emerald-200/80 text-emerald-800';
+          }
+        }
+        if (el.toggleShowPinsBtn) {
+          el.toggleShowPinsBtn.textContent = state.usersPinUi.showPins ? 'Hide PINs' : 'Show PINs';
+        }
+        if (el.upgradeLegacyPinsBtn) {
+          el.upgradeLegacyPinsBtn.classList.toggle('hidden', legacyCount === 0);
+          el.upgradeLegacyPinsBtn.textContent = '⚡ Upgrade ' + legacyCount + ' to 6-Digit';
+        }
+        const isUr = state.usersPinUi.lang === 'ur';
+        if (el.usersPinLangEnBtn) {
+          el.usersPinLangEnBtn.className = 'px-2 py-1 rounded-md transition ' + (!isUr ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-500 hover:text-slate-800');
+        }
+        if (el.usersPinLangUrBtn) {
+          el.usersPinLangUrBtn.className = 'px-2 py-1 rounded-md transition ' + (isUr ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-500 hover:text-slate-800');
+        }
+      }
+
+      async function runRegeneratePins(mode, targetUserName) {
+        if (!isAdminSession()) return;
+        if (el.upgradeLegacyPinsBtn) el.upgradeLegacyPinsBtn.disabled = true;
+        if (el.rotateAllPinsBtn) el.rotateAllPinsBtn.disabled = true;
+        try {
+          const res = await apiRegeneratePins({
+            teacherName: state.session.teacherName,
+            pin: state.session.pin,
+            mode: mode,
+            targetUserName: targetUserName || '',
+            includeSelf: false
+          });
+          if (!res || !res.ok) {
+            showToast((res && res.error) || 'Could not generate new PINs.', 'error');
+            return;
+          }
+          if (res.selfNewPin) {
+            state.session.pin = res.selfNewPin;
+            persistSessionStorage();
+          }
+          if (Array.isArray(res.users)) state.usersList = res.users;
+          if (res.teacherPhones && typeof res.teacherPhones === 'object') state.session.teacherPhones = res.teacherPhones;
+          if (Array.isArray(res.allTeacherNames)) { state.session.allTeacherNames = res.allTeacherNames; state.teachers = res.allTeacherNames; }
+          (res.rotatedNames || []).forEach(function (nm) { delete state.usersPinUi.sentMap[nm]; });
+          renderUsersList();
+          if (mode === 'single') {
+            showToast('Generated new unique 6-digit PIN for ' + targetUserName + '. Tap WhatsApp PIN to share!', 'success');
+          } else {
+            showToast('Generated unique 6-digit PINs for ' + (res.count || 0) + ' staff member' + ((res.count || 0) === 1 ? '' : 's') + '. Tap WhatsApp PIN on each row to send!', 'success');
+          }
+        } catch (err) {
+          showToast('Network error while generating PINs.', 'error');
+        } finally {
+          if (el.upgradeLegacyPinsBtn) el.upgradeLegacyPinsBtn.disabled = false;
+          if (el.rotateAllPinsBtn) el.rotateAllPinsBtn.disabled = false;
+        }
+      }
+
       function renderUsersList() {
         if (el.staffCountPill) el.staffCountPill.textContent = String((state.usersList || []).length);
+        updateUsersPinToolbarUI();
         const filtered = getFilteredUsersList();
         if (filtered.length === 0) {
           el.usersListContainer.innerHTML = '<div class="p-8 text-center text-xs text-slate-500">No staff members match your search.</div>';
@@ -11724,31 +11901,42 @@
           return;
         }
 
+        const showPins = Boolean(state.usersPinUi.showPins);
         el.usersListContainer.innerHTML = filtered.map(function (u) {
           const isSelf = state.session && u.userName === state.session.teacherName;
           const isSel = !isSelf && Boolean(state.selectedUsers[u.userName]);
           const roleText = u.role === 'Class Teacher' && u.assignedClass ? 'Class Teacher · ' + u.assignedClass : u.role;
+          const pinStr = String(u.pin || '');
+          const isLegacy4 = !/^\d{6}$/.test(pinStr);
+          const maskedPin = showPins ? pinStr : (isLegacy4 ? '••••' : '••••••');
+          const wasSent = Boolean(state.usersPinUi.sentMap[u.userName]);
           return (
-            '<div class="px-3.5 py-3 flex items-center justify-between gap-2.5 transition ' + (isSel ? 'bg-rose-50/45' : 'hover:bg-slate-50/70') + '">' +
+            '<div class="px-3.5 py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 transition ' + (isSel ? 'bg-rose-50/45' : 'hover:bg-slate-50/70') + '">' +
               '<div class="flex items-center gap-3 min-w-0 flex-1">' +
                 (!isSelf
                   ? '<input type="checkbox" data-select-user="' + escapeHtml(u.userName) + '" ' + (isSel ? 'checked ' : '') + 'aria-label="Select ' + escapeHtml(u.userName) + '" class="user-select-cb w-4 h-4 rounded accent-rose-600 shrink-0 cursor-pointer" />'
                   : '<span class="w-4 shrink-0"></span>') +
-                '<div class="min-w-0 flex-1 sm:grid sm:grid-cols-[minmax(140px,1.15fr)_minmax(140px,1fr)_130px_90px] sm:items-center sm:gap-3">' +
-                  '<div class="flex items-center gap-1.5 min-w-0">' +
+                '<div class="min-w-0 flex-1 sm:grid sm:grid-cols-[minmax(130px,1.1fr)_minmax(130px,1fr)_122px_118px] sm:items-center sm:gap-2.5">' +
+                  '<div class="flex items-center gap-1.5 min-w-0 flex-wrap">' +
                     '<span class="font-semibold text-sm text-slate-900 leading-snug break-words">' + escapeHtml(u.userName) + '</span>' +
                     (isSelf ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 shrink-0">You</span>' : '') +
+                    (wasSent ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 shrink-0">✓ Sent</span>' : '') +
                   '</div>' +
                   '<div class="mt-1 sm:mt-0 flex items-center gap-1.5 flex-wrap">' +
                     '<span class="inline-flex items-center px-2 py-0.5 rounded-full border text-[11px] font-medium ' + getRolePillStyleLight(u.role) + '">' + escapeHtml(roleText) + '</span>' +
-                    '<span class="sm:hidden inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-mono font-semibold tabular-nums">PIN ' + escapeHtml(u.pin) + '</span>' +
+                    '<span class="sm:hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold tabular-nums ' + (isLegacy4 ? 'bg-amber-50 border border-amber-200 text-amber-800' : 'bg-slate-100 text-slate-700') + '">' + escapeHtml(maskedPin) + (isLegacy4 ? ' <span class="font-sans text-[9px] uppercase">4d</span>' : '') + '</span>' +
                     (u.phone ? '<span class="sm:hidden inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-mono tabular-nums">+' + escapeHtml(u.phone) + '</span>' : '') +
                   '</div>' +
                   '<div class="hidden sm:block text-xs font-mono tabular-nums ' + (u.phone ? 'text-emerald-700 font-medium' : 'text-slate-400 italic') + '">' + (u.phone ? ('+' + escapeHtml(u.phone)) : 'No phone') + '</div>' +
-                  '<div class="hidden sm:block text-xs font-mono font-semibold text-slate-600 tabular-nums">PIN ' + escapeHtml(u.pin) + '</div>' +
+                  '<div class="hidden sm:flex items-center gap-1 text-xs font-mono font-semibold tabular-nums ' + (isLegacy4 ? 'text-amber-800' : 'text-slate-700') + '">' +
+                    '<span>' + escapeHtml(maskedPin) + '</span>' +
+                    (isLegacy4 ? '<span class="font-sans text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 uppercase">4-dig</span>' : '') +
+                  '</div>' +
                 '</div>' +
               '</div>' +
-              '<div class="flex items-center gap-1 shrink-0">' +
+              '<div class="flex items-center gap-1 shrink-0 ml-auto">' +
+                '<button type="button" data-wa-pin="' + escapeHtml(u.userName) + '" title="' + (u.phone ? ('Send PIN on WhatsApp to +' + escapeHtml(u.phone)) : 'Send PIN via WhatsApp (pick contact)') + '" class="wa-pin-btn min-h-[32px] px-2.5 rounded-lg text-[11px] font-semibold flex items-center gap-1 border transition ' + (wasSent ? 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100' : 'bg-emerald-600 hover:bg-emerald-700 border-emerald-600 text-white shadow-2xs') + '"><span>' + (wasSent ? 'Resend' : 'WhatsApp PIN') + '</span></button>' +
+                '<button type="button" data-rotate-pin="' + escapeHtml(u.userName) + '" title="Auto-generate new unique 6-digit PIN" aria-label="New 6-digit PIN for ' + escapeHtml(u.userName) + '" class="rotate-pin-btn w-8 h-8 rounded-lg bg-white hover:bg-amber-50 border border-slate-200/80 hover:border-amber-200 text-slate-500 hover:text-amber-700 flex items-center justify-center text-xs transition">🎲</button>' +
                 '<button type="button" data-edit-user="' + escapeHtml(u.userName) + '" title="Edit Staff" aria-label="Edit ' + escapeHtml(u.userName) + '" class="edit-user-btn w-8 h-8 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200/80 hover:border-indigo-200 text-slate-500 hover:text-indigo-600 flex items-center justify-center transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg></button>' +
                 (!isSelf
                   ? '<button type="button" data-delete-user="' + escapeHtml(u.userName) + '" title="Delete Staff" aria-label="Delete ' + escapeHtml(u.userName) + '" class="delete-user-card-btn w-8 h-8 rounded-lg bg-white hover:bg-rose-50 border border-slate-200/80 hover:border-rose-200 text-slate-400 hover:text-rose-600 flex items-center justify-center transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>'
@@ -11758,6 +11946,57 @@
           );
         }).join('');
         updateUsersBulkDeleteUI();
+      }
+
+      if (el.toggleShowPinsBtn) {
+        el.toggleShowPinsBtn.addEventListener('click', function () {
+          state.usersPinUi.showPins = !state.usersPinUi.showPins;
+          renderUsersList();
+        });
+      }
+      if (el.usersPinLangEnBtn) {
+        el.usersPinLangEnBtn.addEventListener('click', function () {
+          state.usersPinUi.lang = 'en';
+          updateUsersPinToolbarUI();
+        });
+      }
+      if (el.usersPinLangUrBtn) {
+        el.usersPinLangUrBtn.addEventListener('click', function () {
+          state.usersPinUi.lang = 'ur';
+          updateUsersPinToolbarUI();
+        });
+      }
+      if (el.upgradeLegacyPinsBtn) {
+        el.upgradeLegacyPinsBtn.addEventListener('click', function () {
+          const legacyUsers = (state.usersList || []).filter(function (u) { return !/^\d{6}$/.test(String(u.pin || '')); });
+          if (legacyUsers.length === 0) return;
+          openDeleteConfirmDialog({
+            title: 'Upgrade ' + legacyUsers.length + ' Legacy PIN' + (legacyUsers.length === 1 ? '' : 's') + ' to 6-Digit?',
+            message: 'Every staff member still on a 4-digit PIN will automatically receive a unique, non-trivial 6-digit PIN. Staff already on 6-digit PINs will stay untouched.',
+            detailsHtml: '<div><strong>Affected Staff:</strong> ' + legacyUsers.slice(0, 8).map(function (u) { return escapeHtml(u.userName); }).join(', ') + (legacyUsers.length > 8 ? (' +' + (legacyUsers.length - 8) + ' more') : '') + '</div>',
+            confirmLabel: 'Upgrade to 6-Digit PINs',
+            onConfirm: async function () {
+              await runRegeneratePins('legacy4', '');
+              return { ok: true };
+            }
+          });
+        });
+      }
+      if (el.rotateAllPinsBtn) {
+        el.rotateAllPinsBtn.addEventListener('click', function () {
+          const otherCount = (state.usersList || []).filter(function (u) { return !(state.session && u.userName === state.session.teacherName); }).length;
+          if (otherCount === 0) { showToast('No other staff accounts to rotate.', 'info'); return; }
+          openDeleteConfirmDialog({
+            title: 'Generate New 6-Digit PINs for ' + otherCount + ' Staff?',
+            message: 'All other staff members will receive fresh unique 6-digit PINs immediately. Your own Admin PIN remains unchanged so your current session stays signed in.',
+            detailsHtml: '<div>After generating, tap <strong>WhatsApp PIN</strong> next to each teacher to deliver their new PIN in English or Urdu.</div>',
+            confirmLabel: 'Generate New 6-Digit PINs',
+            onConfirm: async function () {
+              await runRegeneratePins('all', '');
+              return { ok: true };
+            }
+          });
+        });
       }
 
       function renderAssignedClassCheckboxes(selectedStr) {
@@ -11838,6 +12077,36 @@
       });
 
       el.usersListContainer.addEventListener('click', function (e) {
+        const waBtn = e.target.closest('.wa-pin-btn');
+        if (waBtn) {
+          const u = state.usersList.find(function (x) { return x.userName === waBtn.getAttribute('data-wa-pin'); });
+          if (!u) return;
+          const lang = state.usersPinUi.lang || 'en';
+          const msg = buildWhatsAppPinMessage(u, lang);
+          const cleanPhone = normalizeClientPhone(u.phone || '');
+          const base = cleanPhone ? ('https://wa.me/' + cleanPhone + '?text=') : 'https://wa.me/?text=';
+          window.open(base + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+          state.usersPinUi.sentMap[u.userName] = true;
+          renderUsersList();
+          if (typeof apiLogNotification === 'function') {
+            apiLogNotification({
+              recipient: u.userName,
+              phone: cleanPhone,
+              category: 'PIN Delivery (WhatsApp)',
+              language: lang,
+              summary: 'Delivered access PIN to ' + u.userName + ' (' + u.role + ') [PIN redacted]'
+            }).catch(function () {});
+          }
+          showToast('Opened WhatsApp PIN message for ' + u.userName + (cleanPhone ? '' : ' — pick contact in WhatsApp'), 'success');
+          return;
+        }
+        const rotBtn = e.target.closest('.rotate-pin-btn');
+        if (rotBtn) {
+          const uname = rotBtn.getAttribute('data-rotate-pin');
+          if (!uname) return;
+          runRegeneratePins('single', uname);
+          return;
+        }
         const editBtn = e.target.closest('.edit-user-btn');
         if (editBtn) { const u = state.usersList.find(function (x) { return x.userName === editBtn.getAttribute('data-edit-user'); }); if (u) openUserEditorModal(u); return; }
         const delBtn = e.target.closest('.delete-user-card-btn');
@@ -11861,7 +12130,7 @@
       });
 
       el.userEditRole.addEventListener('change', function () { el.assignedClassGroup.classList.toggle('hidden', el.userEditRole.value !== 'Class Teacher'); });
-      el.userEditPin.addEventListener('input', function () { el.userEditPin.value = el.userEditPin.value.replace(/\D/g, '').slice(0, 4); });
+      el.userEditPin.addEventListener('input', function () { el.userEditPin.value = el.userEditPin.value.replace(/\D/g, '').slice(0, 6); });
       el.generateRandomPinBtn.addEventListener('click', function () { el.userEditPin.value = generateUniqueClientPin(state.editingUserOriginalName); });
       el.closeUserModalBtn.addEventListener('click', closeUserEditorModal);
       el.cancelUserModalBtn.addEventListener('click', closeUserEditorModal);
@@ -11876,10 +12145,12 @@
         const checkedClasses = Array.prototype.slice.call(el.assignedClassCheckboxes.querySelectorAll('.assigned-class-cb:checked')).map(function (cb) { return cb.value; });
         const assignedClassStr = newRole === 'Class Teacher' ? checkedClasses.join(', ') : '';
 
+        const existingUserObj = state.editingUserOriginalName ? state.usersList.find(function (u) { return u.userName === state.editingUserOriginalName; }) : null;
+        const keepingLegacy4 = Boolean(existingUserObj && /^\d{4}$/.test(targetPin) && existingUserObj.pin === targetPin);
         if (!newName) { el.userModalError.textContent = 'User Name is required.'; el.userModalError.classList.remove('hidden'); return; }
-        if (!/^\d{4}$/.test(targetPin)) { el.userModalError.textContent = 'PIN must be exactly 4 digits.'; el.userModalError.classList.remove('hidden'); return; }
+        if (!/^\d{6}$/.test(targetPin) && !keepingLegacy4) { el.userModalError.textContent = 'PIN must be exactly 6 digits. Tap "🎲 6-Digit PIN" to generate one.'; el.userModalError.classList.remove('hidden'); return; }
         const pinTaken = state.usersList.find(function (u) { return u.pin === targetPin && u.userName !== state.editingUserOriginalName; });
-        if (pinTaken) { el.userModalError.textContent = 'PIN ' + targetPin + ' is already used by "' + pinTaken.userName + '". Tap "Unique PIN" or enter another 4-digit PIN.'; el.userModalError.classList.remove('hidden'); return; }
+        if (pinTaken) { el.userModalError.textContent = 'This PIN is already used by "' + pinTaken.userName + '". Tap "🎲 6-Digit PIN" or enter another 6-digit PIN.'; el.userModalError.classList.remove('hidden'); return; }
         if (newRole === 'Class Teacher' && !assignedClassStr) { el.userModalError.textContent = 'Select at least one Assigned Class for a Class Teacher.'; el.userModalError.classList.remove('hidden'); return; }
 
         el.saveUserSubmitBtn.disabled = true; el.cancelUserModalBtn.disabled = true; el.saveUserLabel.textContent = 'Saving...'; el.saveUserSpinner.classList.remove('hidden'); el.userModalError.classList.add('hidden');
