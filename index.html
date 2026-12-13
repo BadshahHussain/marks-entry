@@ -3311,6 +3311,10 @@
         toastTimer = setTimeout(function () { el.toastContainer.classList.add('hidden'); }, 4000);
       }
 
+      function isAdminSession() {
+        return Boolean(state.session && (state.session.isAdmin || state.session.role === 'Admin' || state.session.role === 'Headmaster'));
+      }
+
       function isExamManagerSession() {
         return Boolean(state.session && (state.session.isExamManager || state.session.isAdmin));
       }

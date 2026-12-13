@@ -1,5 +1,5 @@
 // Exam Marks Entry — Lightweight Offline-Ready Service Worker
-const CACHE_NAME = 'marks-entry-pwa-v12';
+const CACHE_NAME = 'marks-entry-pwa-v13';
 const APP_SHELL = [
   './',
   './index.html',
