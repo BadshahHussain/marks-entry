@@ -255,9 +255,15 @@
           </div>
 
           <form id="regSchoolForm" class="space-y-3.5" novalidate>
-            <div>
-              <label for="regSchoolName" class="block text-xs font-semibold text-slate-600 mb-1">School Name *</label>
-              <input id="regSchoolName" type="text" required placeholder="e.g. Al-Falah Model High School" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+            <div class="grid grid-cols-1 sm:grid-cols-[1.5fr_1fr] gap-3">
+              <div>
+                <label for="regSchoolName" class="block text-xs font-semibold text-slate-600 mb-1">Full Official School Name *</label>
+                <input id="regSchoolName" type="text" required placeholder="e.g. Government High School, Jarbat" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+              </div>
+              <div>
+                <label for="regSchoolShortName" class="block text-xs font-semibold text-slate-600 mb-1">Short / Abbreviated Name *</label>
+                <input id="regSchoolShortName" type="text" required placeholder="e.g. GHS Jarbat" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+              </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1744,9 +1750,15 @@
         <form id="schoolProfileForm" class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] p-5 space-y-4">
           <div class="text-xs font-bold uppercase tracking-wider text-slate-400">School Information</div>
 
-          <div>
-            <label for="bdSchoolName" class="block text-xs font-semibold text-slate-600 mb-1">School Name</label>
-            <input id="bdSchoolName" type="text" placeholder="e.g. Government High School, Julagram" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+          <div class="grid grid-cols-1 sm:grid-cols-[1.6fr_1fr] gap-3">
+            <div>
+              <label for="bdSchoolName" class="block text-xs font-semibold text-slate-600 mb-1">Full Official School Name <span class="font-normal text-slate-400">(Printed on Award Lists, DMCs &amp; Sheet)</span></label>
+              <input id="bdSchoolName" type="text" placeholder="e.g. Government High School, Julagram" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+            </div>
+            <div>
+              <label for="bdSchoolShortName" class="block text-xs font-semibold text-slate-600 mb-1">Short / Abbreviated Name <span class="font-normal text-slate-400">(App Header)</span></label>
+              <input id="bdSchoolShortName" type="text" placeholder="e.g. GHS Julagram" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+            </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -3195,6 +3207,7 @@
         regSchoolFormCard: document.getElementById('regSchoolFormCard'),
         regSchoolForm: document.getElementById('regSchoolForm'),
         regSchoolName: document.getElementById('regSchoolName'),
+        regSchoolShortName: document.getElementById('regSchoolShortName'),
         regSchoolDistrict: document.getElementById('regSchoolDistrict'),
         regSchoolEmis: document.getElementById('regSchoolEmis'),
         regAdminName: document.getElementById('regAdminName'),
@@ -3771,6 +3784,7 @@
         closeBasicDataBtn: document.getElementById('closeBasicDataBtn'),
         basicDataForm: document.getElementById('basicDataForm'),
         bdSchoolName: document.getElementById('bdSchoolName'),
+        bdSchoolShortName: document.getElementById('bdSchoolShortName'),
         bdSchoolAddress: document.getElementById('bdSchoolAddress'),
         bdEmisCode: document.getElementById('bdEmisCode'),
         bdPassPct: document.getElementById('bdPassPct'),
@@ -4047,7 +4061,7 @@
         }
 
         const bd = state.session.basicData || {};
-        if (el.shellPrimaryTitle) el.shellPrimaryTitle.textContent = bd.schoolName || 'ExamSuite';
+        if (el.shellPrimaryTitle) el.shellPrimaryTitle.textContent = bd.schoolShortName || bd.schoolName || 'ExamSuite';
         if (el.dashExamTitle) el.dashExamTitle.textContent = bd.examName ? (bd.examName + (bd.academicSession ? ' · ' + bd.academicSession : '')) : (state.session.examTitle || 'Exam Marks Portal');
 
         const uName = state.session.teacherName || 'User';
@@ -8487,7 +8501,7 @@
               setActiveSchoolCode(data.schoolContext.schoolCode);
             }
           }
-          const sName = (data.basicData && data.basicData.schoolName) || (data.schoolContext && data.schoolContext.schoolName) || 'ExamSuite School';
+          const sName = (data.basicData && (data.basicData.schoolShortName || data.basicData.schoolName)) || (data.schoolContext && (data.schoolContext.schoolShortName || data.schoolContext.schoolName)) || 'ExamSuite School';
           if (el.loginSchoolName) {
             el.loginSchoolName.textContent = sName;
             el.loginSchoolName.classList.remove('hidden');
@@ -8574,6 +8588,7 @@
           e.preventDefault();
           if (el.regSchoolError) el.regSchoolError.classList.add('hidden');
           const schoolName = el.regSchoolName ? el.regSchoolName.value.trim() : '';
+          const schoolShortName = (el.regSchoolShortName ? el.regSchoolShortName.value.trim() : '') || schoolName;
           const district = el.regSchoolDistrict ? el.regSchoolDistrict.value.trim() : '';
           const emisCode = el.regSchoolEmis ? el.regSchoolEmis.value.trim() : '';
           const adminName = el.regAdminName ? el.regAdminName.value.trim() : '';
@@ -8594,7 +8609,7 @@
           el.regSchoolSpinner.classList.remove('hidden');
           try {
             const reqBody = {
-              schoolName: schoolName, district: district, emisCode: emisCode,
+              schoolName: schoolName, schoolShortName: schoolShortName, district: district, emisCode: emisCode,
               adminName: adminName, phone: phone, session: session, examName: examName,
               classes: classes, isTwoSemester: isTwoSemester, sem1Weight: 45, sem2Weight: 55
             };
@@ -11435,6 +11450,7 @@
       function syncBasicDataInputsFromState() {
         const bd = (state.session && state.session.basicData) || {};
         el.bdSchoolName.value = bd.schoolName || '';
+        if (el.bdSchoolShortName) el.bdSchoolShortName.value = bd.schoolShortName || '';
         el.bdSchoolAddress.value = bd.schoolAddress || '';
         if (el.bdSchoolPhone) el.bdSchoolPhone.value = bd.schoolPhone || '';
         el.bdEmisCode.value = bd.emisCode || '';
@@ -11992,6 +12008,7 @@
         return {
           teacherName: state.session.teacherName, pin: state.session.pin,
           schoolName: el.bdSchoolName.value.trim(),
+          schoolShortName: el.bdSchoolShortName ? el.bdSchoolShortName.value.trim() : (bd.schoolShortName || ''),
           schoolAddress: el.bdSchoolAddress.value.trim(),
           schoolPhone: el.bdSchoolPhone ? el.bdSchoolPhone.value.trim() : (bd.schoolPhone || ''),
           emisCode: el.bdEmisCode.value.trim(),
