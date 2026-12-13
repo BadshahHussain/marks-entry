@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#FFFFFF" />
-  <meta name="description" content="Fast, calm, mobile-first school exam marks entry synced directly with Google Sheets." />
+  <meta name="description" content="ExamSuite — Complete multi-school exam management, DateSheet, Duty Roster, Marks Entry, Award Lists & DMCs synced with Google Sheets." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Marks Entry" />
+  <meta name="apple-mobile-web-app-title" content="ExamSuite" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <title>Exam Marks Entry</title>
+  <title>ExamSuite — School Exam Management</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" defer></script>
@@ -124,6 +124,14 @@
       </div>
     </div>
 
+    <!-- Calm Subscription / Trial Expiry Banner (School Admin / Headmaster ONLY) -->
+    <div id="schoolSubBanner" class="hidden bg-amber-50 border-b border-amber-200/80 text-amber-950 text-xs px-4 py-2">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <span id="schoolSubBannerText" class="font-semibold leading-snug">ExamSuite trial notice</span>
+        <a id="schoolSubRenewLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-semibold transition">Renew on WhatsApp</a>
+      </div>
+    </div>
+
     <!-- Global Toast Notification -->
     <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none hidden">
       <div id="toastInner" class="pointer-events-auto rounded-2xl px-4 py-3 shadow-lg border flex items-start gap-3 text-sm font-medium animate-fade-up">
@@ -137,16 +145,32 @@
     <!-- ========================================================= -->
     <section id="screen-login" class="flex-1 flex flex-col justify-between px-5 py-8 bg-gradient-to-b from-white via-[#F4F7FA] to-indigo-50/35">
       <div class="my-auto w-full max-w-[420px] mx-auto">
-        <div class="text-center mb-7">
-          <div class="inline-flex items-center justify-center w-16 h-16 rounded-[20px] shadow-[0_8px_24px_rgba(49,46,129,0.18)] ring-1 ring-slate-900/5 overflow-hidden mb-4 bg-slate-900">
-            <img src="./icon-192.png" alt="Exam Marks Entry" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+        <div class="text-center mb-6">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-[20px] shadow-[0_8px_24px_rgba(49,46,129,0.18)] ring-1 ring-slate-900/5 overflow-hidden mb-3.5 bg-slate-900">
+            <img src="./icon-192.png" alt="ExamSuite" class="w-full h-full object-cover" onerror="this.style.display='none'" />
           </div>
-          <p id="loginSchoolName" class="hidden text-[11px] font-bold uppercase tracking-[0.14em] text-indigo-600 mb-1.5"></p>
-          <h1 class="text-2xl font-bold tracking-tight text-slate-900">Exam Marks Entry</h1>
-          <p class="text-sm text-slate-500 mt-1">Select your name and enter your 4-digit PIN</p>
+          <h1 class="text-2xl font-bold tracking-tight text-slate-900">ExamSuite</h1>
+          <p class="text-xs text-slate-500 mt-1">School Examination &amp; Result Management</p>
         </div>
 
-        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-[0_8px_32px_rgba(15,23,42,0.05)] p-6 space-y-5">
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-[0_8px_32px_rgba(15,23,42,0.05)] p-6 space-y-4">
+          <!-- Active School Context Strip + Inline School Code Switcher (Zero Modal) -->
+          <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 px-3.5 py-2.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p id="loginSchoolName" class="text-xs font-bold text-slate-900 leading-snug break-words">Loading school...</p>
+                <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
+                  <span id="loginSchoolCodePill" class="hidden inline-flex items-center px-1.5 py-0.5 rounded bg-indigo-50 border border-indigo-200/70 text-[10px] font-mono font-bold text-indigo-700">CODE</span>
+                </div>
+              </div>
+              <button id="toggleSwitchSchoolBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200/90 text-[11px] font-semibold text-slate-600 hover:text-indigo-700 shrink-0 transition">Switch School</button>
+            </div>
+            <div id="switchSchoolBox" class="hidden flex items-center gap-1.5 pt-1 border-t border-slate-200/70">
+              <input id="switchSchoolInput" type="text" autocomplete="off" placeholder="School Code or EMIS (e.g. GHS-35678)" class="flex-1 min-h-[36px] px-2.5 rounded-lg border border-slate-200 bg-white text-xs font-mono font-semibold uppercase text-slate-900 placeholder:normal-case placeholder:font-sans placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+              <button id="applySchoolCodeBtn" type="button" class="min-h-[36px] px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shrink-0 transition">Load</button>
+            </div>
+          </div>
+
           <div id="loginError" class="hidden rounded-2xl bg-rose-50 border border-rose-200/80 px-3.5 py-3 text-sm text-rose-700 flex items-start gap-2.5" role="alert">
             <svg class="w-5 h-5 text-rose-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
@@ -197,7 +221,7 @@
         </div>
       </div>
 
-      <footer class="text-center text-[11px] text-slate-400 pt-6 safe-bottom">Synced with Google Sheets · Offline drafts auto-saved</footer>
+      <footer class="text-center text-[11px] text-slate-400 pt-6 safe-bottom">ExamSuite · Multi-School Exam Platform · Synced with Google Sheets</footer>
     </section>
 
     <!-- ========================================================= -->
@@ -1242,6 +1266,27 @@
         <div class="flex items-center gap-1 border-b border-slate-200/80">
           <button type="button" data-school-subtab="school" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 transition">School Profile &amp; Database</button>
           <button type="button" data-school-subtab="users" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">Staff &amp; PINs</button>
+        </div>
+
+        <!-- Card 0: ExamSuite School Code, Direct Login Link & Subscription Plan -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">ExamSuite Workspace &amp; Staff Login Link</div>
+              <p class="text-xs text-slate-500 mt-0.5">Share this direct link with your staff — opening it once remembers your school on their device.</p>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span id="schoolCodeBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-indigo-50 border border-indigo-200/80 text-indigo-800">CODE</span>
+              <span id="schoolPlanBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 border border-emerald-200/80 text-emerald-800">Active</span>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <input id="schoolDirectLinkInput" type="text" readonly class="flex-1 min-h-[38px] px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs font-mono text-slate-700 select-all focus:outline-none" />
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="copySchoolLinkBtn" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-xs font-semibold text-slate-700 transition">Copy Link</button>
+              <button id="shareSchoolLinkWaBtn" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition">Share on WhatsApp</button>
+            </div>
+          </div>
         </div>
 
         <!-- Card 1: School Identity Form -->
@@ -2618,8 +2663,42 @@
         editClassOriginalName: '',
         promoteSourceClassName: '',
         promoteTargetMode: 'new',
-        promoteRows: []
+        promoteRows: [],
+        activeSchoolCode: '',
+        schoolContext: null
       };
+
+      const ACTIVE_SCHOOL_KEY = 'examsuite_school_code_v1';
+      (function initActiveSchoolCode() {
+        try {
+          const urlParams = new URLSearchParams(window.location.search || '');
+          const fromUrl = String(urlParams.get('school') || urlParams.get('schoolCode') || '').trim().toUpperCase().replace(/[^A-Z0-9\-]/g, '');
+          if (fromUrl) {
+            state.activeSchoolCode = fromUrl;
+            localStorage.setItem(ACTIVE_SCHOOL_KEY, fromUrl);
+            return;
+          }
+          const saved = String(localStorage.getItem(ACTIVE_SCHOOL_KEY) || '').trim().toUpperCase().replace(/[^A-Z0-9\-]/g, '');
+          if (saved) state.activeSchoolCode = saved;
+        } catch (e) {}
+      })();
+
+      function setActiveSchoolCode(code) {
+        const clean = String(code || '').trim().toUpperCase().replace(/[^A-Z0-9\-]/g, '');
+        state.activeSchoolCode = clean;
+        try {
+          if (clean) localStorage.setItem(ACTIVE_SCHOOL_KEY, clean);
+          else localStorage.removeItem(ACTIVE_SCHOOL_KEY);
+        } catch (e) {}
+      }
+
+      function getDirectSchoolLoginUrl(codeOverride) {
+        const base = (window.location && /^https?:$/i.test(window.location.protocol))
+          ? (window.location.origin + window.location.pathname)
+          : 'https://badshahhussain.github.io/marks-entry/';
+        const code = String(codeOverride || (state.schoolContext && state.schoolContext.schoolCode) || state.activeSchoolCode || '').trim();
+        return code ? (base + '?school=' + encodeURIComponent(code)) : base;
+      }
 
       // =========================================================================
       // DOM REFERENCES
@@ -2629,6 +2708,19 @@
         offlineBanner: document.getElementById('offlineBanner'),
         pwaUpdateBanner: document.getElementById('pwaUpdateBanner'),
         pwaReloadBtn: document.getElementById('pwaReloadBtn'),
+        schoolSubBanner: document.getElementById('schoolSubBanner'),
+        schoolSubBannerText: document.getElementById('schoolSubBannerText'),
+        schoolSubRenewLink: document.getElementById('schoolSubRenewLink'),
+        loginSchoolCodePill: document.getElementById('loginSchoolCodePill'),
+        toggleSwitchSchoolBtn: document.getElementById('toggleSwitchSchoolBtn'),
+        switchSchoolBox: document.getElementById('switchSchoolBox'),
+        switchSchoolInput: document.getElementById('switchSchoolInput'),
+        applySchoolCodeBtn: document.getElementById('applySchoolCodeBtn'),
+        schoolCodeBadge: document.getElementById('schoolCodeBadge'),
+        schoolPlanBadge: document.getElementById('schoolPlanBadge'),
+        schoolDirectLinkInput: document.getElementById('schoolDirectLinkInput'),
+        copySchoolLinkBtn: document.getElementById('copySchoolLinkBtn'),
+        shareSchoolLinkWaBtn: document.getElementById('shareSchoolLinkWaBtn'),
         toastContainer: document.getElementById('toastContainer'),
         toastInner: document.getElementById('toastInner'),
         toastIcon: document.getElementById('toastIcon'),
@@ -3827,7 +3919,9 @@
       // API LAYER
       // =========================================================================
       async function apiPost(payload) {
-        const res = await fetch(WEB_APP_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+        const finalPayload = Object.assign({}, payload || {});
+        if (state.activeSchoolCode && !finalPayload.schoolCode) finalPayload.schoolCode = state.activeSchoolCode;
+        const res = await fetch(WEB_APP_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(finalPayload) });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         if (data && data.ok && data.sync && typeof recordSyncBaseline === 'function') recordSyncBaseline(data.sync);
@@ -3835,7 +3929,9 @@
       }
 
       async function apiGet(paramsObj) {
-        const qs = new URLSearchParams(paramsObj);
+        const finalParams = Object.assign({}, paramsObj || {});
+        if (state.activeSchoolCode && !finalParams.school) finalParams.school = state.activeSchoolCode;
+        const qs = new URLSearchParams(finalParams);
         const url = WEB_APP_URL + (WEB_APP_URL.indexOf('?') === -1 ? '?' : '&') + qs.toString();
         const res = await fetch(url, { method: 'GET', redirect: 'follow' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -4452,7 +4548,7 @@
             ok: true, switched: setActive, activeWorkbookId: DEMO_EXAM_REGISTRY.activeWorkbookId, spreadsheetUrl: SPREADSHEET_URL,
             examTitle: DEMO_BASIC_DATA.examName + ' · ' + DEMO_BASIC_DATA.academicSession,
             basicData: JSON.parse(JSON.stringify(DEMO_BASIC_DATA)), classTabs: DEMO_SHEETS.map(function (c) { return c.className; }),
-            assignments: buildDemoAssignments(user), examRegistry: JSON.parse(JSON.stringify(DEMO_EXAM_REGISTRY))
+            assignments: buildDemoAssignmentsForUser(user), examRegistry: JSON.parse(JSON.stringify(DEMO_EXAM_REGISTRY))
           };
         }
         return await apiPost(Object.assign({ action: 'createTermWorkbook' }, payload));
@@ -4482,7 +4578,7 @@
             ok: true, createdCount: terms.length, activeWorkbookId: DEMO_EXAM_REGISTRY.activeWorkbookId, spreadsheetUrl: SPREADSHEET_URL,
             examTitle: DEMO_BASIC_DATA.examName + ' · ' + DEMO_BASIC_DATA.academicSession,
             basicData: JSON.parse(JSON.stringify(DEMO_BASIC_DATA)), classTabs: DEMO_SHEETS.map(function (c) { return c.className; }),
-            assignments: buildDemoAssignments(user), examRegistry: JSON.parse(JSON.stringify(DEMO_EXAM_REGISTRY))
+            assignments: buildDemoAssignmentsForUser(user), examRegistry: JSON.parse(JSON.stringify(DEMO_EXAM_REGISTRY))
           };
         }
         return await apiPost(Object.assign({ action: 'bootstrapSession' }, payload));
@@ -4512,7 +4608,7 @@
             ok: true, activeWorkbookId: target.workbookId, spreadsheetUrl: SPREADSHEET_URL,
             examTitle: DEMO_BASIC_DATA.examName + ' · ' + DEMO_BASIC_DATA.academicSession,
             basicData: JSON.parse(JSON.stringify(DEMO_BASIC_DATA)), classTabs: DEMO_SHEETS.map(function (c) { return c.className; }),
-            assignments: buildDemoAssignments(user), examRegistry: JSON.parse(JSON.stringify(DEMO_EXAM_REGISTRY))
+            assignments: buildDemoAssignmentsForUser(user), examRegistry: JSON.parse(JSON.stringify(DEMO_EXAM_REGISTRY))
           };
         }
         return await apiPost(Object.assign({ action: 'switchActiveTerm' }, payload));
@@ -7757,14 +7853,29 @@
       async function loadTeachersList() {
         setLoginError('');
         el.teacherSearchInput.disabled = true;
-        el.teacherSearchInput.placeholder = 'Loading user list...';
+        el.teacherSearchInput.placeholder = 'Loading staff list...';
+        state.selectedTeacher = '';
+        el.teacherSearchInput.value = '';
+        el.clearTeacherBtn.classList.add('hidden');
         try {
           const data = await apiGetTeachers();
-          if (!data.ok) { setLoginError(data.error || 'Could not load users.', true); el.teacherSearchInput.placeholder = 'Unable to load users'; return; }
+          if (!data.ok) { setLoginError(data.error || 'Could not load school.', true); el.teacherSearchInput.placeholder = 'Unable to load staff'; return; }
           state.teachers = Array.isArray(data.teachers) ? data.teachers : [];
-          if (data.basicData && data.basicData.schoolName) {
-            el.loginSchoolName.textContent = data.basicData.schoolName;
+          if (data.schoolContext) {
+            state.schoolContext = data.schoolContext;
+            if (data.schoolContext.schoolCode && !state.activeSchoolCode) {
+              setActiveSchoolCode(data.schoolContext.schoolCode);
+            }
+          }
+          const sName = (data.basicData && data.basicData.schoolName) || (data.schoolContext && data.schoolContext.schoolName) || 'ExamSuite School';
+          if (el.loginSchoolName) {
+            el.loginSchoolName.textContent = sName;
             el.loginSchoolName.classList.remove('hidden');
+          }
+          const sCode = (data.schoolContext && data.schoolContext.schoolCode) || state.activeSchoolCode || '';
+          if (el.loginSchoolCodePill) {
+            el.loginSchoolCodePill.textContent = 'Code: ' + sCode;
+            el.loginSchoolCodePill.classList.toggle('hidden', !sCode);
           }
           el.teacherSearchInput.disabled = false;
           el.teacherSearchInput.placeholder = 'Search or select your name...';
@@ -7773,6 +7884,32 @@
           setLoginError('Network error while loading users. Check your internet or Web App URL.', true);
           el.teacherSearchInput.placeholder = 'Connection failed';
         }
+      }
+
+      if (el.toggleSwitchSchoolBtn && el.switchSchoolBox) {
+        el.toggleSwitchSchoolBtn.addEventListener('click', function () {
+          const hidden = el.switchSchoolBox.classList.toggle('hidden');
+          if (!hidden && el.switchSchoolInput) {
+            el.switchSchoolInput.value = state.activeSchoolCode || '';
+            el.switchSchoolInput.focus();
+          }
+        });
+      }
+      if (el.applySchoolCodeBtn && el.switchSchoolInput) {
+        function handleApplySchoolSwitch() {
+          const entered = el.switchSchoolInput.value.trim().toUpperCase().replace(/[^A-Z0-9\-]/g, '');
+          setActiveSchoolCode(entered);
+          try {
+            const nextUrl = entered ? (window.location.pathname + '?school=' + encodeURIComponent(entered)) : window.location.pathname;
+            window.history.replaceState({}, '', nextUrl);
+          } catch (e) {}
+          if (el.switchSchoolBox) el.switchSchoolBox.classList.add('hidden');
+          loadTeachersList();
+        }
+        el.applySchoolCodeBtn.addEventListener('click', handleApplySchoolSwitch);
+        el.switchSchoolInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') { e.preventDefault(); handleApplySchoolSwitch(); }
+        });
       }
 
       el.teacherSearchInput.addEventListener('focus', openTeacherDropdown);
@@ -7815,9 +7952,15 @@
           teacherPhones: (res.teacherPhones && typeof res.teacherPhones === 'object') ? res.teacherPhones : {},
           spreadsheetUrl: res.spreadsheetUrl || SPREADSHEET_URL,
           activeWorkbookId: res.activeWorkbookId || '',
+          schoolContext: res.schoolContext || state.schoolContext || null,
           examRegistry: res.examRegistry || (isDemoMode ? JSON.parse(JSON.stringify(DEMO_EXAM_REGISTRY)) : null),
           assignments: Array.isArray(res.assignments) ? res.assignments : []
         };
+        if (state.session.schoolContext) {
+          state.schoolContext = state.session.schoolContext;
+          if (state.session.schoolContext.schoolCode) setActiveSchoolCode(state.session.schoolContext.schoolCode);
+        }
+        if (typeof renderSchoolSubscriptionUI === 'function') renderSchoolSubscriptionUI();
         if (state.session.spreadsheetUrl && el.openGoogleSheetLink) el.openGoogleSheetLink.href = state.session.spreadsheetUrl;
         state.selectedClassFilter = 'ALL';
         if (res.sync && typeof recordSyncBaseline === 'function') recordSyncBaseline(res.sync);
@@ -8357,6 +8500,7 @@
         if (state.syncMeta && state.syncMeta.timerId) { clearInterval(state.syncMeta.timerId); state.syncMeta.timerId = null; }
         if (state.syncMeta) state.syncMeta.baselineVer = 0;
         if (el.syncUpdateBanner) el.syncUpdateBanner.classList.add('hidden');
+        if (el.schoolSubBanner) el.schoolSubBanner.classList.add('hidden');
         state.session = null; state.activeClassIdx = null; state.activeSubjectIdx = null; state.editStudentsMode = false;
         el.pinInput.value = '';
         try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
@@ -10361,9 +10505,76 @@
         showScreen('exam-policy', opts);
       }
 
+      function renderSchoolSubscriptionUI() {
+        const ctx = (state.session && state.session.schoolContext) || state.schoolContext || null;
+        const isAdm = isAdminSession();
+        if (el.schoolSubBanner) {
+          if (!ctx || !isAdm || ctx.isLifetime) {
+            el.schoolSubBanner.classList.add('hidden');
+          } else if (ctx.isReadOnlyExpired) {
+            el.schoolSubBanner.classList.remove('hidden');
+            el.schoolSubBanner.className = 'bg-rose-50 border-b border-rose-200 text-rose-950 text-xs px-4 py-2';
+            if (el.schoolSubBannerText) el.schoolSubBannerText.textContent = 'ExamSuite ' + (ctx.plan || 'Trial') + ' expired — Read-Only Mode. Renew to continue entering marks.';
+            if (el.schoolSubRenewLink) {
+              const waPhone = normalizeClientPhone(ctx.supportWhatsApp || '');
+              const txt = 'Assalam-o-Alaikum ExamSuite Support, please renew subscription for ' + (ctx.schoolName || '') + ' (Code: ' + (ctx.schoolCode || '') + ').';
+              el.schoolSubRenewLink.href = (waPhone ? ('https://wa.me/' + waPhone + '?text=') : 'https://wa.me/?text=') + encodeURIComponent(txt);
+              el.schoolSubRenewLink.classList.remove('hidden');
+            }
+          } else if (ctx.daysRemaining !== null && ctx.daysRemaining <= 7) {
+            el.schoolSubBanner.classList.remove('hidden');
+            el.schoolSubBanner.className = 'bg-amber-50 border-b border-amber-200/80 text-amber-950 text-xs px-4 py-2';
+            if (el.schoolSubBannerText) el.schoolSubBannerText.textContent = 'ExamSuite ' + (ctx.plan || 'Trial') + ' ends in ' + ctx.daysRemaining + ' day' + (ctx.daysRemaining === 1 ? '' : 's') + '.';
+            if (el.schoolSubRenewLink) {
+              const waPhone = normalizeClientPhone(ctx.supportWhatsApp || '');
+              const txt = 'Assalam-o-Alaikum ExamSuite Support, I want to renew ' + (ctx.schoolName || '') + ' (Code: ' + (ctx.schoolCode || '') + ').';
+              el.schoolSubRenewLink.href = (waPhone ? ('https://wa.me/' + waPhone + '?text=') : 'https://wa.me/?text=') + encodeURIComponent(txt);
+              el.schoolSubRenewLink.classList.remove('hidden');
+            }
+          } else {
+            el.schoolSubBanner.classList.add('hidden');
+          }
+        }
+        if (el.schoolCodeBadge) {
+          el.schoolCodeBadge.textContent = 'Code: ' + ((ctx && ctx.schoolCode) || state.activeSchoolCode || 'DEFAULT');
+        }
+        if (el.schoolPlanBadge) {
+          const planLbl = (ctx && ctx.plan) || 'Active';
+          const extra = (ctx && !ctx.isLifetime && ctx.daysRemaining !== null) ? (ctx.isReadOnlyExpired ? ' · Expired' : (' · ' + ctx.daysRemaining + 'd left')) : '';
+          el.schoolPlanBadge.textContent = planLbl + extra;
+          el.schoolPlanBadge.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold border ' +
+            (ctx && ctx.isReadOnlyExpired ? 'bg-rose-50 border-rose-200 text-rose-800' : (ctx && ctx.status === 'Trial' ? 'bg-amber-50 border-amber-200 text-amber-800' : 'bg-emerald-50 border-emerald-200/80 text-emerald-800'));
+        }
+        if (el.schoolDirectLinkInput) {
+          el.schoolDirectLinkInput.value = getDirectSchoolLoginUrl();
+        }
+      }
+
+      if (el.copySchoolLinkBtn && el.schoolDirectLinkInput) {
+        el.copySchoolLinkBtn.addEventListener('click', function () {
+          const link = el.schoolDirectLinkInput.value || getDirectSchoolLoginUrl();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(link).then(function () { showToast('Copied school login link!', 'success'); }).catch(function () {});
+          } else {
+            el.schoolDirectLinkInput.select();
+            try { document.execCommand('copy'); showToast('Copied school login link!', 'success'); } catch (e) {}
+          }
+        });
+      }
+      if (el.shareSchoolLinkWaBtn) {
+        el.shareSchoolLinkWaBtn.addEventListener('click', function () {
+          const bd = (state.session && state.session.basicData) || {};
+          const link = getDirectSchoolLoginUrl();
+          const code = (state.schoolContext && state.schoolContext.schoolCode) || state.activeSchoolCode || '';
+          const msg = '*' + (bd.schoolName || 'School') + ' — ExamSuite Portal*\n\nStaff can sign in directly using this link (bookmark or Install App on phone):\n🔗 ' + link + (code ? ('\n🏫 School Code: ' + code) : '');
+          window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+        });
+      }
+
       function renderSchoolProfilePage() {
         if (!state.session || !state.session.isAdmin) return;
         syncBasicDataInputsFromState();
+        renderSchoolSubscriptionUI();
         if (el.schoolProfileError) el.schoolProfileError.classList.add('hidden');
       }
 
@@ -12335,12 +12546,7 @@
       state.usersPinUi = { showPins: false, lang: 'en', sentMap: {} };
 
       function getAppShareUrl() {
-        try {
-          if (window.location && /^https?:$/i.test(window.location.protocol)) {
-            return window.location.origin + window.location.pathname;
-          }
-        } catch (e) {}
-        return 'https://badshahhussain.github.io/marks-entry/';
+        return getDirectSchoolLoginUrl();
       }
 
       function buildWhatsAppPinMessage(u, lang) {

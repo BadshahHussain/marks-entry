@@ -1,7 +1,7 @@
 {
-  "name": "Exam Marks Entry",
-  "short_name": "Marks Entry",
-  "description": "Fast, mobile-first school exam marks entry synced directly with Google Sheets.",
+  "name": "ExamSuite — School Exam Management",
+  "short_name": "ExamSuite",
+  "description": "Complete multi-school exam management, DateSheet, Duty Roster, Marks Entry, Award Lists & DMCs synced with Google Sheets.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
