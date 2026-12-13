@@ -1159,11 +1159,421 @@
     </section>
 
     <!-- ========================================================= -->
+    <!-- EXAM OPERATIONS: DATESHEET, ROOMS, DUTY ROSTER & MY DUTIES -->
+    <!-- ========================================================= -->
+    <section id="screen-exam-ops" class="hidden flex-1 flex flex-col">
+      <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-4 bottom-nav-pad">
+        <!-- Header Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <h2 id="examOpsTitle" class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-snug">DateSheet &amp; Exam Duties</h2>
+            <p id="examOpsSubtitle" class="text-xs text-slate-500 mt-0.5 leading-snug">Manage exam schedule, rooms, auto-rotated teacher duties &amp; printable signature sheets</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="examOpsReloadBtn" type="button" title="Reload Exam Schedule & Duties" class="min-h-[36px] px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-700 text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition">
+              <svg id="examOpsReloadIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span>Sync</span>
+            </button>
+            <button id="examOpsDateSheetPdfBtn" type="button" class="min-h-[36px] px-3 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200/90 hover:border-indigo-200 text-slate-700 hover:text-indigo-700 text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition disabled:opacity-50">
+              <svg class="w-3.5 h-3.5 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <span>DateSheet PDF</span>
+            </button>
+            <button id="examOpsAllDutiesPdfBtn" type="button" class="hidden min-h-[36px] px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition disabled:opacity-50">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+              <span>All Days Duty PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Clean Sub-Tab Bar (Role-Scoped: Duty Roster · DateSheet · Exam Rooms OR My Duties · DateSheet) -->
+        <div id="examOpsTabsBar" class="flex items-center gap-1 border-b border-slate-200/80 overflow-x-auto no-scrollbar">
+          <button id="opsTabDutiesBtn" type="button" data-ops-tab="duties" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 flex items-center gap-1.5 whitespace-nowrap transition">
+            <span>Duty Roster</span>
+            <span id="opsDutiesCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 tabular-nums">0</span>
+          </button>
+          <button id="opsTabMyDutiesBtn" type="button" data-ops-tab="my-duties" class="hidden px-3.5 py-2.5 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 flex items-center gap-1.5 whitespace-nowrap transition">
+            <span>My Duties</span>
+            <span id="opsMyDutiesCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 tabular-nums">0</span>
+          </button>
+          <button id="opsTabDateSheetBtn" type="button" data-ops-tab="datesheet" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
+            <span>DateSheet</span>
+            <span id="opsDateSheetCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 tabular-nums">0</span>
+          </button>
+          <button id="opsTabRoomsBtn" type="button" data-ops-tab="rooms" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
+            <span>Exam Rooms</span>
+            <span id="opsRoomsCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 tabular-nums">0</span>
+          </button>
+        </div>
+
+        <div id="examOpsLoadingBox" class="hidden bg-white rounded-2xl border border-slate-200/80 p-10 text-center text-xs font-medium text-slate-500">Loading DateSheet, Exam Rooms &amp; Duty Roster...</div>
+        <div id="examOpsErrorBox" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs font-medium text-rose-700"></div>
+
+        <!-- PANEL 1: DUTY ROSTER (EXAM INCHARGE / ADMIN / HEADMASTER) -->
+        <div id="opsPanelDuties" class="space-y-3.5">
+          <!-- Day Picker + Auto-Generate + Daily Print + WhatsApp Share -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] p-4 space-y-3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2 min-w-0 flex-1 flex-wrap">
+                <label for="opsDutyDateSelect" class="text-xs font-semibold text-slate-500 whitespace-nowrap shrink-0">Exam Day:</label>
+                <select id="opsDutyDateSelect" class="flex-1 min-w-[200px] sm:max-w-sm min-h-[38px] px-3 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"></select>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button id="opsOpenAutoDutyBtn" type="button" class="flex-1 sm:flex-none min-h-[36px] px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition">
+                  <span>✨ Auto-Generate Duties</span>
+                </button>
+                <button id="opsAddDutyBtn" type="button" class="flex-1 sm:flex-none min-h-[36px] px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1 shadow-2xs transition">
+                  <span>+ Add Duty</span>
+                </button>
+                <button id="opsDailyDutyPdfBtn" type="button" class="flex-1 sm:flex-none min-h-[36px] px-3 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200/90 hover:border-emerald-200 text-slate-700 hover:text-emerald-800 text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition disabled:opacity-50">
+                  <span>🖨️ Day Signature PDF</span>
+                </button>
+                <button id="opsShareDayWaBtn" type="button" class="flex-1 sm:flex-none min-h-[36px] px-3 rounded-xl bg-[#25D366] hover:bg-[#1fb857] text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition disabled:opacity-50">
+                  <span>WhatsApp Day Roster</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Scheduled Papers Summary Banner for Selected Day -->
+            <div id="opsDayPapersStrip" class="hidden rounded-xl bg-slate-50/90 border border-slate-200/70 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div id="opsDayPapersText" class="text-slate-700 leading-snug break-words"></div>
+              <div id="opsDayDutyCounts" class="flex items-center gap-1.5 flex-wrap shrink-0"></div>
+            </div>
+          </div>
+
+          <!-- Daily Duty Table / Cards -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] overflow-hidden">
+            <div class="hidden sm:grid sm:grid-cols-[44px_minmax(150px,1.2fr)_150px_minmax(140px,1.1fr)_minmax(120px,1fr)_86px] gap-3 px-4 py-2.5 bg-slate-50/90 border-b border-slate-200/70 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <span>#</span>
+              <span>Teacher Name</span>
+              <span>Duty Type</span>
+              <span>Room / Location</span>
+              <span>Remarks</span>
+              <span class="text-right">Actions</span>
+            </div>
+            <div id="opsDutiesList" class="divide-y divide-slate-100"></div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: MY DUTIES (TEACHER & CLASS TEACHER SELF-VIEW) -->
+        <div id="opsPanelMyDuties" class="hidden space-y-3">
+          <div id="opsMyDutiesSummaryBar" class="bg-white rounded-2xl border border-slate-200/80 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span id="opsMyDutiesSummaryText" class="font-semibold text-slate-700">Your scheduled examination duties</span>
+            <span class="text-[11px] text-slate-500">Sign the physical attendance/duty sheet daily in the Exam Office</span>
+          </div>
+          <div id="opsMyDutiesList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- PANEL 3: DATESHEET BUILDER / VIEWER -->
+        <div id="opsPanelDateSheet" class="hidden space-y-3.5">
+          <div id="opsDateSheetMgrBar" class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs text-slate-500 leading-snug">Plan exam dates, timings &amp; papers — Duty Roster auto-prefills from this DateSheet.</p>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button id="opsQuickDateSheetBtn" type="button" class="min-h-[36px] px-3 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200/90 hover:border-indigo-200 text-indigo-700 text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition">
+                <span>⚡ Quick-Generate Days</span>
+              </button>
+              <button id="opsAddDateSheetBtn" type="button" class="min-h-[36px] px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition">
+                <span>+ Add Exam Paper</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] overflow-hidden">
+            <div id="opsDateSheetList" class="divide-y divide-slate-100"></div>
+          </div>
+        </div>
+
+        <!-- PANEL 4: EXAM ROOMS & LOCATIONS (EXAM INCHARGE / ADMIN / HM) -->
+        <div id="opsPanelRooms" class="hidden space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs text-slate-500 leading-snug">Configure examination rooms, halls &amp; required invigilators per room for automatic fair rotation.</p>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button id="opsSeedRoomsBtn" type="button" class="min-h-[36px] px-3 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200/90 hover:border-emerald-200 text-emerald-700 text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition">
+                <span>⚡ Auto-Seed from Classes</span>
+              </button>
+              <button id="opsAddRoomBtn" type="button" class="min-h-[36px] px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition">
+                <span>+ Add Room</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="opsRoomsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </main>
+    </section>
+
+    <!-- ========================================================= -->
     <!-- MOBILE FIXED BOTTOM NAVIGATION BAR (< md, NATIVE PWA)     -->
     <!-- ========================================================= -->
     <nav id="mobileBottomNav" aria-label="Mobile navigation" class="hidden md:hidden fixed bottom-0 left-0 right-0 w-full z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/80 shadow-[0_-2px_16px_rgba(15,23,42,0.05)]" style="padding-bottom: env(safe-area-inset-bottom);">
       <div id="mobileBottomNavList" class="flex items-stretch w-full h-14 px-0.5"></div>
     </nav>
+
+    <!-- ========================================================= -->
+    <!-- PHASE 2 MODALS: DATESHEET, QUICK-SCHEDULE, ROOMS & DUTIES -->
+    <!-- ========================================================= -->
+
+    <!-- MODAL P2-A: ADD / EDIT DATESHEET PAPER -->
+    <div id="dateSheetModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/35 backdrop-blur-[3px] p-0 sm:p-4" role="dialog" aria-modal="true">
+      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden animate-fade-up max-h-[92vh] flex flex-col">
+        <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3 shrink-0">
+          <div>
+            <h3 id="dsModalTitle" class="text-lg font-bold text-slate-900">Add Exam Paper</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Saved to Exam_DateSheet tab in Google Sheets</p>
+          </div>
+          <button id="closeDsModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+        </div>
+        <form id="dateSheetForm" class="px-5 py-4 space-y-3.5 overflow-y-auto">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="dsDateInput" class="block text-xs font-semibold text-slate-700 mb-1">Exam Date *</label>
+              <input id="dsDateInput" type="date" required class="w-full min-h-[42px] px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="dsSessionInput" class="block text-xs font-semibold text-slate-700 mb-1">Session</label>
+              <select id="dsSessionInput" class="w-full min-h-[42px] px-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="Morning">Morning</option>
+                <option value="Afternoon">Afternoon</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="dsStartTimeInput" class="block text-xs font-semibold text-slate-700 mb-1">Start Time</label>
+              <input id="dsStartTimeInput" type="text" placeholder="08:30 AM" value="08:30 AM" class="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="dsEndTimeInput" class="block text-xs font-semibold text-slate-700 mb-1">End Time</label>
+              <input id="dsEndTimeInput" type="text" placeholder="11:30 AM" value="11:30 AM" class="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Classes Appearing *</label>
+            <div id="dsClassesCheckboxes" class="flex flex-wrap gap-1.5 mb-2"></div>
+            <input id="dsClassesInput" type="text" placeholder="e.g. 6th-A, 6th-B, 7th-B (or tap chips above)" class="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="dsSubjectInput" class="block text-xs font-semibold text-slate-700 mb-1">Subject / Paper Name *</label>
+            <input id="dsSubjectInput" type="text" required placeholder="e.g. English / Mathematics" class="w-full min-h-[42px] px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="dsNotesInput" class="block text-xs font-semibold text-slate-700 mb-1">Notes <span class="font-normal text-slate-400">(Optional)</span></label>
+            <input id="dsNotesInput" type="text" placeholder="e.g. Paper A + Objective" class="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div id="dsModalError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-xs text-rose-700 font-medium"></div>
+          <div class="pt-1 pb-2 safe-bottom flex gap-2.5">
+            <button id="cancelDsModalBtn" type="button" class="flex-1 min-h-[44px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm">Cancel</button>
+            <button id="saveDsModalBtn" type="submit" class="flex-[1.5] min-h-[44px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-60">
+              <span id="saveDsModalLabel">Save Paper</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL P2-B: QUICK-GENERATE MULTI-DAY DATESHEET -->
+    <div id="quickDateSheetModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/35 backdrop-blur-[3px] p-0 sm:p-4" role="dialog" aria-modal="true">
+      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden animate-fade-up max-h-[92vh] flex flex-col">
+        <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3 shrink-0">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Quick-Generate DateSheet</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Auto-creates exam days from your subjects (skips Sundays)</p>
+          </div>
+          <button id="closeQuickDsBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+        </div>
+        <form id="quickDateSheetForm" class="px-5 py-4 space-y-3.5 overflow-y-auto">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="qdsStartDateInput" class="block text-xs font-semibold text-slate-700 mb-1">Start Date *</label>
+              <input id="qdsStartDateInput" type="date" required class="w-full min-h-[42px] px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="qdsDaysCountInput" class="block text-xs font-semibold text-slate-700 mb-1">Exam Days</label>
+              <input id="qdsDaysCountInput" type="number" min="1" max="30" value="6" class="w-full min-h-[42px] px-3 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="qdsStartTimeInput" class="block text-xs font-semibold text-slate-700 mb-1">Start Time</label>
+              <input id="qdsStartTimeInput" type="text" value="08:30 AM" class="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 text-sm text-slate-900" />
+            </div>
+            <div>
+              <label for="qdsEndTimeInput" class="block text-xs font-semibold text-slate-700 mb-1">End Time</label>
+              <input id="qdsEndTimeInput" type="text" value="11:30 AM" class="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 text-sm text-slate-900" />
+            </div>
+          </div>
+          <div>
+            <label for="qdsSubjectsOrderInput" class="block text-xs font-semibold text-slate-700 mb-1">Papers Order (comma-separated)</label>
+            <textarea id="qdsSubjectsOrderInput" rows="2" placeholder="English, Mathematics, Urdu, Science, Islamiat, Pashto" class="w-full p-2.5 rounded-xl border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            <p class="text-[11px] text-slate-500 mt-1">Auto-filled from your school's subjects — edit or reorder freely.</p>
+          </div>
+          <div class="flex flex-col gap-2">
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input id="qdsSkipSundaysCb" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-600" />
+              <span>Skip Sundays automatically</span>
+            </label>
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input id="qdsReplaceExistingCb" type="checkbox" class="w-4 h-4 rounded accent-rose-600" />
+              <span>Replace existing DateSheet entries</span>
+            </label>
+          </div>
+          <div class="pt-1 pb-2 safe-bottom flex gap-2.5">
+            <button id="cancelQuickDsBtn" type="button" class="flex-1 min-h-[44px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm">Cancel</button>
+            <button id="saveQuickDsBtn" type="submit" class="flex-[1.5] min-h-[44px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Generate DateSheet</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL P2-C: ADD / EDIT EXAM ROOM -->
+    <div id="examRoomModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/35 backdrop-blur-[3px] p-0 sm:p-4" role="dialog" aria-modal="true">
+      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden animate-fade-up max-h-[92vh] flex flex-col">
+        <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3 shrink-0">
+          <div>
+            <h3 id="roomModalTitle" class="text-lg font-bold text-slate-900">Add Exam Room</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Used when assigning &amp; rotating daily invigilation duties</p>
+          </div>
+          <button id="closeRoomModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+        </div>
+        <form id="examRoomForm" class="px-5 py-4 space-y-3.5 overflow-y-auto">
+          <div>
+            <label for="roomNameInput" class="block text-xs font-semibold text-slate-700 mb-1">Room / Location Name *</label>
+            <input id="roomNameInput" type="text" required placeholder="e.g. Room 1 (Class 6th-A) or Main Exam Hall" class="w-full min-h-[42px] px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="roomTypeSelect" class="block text-xs font-semibold text-slate-700 mb-1">Location Type</label>
+              <select id="roomTypeSelect" class="w-full min-h-[42px] px-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900">
+                <option value="Exam Room">Exam Room</option>
+                <option value="Exam Hall">Exam Hall</option>
+                <option value="Veranda / Open">Veranda / Open</option>
+                <option value="Lab">Science / Comp Lab</option>
+              </select>
+            </div>
+            <div>
+              <label for="roomInvigilatorsInput" class="block text-xs font-semibold text-slate-700 mb-1">Invigilators Needed</label>
+              <input id="roomInvigilatorsInput" type="number" min="1" max="6" value="1" class="w-full min-h-[42px] px-3 rounded-xl border border-slate-300 text-sm font-bold text-slate-900" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="roomClassesInput" class="block text-xs font-semibold text-slate-700 mb-1">Seated Classes <span class="font-normal text-slate-400">(Opt)</span></label>
+              <input id="roomClassesInput" type="text" placeholder="e.g. 6th-A, 7th-B" class="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 text-xs text-slate-900" />
+            </div>
+            <div>
+              <label for="roomCapacityInput" class="block text-xs font-semibold text-slate-700 mb-1">Seats <span class="font-normal text-slate-400">(Opt)</span></label>
+              <input id="roomCapacityInput" type="number" min="1" max="500" placeholder="35" class="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 text-xs text-slate-900" />
+            </div>
+          </div>
+          <div>
+            <label for="roomNotesInput" class="block text-xs font-semibold text-slate-700 mb-1">Notes <span class="font-normal text-slate-400">(Optional)</span></label>
+            <input id="roomNotesInput" type="text" placeholder="e.g. Ground floor east wing" class="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 text-xs text-slate-900" />
+          </div>
+          <div class="pt-1 pb-2 safe-bottom flex gap-2.5">
+            <button id="cancelRoomModalBtn" type="button" class="flex-1 min-h-[44px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm">Cancel</button>
+            <button id="saveRoomModalBtn" type="submit" class="flex-[1.5] min-h-[44px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Save Room</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL P2-D: ADD / EDIT SINGLE DUTY ASSIGNMENT -->
+    <div id="examDutyModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/35 backdrop-blur-[3px] p-0 sm:p-4" role="dialog" aria-modal="true">
+      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden animate-fade-up max-h-[92vh] flex flex-col">
+        <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3 shrink-0">
+          <div>
+            <h3 id="dutyModalTitle" class="text-lg font-bold text-slate-900">Assign Teacher Duty</h3>
+            <p id="dutyModalSubtitle" class="text-xs text-slate-500 mt-0.5">Edit or reassign duty at any time during exams</p>
+          </div>
+          <button id="closeDutyModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+        </div>
+        <form id="examDutyForm" class="px-5 py-4 space-y-3.5 overflow-y-auto">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="dutyDateInput" class="block text-xs font-semibold text-slate-700 mb-1">Exam Date *</label>
+              <input id="dutyDateInput" type="date" required class="w-full min-h-[42px] px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900" />
+            </div>
+            <div>
+              <label for="dutySessionInput" class="block text-xs font-semibold text-slate-700 mb-1">Session</label>
+              <select id="dutySessionInput" class="w-full min-h-[42px] px-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900">
+                <option value="Morning">Morning</option>
+                <option value="Afternoon">Afternoon</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="dutyTeacherSelect" class="block text-xs font-semibold text-slate-700 mb-1">Teacher / Staff Name *</label>
+            <select id="dutyTeacherSelect" required class="w-full min-h-[42px] px-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900"></select>
+          </div>
+          <div>
+            <label for="dutyTypeSelect" class="block text-xs font-semibold text-slate-700 mb-1">Duty Type *</label>
+            <select id="dutyTypeSelect" class="w-full min-h-[42px] px-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900">
+              <option value="Room Invigilation">Room Invigilation (Inside Assigned Room)</option>
+              <option value="General Duty">General Duty (Supervise / Visit All Rooms)</option>
+              <option value="Marking Duty">Marking Duty (Paper Checking)</option>
+              <option value="Exam Office">Exam Office / Reserve</option>
+              <option value="Absent / Leave">Absent / On Leave</option>
+            </select>
+          </div>
+          <div>
+            <label for="dutyLocationInput" class="block text-xs font-semibold text-slate-700 mb-1">Assigned Room / Location</label>
+            <input id="dutyLocationInput" type="text" list="dutyRoomsDatalist" placeholder="e.g. Room 1 (Class 6th-A) or All Rooms" class="w-full min-h-[42px] px-3 rounded-xl border border-slate-300 text-sm text-slate-900" />
+            <datalist id="dutyRoomsDatalist"></datalist>
+          </div>
+          <div>
+            <label for="dutyNotesInput" class="block text-xs font-semibold text-slate-700 mb-1">Remarks <span class="font-normal text-slate-400">(Optional)</span></label>
+            <input id="dutyNotesInput" type="text" placeholder="e.g. Reliever / Check Science papers" class="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 text-xs text-slate-900" />
+          </div>
+          <div class="pt-1 pb-2 safe-bottom flex gap-2.5">
+            <button id="cancelDutyModalBtn" type="button" class="flex-1 min-h-[44px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm">Cancel</button>
+            <button id="saveDutyModalBtn" type="submit" class="flex-[1.5] min-h-[44px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Save Duty</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL P2-E: SMART AUTO-GENERATE ROTATING DUTY ROSTER -->
+    <div id="autoDutyModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/35 backdrop-blur-[3px] p-0 sm:p-4" role="dialog" aria-modal="true">
+      <div class="w-full max-w-lg bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden animate-fade-up max-h-[92vh] flex flex-col">
+        <div class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3 shrink-0">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">✨ Auto-Generate Rotating Duties</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Rotates teachers fairly across Rooms, General Duty &amp; Marking Duty</p>
+          </div>
+          <button id="closeAutoDutyBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+        </div>
+        <form id="autoDutyForm" class="px-5 py-4 space-y-3.5 overflow-y-auto">
+          <div>
+            <label for="autoDutyScopeSelect" class="block text-xs font-semibold text-slate-700 mb-1">Generate For</label>
+            <select id="autoDutyScopeSelect" class="w-full min-h-[42px] px-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900">
+              <option value="ALL">All DateSheet Exam Days</option>
+              <option value="SELECTED">Currently Selected Day Only</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="autoDutyGeneralCount" class="block text-xs font-semibold text-slate-700 mb-1">General Duty / Day</label>
+              <input id="autoDutyGeneralCount" type="number" min="0" max="10" value="1" class="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 text-sm font-bold text-slate-900" />
+            </div>
+            <div>
+              <label for="autoDutyMarkingCount" class="block text-xs font-semibold text-slate-700 mb-1">Marking Duty / Day</label>
+              <input id="autoDutyMarkingCount" type="number" min="0" max="20" value="2" class="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 text-sm font-bold text-slate-900" />
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-xs font-semibold text-slate-700">Permanent General Duty / Exam Office Staff</label>
+              <span class="text-[10px] text-slate-400">Excluded from fixed room rotation</span>
+            </div>
+            <div id="autoDutyExemptList" class="max-h-36 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50/60 p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+          </div>
+          <div id="autoDutyPreviewNote" class="rounded-xl bg-sky-50 border border-sky-200/80 px-3 py-2 text-[11px] text-sky-900 font-medium"></div>
+          <div class="pt-1 pb-2 safe-bottom flex gap-2.5">
+            <button id="cancelAutoDutyBtn" type="button" class="flex-1 min-h-[44px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm">Cancel</button>
+            <button id="runAutoDutyBtn" type="submit" class="flex-[1.6] min-h-[44px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Generate &amp; Save Roster</button>
+          </div>
+        </form>
+      </div>
+    </div>
 
     <!-- ========================================================= -->
     <!-- MODAL 1: CONFIRM MARKS SUBMISSION                         -->
@@ -2291,6 +2701,117 @@
         screenReports: document.getElementById('screen-reports'),
         screenExamPolicy: document.getElementById('screen-exam-policy'),
         screenSchool: document.getElementById('screen-school'),
+        screenExamOps: document.getElementById('screen-exam-ops'),
+
+        examOpsTitle: document.getElementById('examOpsTitle'),
+        examOpsSubtitle: document.getElementById('examOpsSubtitle'),
+        examOpsReloadBtn: document.getElementById('examOpsReloadBtn'),
+        examOpsReloadIcon: document.getElementById('examOpsReloadIcon'),
+        examOpsDateSheetPdfBtn: document.getElementById('examOpsDateSheetPdfBtn'),
+        examOpsAllDutiesPdfBtn: document.getElementById('examOpsAllDutiesPdfBtn'),
+        examOpsTabsBar: document.getElementById('examOpsTabsBar'),
+        opsTabDutiesBtn: document.getElementById('opsTabDutiesBtn'),
+        opsDutiesCountBadge: document.getElementById('opsDutiesCountBadge'),
+        opsTabMyDutiesBtn: document.getElementById('opsTabMyDutiesBtn'),
+        opsMyDutiesCountBadge: document.getElementById('opsMyDutiesCountBadge'),
+        opsTabDateSheetBtn: document.getElementById('opsTabDateSheetBtn'),
+        opsDateSheetCountBadge: document.getElementById('opsDateSheetCountBadge'),
+        opsTabRoomsBtn: document.getElementById('opsTabRoomsBtn'),
+        opsRoomsCountBadge: document.getElementById('opsRoomsCountBadge'),
+        examOpsLoadingBox: document.getElementById('examOpsLoadingBox'),
+        examOpsErrorBox: document.getElementById('examOpsErrorBox'),
+        opsPanelDuties: document.getElementById('opsPanelDuties'),
+        opsDutyDateSelect: document.getElementById('opsDutyDateSelect'),
+        opsOpenAutoDutyBtn: document.getElementById('opsOpenAutoDutyBtn'),
+        opsAddDutyBtn: document.getElementById('opsAddDutyBtn'),
+        opsDailyDutyPdfBtn: document.getElementById('opsDailyDutyPdfBtn'),
+        opsShareDayWaBtn: document.getElementById('opsShareDayWaBtn'),
+        opsDayPapersStrip: document.getElementById('opsDayPapersStrip'),
+        opsDayPapersText: document.getElementById('opsDayPapersText'),
+        opsDayDutyCounts: document.getElementById('opsDayDutyCounts'),
+        opsDutiesList: document.getElementById('opsDutiesList'),
+        opsPanelMyDuties: document.getElementById('opsPanelMyDuties'),
+        opsMyDutiesSummaryBar: document.getElementById('opsMyDutiesSummaryBar'),
+        opsMyDutiesSummaryText: document.getElementById('opsMyDutiesSummaryText'),
+        opsMyDutiesList: document.getElementById('opsMyDutiesList'),
+        opsPanelDateSheet: document.getElementById('opsPanelDateSheet'),
+        opsDateSheetMgrBar: document.getElementById('opsDateSheetMgrBar'),
+        opsQuickDateSheetBtn: document.getElementById('opsQuickDateSheetBtn'),
+        opsAddDateSheetBtn: document.getElementById('opsAddDateSheetBtn'),
+        opsDateSheetList: document.getElementById('opsDateSheetList'),
+        opsPanelRooms: document.getElementById('opsPanelRooms'),
+        opsSeedRoomsBtn: document.getElementById('opsSeedRoomsBtn'),
+        opsAddRoomBtn: document.getElementById('opsAddRoomBtn'),
+        opsRoomsGrid: document.getElementById('opsRoomsGrid'),
+
+        dateSheetModal: document.getElementById('dateSheetModal'),
+        dsModalTitle: document.getElementById('dsModalTitle'),
+        closeDsModalBtn: document.getElementById('closeDsModalBtn'),
+        dateSheetForm: document.getElementById('dateSheetForm'),
+        dsDateInput: document.getElementById('dsDateInput'),
+        dsSessionInput: document.getElementById('dsSessionInput'),
+        dsStartTimeInput: document.getElementById('dsStartTimeInput'),
+        dsEndTimeInput: document.getElementById('dsEndTimeInput'),
+        dsClassesCheckboxes: document.getElementById('dsClassesCheckboxes'),
+        dsClassesInput: document.getElementById('dsClassesInput'),
+        dsSubjectInput: document.getElementById('dsSubjectInput'),
+        dsNotesInput: document.getElementById('dsNotesInput'),
+        dsModalError: document.getElementById('dsModalError'),
+        cancelDsModalBtn: document.getElementById('cancelDsModalBtn'),
+        saveDsModalBtn: document.getElementById('saveDsModalBtn'),
+        saveDsModalLabel: document.getElementById('saveDsModalLabel'),
+
+        quickDateSheetModal: document.getElementById('quickDateSheetModal'),
+        closeQuickDsBtn: document.getElementById('closeQuickDsBtn'),
+        quickDateSheetForm: document.getElementById('quickDateSheetForm'),
+        qdsStartDateInput: document.getElementById('qdsStartDateInput'),
+        qdsDaysCountInput: document.getElementById('qdsDaysCountInput'),
+        qdsStartTimeInput: document.getElementById('qdsStartTimeInput'),
+        qdsEndTimeInput: document.getElementById('qdsEndTimeInput'),
+        qdsSubjectsOrderInput: document.getElementById('qdsSubjectsOrderInput'),
+        qdsSkipSundaysCb: document.getElementById('qdsSkipSundaysCb'),
+        qdsReplaceExistingCb: document.getElementById('qdsReplaceExistingCb'),
+        cancelQuickDsBtn: document.getElementById('cancelQuickDsBtn'),
+        saveQuickDsBtn: document.getElementById('saveQuickDsBtn'),
+
+        examRoomModal: document.getElementById('examRoomModal'),
+        roomModalTitle: document.getElementById('roomModalTitle'),
+        closeRoomModalBtn: document.getElementById('closeRoomModalBtn'),
+        examRoomForm: document.getElementById('examRoomForm'),
+        roomNameInput: document.getElementById('roomNameInput'),
+        roomTypeSelect: document.getElementById('roomTypeSelect'),
+        roomInvigilatorsInput: document.getElementById('roomInvigilatorsInput'),
+        roomClassesInput: document.getElementById('roomClassesInput'),
+        roomCapacityInput: document.getElementById('roomCapacityInput'),
+        roomNotesInput: document.getElementById('roomNotesInput'),
+        cancelRoomModalBtn: document.getElementById('cancelRoomModalBtn'),
+        saveRoomModalBtn: document.getElementById('saveRoomModalBtn'),
+
+        examDutyModal: document.getElementById('examDutyModal'),
+        dutyModalTitle: document.getElementById('dutyModalTitle'),
+        dutyModalSubtitle: document.getElementById('dutyModalSubtitle'),
+        closeDutyModalBtn: document.getElementById('closeDutyModalBtn'),
+        examDutyForm: document.getElementById('examDutyForm'),
+        dutyDateInput: document.getElementById('dutyDateInput'),
+        dutySessionInput: document.getElementById('dutySessionInput'),
+        dutyTeacherSelect: document.getElementById('dutyTeacherSelect'),
+        dutyTypeSelect: document.getElementById('dutyTypeSelect'),
+        dutyLocationInput: document.getElementById('dutyLocationInput'),
+        dutyRoomsDatalist: document.getElementById('dutyRoomsDatalist'),
+        dutyNotesInput: document.getElementById('dutyNotesInput'),
+        cancelDutyModalBtn: document.getElementById('cancelDutyModalBtn'),
+        saveDutyModalBtn: document.getElementById('saveDutyModalBtn'),
+
+        autoDutyModal: document.getElementById('autoDutyModal'),
+        closeAutoDutyBtn: document.getElementById('closeAutoDutyBtn'),
+        autoDutyForm: document.getElementById('autoDutyForm'),
+        autoDutyScopeSelect: document.getElementById('autoDutyScopeSelect'),
+        autoDutyGeneralCount: document.getElementById('autoDutyGeneralCount'),
+        autoDutyMarkingCount: document.getElementById('autoDutyMarkingCount'),
+        autoDutyExemptList: document.getElementById('autoDutyExemptList'),
+        autoDutyPreviewNote: document.getElementById('autoDutyPreviewNote'),
+        cancelAutoDutyBtn: document.getElementById('cancelAutoDutyBtn'),
+        runAutoDutyBtn: document.getElementById('runAutoDutyBtn'),
 
         loginSchoolName: document.getElementById('loginSchoolName'),
         loginForm: document.getElementById('loginForm'),
@@ -2870,6 +3391,7 @@
         if (!state.session) return [];
         const marksIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>';
         const classesIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>';
+        const opsIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>';
         const reportsIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>';
         const staffIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>';
         const policyIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>';
@@ -2878,6 +3400,7 @@
           return [
             { id: 'dashboard', hash: '#marks', label: 'Marks & Results', shortLabel: 'Marks', icon: marksIcon },
             { id: 'classes', hash: '#classes', label: 'Classes', shortLabel: 'Classes', icon: classesIcon },
+            { id: 'exam-ops', hash: '#duties', label: 'DateSheet & Duties', shortLabel: 'Duties', icon: opsIcon },
             { id: 'reports', hash: '#reports', label: 'Reports', shortLabel: 'Reports', icon: reportsIcon },
             { id: 'users', hash: '#staff', label: 'Staff', shortLabel: 'Staff', icon: staffIcon },
             { id: 'settings', hash: '#exam-policy', label: 'Settings', shortLabel: 'Settings', icon: policyIcon }
@@ -2887,6 +3410,7 @@
           return [
             { id: 'dashboard', hash: '#marks', label: 'Marks & Results', shortLabel: 'Marks', icon: marksIcon },
             { id: 'classes', hash: '#classes', label: 'Classes', shortLabel: 'Classes', icon: classesIcon },
+            { id: 'exam-ops', hash: '#duties', label: 'DateSheet & Duties', shortLabel: 'Duties', icon: opsIcon },
             { id: 'reports', hash: '#reports', label: 'Reports', shortLabel: 'Reports', icon: reportsIcon },
             { id: 'settings', hash: '#exam-policy', label: 'Exam Policy', shortLabel: 'Policy', icon: policyIcon }
           ];
@@ -2896,10 +3420,14 @@
           return [
             { id: 'dashboard', hash: '#marks', label: 'Marks & Results', shortLabel: 'Marks', icon: marksIcon },
             { id: 'my-class', hash: '#classes/' + encodeURIComponent(ownClass.className) + '/overview', label: 'My Class (' + ownClass.className + ')', shortLabel: 'My Class', className: ownClass.className, icon: classesIcon },
+            { id: 'exam-ops', hash: '#duties', label: 'My Duties', shortLabel: 'Duties', icon: opsIcon },
             { id: 'reports', hash: '#reports', label: 'Reports', shortLabel: 'Reports', icon: reportsIcon }
           ];
         }
-        return [];
+        return [
+          { id: 'dashboard', hash: '#marks', label: 'Marks & Results', shortLabel: 'Marks', icon: marksIcon },
+          { id: 'exam-ops', hash: '#duties', label: 'My Duties', shortLabel: 'Duties', icon: opsIcon }
+        ];
       }
 
       function renderAppShell(activeScreen) {
@@ -2950,10 +3478,11 @@
           el.mobileBottomNav.classList.toggle('hidden', tabs.length === 0);
         }
         if (el.mobileBottomNavList && tabs.length > 0) {
+          const textCls = tabs.length >= 6 ? 'text-[9.5px]' : 'text-[10px]';
           el.mobileBottomNavList.innerHTML = tabs.map(function (t) {
             const active = t.id === activeTabId;
             return '<button type="button" data-nav-tab="' + escapeHtml(t.id) + '" ' + (t.className ? 'data-nav-class="' + escapeHtml(t.className) + '" ' : '') +
-              'class="flex-1 min-w-0 px-0.5 flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition ' +
+              'class="flex-1 min-w-0 px-0.5 flex flex-col items-center justify-center gap-0.5 ' + textCls + ' font-semibold transition ' +
               (active ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-700') + '">' +
               '<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="' + (active ? '2.2' : '1.8') + '" viewBox="0 0 24 24">' + t.icon + '</svg>' +
               '<span class="truncate max-w-full leading-tight">' + escapeHtml(t.shortLabel) + '</span>' +
@@ -2982,6 +3511,7 @@
         if (el.screenReports) el.screenReports.classList.add('hidden');
         if (el.screenExamPolicy) el.screenExamPolicy.classList.add('hidden');
         if (el.screenSchool) el.screenSchool.classList.add('hidden');
+        if (el.screenExamOps) el.screenExamOps.classList.add('hidden');
 
         if (name === 'login') el.screenLogin.classList.remove('hidden');
         if (name === 'dashboard') el.screenDashboard.classList.remove('hidden');
@@ -2992,6 +3522,7 @@
         if (name === 'reports' && el.screenReports) el.screenReports.classList.remove('hidden');
         if (name === 'exam-policy' && el.screenExamPolicy) el.screenExamPolicy.classList.remove('hidden');
         if (name === 'school' && el.screenSchool) el.screenSchool.classList.remove('hidden');
+        if (name === 'exam-ops' && el.screenExamOps) el.screenExamOps.classList.remove('hidden');
 
         renderAppShell(name);
 
@@ -2999,6 +3530,7 @@
           if (name === 'dashboard') pushAppHash('#marks', opts && opts.replace);
           else if (name === 'classes') pushAppHash('#classes', opts && opts.replace);
           else if (name === 'class-detail' && state.detailClassName) pushAppHash('#classes/' + encodeURIComponent(state.detailClassName) + '/' + (state.detailActiveTab || 'overview'), opts && opts.replace);
+          else if (name === 'exam-ops') pushAppHash('#duties', opts && opts.replace);
           else if (name === 'reports') pushAppHash('#reports', opts && opts.replace);
           else if (name === 'users') pushAppHash('#staff', opts && opts.replace);
           else if (name === 'exam-policy') pushAppHash('#exam-policy', opts && opts.replace);
@@ -3017,6 +3549,7 @@
         if (tabId === 'dashboard') { renderDashboard(); showScreen('dashboard'); }
         else if (tabId === 'classes') { openClassesScreen(); }
         else if (tabId === 'my-class' && className) { openClassDetailScreen(className, 'overview', 'dashboard'); }
+        else if (tabId === 'exam-ops') { openExamOpsScreen(); }
         else if (tabId === 'reports') { openReportsScreen(); }
         else if (tabId === 'users') { openUsersManagementScreen(); }
         else if (tabId === 'settings' || tabId === 'exam-policy') { openExamPolicyScreen(); }
@@ -3079,6 +3612,9 @@
         }
         if (root === 'classes' && isExamManagerSession()) {
           renderClassesPage(); showScreen('classes', { skipHistory: true }); return;
+        }
+        if (root === 'duties') {
+          openExamOpsScreen({ skipHistory: true }); return;
         }
         if (root === 'reports' && (isExamManagerSession() || state.session.role === 'Class Teacher')) {
           openReportsScreen({ skipHistory: true }); return;
@@ -3826,6 +4362,1279 @@
           return { ok: true, deletedCount: (payload.targetUserNames || []).length, users: JSON.parse(JSON.stringify(DEMO_USERS)), allTeacherNames: DEMO_USERS.map(function (u) { return u.userName; }).sort() };
         }
         return await apiPost(Object.assign({ action: 'deleteUsersBulk' }, payload));
+      }
+
+      // =========================================================================
+      // PHASE 2: EXAM OPERATIONS (DATESHEET, ROOMS, AUTO-ROTATING DUTY ROSTER)
+      // =========================================================================
+      let DEMO_DATESHEET = [
+        { id: 'ds_1', date: '2026-04-06', session: 'Morning', startTime: '08:30 AM', endTime: '11:30 AM', classes: '6th-A, 7th-B', subject: 'English', notes: '' },
+        { id: 'ds_2', date: '2026-04-07', session: 'Morning', startTime: '08:30 AM', endTime: '11:30 AM', classes: '6th-A, 7th-B', subject: 'Mathematics', notes: '' },
+        { id: 'ds_3', date: '2026-04-08', session: 'Morning', startTime: '08:30 AM', endTime: '11:30 AM', classes: '6th-A, 7th-B', subject: 'Urdu', notes: '' }
+      ];
+      let DEMO_ROOMS = [
+        { id: 'rm_1', name: 'Room 1 (Class 6th-A)', type: 'Exam Room', capacity: '35', invigilators: '1', classes: '6th-A', notes: 'Ground floor' },
+        { id: 'rm_2', name: 'Room 2 (Class 7th-B)', type: 'Exam Room', capacity: '35', invigilators: '1', classes: '7th-B', notes: 'Ground floor' }
+      ];
+      let DEMO_DUTIES = [
+        { id: 'du_1', date: '2026-04-06', session: 'Morning', dutyType: 'Room Invigilation', location: 'Room 1 (Class 6th-A)', teacher: 'Fazal Ghaffar', notes: '' },
+        { id: 'du_2', date: '2026-04-06', session: 'Morning', dutyType: 'Room Invigilation', location: 'Room 2 (Class 7th-B)', teacher: 'Ghulam Sher', notes: '' },
+        { id: 'du_3', date: '2026-04-06', session: 'Morning', dutyType: 'General Duty', location: 'All Rooms (Supervision)', teacher: 'Siddiq Akbar', notes: 'Exam Incharge' },
+        { id: 'du_4', date: '2026-04-06', session: 'Morning', dutyType: 'Marking Duty', location: 'Staff Room / Marking Desk', teacher: 'M. Nazir', notes: '' }
+      ];
+
+      function buildDemoExamOpsPayload(teacherName) {
+        const user = DEMO_USERS.find(function (u) { return u.userName === teacherName; }) || {};
+        const isMgr = user.role === 'Admin' || user.role === 'Headmaster' || user.role === 'Exam Incharge';
+        return {
+          ok: true,
+          dateSheet: JSON.parse(JSON.stringify(DEMO_DATESHEET)),
+          rooms: JSON.parse(JSON.stringify(DEMO_ROOMS)),
+          duties: JSON.parse(JSON.stringify(isMgr ? DEMO_DUTIES : DEMO_DUTIES.filter(function (d) { return d.teacher === teacherName; }))),
+          staff: isMgr ? DEMO_USERS.map(function (u) { return { userName: u.userName, role: u.role, assignedClass: u.assignedClass || '', phone: u.phone || '' }; }) : [],
+          basicData: JSON.parse(JSON.stringify(DEMO_BASIC_DATA))
+        };
+      }
+
+      async function apiGetExamOps(teacherName, pin) {
+        if (isDemoMode) {
+          await new Promise(function (r) { setTimeout(r, 140); });
+          return buildDemoExamOpsPayload(teacherName);
+        }
+        return await apiGet({ action: 'getExamOps', teacher: teacherName, pin: pin });
+      }
+
+      async function apiSaveDateSheet(payload) {
+        if (isDemoMode) {
+          await new Promise(function (r) { setTimeout(r, 150); });
+          DEMO_DATESHEET = JSON.parse(JSON.stringify(payload.rows || []));
+          return buildDemoExamOpsPayload(payload.teacherName);
+        }
+        return await apiPost(Object.assign({ action: 'saveDateSheet' }, payload));
+      }
+
+      async function apiSaveExamRooms(payload) {
+        if (isDemoMode) {
+          await new Promise(function (r) { setTimeout(r, 150); });
+          DEMO_ROOMS = JSON.parse(JSON.stringify(payload.rows || []));
+          return buildDemoExamOpsPayload(payload.teacherName);
+        }
+        return await apiPost(Object.assign({ action: 'saveExamRooms' }, payload));
+      }
+
+      async function apiSaveExamDuties(payload) {
+        if (isDemoMode) {
+          await new Promise(function (r) { setTimeout(r, 150); });
+          const inc = JSON.parse(JSON.stringify(payload.rows || []));
+          if (payload.replaceDate) {
+            DEMO_DUTIES = DEMO_DUTIES.filter(function (d) {
+              if (d.date !== payload.replaceDate) return true;
+              if (payload.replaceSession && d.session !== payload.replaceSession) return true;
+              return false;
+            }).concat(inc);
+          } else {
+            DEMO_DUTIES = inc;
+          }
+          return buildDemoExamOpsPayload(payload.teacherName);
+        }
+        return await apiPost(Object.assign({ action: 'saveExamDuties' }, payload));
+      }
+
+      state.examOps = {
+        loaded: false,
+        activeTab: 'duties',
+        selectedDate: '',
+        dateSheet: [],
+        rooms: [],
+        duties: [],
+        staff: [],
+        editingDsId: '',
+        editingRoomId: '',
+        editingDutyId: ''
+      };
+
+      function getDayNameFromIso(isoDate) {
+        if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return '';
+        const parts = isoDate.split('-');
+        const dt = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+        return ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][dt.getDay()] || '';
+      }
+
+      function formatIsoDateNice(isoDate) {
+        if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate || '—';
+        const parts = isoDate.split('-');
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const m = months[parseInt(parts[1], 10) - 1] || parts[1];
+        return parts[2] + ' ' + m + ' ' + parts[0];
+      }
+
+      function getDutyTypeBadgeStyle(dtype) {
+        const t = String(dtype || '').toLowerCase();
+        if (t.indexOf('general') !== -1) return 'bg-violet-50 border-violet-200/80 text-violet-800';
+        if (t.indexOf('marking') !== -1) return 'bg-amber-50 border-amber-200/80 text-amber-800';
+        if (t.indexOf('office') !== -1 || t.indexOf('reserve') !== -1) return 'bg-sky-50 border-sky-200/80 text-sky-800';
+        if (t.indexOf('absent') !== -1 || t.indexOf('leave') !== -1) return 'bg-rose-50 border-rose-200/80 text-rose-700';
+        return 'bg-emerald-50 border-emerald-200/80 text-emerald-800';
+      }
+
+      function getUniqueExamDates() {
+        const map = {};
+        (state.examOps.dateSheet || []).forEach(function (d) { if (d.date) map[d.date] = true; });
+        (state.examOps.duties || []).forEach(function (d) { if (d.date) map[d.date] = true; });
+        return Object.keys(map).sort();
+      }
+
+      function getDateSheetEntriesForDate(isoDate) {
+        return (state.examOps.dateSheet || []).filter(function (d) { return d.date === isoDate; });
+      }
+
+      function setExamOpsTab(tab) {
+        const isMgr = isExamManagerSession();
+        let next = tab;
+        if (!isMgr) {
+          next = (tab === 'datesheet') ? 'datesheet' : 'my-duties';
+        } else {
+          if (tab !== 'duties' && tab !== 'datesheet' && tab !== 'rooms') next = 'duties';
+        }
+        state.examOps.activeTab = next;
+
+        if (el.opsPanelDuties) el.opsPanelDuties.classList.toggle('hidden', !isMgr || next !== 'duties');
+        if (el.opsPanelMyDuties) el.opsPanelMyDuties.classList.toggle('hidden', isMgr || next !== 'my-duties');
+        if (el.opsPanelDateSheet) el.opsPanelDateSheet.classList.toggle('hidden', next !== 'datesheet');
+        if (el.opsPanelRooms) el.opsPanelRooms.classList.toggle('hidden', !isMgr || next !== 'rooms');
+
+        if (el.examOpsTabsBar) {
+          el.examOpsTabsBar.querySelectorAll('[data-ops-tab]').forEach(function (btn) {
+            const t = btn.getAttribute('data-ops-tab');
+            const hide = (!isMgr && (t === 'duties' || t === 'rooms')) || (isMgr && t === 'my-duties');
+            const active = t === state.examOps.activeTab;
+            btn.className = (hide ? 'hidden ' : '') + 'px-3.5 py-2.5 text-xs font-semibold border-b-2 flex items-center gap-1.5 whitespace-nowrap transition ' +
+              (active ? 'border-indigo-600 text-indigo-700' : 'border-transparent text-slate-500 hover:text-slate-800');
+          });
+        }
+      }
+
+      function renderExamOpsAllPanels() {
+        const isMgr = isExamManagerSession();
+        const ds = state.examOps.dateSheet || [];
+        const rooms = state.examOps.rooms || [];
+        const duties = state.examOps.duties || [];
+
+        if (el.opsDutiesCountBadge) el.opsDutiesCountBadge.textContent = String(duties.length);
+        if (el.opsMyDutiesCountBadge) el.opsMyDutiesCountBadge.textContent = String(duties.length);
+        if (el.opsDateSheetCountBadge) el.opsDateSheetCountBadge.textContent = String(ds.length);
+        if (el.opsRoomsCountBadge) el.opsRoomsCountBadge.textContent = String(rooms.length);
+        if (el.examOpsDateSheetPdfBtn) el.examOpsDateSheetPdfBtn.disabled = ds.length === 0;
+        if (el.examOpsAllDutiesPdfBtn) {
+          el.examOpsAllDutiesPdfBtn.classList.toggle('hidden', !isMgr);
+          el.examOpsAllDutiesPdfBtn.disabled = duties.length === 0;
+        }
+        if (el.opsDateSheetMgrBar) el.opsDateSheetMgrBar.classList.toggle('hidden', !isMgr);
+
+        renderDateSheetPanel();
+        if (isMgr) {
+          renderRoomsPanel();
+          renderDutyRosterPanel();
+        } else {
+          renderMyDutiesPanel();
+        }
+        setExamOpsTab(state.examOps.activeTab);
+      }
+
+      function renderDateSheetPanel() {
+        if (!el.opsDateSheetList) return;
+        const isMgr = isExamManagerSession();
+        const rows = (state.examOps.dateSheet || []).slice().sort(function (a, b) {
+          return (a.date || '').localeCompare(b.date || '') || (a.session || '').localeCompare(b.session || '');
+        });
+
+        if (rows.length === 0) {
+          el.opsDateSheetList.innerHTML =
+            '<div class="p-10 text-center space-y-2">' +
+              '<div class="text-sm font-semibold text-slate-700">No DateSheet entries yet</div>' +
+              '<p class="text-xs text-slate-500">' + (isMgr ? 'Tap <strong>⚡ Quick-Generate Days</strong> or <strong>+ Add Exam Paper</strong> to create the school exam schedule.' : 'The Exam Office has not published the DateSheet yet.') + '</p>' +
+            '</div>';
+          return;
+        }
+
+        el.opsDateSheetList.innerHTML = rows.map(function (r) {
+          const dayName = getDayNameFromIso(r.date);
+          const timeStr = [r.startTime, r.endTime].filter(Boolean).join(' – ');
+          return (
+            '<div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-slate-50/70 transition">' +
+              '<div class="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">' +
+                '<div class="sm:w-40 shrink-0">' +
+                  '<div class="text-sm font-bold text-slate-900 tabular-nums">' + escapeHtml(formatIsoDateNice(r.date)) + '</div>' +
+                  '<div class="text-[11px] font-medium text-slate-500">' + escapeHtml(dayName) + (r.session ? ' · ' + escapeHtml(r.session) : '') + '</div>' +
+                '</div>' +
+                '<div class="min-w-0 flex-1">' +
+                  '<div class="flex items-center gap-2 flex-wrap">' +
+                    '<span class="text-sm font-bold text-indigo-800 leading-snug break-words">' + escapeHtml(r.subject || 'Paper') + '</span>' +
+                    (timeStr ? '<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-medium tabular-nums">' + escapeHtml(timeStr) + '</span>' : '') +
+                  '</div>' +
+                  '<div class="text-xs text-slate-600 mt-0.5 leading-snug break-words">Classes: <strong>' + escapeHtml(r.classes || 'All Classes') + '</strong>' + (r.notes ? ' · <span class="text-slate-400">' + escapeHtml(r.notes) + '</span>' : '') + '</div>' +
+                '</div>' +
+              '</div>' +
+              (isMgr
+                ? '<div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">' +
+                    '<button type="button" data-ds-edit="' + escapeHtml(r.id) + '" title="Edit Paper" class="ds-edit-btn w-8 h-8 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200/80 hover:border-indigo-200 text-slate-500 hover:text-indigo-600 flex items-center justify-center transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg></button>' +
+                    '<button type="button" data-ds-del="' + escapeHtml(r.id) + '" title="Delete Paper" class="ds-del-btn w-8 h-8 rounded-lg bg-white hover:bg-rose-50 border border-slate-200/80 hover:border-rose-200 text-slate-400 hover:text-rose-600 flex items-center justify-center transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>' +
+                  '</div>'
+                : '') +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderRoomsPanel() {
+        if (!el.opsRoomsGrid) return;
+        const rooms = state.examOps.rooms || [];
+        if (rooms.length === 0) {
+          el.opsRoomsGrid.innerHTML =
+            '<div class="md:col-span-2 lg:col-span-3 bg-white rounded-2xl border border-slate-200/80 p-10 text-center space-y-2">' +
+              '<div class="text-sm font-semibold text-slate-700">No exam rooms configured yet</div>' +
+              '<p class="text-xs text-slate-500">Tap <strong>⚡ Auto-Seed from Classes</strong> to create rooms in one tap, or add custom rooms &amp; halls.</p>' +
+            '</div>';
+          return;
+        }
+
+        el.opsRoomsGrid.innerHTML = rooms.map(function (rm) {
+          const invCount = Math.max(1, parseInt(rm.invigilators, 10) || 1);
+          return (
+            '<div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-[0_1px_2px_rgba(15,23,42,0.025)] flex flex-col justify-between gap-3">' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<div class="min-w-0 flex-1">' +
+                  '<div class="text-sm font-bold text-slate-900 leading-snug break-words">' + escapeHtml(rm.name) + '</div>' +
+                  '<div class="mt-1 flex items-center gap-1.5 flex-wrap">' +
+                    '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 border border-indigo-200/80 text-indigo-700">' + escapeHtml(rm.type || 'Exam Room') + '</span>' +
+                    '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 border border-emerald-200/80 text-emerald-700 tabular-nums">' + invCount + ' invigilator' + (invCount === 1 ? '' : 's') + '</span>' +
+                    (rm.capacity ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600 tabular-nums">' + escapeHtml(rm.capacity) + ' seats</span>' : '') +
+                  '</div>' +
+                '</div>' +
+                '<div class="flex items-center gap-1 shrink-0">' +
+                  '<button type="button" data-room-edit="' + escapeHtml(rm.id) + '" title="Edit Room" class="room-edit-btn w-8 h-8 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200/80 text-slate-500 hover:text-indigo-600 flex items-center justify-center transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg></button>' +
+                  '<button type="button" data-room-del="' + escapeHtml(rm.id) + '" title="Delete Room" class="room-del-btn w-8 h-8 rounded-lg bg-white hover:bg-rose-50 border border-slate-200/80 text-slate-400 hover:text-rose-600 flex items-center justify-center transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>' +
+                '</div>' +
+              '</div>' +
+              ((rm.classes || rm.notes)
+                ? '<div class="text-xs text-slate-500 pt-2 border-t border-slate-100 leading-snug break-words">' +
+                    (rm.classes ? '<span>Classes: <strong class="text-slate-700">' + escapeHtml(rm.classes) + '</strong></span>' : '') +
+                    (rm.classes && rm.notes ? ' · ' : '') +
+                    (rm.notes ? '<span>' + escapeHtml(rm.notes) + '</span>' : '') +
+                  '</div>'
+                : '') +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderDutyRosterPanel() {
+        if (!el.opsDutiesList || !el.opsDutyDateSelect) return;
+        const dates = getUniqueExamDates();
+        if (dates.length === 0) {
+          el.opsDutyDateSelect.innerHTML = '<option value="">No exam dates yet (Add DateSheet first)</option>';
+          state.examOps.selectedDate = '';
+        } else {
+          if (!state.examOps.selectedDate || dates.indexOf(state.examOps.selectedDate) === -1) {
+            state.examOps.selectedDate = dates[0];
+          }
+          el.opsDutyDateSelect.innerHTML = dates.map(function (dt) {
+            const papers = getDateSheetEntriesForDate(dt).map(function (p) { return p.subject; }).filter(Boolean);
+            const dutyCount = (state.examOps.duties || []).filter(function (d) { return d.date === dt; }).length;
+            const paperHint = papers.length ? (' — ' + papers.slice(0, 2).join(', ')) : '';
+            return '<option value="' + escapeHtml(dt) + '">' + escapeHtml(formatIsoDateNice(dt) + ' (' + getDayNameFromIso(dt).slice(0, 3) + ')' + paperHint + ' [' + dutyCount + ']') + '</option>';
+          }).join('');
+          el.opsDutyDateSelect.value = state.examOps.selectedDate;
+        }
+
+        const selDate = state.examOps.selectedDate;
+        const dayDuties = selDate ? (state.examOps.duties || []).filter(function (d) { return d.date === selDate; }) : [];
+        const dayPapers = selDate ? getDateSheetEntriesForDate(selDate) : [];
+
+        if (el.opsDailyDutyPdfBtn) el.opsDailyDutyPdfBtn.disabled = dayDuties.length === 0;
+        if (el.opsShareDayWaBtn) el.opsShareDayWaBtn.disabled = dayDuties.length === 0;
+
+        if (el.opsDayPapersStrip) {
+          if (selDate && (dayPapers.length > 0 || dayDuties.length > 0)) {
+            const pText = dayPapers.length
+              ? ('<strong>Papers (' + escapeHtml(dayPapers[0].startTime || 'Morning') + (dayPapers[0].endTime ? ' – ' + escapeHtml(dayPapers[0].endTime) : '') + '):</strong> ' +
+                  dayPapers.map(function (p) { return escapeHtml(p.subject) + (p.classes ? ' <span class="text-slate-500">(' + escapeHtml(p.classes) + ')</span>' : ''); }).join(' · '))
+              : '<strong>' + escapeHtml(formatIsoDateNice(selDate)) + ' (' + escapeHtml(getDayNameFromIso(selDate)) + ')</strong>';
+            el.opsDayPapersText.innerHTML = pText;
+
+            let roomC = 0; let genC = 0; let markC = 0;
+            dayDuties.forEach(function (d) {
+              const t = String(d.dutyType || '').toLowerCase();
+              if (t.indexOf('general') !== -1) genC++;
+              else if (t.indexOf('marking') !== -1) markC++;
+              else if (t.indexOf('room') !== -1) roomC++;
+            });
+            el.opsDayDutyCounts.innerHTML =
+              '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 border border-emerald-200/80 text-emerald-700">' + roomC + ' Room</span>' +
+              '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-violet-50 border border-violet-200/80 text-violet-700">' + genC + ' General</span>' +
+              '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 border border-amber-200/80 text-amber-800">' + markC + ' Marking</span>';
+            el.opsDayPapersStrip.classList.remove('hidden');
+          } else {
+            el.opsDayPapersStrip.classList.add('hidden');
+          }
+        }
+
+        if (dayDuties.length === 0) {
+          el.opsDutiesList.innerHTML =
+            '<div class="p-10 text-center space-y-2">' +
+              '<div class="text-sm font-semibold text-slate-700">' + (selDate ? ('No duties assigned for ' + escapeHtml(formatIsoDateNice(selDate))) : 'Ready to generate Exam Duties') + '</div>' +
+              '<p class="text-xs text-slate-500">Add your <strong>DateSheet</strong> &amp; <strong>Exam Rooms</strong>, then tap <strong>✨ Auto-Generate Duties</strong> to fill all exam days automatically with fair rotation.</p>' +
+            '</div>';
+          return;
+        }
+
+        el.opsDutiesList.innerHTML = dayDuties.map(function (d, idx) {
+          return (
+            '<div class="px-4 py-3 flex items-center justify-between sm:grid sm:grid-cols-[44px_minmax(150px,1.2fr)_150px_minmax(140px,1.1fr)_minmax(120px,1fr)_86px] gap-2.5 sm:gap-3 hover:bg-slate-50/70 transition">' +
+              '<span class="hidden sm:inline-block text-xs font-mono font-bold text-slate-400 tabular-nums">' + (idx + 1) + '</span>' +
+              '<div class="min-w-0 flex-1 sm:flex-none">' +
+                '<div class="flex items-center gap-2 flex-wrap">' +
+                  '<span class="sm:hidden text-[11px] font-mono font-bold text-slate-400">' + (idx + 1) + '.</span>' +
+                  '<span class="text-sm font-bold text-slate-900 leading-snug break-words">' + escapeHtml(d.teacher || 'Unassigned') + '</span>' +
+                '</div>' +
+                '<div class="sm:hidden mt-1 flex items-center gap-1.5 flex-wrap">' +
+                  '<span class="inline-flex items-center px-2 py-0.5 rounded-full border text-[10px] font-semibold ' + getDutyTypeBadgeStyle(d.dutyType) + '">' + escapeHtml(d.dutyType || 'Room Invigilation') + '</span>' +
+                  '<span class="text-xs font-medium text-slate-600 leading-snug break-words">' + escapeHtml(d.location || '—') + '</span>' +
+                '</div>' +
+                (d.notes ? '<div class="sm:hidden text-[11px] text-slate-400 mt-0.5">' + escapeHtml(d.notes) + '</div>' : '') +
+              '</div>' +
+              '<div class="hidden sm:block"><span class="inline-flex items-center px-2 py-0.5 rounded-full border text-[11px] font-semibold ' + getDutyTypeBadgeStyle(d.dutyType) + '">' + escapeHtml(d.dutyType || 'Room Invigilation') + '</span></div>' +
+              '<div class="hidden sm:block text-xs font-semibold text-slate-800 leading-snug break-words">' + escapeHtml(d.location || '—') + '</div>' +
+              '<div class="hidden sm:block text-xs text-slate-500 leading-snug break-words">' + escapeHtml(d.notes || '—') + '</div>' +
+              '<div class="flex items-center justify-end gap-1 shrink-0">' +
+                '<button type="button" data-duty-edit="' + escapeHtml(d.id) + '" title="Edit / Reassign Duty" class="duty-edit-btn w-8 h-8 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200/80 text-slate-500 hover:text-indigo-600 flex items-center justify-center transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg></button>' +
+                '<button type="button" data-duty-del="' + escapeHtml(d.id) + '" title="Remove Duty" class="duty-del-btn w-8 h-8 rounded-lg bg-white hover:bg-rose-50 border border-slate-200/80 text-slate-400 hover:text-rose-600 flex items-center justify-center transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderMyDutiesPanel() {
+        if (!el.opsMyDutiesList) return;
+        const myDuties = (state.examOps.duties || []).slice().sort(function (a, b) { return (a.date || '').localeCompare(b.date || ''); });
+        if (el.opsMyDutiesSummaryText) {
+          el.opsMyDutiesSummaryText.textContent = myDuties.length + ' assigned exam dut' + (myDuties.length === 1 ? 'y' : 'ies') + ' for ' + (state.session ? state.session.teacherName : '');
+        }
+        if (myDuties.length === 0) {
+          el.opsMyDutiesList.innerHTML =
+            '<div class="md:col-span-2 bg-white rounded-2xl border border-slate-200/80 p-10 text-center space-y-1.5">' +
+              '<div class="text-sm font-semibold text-slate-700">No exam duties assigned yet</div>' +
+              '<p class="text-xs text-slate-500">Once the Exam Incharge publishes the duty roster, your assigned rooms &amp; timings will appear here automatically.</p>' +
+            '</div>';
+          return;
+        }
+        el.opsMyDutiesList.innerHTML = myDuties.map(function (d) {
+          const papers = getDateSheetEntriesForDate(d.date);
+          const timeStr = papers[0] ? [papers[0].startTime, papers[0].endTime].filter(Boolean).join(' – ') : (d.session || 'Morning');
+          const paperNames = papers.map(function (p) { return p.subject + (p.classes ? ' (' + p.classes + ')' : ''); }).join(' · ');
+          return (
+            '<div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-2.5">' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<div>' +
+                  '<div class="text-sm font-bold text-slate-900">' + escapeHtml(formatIsoDateNice(d.date)) + ' · ' + escapeHtml(getDayNameFromIso(d.date)) + '</div>' +
+                  '<div class="text-[11px] font-medium text-slate-500 mt-0.5">' + escapeHtml(timeStr) + '</div>' +
+                '</div>' +
+                '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-semibold shrink-0 ' + getDutyTypeBadgeStyle(d.dutyType) + '">' + escapeHtml(d.dutyType || 'Room Invigilation') + '</span>' +
+              '</div>' +
+              '<div class="rounded-xl bg-slate-50 border border-slate-200/70 px-3 py-2">' +
+                '<div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Assigned Room / Location</div>' +
+                '<div class="text-sm font-bold text-indigo-800 mt-0.5 break-words">' + escapeHtml(d.location || 'Exam Office') + '</div>' +
+              '</div>' +
+              (paperNames ? '<div class="text-xs text-slate-600 leading-snug break-words"><strong>Papers:</strong> ' + escapeHtml(paperNames) + '</div>' : '') +
+              (d.notes ? '<div class="text-xs text-slate-500 italic">Note: ' + escapeHtml(d.notes) + '</div>' : '') +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      async function loadExamOpsData() {
+        if (!state.session) return;
+        if (el.examOpsErrorBox) el.examOpsErrorBox.classList.add('hidden');
+        if (el.examOpsLoadingBox) el.examOpsLoadingBox.classList.remove('hidden');
+        if (el.examOpsReloadIcon) el.examOpsReloadIcon.classList.add('animate-spin');
+        try {
+          const res = await apiGetExamOps(state.session.teacherName, state.session.pin);
+          if (!res || !res.ok) {
+            if (el.examOpsErrorBox) {
+              el.examOpsErrorBox.textContent = (res && res.error) || 'Could not load DateSheet & Duties.';
+              el.examOpsErrorBox.classList.remove('hidden');
+            }
+            return;
+          }
+          state.examOps.loaded = true;
+          state.examOps.dateSheet = Array.isArray(res.dateSheet) ? res.dateSheet : [];
+          state.examOps.rooms = Array.isArray(res.rooms) ? res.rooms : [];
+          state.examOps.duties = Array.isArray(res.duties) ? res.duties : [];
+          state.examOps.staff = Array.isArray(res.staff) ? res.staff : [];
+          renderExamOpsAllPanels();
+        } catch (err) {
+          if (el.examOpsErrorBox) {
+            el.examOpsErrorBox.textContent = 'Network error while loading DateSheet & Duties.';
+            el.examOpsErrorBox.classList.remove('hidden');
+          }
+        } finally {
+          if (el.examOpsLoadingBox) el.examOpsLoadingBox.classList.add('hidden');
+          if (el.examOpsReloadIcon) el.examOpsReloadIcon.classList.remove('animate-spin');
+        }
+      }
+
+      function openExamOpsScreen(opts) {
+        if (!state.session) return;
+        const isMgr = isExamManagerSession();
+        if (el.examOpsTitle) el.examOpsTitle.textContent = isMgr ? 'DateSheet & Exam Duties' : 'My Exam Duties & DateSheet';
+        if (el.examOpsSubtitle) {
+          el.examOpsSubtitle.textContent = isMgr
+            ? 'Manage exam schedule, rooms, auto-rotated teacher duties & printable signature sheets'
+            : 'View your assigned exam rooms, duty dates & the official school DateSheet';
+        }
+        state.examOps.activeTab = isMgr ? (state.examOps.activeTab === 'datesheet' || state.examOps.activeTab === 'rooms' ? state.examOps.activeTab : 'duties') : 'my-duties';
+        showScreen('exam-ops', opts);
+        loadExamOpsData();
+      }
+
+      // ---- MODALS & ACTIONS: DATESHEET ----
+      function openDateSheetModal(entry) {
+        if (!isExamManagerSession()) return;
+        const isEdit = Boolean(entry);
+        state.examOps.editingDsId = isEdit ? entry.id : '';
+        el.dsModalTitle.textContent = isEdit ? 'Edit Exam Paper' : 'Add Exam Paper';
+        el.dsDateInput.value = isEdit ? (entry.date || '') : (state.examOps.selectedDate || new Date().toISOString().slice(0, 10));
+        el.dsSessionInput.value = isEdit ? (entry.session || 'Morning') : 'Morning';
+        el.dsStartTimeInput.value = isEdit ? (entry.startTime || '08:30 AM') : '08:30 AM';
+        el.dsEndTimeInput.value = isEdit ? (entry.endTime || '11:30 AM') : '11:30 AM';
+        el.dsSubjectInput.value = isEdit ? (entry.subject || '') : '';
+        el.dsNotesInput.value = isEdit ? (entry.notes || '') : '';
+        const tabs = (state.session && state.session.classTabs) || [];
+        const selectedArr = isEdit ? String(entry.classes || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean) : tabs.slice();
+        el.dsClassesInput.value = selectedArr.join(', ');
+        el.dsClassesCheckboxes.innerHTML = tabs.map(function (c) {
+          const chk = selectedArr.indexOf(c) !== -1;
+          return '<button type="button" data-ds-cls-chip="' + escapeHtml(c) + '" class="ds-cls-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ' + (chk ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 text-slate-600 border-slate-200') + '">' + escapeHtml(c) + '</button>';
+        }).join('');
+        el.dsModalError.classList.add('hidden');
+        el.dateSheetModal.classList.remove('hidden');
+      }
+
+      if (el.dsClassesCheckboxes) {
+        el.dsClassesCheckboxes.addEventListener('click', function (e) {
+          const chip = e.target.closest('.ds-cls-chip');
+          if (!chip) return;
+          const c = chip.getAttribute('data-ds-cls-chip');
+          let arr = el.dsClassesInput.value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+          const idx = arr.indexOf(c);
+          if (idx === -1) arr.push(c);
+          else arr.splice(idx, 1);
+          el.dsClassesInput.value = arr.join(', ');
+          chip.className = 'ds-cls-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ' + (idx === -1 ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 text-slate-600 border-slate-200');
+        });
+      }
+
+      if (el.dateSheetForm) {
+        el.dateSheetForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const dt = el.dsDateInput.value.trim();
+          const subj = el.dsSubjectInput.value.trim();
+          if (!dt || !subj) { el.dsModalError.textContent = 'Date and Subject are required.'; el.dsModalError.classList.remove('hidden'); return; }
+          const nextRow = {
+            id: state.examOps.editingDsId || ('ds_' + Date.now()),
+            date: dt,
+            session: el.dsSessionInput.value || 'Morning',
+            startTime: el.dsStartTimeInput.value.trim() || '08:30 AM',
+            endTime: el.dsEndTimeInput.value.trim() || '11:30 AM',
+            classes: el.dsClassesInput.value.trim() || 'All Classes',
+            subject: subj,
+            notes: el.dsNotesInput.value.trim()
+          };
+          const list = (state.examOps.dateSheet || []).slice();
+          const idx = list.findIndex(function (x) { return x.id === nextRow.id; });
+          if (idx !== -1) list[idx] = nextRow;
+          else list.push(nextRow);
+
+          el.saveDsModalBtn.disabled = true;
+          try {
+            const res = await apiSaveDateSheet({ teacherName: state.session.teacherName, pin: state.session.pin, rows: list });
+            if (!res || !res.ok) { el.dsModalError.textContent = (res && res.error) || 'Could not save DateSheet.'; el.dsModalError.classList.remove('hidden'); return; }
+            state.examOps.dateSheet = res.dateSheet || list;
+            state.examOps.selectedDate = dt;
+            el.dateSheetModal.classList.add('hidden');
+            renderExamOpsAllPanels();
+            showToast('Saved DateSheet entry!', 'success');
+          } catch (err) {
+            el.dsModalError.textContent = 'Network error while saving DateSheet.'; el.dsModalError.classList.remove('hidden');
+          } finally {
+            el.saveDsModalBtn.disabled = false;
+          }
+        });
+      }
+
+      function openQuickDateSheetModal() {
+        if (!isExamManagerSession()) return;
+        const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+        el.qdsStartDateInput.value = tomorrow;
+        const subjSet = {};
+        (state.session.assignments || []).forEach(function (c) {
+          (c.subjects || []).forEach(function (s) { if (s.subjectName) subjSet[s.subjectName] = true; });
+        });
+        const subjList = Object.keys(subjSet);
+        el.qdsSubjectsOrderInput.value = subjList.length ? subjList.join(', ') : 'English, Mathematics, Urdu, Science, Islamiat, Pashto';
+        el.qdsDaysCountInput.value = String(Math.min(Math.max(subjList.length || 6, 3), 15));
+        el.qdsSkipSundaysCb.checked = true;
+        el.qdsReplaceExistingCb.checked = (state.examOps.dateSheet || []).length === 0;
+        el.quickDateSheetModal.classList.remove('hidden');
+      }
+
+      if (el.quickDateSheetForm) {
+        el.quickDateSheetForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const startStr = el.qdsStartDateInput.value;
+          if (!startStr) return;
+          const daysCount = Math.min(Math.max(parseInt(el.qdsDaysCountInput.value, 10) || 5, 1), 30);
+          const skipSun = el.qdsSkipSundaysCb.checked;
+          const subjects = el.qdsSubjectsOrderInput.value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+          const allClasses = ((state.session && state.session.classTabs) || []).join(', ') || 'All Classes';
+          const parts = startStr.split('-');
+          const cur = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+          const generated = [];
+          let added = 0;
+          while (added < daysCount) {
+            if (!skipSun || cur.getDay() !== 0) {
+              const iso = cur.getFullYear() + '-' + String(cur.getMonth() + 1).padStart(2, '0') + '-' + String(cur.getDate()).padStart(2, '0');
+              generated.push({
+                id: 'ds_' + Date.now() + '_' + added,
+                date: iso,
+                session: 'Morning',
+                startTime: el.qdsStartTimeInput.value.trim() || '08:30 AM',
+                endTime: el.qdsEndTimeInput.value.trim() || '11:30 AM',
+                classes: allClasses,
+                subject: subjects[added] || ('Paper ' + (added + 1)),
+                notes: ''
+              });
+              added++;
+            }
+            cur.setDate(cur.getDate() + 1);
+          }
+          const finalRows = el.qdsReplaceExistingCb.checked ? generated : (state.examOps.dateSheet || []).concat(generated);
+          el.saveQuickDsBtn.disabled = true;
+          try {
+            const res = await apiSaveDateSheet({ teacherName: state.session.teacherName, pin: state.session.pin, rows: finalRows });
+            if (!res || !res.ok) { showToast((res && res.error) || 'Could not generate DateSheet.', 'error'); return; }
+            state.examOps.dateSheet = res.dateSheet || finalRows;
+            if (generated[0]) state.examOps.selectedDate = generated[0].date;
+            el.quickDateSheetModal.classList.add('hidden');
+            renderExamOpsAllPanels();
+            showToast('Generated ' + generated.length + ' DateSheet exam days!', 'success');
+          } catch (err) {
+            showToast('Network error while generating DateSheet.', 'error');
+          } finally {
+            el.saveQuickDsBtn.disabled = false;
+          }
+        });
+      }
+
+      // ---- MODALS & ACTIONS: EXAM ROOMS ----
+      function openExamRoomModal(roomObj) {
+        if (!isExamManagerSession()) return;
+        const isEdit = Boolean(roomObj);
+        state.examOps.editingRoomId = isEdit ? roomObj.id : '';
+        el.roomModalTitle.textContent = isEdit ? 'Edit Exam Room' : 'Add Exam Room';
+        el.roomNameInput.value = isEdit ? (roomObj.name || '') : '';
+        el.roomTypeSelect.value = isEdit ? (roomObj.type || 'Exam Room') : 'Exam Room';
+        el.roomInvigilatorsInput.value = isEdit ? String(roomObj.invigilators || '1') : '1';
+        el.roomClassesInput.value = isEdit ? (roomObj.classes || '') : '';
+        el.roomCapacityInput.value = isEdit ? (roomObj.capacity || '') : '';
+        el.roomNotesInput.value = isEdit ? (roomObj.notes || '') : '';
+        el.examRoomModal.classList.remove('hidden');
+      }
+
+      if (el.examRoomForm) {
+        el.examRoomForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const name = el.roomNameInput.value.trim();
+          if (!name) return;
+          const nextRoom = {
+            id: state.examOps.editingRoomId || ('rm_' + Date.now()),
+            name: name,
+            type: el.roomTypeSelect.value || 'Exam Room',
+            capacity: el.roomCapacityInput.value.trim(),
+            invigilators: String(Math.max(1, parseInt(el.roomInvigilatorsInput.value, 10) || 1)),
+            classes: el.roomClassesInput.value.trim(),
+            notes: el.roomNotesInput.value.trim()
+          };
+          const list = (state.examOps.rooms || []).slice();
+          const idx = list.findIndex(function (r) { return r.id === nextRoom.id; });
+          if (idx !== -1) list[idx] = nextRoom;
+          else list.push(nextRoom);
+          el.saveRoomModalBtn.disabled = true;
+          try {
+            const res = await apiSaveExamRooms({ teacherName: state.session.teacherName, pin: state.session.pin, rows: list });
+            if (!res || !res.ok) { showToast((res && res.error) || 'Could not save room.', 'error'); return; }
+            state.examOps.rooms = res.rooms || list;
+            el.examRoomModal.classList.add('hidden');
+            renderExamOpsAllPanels();
+            showToast('Saved Exam Room "' + name + '"!', 'success');
+          } catch (err) {
+            showToast('Network error while saving Exam Room.', 'error');
+          } finally {
+            el.saveRoomModalBtn.disabled = false;
+          }
+        });
+      }
+
+      async function autoSeedRoomsFromClasses() {
+        if (!isExamManagerSession()) return;
+        const classes = (state.session && state.session.assignments) || [];
+        if (classes.length === 0) { showToast('No classes found to seed rooms.', 'info'); return; }
+        const existingNames = {};
+        (state.examOps.rooms || []).forEach(function (r) { existingNames[String(r.name || '').toLowerCase()] = true; });
+        const list = (state.examOps.rooms || []).slice();
+        let added = 0;
+        classes.forEach(function (cls, idx) {
+          const roomName = 'Room ' + (idx + 1) + ' (Class ' + cls.className + ')';
+          if (!existingNames[roomName.toLowerCase()]) {
+            const stuCount = cls.subjects[0] ? cls.subjects[0].students.length : 30;
+            list.push({
+              id: 'rm_' + Date.now() + '_' + idx,
+              name: roomName,
+              type: 'Exam Room',
+              capacity: String(stuCount || 30),
+              invigilators: '1',
+              classes: cls.className,
+              notes: ''
+            });
+            added++;
+          }
+        });
+        if (added === 0) { showToast('Rooms for all classes already exist.', 'info'); return; }
+        el.opsSeedRoomsBtn.disabled = true;
+        try {
+          const res = await apiSaveExamRooms({ teacherName: state.session.teacherName, pin: state.session.pin, rows: list });
+          if (!res || !res.ok) { showToast((res && res.error) || 'Could not seed rooms.', 'error'); return; }
+          state.examOps.rooms = res.rooms || list;
+          renderExamOpsAllPanels();
+          showToast('Created ' + added + ' exam room' + (added === 1 ? '' : 's') + ' from classes!', 'success');
+        } catch (err) {
+          showToast('Network error while seeding rooms.', 'error');
+        } finally {
+          el.opsSeedRoomsBtn.disabled = false;
+        }
+      }
+
+      // ---- MODALS & ACTIONS: SINGLE DUTY + SMART AUTO-ROTATION ENGINE ----
+      function openExamDutyModal(dutyObj) {
+        if (!isExamManagerSession()) return;
+        const isEdit = Boolean(dutyObj);
+        state.examOps.editingDutyId = isEdit ? dutyObj.id : '';
+        el.dutyModalTitle.textContent = isEdit ? 'Edit / Reassign Duty' : 'Assign Teacher Duty';
+        el.dutyDateInput.value = isEdit ? (dutyObj.date || '') : (state.examOps.selectedDate || new Date().toISOString().slice(0, 10));
+        el.dutySessionInput.value = isEdit ? (dutyObj.session || 'Morning') : 'Morning';
+
+        const staffNames = (state.examOps.staff && state.examOps.staff.length)
+          ? state.examOps.staff.map(function (s) { return s.userName; })
+          : ((state.session && state.session.allTeacherNames) || []);
+        el.dutyTeacherSelect.innerHTML = staffNames.map(function (n) {
+          return '<option value="' + escapeHtml(n) + '">' + escapeHtml(n) + '</option>';
+        }).join('');
+        if (isEdit && dutyObj.teacher) el.dutyTeacherSelect.value = dutyObj.teacher;
+
+        el.dutyTypeSelect.value = isEdit ? (dutyObj.dutyType || 'Room Invigilation') : 'Room Invigilation';
+        const roomNames = (state.examOps.rooms || []).map(function (r) { return r.name; });
+        el.dutyRoomsDatalist.innerHTML = roomNames.concat(['All Rooms (Supervision)', 'Staff Room / Marking Desk', 'Exam Office']).map(function (r) {
+          return '<option value="' + escapeHtml(r) + '"></option>';
+        }).join('');
+        el.dutyLocationInput.value = isEdit ? (dutyObj.location || '') : (roomNames[0] || '');
+        el.dutyNotesInput.value = isEdit ? (dutyObj.notes || '') : '';
+        el.examDutyModal.classList.remove('hidden');
+      }
+
+      if (el.dutyTypeSelect) {
+        el.dutyTypeSelect.addEventListener('change', function () {
+          const v = el.dutyTypeSelect.value;
+          if (v === 'General Duty') el.dutyLocationInput.value = 'All Rooms (Supervision)';
+          else if (v === 'Marking Duty') el.dutyLocationInput.value = 'Staff Room / Marking Desk';
+          else if (v === 'Exam Office') el.dutyLocationInput.value = 'Exam Office';
+          else if (v === 'Absent / Leave') el.dutyLocationInput.value = '—';
+        });
+      }
+
+      if (el.examDutyForm) {
+        el.examDutyForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const dt = el.dutyDateInput.value.trim();
+          const teacher = el.dutyTeacherSelect.value.trim();
+          if (!dt || !teacher) return;
+          const nextDuty = {
+            id: state.examOps.editingDutyId || ('du_' + Date.now()),
+            date: dt,
+            session: el.dutySessionInput.value || 'Morning',
+            dutyType: el.dutyTypeSelect.value || 'Room Invigilation',
+            location: el.dutyLocationInput.value.trim() || '—',
+            teacher: teacher,
+            notes: el.dutyNotesInput.value.trim()
+          };
+          const list = (state.examOps.duties || []).slice();
+          const idx = list.findIndex(function (x) { return x.id === nextDuty.id; });
+          if (idx !== -1) list[idx] = nextDuty;
+          else list.push(nextDuty);
+
+          el.saveDutyModalBtn.disabled = true;
+          try {
+            const res = await apiSaveExamDuties({ teacherName: state.session.teacherName, pin: state.session.pin, rows: list });
+            if (!res || !res.ok) { showToast((res && res.error) || 'Could not save duty.', 'error'); return; }
+            state.examOps.duties = res.duties || list;
+            state.examOps.selectedDate = dt;
+            el.examDutyModal.classList.add('hidden');
+            renderExamOpsAllPanels();
+            showToast('Saved duty for ' + teacher + '!', 'success');
+          } catch (err) {
+            showToast('Network error while saving duty.', 'error');
+          } finally {
+            el.saveDutyModalBtn.disabled = false;
+          }
+        });
+      }
+
+      function openAutoDutyModal() {
+        if (!isExamManagerSession()) return;
+        const dates = getUniqueExamDates();
+        const rooms = state.examOps.rooms || [];
+        if (dates.length === 0) {
+          showToast('Please add at least 1 exam day in DateSheet first!', 'error');
+          setExamOpsTab('datesheet');
+          return;
+        }
+        if (rooms.length === 0) {
+          showToast('Please add or Auto-Seed Exam Rooms first!', 'error');
+          setExamOpsTab('rooms');
+          return;
+        }
+        const staff = (state.examOps.staff && state.examOps.staff.length)
+          ? state.examOps.staff
+          : ((state.session.allTeacherNames || []).map(function (n) { return { userName: n, role: 'Teacher' }; }));
+
+        el.autoDutyExemptList.innerHTML = staff.map(function (s) {
+          const defaultExempt = (s.role === 'Headmaster' || s.role === 'Exam Incharge' || s.role === 'Admin');
+          return (
+            '<label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer py-0.5">' +
+              '<input type="checkbox" value="' + escapeHtml(s.userName) + '" ' + (defaultExempt ? 'checked ' : '') + 'class="auto-duty-exempt-cb w-4 h-4 rounded accent-violet-600 shrink-0" />' +
+              '<span class="truncate">' + escapeHtml(s.userName) + ' <span class="text-[10px] text-slate-400">(' + escapeHtml(s.role) + ')</span></span>' +
+            '</label>'
+          );
+        }).join('');
+
+        const totalRoomSlots = rooms.reduce(function (sum, r) { return sum + Math.max(1, parseInt(r.invigilators, 10) || 1); }, 0);
+        el.autoDutyPreviewNote.textContent =
+          'Ready: ' + dates.length + ' exam day' + (dates.length === 1 ? '' : 's') + ', ' + rooms.length + ' rooms (' + totalRoomSlots + ' room slots/day), ' + staff.length + ' total staff. Teachers rotate rooms automatically each day!';
+        el.autoDutyModal.classList.remove('hidden');
+      }
+
+      if (el.autoDutyForm) {
+        el.autoDutyForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const scope = el.autoDutyScopeSelect.value;
+          const allDates = getUniqueExamDates();
+          const targetDates = (scope === 'SELECTED' && state.examOps.selectedDate) ? [state.examOps.selectedDate] : allDates;
+          const rooms = state.examOps.rooms || [];
+          const staff = (state.examOps.staff && state.examOps.staff.length)
+            ? state.examOps.staff
+            : ((state.session.allTeacherNames || []).map(function (n) { return { userName: n, role: 'Teacher' }; }));
+
+          const exemptSet = {};
+          el.autoDutyExemptList.querySelectorAll('.auto-duty-exempt-cb:checked').forEach(function (cb) { exemptSet[cb.value] = true; });
+          const generalTarget = Math.max(0, parseInt(el.autoDutyGeneralCount.value, 10) || 0);
+          const markingTarget = Math.max(0, parseInt(el.autoDutyMarkingCount.value, 10) || 0);
+
+          const exemptStaff = staff.filter(function (s) { return Boolean(exemptSet[s.userName]); });
+          const rotatingPool = staff.filter(function (s) { return !exemptSet[s.userName]; });
+          const fallbackPool = rotatingPool.length > 0 ? rotatingPool : staff;
+
+          // Build room slots list
+          const roomSlots = [];
+          rooms.forEach(function (rm) {
+            const cnt = Math.max(1, parseInt(rm.invigilators, 10) || 1);
+            for (let k = 0; k < cnt; k++) roomSlots.push(rm.name);
+          });
+
+          const generated = [];
+          const poolLen = fallbackPool.length;
+          targetDates.forEach(function (isoDate, dayIdx) {
+            const dsEntries = getDateSheetEntriesForDate(isoDate);
+            const sess = (dsEntries[0] && dsEntries[0].session) || 'Morning';
+            const usedToday = {};
+            let seq = 0;
+
+            // 1. Assign rotating Room Invigilation slots (shifted cleanly each exam day so nobody repeats same room)
+            const shift = poolLen > 0 ? ((dayIdx * 2) % poolLen) : 0;
+            const orderedPool = fallbackPool.slice(shift).concat(fallbackPool.slice(0, shift));
+
+            roomSlots.forEach(function (rmName, rIdx) {
+              const teacherObj = orderedPool[rIdx % orderedPool.length];
+              if (!teacherObj) return;
+              usedToday[teacherObj.userName] = true;
+              generated.push({
+                id: 'du_' + Date.now() + '_' + dayIdx + '_' + (seq++),
+                date: isoDate,
+                session: sess,
+                dutyType: 'Room Invigilation',
+                location: rmName,
+                teacher: teacherObj.userName,
+                notes: ''
+              });
+            });
+
+            // 2. Permanent Exam Office / General Duty staff (e.g. Exam Incharge / Headmaster)
+            let genAssigned = 0;
+            exemptStaff.forEach(function (s) {
+              if (s.role === 'Admin' && s.userName.toLowerCase() === 'admin') return; // skip generic Admin account
+              usedToday[s.userName] = true;
+              generated.push({
+                id: 'du_' + Date.now() + '_' + dayIdx + '_' + (seq++),
+                date: isoDate,
+                session: sess,
+                dutyType: 'General Duty',
+                location: 'All Rooms (Supervision)',
+                teacher: s.userName,
+                notes: s.role === 'Exam Incharge' ? 'Exam Incharge' : (s.role === 'Headmaster' ? 'Superintendent' : '')
+              });
+              genAssigned++;
+            });
+
+            // 3. Remaining unassigned teachers -> rotate into General Duty, Marking Duty, then Reserve
+            const remaining = orderedPool.filter(function (s) { return !usedToday[s.userName]; });
+            let markAssigned = 0;
+            remaining.forEach(function (s) {
+              if (genAssigned < generalTarget) {
+                generated.push({
+                  id: 'du_' + Date.now() + '_' + dayIdx + '_' + (seq++),
+                  date: isoDate,
+                  session: sess,
+                  dutyType: 'General Duty',
+                  location: 'All Rooms (Supervision)',
+                  teacher: s.userName,
+                  notes: ''
+                });
+                genAssigned++;
+              } else if (markAssigned < markingTarget) {
+                generated.push({
+                  id: 'du_' + Date.now() + '_' + dayIdx + '_' + (seq++),
+                  date: isoDate,
+                  session: sess,
+                  dutyType: 'Marking Duty',
+                  location: 'Staff Room / Marking Desk',
+                  teacher: s.userName,
+                  notes: ''
+                });
+                markAssigned++;
+              } else {
+                generated.push({
+                  id: 'du_' + Date.now() + '_' + dayIdx + '_' + (seq++),
+                  date: isoDate,
+                  session: sess,
+                  dutyType: 'Exam Office',
+                  location: 'Exam Office / Reliever',
+                  teacher: s.userName,
+                  notes: ''
+                });
+              }
+            });
+          });
+
+          const payload = { teacherName: state.session.teacherName, pin: state.session.pin, rows: generated };
+          if (scope === 'SELECTED' && state.examOps.selectedDate) {
+            payload.replaceDate = state.examOps.selectedDate;
+          }
+
+          el.runAutoDutyBtn.disabled = true;
+          try {
+            const res = await apiSaveExamDuties(payload);
+            if (!res || !res.ok) { showToast((res && res.error) || 'Could not generate duty roster.', 'error'); return; }
+            state.examOps.duties = res.duties || generated;
+            if (!state.examOps.selectedDate && targetDates[0]) state.examOps.selectedDate = targetDates[0];
+            el.autoDutyModal.classList.add('hidden');
+            renderExamOpsAllPanels();
+            showToast('Auto-generated ' + generated.length + ' rotating duties across ' + targetDates.length + ' exam day' + (targetDates.length === 1 ? '' : 's') + '!', 'success');
+          } catch (err) {
+            showToast('Network error while generating duties.', 'error');
+          } finally {
+            el.runAutoDutyBtn.disabled = false;
+          }
+        });
+      }
+
+      // ---- WHATSAPP DAY DUTY ROSTER SHARE ----
+      function shareSelectedDayDutiesOnWhatsApp() {
+        const dt = state.examOps.selectedDate;
+        if (!dt) return;
+        const duties = (state.examOps.duties || []).filter(function (d) { return d.date === dt; });
+        if (duties.length === 0) return;
+        const papers = getDateSheetEntriesForDate(dt);
+        const bd = (state.session && state.session.basicData) || {};
+        const school = bd.schoolName || 'School';
+        const timeStr = papers[0] ? [papers[0].startTime, papers[0].endTime].filter(Boolean).join(' – ') : 'Morning';
+        const paperStr = papers.map(function (p) { return p.subject + (p.classes ? ' (' + p.classes + ')' : ''); }).join(', ');
+
+        const lines = [
+          '📋 *EXAM DUTY ROSTER — ' + school + '*',
+          '📅 Date: *' + formatIsoDateNice(dt) + ' (' + getDayNameFromIso(dt) + ')*',
+          '⏰ Time: ' + timeStr
+        ];
+        if (paperStr) lines.push('📝 Papers: ' + paperStr);
+        lines.push('');
+        duties.forEach(function (d, idx) {
+          lines.push((idx + 1) + '. *' + d.teacher + '* — ' + d.dutyType + ' (' + (d.location || '—') + ')' + (d.notes ? ' [' + d.notes + ']' : ''));
+        });
+        lines.push('');
+        lines.push('Kindly report 15 minutes before exam start and sign the Exam Office duty sheet.');
+        lines.push('— ' + (state.session ? state.session.teacherName : 'Exam Incharge'));
+        window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener,noreferrer');
+      }
+
+      // ---- PRINTABLE OFFICIAL PDFS: DATESHEET PDF & DAILY / ALL-DAYS SIGNATURE SHEETS PDF ----
+      function generateDateSheetPdf() {
+        if (!window.jspdf || !window.jspdf.jsPDF) { showToast('PDF library still loading. Try again in 2 seconds.', 'error'); return; }
+        const rows = (state.examOps.dateSheet || []).slice().sort(function (a, b) {
+          return (a.date || '').localeCompare(b.date || '') || (a.session || '').localeCompare(b.session || '');
+        });
+        if (rows.length === 0) { showToast('DateSheet is empty.', 'info'); return; }
+
+        const jsPDF = window.jspdf.jsPDF;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const pageW = doc.internal.pageSize.getWidth();
+        const pageH = doc.internal.pageSize.getHeight();
+        const bd = (state.session && state.session.basicData) || {};
+
+        doc.setTextColor(15, 23, 42);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(14);
+        doc.text((bd.schoolName || 'SCHOOL EXAMINATION DATESHEET').toUpperCase(), pageW / 2, 16, { align: 'center' });
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.5);
+        doc.setTextColor(71, 85, 105);
+        const subLine = [bd.schoolAddress, bd.emisCode ? ('EMIS: ' + bd.emisCode) : ''].filter(Boolean).join('  |  ');
+        if (subLine) doc.text(subLine, pageW / 2, 21.5, { align: 'center' });
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11.5);
+        doc.setTextColor(30, 58, 138);
+        doc.text('EXAMINATION DATESHEET' + (bd.examName ? (' — ' + bd.examName) : '') + (bd.academicSession ? (' (' + bd.academicSession + ')') : ''), pageW / 2, 29, { align: 'center' });
+
+        const body = rows.map(function (r, idx) {
+          return [
+            String(idx + 1),
+            formatIsoDateNice(r.date),
+            getDayNameFromIso(r.date),
+            [r.startTime, r.endTime].filter(Boolean).join(' – ') || (r.session || 'Morning'),
+            r.classes || 'All Classes',
+            r.subject || '',
+            r.notes || ''
+          ];
+        });
+
+        doc.autoTable({
+          startY: 34,
+          head: [['#', 'Date', 'Day', 'Timing', 'Classes', 'Subject / Paper', 'Notes']],
+          body: body,
+          margin: { left: 12, right: 12, bottom: 26 },
+          theme: 'grid',
+          styles: { fontSize: 8.8, cellPadding: 2.5, textColor: [15, 23, 42], lineColor: [148, 163, 184], lineWidth: 0.25 },
+          headStyles: { fillColor: [30, 41, 59], textColor: [255, 255, 255], fontStyle: 'bold', halign: 'center' },
+          columnStyles: {
+            0: { cellWidth: 9, halign: 'center', fontStyle: 'bold' },
+            1: { cellWidth: 26, fontStyle: 'bold' },
+            2: { cellWidth: 23 },
+            3: { cellWidth: 32, halign: 'center' },
+            4: { cellWidth: 34 },
+            5: { cellWidth: 38, fontStyle: 'bold' }
+          }
+        });
+
+        let sigY = Math.min(((doc.lastAutoTable && doc.lastAutoTable.finalY) ? doc.lastAutoTable.finalY + 24 : pageH - 25), pageH - 20);
+        doc.setDrawColor(100, 116, 139);
+        doc.line(18, sigY, 78, sigY);
+        doc.line(pageW - 78, sigY, pageW - 18, sigY);
+        doc.setFontSize(9);
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(15, 23, 42);
+        doc.text('Exam Incharge', 48, sigY + 5, { align: 'center' });
+        doc.text('Headmaster / Principal' + (bd.headmasterName ? ': ' + bd.headmasterName : ''), pageW - 48, sigY + 5, { align: 'center' });
+
+        doc.save('DateSheet_' + slugFilePart(bd.schoolName || 'School') + '.pdf');
+        showToast('Downloaded Official DateSheet PDF!', 'success');
+      }
+
+      function generateDutySignaturePdf(targetDateOrNull) {
+        if (!window.jspdf || !window.jspdf.jsPDF) { showToast('PDF library still loading. Try again in 2 seconds.', 'error'); return; }
+        const allDuties = state.examOps.duties || [];
+        const dates = targetDateOrNull ? [targetDateOrNull] : getUniqueExamDates().filter(function (dt) {
+          return allDuties.some(function (d) { return d.date === dt; });
+        });
+        if (dates.length === 0) { showToast('No exam duties available to print.', 'info'); return; }
+
+        const jsPDF = window.jspdf.jsPDF;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const pageW = doc.internal.pageSize.getWidth();
+        const pageH = doc.internal.pageSize.getHeight();
+        const bd = (state.session && state.session.basicData) || {};
+        const examTitle = [bd.examName || 'Examination', bd.academicSession ? ('Session ' + bd.academicSession) : ''].filter(Boolean).join(' · ');
+
+        dates.forEach(function (isoDate, dIdx) {
+          if (dIdx > 0) doc.addPage();
+          const dayDuties = allDuties.filter(function (d) { return d.date === isoDate; });
+          const dayPapers = getDateSheetEntriesForDate(isoDate);
+          const timing = dayPapers[0] ? ([dayPapers[0].startTime, dayPapers[0].endTime].filter(Boolean).join(' – ')) : ((dayDuties[0] && dayDuties[0].session) || 'Morning');
+          const papersLine = dayPapers.map(function (p) { return p.subject + (p.classes ? ' (' + p.classes + ')' : ''); }).join('  |  ');
+
+          // Official Header
+          doc.setTextColor(15, 23, 42);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(13.5);
+          doc.text((bd.schoolName || 'SCHOOL EXAM DUTY LIST').toUpperCase(), pageW / 2, 14, { align: 'center' });
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(8.8);
+          doc.setTextColor(71, 85, 105);
+          const subCenter = [bd.schoolAddress, bd.emisCode ? ('EMIS: ' + bd.emisCode) : ''].filter(Boolean).join('  |  ');
+          if (subCenter) doc.text(subCenter, pageW / 2, 19, { align: 'center' });
+
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(11);
+          doc.setTextColor(30, 58, 138);
+          doc.text('DAILY INVIGILATION & EXAM DUTY SIGNATURE SHEET', pageW / 2, 25.5, { align: 'center' });
+
+          // Exam Day Info Box
+          doc.setFillColor(248, 250, 252);
+          doc.setDrawColor(203, 213, 225);
+          doc.roundedRect(12, 29, pageW - 24, papersLine ? 14 : 9, 1.5, 1.5, 'FD');
+          doc.setFontSize(8.8);
+          doc.setFont('helvetica', 'bold');
+          doc.setTextColor(15, 23, 42);
+          doc.text('Date: ' + formatIsoDateNice(isoDate) + ' (' + getDayNameFromIso(isoDate) + ')', 15, 34.5);
+          doc.text('Timing: ' + timing, pageW / 2, 34.5, { align: 'center' });
+          doc.text(examTitle, pageW - 15, 34.5, { align: 'right' });
+          if (papersLine) {
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8.2);
+            doc.setTextColor(51, 65, 85);
+            doc.text('Scheduled Papers: ' + papersLine, 15, 40.5, { maxWidth: pageW - 30 });
+          }
+
+          // Structured Signature Table (Wide Signature Column & Tall Row Padding for Pen Signatures)
+          const bodyRows = dayDuties.map(function (d, idx) {
+            return [
+              String(idx + 1),
+              d.teacher || '',
+              d.dutyType || 'Room Invigilation',
+              d.location || '—',
+              d.notes || '',
+              '' // Blank Signature Box
+            ];
+          });
+
+          doc.autoTable({
+            startY: papersLine ? 46 : 41,
+            head: [['S.No.', 'Teacher Name', 'Duty Type', 'Assigned Room / Location', 'Remarks', 'Teacher Signature']],
+            body: bodyRows,
+            margin: { left: 12, right: 12, bottom: 28 },
+            theme: 'grid',
+            styles: {
+              fontSize: 8.8,
+              cellPadding: { top: 3.6, bottom: 3.6, left: 2.5, right: 2.5 },
+              textColor: [15, 23, 42],
+              lineColor: [148, 163, 184],
+              lineWidth: 0.25,
+              valign: 'middle'
+            },
+            headStyles: { fillColor: [30, 41, 59], textColor: [255, 255, 255], fontStyle: 'bold', halign: 'center' },
+            columnStyles: {
+              0: { cellWidth: 11, halign: 'center', fontStyle: 'bold' },
+              1: { cellWidth: 40, fontStyle: 'bold' },
+              2: { cellWidth: 31, halign: 'center' },
+              3: { cellWidth: 42 },
+              4: { cellWidth: 24 },
+              5: { cellWidth: 38 } // Wide physical signature column
+            },
+            didParseCell: function (hookData) {
+              if (hookData.section === 'body' && hookData.column.index === 2) {
+                const v = String(hookData.cell.raw || '').toLowerCase();
+                if (v.indexOf('general') !== -1) hookData.cell.styles.fillColor = [245, 243, 255];
+                else if (v.indexOf('marking') !== -1) hookData.cell.styles.fillColor = [255, 251, 235];
+                else if (v.indexOf('room') !== -1) hookData.cell.styles.fillColor = [236, 253, 245];
+              }
+            }
+          });
+
+          const lastY = (doc.lastAutoTable && doc.lastAutoTable.finalY) ? doc.lastAutoTable.finalY : 120;
+          const sigY = Math.min(Math.max(lastY + 22, pageH - 28), pageH - 18);
+          doc.setDrawColor(100, 116, 139);
+          doc.line(18, sigY, 78, sigY);
+          doc.line(pageW - 78, sigY, pageW - 18, sigY);
+          doc.setFontSize(8.8);
+          doc.setFont('helvetica', 'bold');
+          doc.setTextColor(15, 23, 42);
+          doc.text('Exam Incharge', 48, sigY + 4.8, { align: 'center' });
+          doc.text('Headmaster / Principal' + (bd.headmasterName ? ': ' + bd.headmasterName : ''), pageW - 48, sigY + 4.8, { align: 'center' });
+
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(7.5);
+          doc.setTextColor(148, 163, 184);
+          doc.text('Day ' + (dIdx + 1) + ' of ' + dates.length + ' · ' + formatIsoDateNice(isoDate), pageW - 12, pageH - 6, { align: 'right' });
+        });
+
+        const fname = targetDateOrNull
+          ? ('ExamDutySheet_' + targetDateOrNull + '.pdf')
+          : ('ExamDutyRoster_AllDays_' + slugFilePart(bd.schoolName || 'School') + '.pdf');
+        doc.save(fname);
+        showToast('Downloaded ' + (targetDateOrNull ? 'Daily Duty Signature PDF!' : ('All ' + dates.length + ' Days Duty Signature PDF!')), 'success');
+      }
+
+      // ---- EVENT WIRING FOR PHASE 2 EXAM OPERATIONS ----
+      if (el.examOpsTabsBar) {
+        el.examOpsTabsBar.addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-ops-tab]');
+          if (btn) setExamOpsTab(btn.getAttribute('data-ops-tab'));
+        });
+      }
+      if (el.examOpsReloadBtn) el.examOpsReloadBtn.addEventListener('click', loadExamOpsData);
+      if (el.examOpsDateSheetPdfBtn) el.examOpsDateSheetPdfBtn.addEventListener('click', generateDateSheetPdf);
+      if (el.examOpsAllDutiesPdfBtn) el.examOpsAllDutiesPdfBtn.addEventListener('click', function () { generateDutySignaturePdf(null); });
+      if (el.opsDailyDutyPdfBtn) el.opsDailyDutyPdfBtn.addEventListener('click', function () { generateDutySignaturePdf(state.examOps.selectedDate); });
+      if (el.opsShareDayWaBtn) el.opsShareDayWaBtn.addEventListener('click', shareSelectedDayDutiesOnWhatsApp);
+      if (el.opsDutyDateSelect) {
+        el.opsDutyDateSelect.addEventListener('change', function () {
+          state.examOps.selectedDate = el.opsDutyDateSelect.value;
+          renderDutyRosterPanel();
+        });
+      }
+      if (el.opsAddDateSheetBtn) el.opsAddDateSheetBtn.addEventListener('click', function () { openDateSheetModal(null); });
+      if (el.opsQuickDateSheetBtn) el.opsQuickDateSheetBtn.addEventListener('click', openQuickDateSheetModal);
+      if (el.opsAddRoomBtn) el.opsAddRoomBtn.addEventListener('click', function () { openExamRoomModal(null); });
+      if (el.opsSeedRoomsBtn) el.opsSeedRoomsBtn.addEventListener('click', autoSeedRoomsFromClasses);
+      if (el.opsAddDutyBtn) el.opsAddDutyBtn.addEventListener('click', function () { openExamDutyModal(null); });
+      if (el.opsOpenAutoDutyBtn) el.opsOpenAutoDutyBtn.addEventListener('click', openAutoDutyModal);
+
+      // Modal close buttons
+      if (el.closeDsModalBtn) el.closeDsModalBtn.addEventListener('click', function () { el.dateSheetModal.classList.add('hidden'); });
+      if (el.cancelDsModalBtn) el.cancelDsModalBtn.addEventListener('click', function () { el.dateSheetModal.classList.add('hidden'); });
+      if (el.dateSheetModal) el.dateSheetModal.addEventListener('click', function (e) { if (e.target === el.dateSheetModal) el.dateSheetModal.classList.add('hidden'); });
+
+      if (el.closeQuickDsBtn) el.closeQuickDsBtn.addEventListener('click', function () { el.quickDateSheetModal.classList.add('hidden'); });
+      if (el.cancelQuickDsBtn) el.cancelQuickDsBtn.addEventListener('click', function () { el.quickDateSheetModal.classList.add('hidden'); });
+      if (el.quickDateSheetModal) el.quickDateSheetModal.addEventListener('click', function (e) { if (e.target === el.quickDateSheetModal) el.quickDateSheetModal.classList.add('hidden'); });
+
+      if (el.closeRoomModalBtn) el.closeRoomModalBtn.addEventListener('click', function () { el.examRoomModal.classList.add('hidden'); });
+      if (el.cancelRoomModalBtn) el.cancelRoomModalBtn.addEventListener('click', function () { el.examRoomModal.classList.add('hidden'); });
+      if (el.examRoomModal) el.examRoomModal.addEventListener('click', function (e) { if (e.target === el.examRoomModal) el.examRoomModal.classList.add('hidden'); });
+
+      if (el.closeDutyModalBtn) el.closeDutyModalBtn.addEventListener('click', function () { el.examDutyModal.classList.add('hidden'); });
+      if (el.cancelDutyModalBtn) el.cancelDutyModalBtn.addEventListener('click', function () { el.examDutyModal.classList.add('hidden'); });
+      if (el.examDutyModal) el.examDutyModal.addEventListener('click', function (e) { if (e.target === el.examDutyModal) el.examDutyModal.classList.add('hidden'); });
+
+      if (el.closeAutoDutyBtn) el.closeAutoDutyBtn.addEventListener('click', function () { el.autoDutyModal.classList.add('hidden'); });
+      if (el.cancelAutoDutyBtn) el.cancelAutoDutyBtn.addEventListener('click', function () { el.autoDutyModal.classList.add('hidden'); });
+      if (el.autoDutyModal) el.autoDutyModal.addEventListener('click', function (e) { if (e.target === el.autoDutyModal) el.autoDutyModal.classList.add('hidden'); });
+
+      // Row Edit / Delete delegation for DateSheet, Rooms & Duties
+      if (el.opsDateSheetList) {
+        el.opsDateSheetList.addEventListener('click', function (e) {
+          const editBtn = e.target.closest('.ds-edit-btn');
+          if (editBtn) {
+            const id = editBtn.getAttribute('data-ds-edit');
+            const rec = (state.examOps.dateSheet || []).find(function (x) { return x.id === id; });
+            if (rec) openDateSheetModal(rec);
+            return;
+          }
+          const delBtn = e.target.closest('.ds-del-btn');
+          if (delBtn) {
+            const id = delBtn.getAttribute('data-ds-del');
+            const rec = (state.examOps.dateSheet || []).find(function (x) { return x.id === id; });
+            if (!rec) return;
+            openDeleteConfirmDialog({
+              title: 'Delete Exam Paper?',
+              message: 'Remove this paper from the school DateSheet?',
+              detailsHtml: '<div><strong>Date:</strong> ' + escapeHtml(formatIsoDateNice(rec.date)) + '</div><div><strong>Subject:</strong> ' + escapeHtml(rec.subject) + ' (' + escapeHtml(rec.classes) + ')</div>',
+              confirmLabel: 'Delete Paper',
+              onConfirm: async function () {
+                const next = (state.examOps.dateSheet || []).filter(function (x) { return x.id !== id; });
+                const res = await apiSaveDateSheet({ teacherName: state.session.teacherName, pin: state.session.pin, rows: next });
+                if (!res || !res.ok) return { error: (res && res.error) || 'Could not delete paper.' };
+                state.examOps.dateSheet = res.dateSheet || next;
+                renderExamOpsAllPanels();
+                showToast('Removed paper from DateSheet.', 'info');
+                return { ok: true };
+              }
+            });
+          }
+        });
+      }
+
+      if (el.opsRoomsGrid) {
+        el.opsRoomsGrid.addEventListener('click', function (e) {
+          const editBtn = e.target.closest('.room-edit-btn');
+          if (editBtn) {
+            const id = editBtn.getAttribute('data-room-edit');
+            const rec = (state.examOps.rooms || []).find(function (x) { return x.id === id; });
+            if (rec) openExamRoomModal(rec);
+            return;
+          }
+          const delBtn = e.target.closest('.room-del-btn');
+          if (delBtn) {
+            const id = delBtn.getAttribute('data-room-del');
+            const rec = (state.examOps.rooms || []).find(function (x) { return x.id === id; });
+            if (!rec) return;
+            openDeleteConfirmDialog({
+              title: 'Delete Exam Room?',
+              message: 'Remove "' + rec.name + '" from Exam Rooms?',
+              detailsHtml: '<div><strong>Room:</strong> ' + escapeHtml(rec.name) + '</div><div><strong>Type:</strong> ' + escapeHtml(rec.type || 'Exam Room') + '</div>',
+              confirmLabel: 'Delete Room',
+              onConfirm: async function () {
+                const next = (state.examOps.rooms || []).filter(function (x) { return x.id !== id; });
+                const res = await apiSaveExamRooms({ teacherName: state.session.teacherName, pin: state.session.pin, rows: next });
+                if (!res || !res.ok) return { error: (res && res.error) || 'Could not delete room.' };
+                state.examOps.rooms = res.rooms || next;
+                renderExamOpsAllPanels();
+                showToast('Deleted Exam Room.', 'info');
+                return { ok: true };
+              }
+            });
+          }
+        });
+      }
+
+      if (el.opsDutiesList) {
+        el.opsDutiesList.addEventListener('click', function (e) {
+          const editBtn = e.target.closest('.duty-edit-btn');
+          if (editBtn) {
+            const id = editBtn.getAttribute('data-duty-edit');
+            const rec = (state.examOps.duties || []).find(function (x) { return x.id === id; });
+            if (rec) openExamDutyModal(rec);
+            return;
+          }
+          const delBtn = e.target.closest('.duty-del-btn');
+          if (delBtn) {
+            const id = delBtn.getAttribute('data-duty-del');
+            const rec = (state.examOps.duties || []).find(function (x) { return x.id === id; });
+            if (!rec) return;
+            openDeleteConfirmDialog({
+              title: 'Remove Duty Assignment?',
+              message: 'Remove ' + rec.teacher + '\'s duty for ' + formatIsoDateNice(rec.date) + '?',
+              detailsHtml: '<div><strong>Teacher:</strong> ' + escapeHtml(rec.teacher) + '</div><div><strong>Duty:</strong> ' + escapeHtml(rec.dutyType) + ' (' + escapeHtml(rec.location) + ')</div>',
+              confirmLabel: 'Remove Duty',
+              onConfirm: async function () {
+                const next = (state.examOps.duties || []).filter(function (x) { return x.id !== id; });
+                const res = await apiSaveExamDuties({ teacherName: state.session.teacherName, pin: state.session.pin, rows: next });
+                if (!res || !res.ok) return { error: (res && res.error) || 'Could not remove duty.' };
+                state.examOps.duties = res.duties || next;
+                renderExamOpsAllPanels();
+                showToast('Removed duty assignment.', 'info');
+                return { ok: true };
+              }
+            });
+          }
+        });
       }
 
       // =========================================================================
