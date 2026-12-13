@@ -35,6 +35,9 @@
     :root {
       color-scheme: light;
     }
+    html {
+      scrollbar-gutter: stable;
+    }
     html, body {
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: contain;
@@ -1001,21 +1004,136 @@
     <!-- ========================================================= -->
     <section id="screen-exam-policy" class="hidden flex-1 flex flex-col">
       <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-4 bottom-nav-pad">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 id="examPolicyHeading" class="text-base sm:text-lg font-bold tracking-tight text-slate-900">Exams Management</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Term weights, two-stage Entry &amp; Result locks, and bulk paper max marks</p>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <h2 id="examPolicyHeading" class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-snug">Exams Management</h2>
+            <p class="text-xs text-slate-500 mt-0.5 leading-snug">DateSheet, Exam Rooms, Duty Roster, Syllabus, Terms &amp; Locks</p>
           </div>
         </div>
         <div id="examPolicySettingsSubtabs" class="flex items-center gap-1 border-b border-slate-200/80 overflow-x-auto no-scrollbar">
-          <button type="button" data-exams-jump="datesheet" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition">DateSheet</button>
-          <button type="button" data-exams-jump="rooms" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition">Exam Rooms</button>
-          <button type="button" data-exams-jump="duties" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition">Duty Roster</button>
-          <button type="button" data-exams-jump="syllabus" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition">Syllabus</button>
-          <button type="button" data-exams-jump="policy" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 whitespace-nowrap transition">Policy &amp; Locks</button>
+          <button type="button" data-exams-jump="datesheet" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
+            <span>DateSheet</span>
+            <span id="policyDsCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 tabular-nums">0</span>
+          </button>
+          <button type="button" data-exams-jump="rooms" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
+            <span>Exam Rooms</span>
+            <span id="policyRoomsCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 tabular-nums">0</span>
+          </button>
+          <button type="button" data-exams-jump="duties" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
+            <span>Duty Roster</span>
+            <span id="policyDutiesCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 tabular-nums">0</span>
+          </button>
+          <button type="button" data-exams-jump="syllabus" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
+            <span>Syllabus</span>
+          </button>
+          <button type="button" data-exams-jump="policy" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 flex items-center gap-1.5 whitespace-nowrap transition">
+            <span>Policy &amp; Locks</span>
+          </button>
         </div>
 
-        <!-- Card 0: Academic Sessions & Exam Terms (Multi-Term Workbook Manager) -->
+        <!-- Card 1 (Top Priority): Two-Stage Protection (Lock Entries vs Lock Result) -->
+        <div id="resultLocksPolicyCard" class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Two-Stage Exam Protection (Lock Entries &amp; Lock Result)</div>
+              <p class="text-xs text-slate-500 mt-0.5"><strong>Lock Entries</strong> freezes teachers after deadline (Exam Office can still moderate). <strong>Lock Result</strong> seals the final result as read-only for <em>everyone</em> — only <strong>Headmaster or Admin</strong> can unlock a sealed result.</p>
+            </div>
+            <span id="policyLockSummaryPill" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 whitespace-nowrap shrink-0">0 locked</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-0.5">
+            <button id="lockAllClassesBtn" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">🔒 Lock All Entries</button>
+            <button id="unlockAllClassesBtn" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-700 text-xs font-semibold shadow-2xs transition disabled:opacity-50">🔓 Unlock All</button>
+            <button id="sealAllResultsBtn" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">🛡️ Seal All Official Results</button>
+          </div>
+          <!-- Per-Class Inline Lock Controls -->
+          <div id="policyPerClassLocksList" class="rounded-xl border border-slate-200/80 divide-y divide-slate-100 overflow-hidden"></div>
+        </div>
+
+        <!-- Middle Row: Examination Rules & Bulk Paper Max (2-Column Desktop Grid) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+          <!-- Card 2: Exam & Weighting Rules -->
+          <form id="examPolicyForm" class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] p-5 space-y-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Examination &amp; Grading Rules</div>
+
+            <div>
+              <label for="bdExamName" class="block text-xs font-semibold text-slate-600 mb-1">Exam Name</label>
+              <input id="bdExamName" type="text" placeholder="e.g. Autumn Examination" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="bdSession" class="block text-xs font-semibold text-slate-600 mb-1">Academic Session</label>
+                <input id="bdSession" type="text" placeholder="e.g. 2025–2026" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+              </div>
+              <div>
+                <label for="bdResultDate" class="block text-xs font-semibold text-slate-600 mb-1">Result Date</label>
+                <input id="bdResultDate" type="date" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+              </div>
+              <div>
+                <label for="bdPassPct" class="block text-xs font-semibold text-slate-600 mb-1">Pass Percentage (%)</label>
+                <input id="bdPassPct" type="text" inputmode="numeric" placeholder="33" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-bold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-sky-50/70 border border-sky-200/80 p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-sky-950 leading-snug">System-Wide Term Weighting (Spring + Autumn)</span>
+                <span id="policyWeightSumBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 tabular-nums whitespace-nowrap shrink-0">Total: 100%</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="bdSem1Weight" class="block text-[11px] font-semibold text-sky-800 mb-1">Spring Weight (%)</label>
+                  <input id="bdSem1Weight" type="text" inputmode="numeric" placeholder="45" class="w-full min-h-[40px] px-3 rounded-xl border border-sky-200 bg-white text-sm font-bold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500" />
+                </div>
+                <div>
+                  <label for="bdSem2Weight" class="block text-[11px] font-semibold text-sky-800 mb-1">Autumn Weight (%)</label>
+                  <input id="bdSem2Weight" type="text" inputmode="numeric" placeholder="55" class="w-full min-h-[40px] px-3 rounded-xl border border-sky-200 bg-white text-sm font-bold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500" />
+                </div>
+              </div>
+              <p class="text-[11px] text-sky-800/80">Teachers can enter raw paper marks out of any custom Paper Max — the sheet automatically scales marks to the Autumn policy weight.</p>
+            </div>
+
+            <div id="examPolicyError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
+
+            <div class="flex justify-end pt-1">
+              <button id="saveExamPolicyBtn" type="submit" class="w-full sm:w-auto min-h-[42px] px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-2xs flex items-center justify-center gap-2 transition disabled:opacity-60">
+                <span id="saveExamPolicyLabel">Save Exam Policy</span>
+                <svg id="saveExamPolicySpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+              </button>
+            </div>
+          </form>
+
+          <!-- Card 3: Bulk Paper Max Marks -->
+          <form id="bulkMaxForm" class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] p-5 space-y-4">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Bulk Paper Max Marks</div>
+              <p class="text-xs text-slate-500 mt-0.5">Set one Row 4 Paper Max Marks value across all subjects in one click without changing weighted formulas.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[1.5fr_1fr] gap-3">
+              <div>
+                <label for="bulkMaxScope" class="block text-xs font-semibold text-slate-600 mb-1">Apply To</label>
+                <select id="bulkMaxScope" class="w-full min-h-[42px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"></select>
+              </div>
+              <div>
+                <label for="bulkMaxInput" class="block text-xs font-semibold text-slate-600 mb-1">Paper Max Marks</label>
+                <input id="bulkMaxInput" type="text" inputmode="numeric" required placeholder="e.g. 55 or 100" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-bold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+              </div>
+            </div>
+
+            <div id="bulkMaxError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
+
+            <div class="flex justify-end">
+              <button id="cancelBulkMaxBtn" type="button" class="hidden"></button>
+              <button id="saveBulkMaxBtn" type="submit" class="w-full sm:w-auto min-h-[42px] px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-2xs flex items-center justify-center gap-2 transition disabled:opacity-60">
+                <span id="saveBulkMaxLabel">Apply Max Marks</span>
+                <svg id="saveBulkMaxSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Card 4: Academic Sessions & Exam Terms (Multi-Term Workbook Manager) -->
         <div id="examTermsManagerCard" class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] p-5 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
@@ -1108,105 +1226,6 @@
 
             <div id="examTermsError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2 text-xs text-rose-700 font-medium"></div>
           </div>
-        </div>
-
-        <!-- Card 1: Exam & Weighting Rules -->
-        <form id="examPolicyForm" class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] p-5 space-y-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Examination &amp; Grading Rules</div>
-
-          <div>
-            <label for="bdExamName" class="block text-xs font-semibold text-slate-600 mb-1">Exam Name</label>
-            <input id="bdExamName" type="text" placeholder="e.g. Autumn Examination" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label for="bdSession" class="block text-xs font-semibold text-slate-600 mb-1">Academic Session</label>
-              <input id="bdSession" type="text" placeholder="e.g. 2025–2026" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
-            </div>
-            <div>
-              <label for="bdResultDate" class="block text-xs font-semibold text-slate-600 mb-1">Result Date</label>
-              <input id="bdResultDate" type="date" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
-            </div>
-            <div>
-              <label for="bdPassPct" class="block text-xs font-semibold text-slate-600 mb-1">Pass Percentage (%)</label>
-              <input id="bdPassPct" type="text" inputmode="numeric" placeholder="33" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-bold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
-            </div>
-          </div>
-
-          <div class="rounded-xl bg-sky-50/70 border border-sky-200/80 p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-sky-950 leading-snug">System-Wide Term Weighting (Spring + Autumn)</span>
-              <span id="policyWeightSumBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 tabular-nums whitespace-nowrap shrink-0">Total: 100%</span>
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label for="bdSem1Weight" class="block text-[11px] font-semibold text-sky-800 mb-1">Spring Weight (%)</label>
-                <input id="bdSem1Weight" type="text" inputmode="numeric" placeholder="45" class="w-full min-h-[40px] px-3 rounded-xl border border-sky-200 bg-white text-sm font-bold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500" />
-              </div>
-              <div>
-                <label for="bdSem2Weight" class="block text-[11px] font-semibold text-sky-800 mb-1">Autumn Weight (%)</label>
-                <input id="bdSem2Weight" type="text" inputmode="numeric" placeholder="55" class="w-full min-h-[40px] px-3 rounded-xl border border-sky-200 bg-white text-sm font-bold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500" />
-              </div>
-            </div>
-            <p class="text-[11px] text-sky-800/80">Teachers can enter raw paper marks out of any custom Paper Max — the sheet automatically scales marks to the Autumn policy weight.</p>
-          </div>
-
-          <div id="examPolicyError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
-
-          <div class="flex justify-end pt-1">
-            <button id="saveExamPolicyBtn" type="submit" class="w-full sm:w-auto min-h-[42px] px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-2xs flex items-center justify-center gap-2 transition disabled:opacity-60">
-              <span id="saveExamPolicyLabel">Save Exam Policy</span>
-              <svg id="saveExamPolicySpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
-            </button>
-          </div>
-        </form>
-
-        <!-- Card 2: Bulk Paper Max Marks -->
-        <form id="bulkMaxForm" class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] p-5 space-y-4">
-          <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Bulk Paper Max Marks</div>
-            <p class="text-xs text-slate-500 mt-0.5">Set one Row 4 Paper Max Marks value across all subjects in one click without changing weighted formulas.</p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-[1.6fr_1fr] gap-3">
-            <div>
-              <label for="bulkMaxScope" class="block text-xs font-semibold text-slate-600 mb-1">Apply To</label>
-              <select id="bulkMaxScope" class="w-full min-h-[42px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"></select>
-            </div>
-            <div>
-              <label for="bulkMaxInput" class="block text-xs font-semibold text-slate-600 mb-1">Paper Max Marks</label>
-              <input id="bulkMaxInput" type="text" inputmode="numeric" required placeholder="e.g. 55 or 100" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-bold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
-            </div>
-          </div>
-
-          <div id="bulkMaxError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
-
-          <div class="flex justify-end">
-            <button id="cancelBulkMaxBtn" type="button" class="hidden"></button>
-            <button id="saveBulkMaxBtn" type="submit" class="w-full sm:w-auto min-h-[42px] px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-2xs flex items-center justify-center gap-2 transition disabled:opacity-60">
-              <span id="saveBulkMaxLabel">Apply Max Marks</span>
-              <svg id="saveBulkMaxSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
-            </button>
-          </div>
-        </form>
-
-        <!-- Card 3: Two-Stage Protection (Lock Entries vs Lock Result) -->
-        <div id="resultLocksPolicyCard" class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] p-5 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Two-Stage Exam Protection (Lock Entries &amp; Lock Result)</div>
-              <p class="text-xs text-slate-500 mt-0.5"><strong>Lock Entries</strong> freezes teachers after deadline (Exam Office can still moderate). <strong>Lock Result</strong> seals the final result as read-only for <em>everyone</em> — only <strong>Headmaster or Admin</strong> can unlock a sealed result.</p>
-            </div>
-            <span id="policyLockSummaryPill" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 whitespace-nowrap shrink-0">0 locked</span>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 pt-0.5">
-            <button id="lockAllClassesBtn" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">🔒 Lock All Entries</button>
-            <button id="unlockAllClassesBtn" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-700 text-xs font-semibold shadow-2xs transition disabled:opacity-50">🔓 Unlock All</button>
-            <button id="sealAllResultsBtn" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">🛡️ Seal All Official Results</button>
-          </div>
-          <!-- Per-Class Inline Lock Controls -->
-          <div id="policyPerClassLocksList" class="rounded-xl border border-slate-200/80 divide-y divide-slate-100 overflow-hidden"></div>
         </div>
       </main>
     </section>
@@ -1315,7 +1334,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="min-w-0">
             <h2 id="examOpsTitle" class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-snug">Exams Management</h2>
-            <p id="examOpsSubtitle" class="text-xs text-slate-500 mt-0.5 leading-snug">Fast inline DateSheet matrix, Exam Rooms, Rotating Duty Roster, Syllabus &amp; Locks</p>
+            <p id="examOpsSubtitle" class="text-xs text-slate-500 mt-0.5 leading-snug">DateSheet, Exam Rooms, Duty Roster, Syllabus, Terms &amp; Locks</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button id="examOpsDateSheetPdfBtn" type="button" class="min-h-[36px] px-3 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200/90 hover:border-indigo-200 text-slate-700 hover:text-indigo-700 text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition disabled:opacity-50">
@@ -2876,6 +2895,9 @@
 
         examPolicyHeading: document.getElementById('examPolicyHeading'),
         examPolicySettingsSubtabs: document.getElementById('examPolicySettingsSubtabs'),
+        policyDsCountBadge: document.getElementById('policyDsCountBadge'),
+        policyRoomsCountBadge: document.getElementById('policyRoomsCountBadge'),
+        policyDutiesCountBadge: document.getElementById('policyDutiesCountBadge'),
         examTermsManagerCard: document.getElementById('examTermsManagerCard'),
         activeTermBadge: document.getElementById('activeTermBadge'),
         examTermsList: document.getElementById('examTermsList'),
@@ -4762,6 +4784,8 @@
         if (el.opsPanelDuties) el.opsPanelDuties.classList.toggle('hidden', !isMgr || next !== 'duties');
         if (el.opsPanelSyllabus) el.opsPanelSyllabus.classList.toggle('hidden', next !== 'syllabus');
         if (el.opsPanelMyDuties) el.opsPanelMyDuties.classList.toggle('hidden', isMgr || next !== 'my-duties');
+        if (el.examOpsDateSheetPdfBtn) el.examOpsDateSheetPdfBtn.classList.toggle('hidden', next !== 'datesheet');
+        if (el.examOpsAllDutiesPdfBtn) el.examOpsAllDutiesPdfBtn.classList.toggle('hidden', !isMgr || next !== 'duties');
 
         if (el.examOpsTabsBar) {
           el.examOpsTabsBar.querySelectorAll('[data-ops-tab]').forEach(function (btn) {
@@ -4800,10 +4824,16 @@
         if (el.opsDateSheetCountBadge) el.opsDateSheetCountBadge.textContent = String(dsRows.length);
         if (el.opsRoomsCountBadge) el.opsRoomsCountBadge.textContent = String(rooms.length);
         if (el.opsDutiesCountBadge) el.opsDutiesCountBadge.textContent = String(duties.length);
+        if (el.policyDsCountBadge) el.policyDsCountBadge.textContent = String(dsRows.length);
+        if (el.policyRoomsCountBadge) el.policyRoomsCountBadge.textContent = String(rooms.length);
+        if (el.policyDutiesCountBadge) el.policyDutiesCountBadge.textContent = String(duties.length);
         if (el.opsMyDutiesCountBadge) el.opsMyDutiesCountBadge.textContent = String(duties.length);
-        if (el.examOpsDateSheetPdfBtn) el.examOpsDateSheetPdfBtn.disabled = dsRows.length === 0;
+        if (el.examOpsDateSheetPdfBtn) {
+          el.examOpsDateSheetPdfBtn.classList.toggle('hidden', state.examOps.activeTab !== 'datesheet');
+          el.examOpsDateSheetPdfBtn.disabled = dsRows.length === 0;
+        }
         if (el.examOpsAllDutiesPdfBtn) {
-          el.examOpsAllDutiesPdfBtn.classList.toggle('hidden', !isMgr);
+          el.examOpsAllDutiesPdfBtn.classList.toggle('hidden', !isMgr || state.examOps.activeTab !== 'duties');
           el.examOpsAllDutiesPdfBtn.disabled = duties.length === 0;
         }
         if (el.opsDateSheetMgrBar) el.opsDateSheetMgrBar.classList.toggle('hidden', !isMgr);
@@ -5383,7 +5413,7 @@
         if (el.examOpsTitle) el.examOpsTitle.textContent = isMgr ? 'Exams Management' : 'My Exam Schedule & Duties';
         if (el.examOpsSubtitle) {
           el.examOpsSubtitle.textContent = isMgr
-            ? 'Zero-modal inline DateSheet matrix, Exam Rooms, Rotating Duty Roster, Syllabus & Locks'
+            ? 'DateSheet, Exam Rooms, Duty Roster, Syllabus, Terms & Locks'
             : 'View your assigned exam rooms, DateSheet & class Syllabus';
         }
         if (!isMgr && state.examOps.activeTab !== 'datesheet' && state.examOps.activeTab !== 'syllabus') {
@@ -10316,6 +10346,9 @@
         populateBulkMaxScope();
         updatePolicyLockSummaryUI();
         renderExamRegistryUI();
+        if (el.policyDsCountBadge) el.policyDsCountBadge.textContent = String((state.examOps.dsGridRows || []).length);
+        if (el.policyRoomsCountBadge) el.policyRoomsCountBadge.textContent = String((state.examOps.rooms || []).length);
+        if (el.policyDutiesCountBadge) el.policyDutiesCountBadge.textContent = String((state.examOps.duties || []).length);
         if (el.examPolicyHeading) el.examPolicyHeading.textContent = 'Exams Management';
         if (el.examPolicySettingsSubtabs) el.examPolicySettingsSubtabs.classList.remove('hidden');
         if (el.examPolicyError) el.examPolicyError.classList.add('hidden');
