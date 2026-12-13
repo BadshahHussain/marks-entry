@@ -366,6 +366,39 @@
             <button id="regAutoSignInBtn" type="button" class="flex-[1.2] min-h-[44px] px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-2xs transition">Sign In to My School Now →</button>
           </div>
         </div>
+
+        <!-- Step 2B: Pending Platform Approval Card (Default Safe Mode — Zero Drive File Created Yet) -->
+        <div id="regSchoolPendingCard" class="hidden bg-white rounded-3xl border border-amber-200/90 shadow-[0_8px_32px_rgba(15,23,42,0.06)] p-5 sm:p-6 space-y-4">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center shrink-0 text-lg font-bold">⏳</div>
+            <div class="min-w-0">
+              <h2 id="regPendSchoolTitle" class="text-lg font-bold text-slate-900 leading-snug">Trial Request Submitted!</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Pending quick verification by ExamSuite Platform Admin before activating your private Google Sheet.</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-500 font-medium">Reference / School Code</span>
+              <span id="regPendCode" class="font-mono font-bold text-indigo-700 bg-indigo-50 border border-indigo-200/80 px-2.5 py-0.5 rounded-lg">SCH-0000</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-500 font-medium">Admin / Headmaster</span>
+              <span id="regPendAdmin" class="font-bold text-slate-900">—</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-500 font-medium">Status</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-800">Pending Approval</span>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-slate-600 leading-relaxed">Once approved, ExamSuite Admin will send your <strong>6-digit Admin PIN</strong> and direct school login link to your WhatsApp number.</p>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <a id="regPendWaVerifyLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 min-h-[44px] px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs flex items-center justify-center transition">Message on WhatsApp for Fast Approval</a>
+            <button id="regPendDoneBtn" type="button" class="min-h-[44px] px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 transition">Back to Sign In</button>
+          </div>
+        </div>
       </div>
 
       <footer class="text-center text-[11px] text-slate-400 pt-6 safe-bottom">ExamSuite · Isolated Google Sheet per School · Zero Server Lock-In</footer>
@@ -441,6 +474,19 @@
       </header>
 
       <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-10 space-y-4">
+        <!-- Newly Approved School Credentials Banner (1-Tap WhatsApp Welcome & PIN!) -->
+        <div id="platApprovedBanner" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0 space-y-0.5">
+            <div id="platApprovedTitle" class="text-sm font-bold text-emerald-950">School Approved &amp; Sheet Created!</div>
+            <div id="platApprovedDetails" class="text-xs text-emerald-800 font-mono">Code: — · Admin PIN: —</div>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap shrink-0">
+            <button id="platApprovedCopyPinBtn" type="button" class="min-h-[34px] px-3 rounded-xl bg-white hover:bg-emerald-100 border border-emerald-200 text-xs font-semibold text-emerald-900">Copy PIN</button>
+            <a id="platApprovedWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="min-h-[34px] px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center shadow-2xs">Send Welcome &amp; PIN on WhatsApp</a>
+            <button id="platApprovedDismissBtn" type="button" class="p-1.5 rounded-lg text-emerald-700 hover:bg-emerald-100 text-xs font-bold">✕</button>
+          </div>
+        </div>
+
         <!-- TAB 1: OVERVIEW -->
         <div id="platPanelOverview" class="space-y-4">
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -494,6 +540,7 @@
             <div class="flex items-center gap-1.5 flex-wrap">
               <div id="platSchoolFilterBar" class="flex items-center gap-1 flex-wrap">
                 <button type="button" data-plat-filter="ALL" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">All</button>
+                <button type="button" data-plat-filter="Pending" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:text-slate-900 inline-flex items-center gap-1 transition"><span>Pending</span><span id="platPendingFilterBadge" class="hidden px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-[10px] font-bold">0</span></button>
                 <button type="button" data-plat-filter="Active" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:text-slate-900 transition">Active</button>
                 <button type="button" data-plat-filter="Trial" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:text-slate-900 transition">Trial</button>
                 <button type="button" data-plat-filter="Expired" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:text-slate-900 transition">Expired</button>
@@ -593,6 +640,13 @@
               <label for="platCfgSupportWa" class="block text-[11px] font-semibold text-slate-600 mb-1">ExamSuite Support WhatsApp Number</label>
               <input id="platCfgSupportWa" type="tel" placeholder="e.g. 0300-1234567" class="w-full min-h-[38px] px-3 rounded-lg border border-slate-200 text-xs font-medium text-slate-900" />
               <p class="text-[11px] text-slate-400 mt-1">Used automatically in school renewal buttons when a trial or subscription is expiring.</p>
+            </div>
+            <div>
+              <label for="platCfgRequireApproval" class="block text-[11px] font-semibold text-slate-600 mb-1">New School Onboarding Mode</label>
+              <select id="platCfgRequireApproval" class="w-full min-h-[38px] px-2.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-900">
+                <option value="TRUE">Require Platform Approval (Recommended — Protects Google Drive)</option>
+                <option value="FALSE">Instant Auto-Provision (Creates Sheet Immediately)</option>
+              </select>
             </div>
             <div>
               <label for="platCfgTemplateId" class="block text-[11px] font-semibold text-slate-600 mb-1">Custom Template Workbook ID <span class="font-normal text-slate-400">(Optional)</span></label>
@@ -3166,6 +3220,20 @@
         regCopyLinkBtn: document.getElementById('regCopyLinkBtn'),
         regShareWaBtn: document.getElementById('regShareWaBtn'),
         regAutoSignInBtn: document.getElementById('regAutoSignInBtn'),
+        regSchoolPendingCard: document.getElementById('regSchoolPendingCard'),
+        regPendSchoolTitle: document.getElementById('regPendSchoolTitle'),
+        regPendCode: document.getElementById('regPendCode'),
+        regPendAdmin: document.getElementById('regPendAdmin'),
+        regPendWaVerifyLink: document.getElementById('regPendWaVerifyLink'),
+        regPendDoneBtn: document.getElementById('regPendDoneBtn'),
+        platApprovedBanner: document.getElementById('platApprovedBanner'),
+        platApprovedTitle: document.getElementById('platApprovedTitle'),
+        platApprovedDetails: document.getElementById('platApprovedDetails'),
+        platApprovedCopyPinBtn: document.getElementById('platApprovedCopyPinBtn'),
+        platApprovedWaBtn: document.getElementById('platApprovedWaBtn'),
+        platApprovedDismissBtn: document.getElementById('platApprovedDismissBtn'),
+        platPendingFilterBadge: document.getElementById('platPendingFilterBadge'),
+        platCfgRequireApproval: document.getElementById('platCfgRequireApproval'),
         openPlatformLoginBtn: document.getElementById('openPlatformLoginBtn'),
         screenPlatformLogin: document.getElementById('screen-platform-login'),
         backFromPlatLoginBtn: document.getElementById('backFromPlatLoginBtn'),
@@ -8470,9 +8538,14 @@
       function openRegisterSchoolScreen() {
         if (el.regSchoolFormCard) el.regSchoolFormCard.classList.remove('hidden');
         if (el.regSchoolSuccessCard) el.regSchoolSuccessCard.classList.add('hidden');
+        if (el.regSchoolPendingCard) el.regSchoolPendingCard.classList.add('hidden');
         if (el.regSchoolError) el.regSchoolError.classList.add('hidden');
         const y = new Date().getFullYear();
         if (el.regExamSession && !el.regExamSession.value) el.regExamSession.value = y + '-' + (y + 1);
+        const isPlatDirect = Boolean(state.platform && state.platform.userName && state.platform.pin);
+        if (el.regSchoolSubmitLabel) {
+          el.regSchoolSubmitLabel.textContent = isPlatDirect ? 'Create School Workspace Now (Platform Admin)' : 'Request 14-Day Free Trial';
+        }
         showScreen('register-school', { skipHistory: true });
         if (el.regSchoolName) el.regSchoolName.focus();
       }
@@ -8480,8 +8553,15 @@
       if (el.openRegisterSchoolBtn) el.openRegisterSchoolBtn.addEventListener('click', openRegisterSchoolScreen);
       if (el.backFromRegSchoolBtn) {
         el.backFromRegSchoolBtn.addEventListener('click', function () {
-          showScreen('login', { skipHistory: true });
+          if (state.platform && state.platform.userName && state.platform.data) {
+            showScreen('platform-console', { skipHistory: true });
+          } else {
+            showScreen('login', { skipHistory: true });
+          }
         });
+      }
+      if (el.regPendDoneBtn) {
+        el.regPendDoneBtn.addEventListener('click', function () { showScreen('login', { skipHistory: true }); });
       }
       if (el.regClassPresets) {
         el.regClassPresets.addEventListener('click', function (e) {
@@ -8508,21 +8588,41 @@
           if (adminName.length < 2) { el.regSchoolError.textContent = 'Please enter the Admin / Headmaster Name.'; el.regSchoolError.classList.remove('hidden'); return; }
           if (normalizeClientPhone(phone).length < 10) { el.regSchoolError.textContent = 'Please enter a valid WhatsApp / Mobile Number.'; el.regSchoolError.classList.remove('hidden'); return; }
 
+          const isPlatDirect = Boolean(state.platform && state.platform.userName && state.platform.pin);
           el.regSchoolSubmitBtn.disabled = true;
-          el.regSchoolSubmitLabel.textContent = 'Creating private Google Sheet...';
+          el.regSchoolSubmitLabel.textContent = isPlatDirect ? 'Creating private Google Sheet...' : 'Submitting request...';
           el.regSchoolSpinner.classList.remove('hidden');
           try {
-            const res = await apiRegisterSchool({
+            const reqBody = {
               schoolName: schoolName, district: district, emisCode: emisCode,
               adminName: adminName, phone: phone, session: session, examName: examName,
               classes: classes, isTwoSemester: isTwoSemester, sem1Weight: 45, sem2Weight: 55
-            });
+            };
+            if (isPlatDirect) {
+              reqBody.platformUser = state.platform.userName;
+              reqBody.platformPin = state.platform.pin;
+            }
+            const res = await apiRegisterSchool(reqBody);
             if (!res || !res.ok) {
-              el.regSchoolError.textContent = (res && res.error) || 'Could not create school workspace.';
+              el.regSchoolError.textContent = (res && res.error) || 'Could not submit school registration.';
               el.regSchoolError.classList.remove('hidden');
               return;
             }
             state.lastRegisteredSchool = res;
+            if (res.pending) {
+              if (el.regPendSchoolTitle) el.regPendSchoolTitle.textContent = res.schoolName + ' — Request Submitted!';
+              if (el.regPendCode) el.regPendCode.textContent = res.schoolCode;
+              if (el.regPendAdmin) el.regPendAdmin.textContent = res.adminName;
+              if (el.regPendWaVerifyLink) {
+                const supPhone = normalizeClientPhone(res.supportWhatsApp || '');
+                const txt = 'Assalam-o-Alaikum ExamSuite Admin, I just submitted a 14-day Free Trial request:\n🏫 School: ' + res.schoolName + ' (' + res.district + ')\n👤 Admin: ' + res.adminName + '\n🔑 Code: ' + res.schoolCode + '\nPlease approve & send our 6-digit PIN. Thank you!';
+                el.regPendWaVerifyLink.href = (supPhone ? ('https://wa.me/' + supPhone + '?text=') : 'https://wa.me/?text=') + encodeURIComponent(txt);
+              }
+              if (el.regSchoolFormCard) el.regSchoolFormCard.classList.add('hidden');
+              if (el.regSchoolPendingCard) el.regSchoolPendingCard.classList.remove('hidden');
+              showToast('Trial request submitted! Pending Platform Admin approval.', 'success');
+              return;
+            }
             setActiveSchoolCode(res.schoolCode);
             const directLink = getDirectSchoolLoginUrl(res.schoolCode);
             if (el.regDoneSchoolTitle) el.regDoneSchoolTitle.textContent = res.schoolName + ' is Ready!';
@@ -8536,11 +8636,11 @@
             try { window.history.replaceState({}, '', window.location.pathname + '?school=' + encodeURIComponent(res.schoolCode)); } catch (hErr) {}
             showToast('Welcome to ExamSuite! Your school workspace is ready.', 'success');
           } catch (err) {
-            el.regSchoolError.textContent = 'Network error while creating school workspace. Please try again.';
+            el.regSchoolError.textContent = 'Network error while registering school. Please try again.';
             el.regSchoolError.classList.remove('hidden');
           } finally {
             el.regSchoolSubmitBtn.disabled = false;
-            el.regSchoolSubmitLabel.textContent = 'Create School Workspace (14-Day Free Trial)';
+            el.regSchoolSubmitLabel.textContent = isPlatDirect ? 'Create School Workspace Now (Platform Admin)' : 'Request 14-Day Free Trial';
             el.regSchoolSpinner.classList.add('hidden');
           }
         });
@@ -8634,6 +8734,7 @@
       }
 
       function getPlatformSchoolBadgeHtml(s) {
+        if (s.isPending || s.status === 'Pending') return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 border border-amber-300 text-amber-900">⏳ Pending Approval</span>';
         if (s.isSuspended) return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 border border-rose-200 text-rose-700">Suspended</span>';
         if (s.isReadOnlyExpired) return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 border border-rose-200 text-rose-700">Expired</span>';
         if (s.isLifetime) return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 border border-emerald-200 text-emerald-800">Lifetime</span>';
@@ -8648,9 +8749,11 @@
         const flt = state.platform.filter || 'ALL';
 
         const filtered = all.filter(function (s) {
-          if (flt === 'Active' && (s.isSuspended || s.isReadOnlyExpired || s.status === 'Trial')) return false;
-          if (flt === 'Trial' && (s.status !== 'Trial' || s.isReadOnlyExpired || s.isSuspended)) return false;
-          if (flt === 'Expired' && !s.isReadOnlyExpired) return false;
+          const isPend = Boolean(s.isPending || s.status === 'Pending');
+          if (flt === 'Pending' && !isPend) return false;
+          if (flt === 'Active' && (isPend || s.isSuspended || s.isReadOnlyExpired || s.status === 'Trial')) return false;
+          if (flt === 'Trial' && (isPend || s.status !== 'Trial' || s.isReadOnlyExpired || s.isSuspended)) return false;
+          if (flt === 'Expired' && (isPend || !s.isReadOnlyExpired)) return false;
           if (flt === 'Suspended' && !s.isSuspended) return false;
           if (q) {
             const hay = (s.schoolName + ' ' + s.schoolCode + ' ' + s.district + ' ' + s.headmasterName + ' ' + s.contactPhone).toLowerCase();
@@ -8665,13 +8768,14 @@
         }
 
         el.platSchoolsList.innerHTML = filtered.map(function (s) {
-          const isExp = state.platform.expandedSchoolCode === s.schoolCode;
+          const isPend = Boolean(s.isPending || s.status === 'Pending');
+          const isExp = !isPend && state.platform.expandedSchoolCode === s.schoolCode;
           const cleanPhone = normalizeClientPhone(s.contactPhone || '');
           const waMsg = 'Assalam-o-Alaikum ' + (s.headmasterName || 'Sir') + ', ExamSuite Support here regarding ' + s.schoolName + ' (' + s.schoolCode + ').';
           const waUrl = (cleanPhone ? ('https://wa.me/' + cleanPhone + '?text=') : 'https://wa.me/?text=') + encodeURIComponent(waMsg);
-          const expDate = s.isLifetime ? 'Never' : (s.subExpires || s.trialEnds || '—');
+          const expDate = isPend ? 'Awaiting approval' : (s.isLifetime ? 'Never' : (s.subExpires || s.trialEnds || '—'));
           return (
-            '<div class="p-3.5 sm:px-4 space-y-2.5 ' + (isExp ? 'bg-indigo-50/30' : 'hover:bg-slate-50/70') + ' transition">' +
+            '<div class="p-3.5 sm:px-4 space-y-2.5 ' + (isPend ? 'bg-amber-50/35' : (isExp ? 'bg-indigo-50/30' : 'hover:bg-slate-50/70')) + ' transition">' +
               '<div class="flex flex-wrap items-center justify-between gap-2.5">' +
                 '<div class="min-w-0 flex-1">' +
                   '<div class="flex items-center gap-1.5 flex-wrap">' +
@@ -8684,17 +8788,22 @@
                     '<span class="text-slate-300">·</span>' +
                     '<span>' + escapeHtml(s.plan || 'Trial') + '</span>' +
                     '<span class="text-slate-300">·</span>' +
-                    '<span>Exp: ' + escapeHtml(expDate) + '</span>' +
+                    '<span>' + escapeHtml(expDate) + '</span>' +
                     '<span class="text-slate-300">·</span>' +
                     '<span>' + escapeHtml(s.classesCount || '0') + ' classes</span>' +
                     (s.headmasterName ? ('<span class="text-slate-300">·</span><span>HM: ' + escapeHtml(s.headmasterName) + '</span>') : '') +
+                    (cleanPhone ? ('<span class="text-slate-300">·</span><span class="font-mono">+' + escapeHtml(cleanPhone) + '</span>') : '') +
                   '</div>' +
                 '</div>' +
                 '<div class="flex items-center gap-1.5 flex-wrap shrink-0">' +
-                  '<a href="' + escapeHtml(s.spreadsheetUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="min-h-[30px] px-2.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-700 inline-flex items-center">Sheet ↗</a>' +
-                  '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="min-h-[30px] px-2.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[11px] font-semibold text-emerald-800 inline-flex items-center">WhatsApp</a>' +
-                  '<button type="button" data-plat-open-school="' + escapeHtml(s.schoolCode) + '" class="plat-open-school-btn min-h-[30px] px-2.5 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200 text-[11px] font-semibold text-indigo-700 transition">Login ↗</button>' +
-                  '<button type="button" data-plat-manage="' + escapeHtml(s.schoolCode) + '" class="plat-manage-btn min-h-[30px] px-2.5 rounded-lg text-[11px] font-semibold border transition ' + (isExp ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white hover:bg-slate-100 border-slate-200 text-slate-700') + '">' + (isExp ? 'Close' : 'Manage') + '</button>' +
+                  (isPend
+                    ? '<button type="button" data-plat-approve="' + escapeHtml(s.schoolCode) + '" class="plat-approve-btn min-h-[32px] px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold shadow-2xs transition">✓ Approve &amp; Create Sheet</button>' +
+                      '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="min-h-[32px] px-2.5 rounded-lg bg-white hover:bg-emerald-50 border border-slate-200 text-[11px] font-semibold text-emerald-700 inline-flex items-center">WhatsApp</a>' +
+                      '<button type="button" data-plat-reject="' + escapeHtml(s.schoolCode) + '" class="plat-reject-btn min-h-[32px] px-2.5 rounded-lg bg-white hover:bg-rose-50 border border-rose-200 text-[11px] font-semibold text-rose-600 transition">× Reject</button>'
+                    : '<a href="' + escapeHtml(s.spreadsheetUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="min-h-[30px] px-2.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-700 inline-flex items-center">Sheet ↗</a>' +
+                      '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="min-h-[30px] px-2.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[11px] font-semibold text-emerald-800 inline-flex items-center">WhatsApp</a>' +
+                      '<button type="button" data-plat-open-school="' + escapeHtml(s.schoolCode) + '" class="plat-open-school-btn min-h-[30px] px-2.5 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200 text-[11px] font-semibold text-indigo-700 transition">Login ↗</button>' +
+                      '<button type="button" data-plat-manage="' + escapeHtml(s.schoolCode) + '" class="plat-manage-btn min-h-[30px] px-2.5 rounded-lg text-[11px] font-semibold border transition ' + (isExp ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white hover:bg-slate-100 border-slate-200 text-slate-700') + '">' + (isExp ? 'Close' : 'Manage') + '</button>') +
                 '</div>' +
               '</div>' +
               (isExp
@@ -8738,8 +8847,12 @@
         if (el.platKpiTotalSub) el.platKpiTotalSub.textContent = (k.totalClasses || 0) + ' classes tracked';
         if (el.platKpiActivePaid) el.platKpiActivePaid.textContent = String((k.activePaidCount || 0) + (k.lifetimeCount || 0));
         if (el.platKpiActiveSub) el.platKpiActiveSub.textContent = (k.activePaidCount || 0) + ' paid · ' + (k.lifetimeCount || 0) + ' lifetime';
-        if (el.platKpiTrials) el.platKpiTrials.textContent = String(k.trialCount || 0);
-        if (el.platKpiTrialsSub) el.platKpiTrialsSub.textContent = (k.expiringSoonCount || 0) + ' expiring ≤7d · ' + (k.expiredCount || 0) + ' expired';
+        if (el.platKpiTrials) el.platKpiTrials.textContent = String((k.trialCount || 0) + (k.pendingCount || 0));
+        if (el.platKpiTrialsSub) el.platKpiTrialsSub.textContent = (k.pendingCount || 0) + ' pending · ' + (k.expiringSoonCount || 0) + ' expiring · ' + (k.expiredCount || 0) + ' expired';
+        if (el.platPendingFilterBadge) {
+          el.platPendingFilterBadge.textContent = String(k.pendingCount || 0);
+          el.platPendingFilterBadge.classList.toggle('hidden', !(k.pendingCount > 0));
+        }
         if (el.platKpiEarnings) el.platKpiEarnings.textContent = formatPkr(k.totalEarningsPkr || 0);
         if (el.platKpiEarningsSub) el.platKpiEarningsSub.textContent = 'This month: ' + formatPkr(k.thisMonthEarningsPkr || 0);
         if (el.platYearEarningsPill) el.platYearEarningsPill.textContent = 'This year: ' + formatPkr(k.thisYearEarningsPkr || 0);
@@ -8768,20 +8881,24 @@
             el.platAttentionList.innerHTML = '<div class="px-4 py-6 text-center text-xs text-emerald-700 font-medium">All schools are healthy — zero urgent renewals.</div>';
           } else {
             el.platAttentionList.innerHTML = attn.map(function (s) {
+              const isPend = Boolean(s.isPending || s.status === 'Pending');
               const cleanPhone = normalizeClientPhone(s.contactPhone || '');
               const txt = 'Assalam-o-Alaikum ' + (s.headmasterName || 'Sir') + ', your ExamSuite ' + (s.plan || 'Trial') + ' for ' + s.schoolName + ' (' + s.schoolCode + ') ' + (s.isReadOnlyExpired ? 'has expired.' : ('ends in ' + s.daysRemaining + ' day(s).')) + ' Reply to renew via JazzCash / EasyPaisa / Bank Transfer.';
               const waUrl = (cleanPhone ? ('https://wa.me/' + cleanPhone + '?text=') : 'https://wa.me/?text=') + encodeURIComponent(txt);
               return (
-                '<div class="px-3.5 py-2.5 flex items-center justify-between gap-2">' +
+                '<div class="px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 ' + (isPend ? 'bg-amber-50/40' : '') + '">' +
                   '<div class="min-w-0">' +
                     '<div class="text-xs font-bold text-slate-900 truncate">' + escapeHtml(s.schoolName) + ' <span class="font-mono text-slate-400 font-normal">(' + escapeHtml(s.schoolCode) + ')</span></div>' +
-                    '<div class="text-[11px] ' + (s.isReadOnlyExpired ? 'text-rose-600 font-semibold' : 'text-amber-700 font-medium') + '">' +
-                      (s.isReadOnlyExpired ? 'Expired · Read-Only Mode' : ('Ends in ' + s.daysRemaining + ' day' + (s.daysRemaining === 1 ? '' : 's'))) +
+                    '<div class="text-[11px] ' + (isPend ? 'text-amber-800 font-semibold' : (s.isReadOnlyExpired ? 'text-rose-600 font-semibold' : 'text-amber-700 font-medium')) + '">' +
+                      (isPend ? ('⏳ New Trial Request · ' + escapeHtml(s.district || '') + ' · HM: ' + escapeHtml(s.headmasterName || '—')) : (s.isReadOnlyExpired ? 'Expired · Read-Only Mode' : ('Ends in ' + s.daysRemaining + ' day' + (s.daysRemaining === 1 ? '' : 's')))) +
                     '</div>' +
                   '</div>' +
                   '<div class="flex items-center gap-1.5 shrink-0">' +
-                    '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold">WhatsApp</a>' +
-                    '<button type="button" data-plat-ext="' + escapeHtml(s.schoolCode) + '" data-plat-days="14" class="plat-attn-ext-btn px-2 py-1 rounded-lg bg-white hover:bg-amber-50 border border-slate-200 text-[11px] font-semibold text-slate-700">+14d</button>' +
+                    (isPend
+                      ? '<button type="button" data-plat-approve="' + escapeHtml(s.schoolCode) + '" class="plat-approve-btn px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold">✓ Approve</button>' +
+                        '<button type="button" data-plat-reject="' + escapeHtml(s.schoolCode) + '" class="plat-reject-btn px-2 py-1 rounded-lg bg-white hover:bg-rose-50 border border-rose-200 text-[11px] font-semibold text-rose-600">×</button>'
+                      : '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold">WhatsApp</a>' +
+                        '<button type="button" data-plat-ext="' + escapeHtml(s.schoolCode) + '" data-plat-days="14" class="plat-attn-ext-btn px-2 py-1 rounded-lg bg-white hover:bg-amber-50 border border-slate-200 text-[11px] font-semibold text-slate-700">+14d</button>') +
                   '</div>' +
                 '</div>'
               );
@@ -8832,6 +8949,7 @@
         if (el.platCfgStdPkr) el.platCfgStdPkr.value = cfg.Standard_Yearly_PKR || '4000';
         if (el.platCfgProPkr) el.platCfgProPkr.value = cfg.Pro_Yearly_PKR || '8000';
         if (el.platCfgSupportWa) el.platCfgSupportWa.value = cfg.Support_WhatsApp || '';
+        if (el.platCfgRequireApproval) el.platCfgRequireApproval.value = String(cfg.Require_Approval || 'TRUE').toUpperCase() === 'FALSE' ? 'FALSE' : 'TRUE';
         if (el.platCfgTemplateId) el.platCfgTemplateId.value = cfg.Template_Workbook_ID || '';
       }
 
@@ -8942,8 +9060,78 @@
         }
       }
 
+      state.platform.lastApproved = null;
+
+      function showPlatformApprovedBanner(ap) {
+        if (!ap || !el.platApprovedBanner) return;
+        state.platform.lastApproved = ap;
+        const directLink = getDirectSchoolLoginUrl(ap.schoolCode);
+        if (el.platApprovedTitle) el.platApprovedTitle.textContent = '✓ Approved ' + ap.schoolName + ' — Private Sheet Created!';
+        if (el.platApprovedDetails) el.platApprovedDetails.textContent = 'Code: ' + ap.schoolCode + ' · Admin: ' + ap.adminName + ' · 6-Digit PIN: ' + ap.adminPin + ' · Trial until ' + (ap.trialEnds || '');
+        if (el.platApprovedWaBtn) {
+          const cleanPhone = normalizeClientPhone(ap.phone || '');
+          const msg = '*Welcome to ExamSuite!*\n\nAssalam-o-Alaikum *' + ap.adminName + '*,\nYour school *' + ap.schoolName + '* has been approved for a *' + (ap.trialDays || 14) + '-Day Free Trial* (valid until ' + (ap.trialEnds || '') + ').\n\n🏫 *School Code:* `' + ap.schoolCode + '`\n👤 *Admin Name:* ' + ap.adminName + '\n🔐 *6-Digit Admin PIN:* `' + ap.adminPin + '`\n🔗 *Direct Login Link:* ' + directLink + '\n\nShare the link with your staff once you add teachers inside School → Staff & PINs. Keep your Admin PIN confidential.';
+          el.platApprovedWaBtn.href = (cleanPhone ? ('https://wa.me/' + cleanPhone + '?text=') : 'https://wa.me/?text=') + encodeURIComponent(msg);
+        }
+        el.platApprovedBanner.classList.remove('hidden');
+      }
+
+      if (el.platApprovedDismissBtn) {
+        el.platApprovedDismissBtn.addEventListener('click', function () {
+          if (el.platApprovedBanner) el.platApprovedBanner.classList.add('hidden');
+        });
+      }
+      if (el.platApprovedCopyPinBtn) {
+        el.platApprovedCopyPinBtn.addEventListener('click', function () {
+          const pin = state.platform.lastApproved && state.platform.lastApproved.adminPin;
+          if (pin && navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(pin).then(function () { showToast('Copied 6-digit Admin PIN!', 'success'); }).catch(function () {});
+          }
+        });
+      }
+
+      async function runApprovePendingSchool(code, btnEl) {
+        if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Creating Sheet...'; }
+        showToast('Creating isolated Google Sheet for ' + code + '...', 'info');
+        try {
+          const res = await apiPlatformPost('platformApproveSchool', {
+            platformUser: state.platform.userName, platformPin: state.platform.pin, schoolCode: code
+          });
+          if (!res || !res.ok) { showToast((res && res.error) || 'Approval failed.', 'error'); return; }
+          state.platform.data = res;
+          renderPlatformConsole();
+          if (res.approvedSchool) showPlatformApprovedBanner(res.approvedSchool);
+          showToast('Approved ' + code + '! Send their 6-digit PIN via WhatsApp.', 'success');
+        } catch (err) {
+          showToast('Network error approving school.', 'error');
+        } finally {
+          if (btnEl) { btnEl.disabled = false; btnEl.textContent = '✓ Approve'; }
+        }
+      }
+
+      async function runRejectPendingSchool(code, btnEl) {
+        if (btnEl) btnEl.disabled = true;
+        try {
+          const res = await apiPlatformPost('platformRejectSchool', {
+            platformUser: state.platform.userName, platformPin: state.platform.pin, schoolCode: code
+          });
+          if (!res || !res.ok) { showToast((res && res.error) || 'Could not reject request.', 'error'); return; }
+          state.platform.data = res;
+          renderPlatformConsole();
+          showToast('Rejected & removed pending request ' + code + '.', 'info');
+        } catch (err) {
+          showToast('Network error rejecting request.', 'error');
+        } finally {
+          if (btnEl) btnEl.disabled = false;
+        }
+      }
+
       if (el.platAttentionList) {
         el.platAttentionList.addEventListener('click', function (e) {
+          const appBtn = e.target.closest('.plat-approve-btn');
+          if (appBtn) { runApprovePendingSchool(appBtn.getAttribute('data-plat-approve'), appBtn); return; }
+          const rejBtn = e.target.closest('.plat-reject-btn');
+          if (rejBtn) { runRejectPendingSchool(rejBtn.getAttribute('data-plat-reject'), rejBtn); return; }
           const btn = e.target.closest('.plat-attn-ext-btn');
           if (!btn) return;
           const code = btn.getAttribute('data-plat-ext');
@@ -8954,6 +9142,10 @@
 
       if (el.platSchoolsList) {
         el.platSchoolsList.addEventListener('click', function (e) {
+          const appBtn = e.target.closest('.plat-approve-btn');
+          if (appBtn) { runApprovePendingSchool(appBtn.getAttribute('data-plat-approve'), appBtn); return; }
+          const rejBtn = e.target.closest('.plat-reject-btn');
+          if (rejBtn) { runRejectPendingSchool(rejBtn.getAttribute('data-plat-reject'), rejBtn); return; }
           const manageBtn = e.target.closest('.plat-manage-btn');
           if (manageBtn) {
             const code = manageBtn.getAttribute('data-plat-manage');
@@ -9059,6 +9251,7 @@
               standardYearlyPkr: el.platCfgStdPkr.value,
               proYearlyPkr: el.platCfgProPkr.value,
               supportWhatsApp: el.platCfgSupportWa.value,
+              requireApproval: el.platCfgRequireApproval ? el.platCfgRequireApproval.value : 'TRUE',
               templateWorkbookId: el.platCfgTemplateId.value
             });
             if (!res || !res.ok) { showToast((res && res.error) || 'Could not save settings.', 'error'); return; }
