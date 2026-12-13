@@ -212,6 +212,13 @@
           </form>
         </div>
 
+        <!-- Self-Service School Registration CTA (14-Day Free Trial) -->
+        <div class="mt-4 text-center">
+          <button id="openRegisterSchoolBtn" type="button" class="w-full py-2.5 px-4 rounded-2xl bg-white/80 hover:bg-white border border-slate-200/90 hover:border-indigo-200 text-xs font-semibold text-slate-600 hover:text-indigo-700 shadow-2xs transition flex items-center justify-center gap-1.5">
+            <span>New school? Register for a <strong>14-Day Free Trial</strong> →</span>
+          </button>
+        </div>
+
         <!-- Subtle PWA Install Prompt on Login (shown only when installable & not yet installed) -->
         <div id="loginInstallWrap" class="hidden mt-4 text-center">
           <button id="loginInstallAppBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-indigo-50/70 border border-slate-200/90 hover:border-indigo-200 text-xs font-semibold text-slate-700 hover:text-indigo-700 shadow-2xs transition">
@@ -222,6 +229,142 @@
       </div>
 
       <footer class="text-center text-[11px] text-slate-400 pt-6 safe-bottom">ExamSuite · Multi-School Exam Platform · Synced with Google Sheets</footer>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 1B: SELF-SERVICE SCHOOL ONBOARDING (14-DAY TRIAL)  -->
+    <!-- ========================================================= -->
+    <section id="screen-register-school" class="hidden flex-1 flex flex-col justify-between px-4 sm:px-5 py-6 sm:py-8 bg-gradient-to-b from-white via-[#F4F7FA] to-indigo-50/35">
+      <div class="my-auto w-full max-w-[540px] mx-auto space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <button id="backFromRegSchoolBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-xs font-semibold text-slate-600 hover:text-slate-900 shadow-2xs transition">
+            <span>← Back to Sign In</span>
+          </button>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-emerald-800">14-Day Free Trial</span>
+        </div>
+
+        <!-- Step 1: Fast Registration Form -->
+        <div id="regSchoolFormCard" class="bg-white rounded-3xl border border-slate-200/80 shadow-[0_8px_32px_rgba(15,23,42,0.05)] p-5 sm:p-6 space-y-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">Register Your School on ExamSuite</h2>
+            <p class="text-xs text-slate-500 mt-0.5">We automatically create a private, isolated Google Sheet database for your school in ~15 seconds.</p>
+          </div>
+
+          <form id="regSchoolForm" class="space-y-3.5" novalidate>
+            <div>
+              <label for="regSchoolName" class="block text-xs font-semibold text-slate-600 mb-1">School Name *</label>
+              <input id="regSchoolName" type="text" required placeholder="e.g. Al-Falah Model High School" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="regSchoolDistrict" class="block text-xs font-semibold text-slate-600 mb-1">District / City *</label>
+                <input id="regSchoolDistrict" type="text" required placeholder="e.g. Malakand" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+              </div>
+              <div>
+                <label for="regSchoolEmis" class="block text-xs font-semibold text-slate-600 mb-1">EMIS / School Code <span class="font-normal text-slate-400">(Optional)</span></label>
+                <input id="regSchoolEmis" type="text" placeholder="e.g. 35690" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="regAdminName" class="block text-xs font-semibold text-slate-600 mb-1">Admin / Headmaster Name *</label>
+                <input id="regAdminName" type="text" required placeholder="e.g. Muhammad Tariq" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+              </div>
+              <div>
+                <label for="regAdminPhone" class="block text-xs font-semibold text-slate-600 mb-1">WhatsApp / Mobile Number *</label>
+                <input id="regAdminPhone" type="tel" inputmode="tel" required placeholder="e.g. 0300-1234567" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="regExamSession" class="block text-xs font-semibold text-slate-600 mb-1">Academic Session</label>
+                <input id="regExamSession" type="text" placeholder="e.g. 2026-2027" class="w-full min-h-[40px] px-3 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20" />
+              </div>
+              <div>
+                <label for="regExamName" class="block text-xs font-semibold text-slate-600 mb-1">First Exam / Term Name</label>
+                <input id="regExamName" type="text" value="Spring Examination" placeholder="e.g. Spring Examination" class="w-full min-h-[40px] px-3 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20" />
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-50/80 border border-slate-200/80 p-3.5 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <label for="regClassesInput" class="text-xs font-semibold text-slate-700">Starting Classes (up to 12)</label>
+                <div id="regClassPresets" class="flex items-center gap-1 flex-wrap">
+                  <button type="button" data-reg-preset="6th-A, 7th-A, 8th-A" class="px-2 py-0.5 rounded-md bg-white hover:bg-indigo-50 border border-slate-200 text-[10px] font-semibold text-slate-600 hover:text-indigo-700 transition">Middle (6–8)</button>
+                  <button type="button" data-reg-preset="6th-A, 7th-A, 8th-A, 9th-A, 10th-A" class="px-2 py-0.5 rounded-md bg-white hover:bg-indigo-50 border border-slate-200 text-[10px] font-semibold text-slate-600 hover:text-indigo-700 transition">High (6–10)</button>
+                  <button type="button" data-reg-preset="1st, 2nd, 3rd, 4th, 5th" class="px-2 py-0.5 rounded-md bg-white hover:bg-indigo-50 border border-slate-200 text-[10px] font-semibold text-slate-600 hover:text-indigo-700 transition">Primary (1–5)</button>
+                </div>
+              </div>
+              <input id="regClassesInput" type="text" value="6th-A, 7th-A, 8th-A" placeholder="Comma-separated, e.g. 6th-A, 7th-A, 8th-A" class="w-full min-h-[38px] px-3 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20" />
+              <div class="flex flex-wrap items-center gap-4 pt-0.5 text-xs text-slate-600">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                  <input id="regTwoSemRadio" type="radio" name="regTermFmt" value="two" checked class="accent-indigo-600" />
+                  <span class="font-medium">Two-Term (Spring 45% + Autumn 55%)</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                  <input id="regOneSemRadio" type="radio" name="regTermFmt" value="one" class="accent-indigo-600" />
+                  <span class="font-medium">Single Term (100%)</span>
+                </label>
+              </div>
+            </div>
+
+            <div id="regSchoolError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
+
+            <button id="regSchoolSubmitBtn" type="submit" class="w-full min-h-[48px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm shadow-indigo-600/20 flex items-center justify-center gap-2 transition disabled:opacity-60">
+              <span id="regSchoolSubmitLabel">Create School Workspace (14-Day Free Trial)</span>
+              <svg id="regSchoolSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Step 2: Instant Welcome & Credentials Card -->
+        <div id="regSchoolSuccessCard" class="hidden bg-white rounded-3xl border border-emerald-200/90 shadow-[0_8px_32px_rgba(15,23,42,0.06)] p-5 sm:p-6 space-y-4">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0 text-lg font-bold">✓</div>
+            <div class="min-w-0">
+              <h2 id="regDoneSchoolTitle" class="text-lg font-bold text-slate-900 leading-snug">Your School is Ready!</h2>
+              <p id="regDoneSubtitle" class="text-xs text-slate-500 mt-0.5">Private Google Sheet created · 14-Day Free Trial active</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-500 font-medium">School Code</span>
+              <span id="regDoneCode" class="font-mono font-bold text-indigo-700 bg-indigo-50 border border-indigo-200/80 px-2.5 py-0.5 rounded-lg">SCH-0000</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-500 font-medium">Admin Login Name</span>
+              <span id="regDoneAdminName" class="font-bold text-slate-900">—</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-500 font-medium">Admin 6-Digit PIN</span>
+              <div class="flex items-center gap-1.5">
+                <span id="regDoneAdminPin" class="font-mono text-base font-extrabold tracking-[0.2em] text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-0.5 rounded-lg">000000</span>
+                <button id="regCopyPinBtn" type="button" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-600">Copy</button>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-200/80 space-y-1">
+              <div class="text-[11px] font-semibold text-slate-500">Direct Staff Login Link (Share with your teachers)</div>
+              <div class="flex items-center gap-1.5">
+                <input id="regDoneLinkInput" type="text" readonly class="flex-1 min-h-[34px] px-2.5 rounded-lg border border-slate-200 bg-white text-[11px] font-mono text-slate-700 select-all" />
+                <button id="regCopyLinkBtn" type="button" class="min-h-[34px] px-2.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700 shrink-0">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200/80 rounded-xl px-3 py-2 font-medium">Save your <strong>School Code</strong> and <strong>6-Digit Admin PIN</strong> safely before continuing.</p>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <button id="regShareWaBtn" type="button" class="flex-1 min-h-[44px] px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition">Share Login Link on WhatsApp</button>
+            <button id="regAutoSignInBtn" type="button" class="flex-[1.2] min-h-[44px] px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-2xs transition">Sign In to My School Now →</button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="text-center text-[11px] text-slate-400 pt-6 safe-bottom">ExamSuite · Isolated Google Sheet per School · Zero Server Lock-In</footer>
     </section>
 
     <!-- ========================================================= -->
@@ -2738,6 +2881,37 @@
         mobileBottomNavList: document.getElementById('mobileBottomNavList'),
 
         screenLogin: document.getElementById('screen-login'),
+        screenRegisterSchool: document.getElementById('screen-register-school'),
+        openRegisterSchoolBtn: document.getElementById('openRegisterSchoolBtn'),
+        backFromRegSchoolBtn: document.getElementById('backFromRegSchoolBtn'),
+        regSchoolFormCard: document.getElementById('regSchoolFormCard'),
+        regSchoolForm: document.getElementById('regSchoolForm'),
+        regSchoolName: document.getElementById('regSchoolName'),
+        regSchoolDistrict: document.getElementById('regSchoolDistrict'),
+        regSchoolEmis: document.getElementById('regSchoolEmis'),
+        regAdminName: document.getElementById('regAdminName'),
+        regAdminPhone: document.getElementById('regAdminPhone'),
+        regExamSession: document.getElementById('regExamSession'),
+        regExamName: document.getElementById('regExamName'),
+        regClassPresets: document.getElementById('regClassPresets'),
+        regClassesInput: document.getElementById('regClassesInput'),
+        regTwoSemRadio: document.getElementById('regTwoSemRadio'),
+        regOneSemRadio: document.getElementById('regOneSemRadio'),
+        regSchoolError: document.getElementById('regSchoolError'),
+        regSchoolSubmitBtn: document.getElementById('regSchoolSubmitBtn'),
+        regSchoolSubmitLabel: document.getElementById('regSchoolSubmitLabel'),
+        regSchoolSpinner: document.getElementById('regSchoolSpinner'),
+        regSchoolSuccessCard: document.getElementById('regSchoolSuccessCard'),
+        regDoneSchoolTitle: document.getElementById('regDoneSchoolTitle'),
+        regDoneSubtitle: document.getElementById('regDoneSubtitle'),
+        regDoneCode: document.getElementById('regDoneCode'),
+        regDoneAdminName: document.getElementById('regDoneAdminName'),
+        regDoneAdminPin: document.getElementById('regDoneAdminPin'),
+        regCopyPinBtn: document.getElementById('regCopyPinBtn'),
+        regDoneLinkInput: document.getElementById('regDoneLinkInput'),
+        regCopyLinkBtn: document.getElementById('regCopyLinkBtn'),
+        regShareWaBtn: document.getElementById('regShareWaBtn'),
+        regAutoSignInBtn: document.getElementById('regAutoSignInBtn'),
         screenDashboard: document.getElementById('screen-dashboard'),
         screenMarks: document.getElementById('screen-marks'),
         screenUsers: document.getElementById('screen-users'),
@@ -3483,7 +3657,7 @@
       }
 
       function renderAppShell(activeScreen) {
-        const showShell = Boolean(state.session) && activeScreen !== 'login' && activeScreen !== 'marks';
+        const showShell = Boolean(state.session) && activeScreen !== 'login' && activeScreen !== 'register-school' && activeScreen !== 'marks';
         if (el.appShellHeader) el.appShellHeader.classList.toggle('hidden', !showShell);
         if (!showShell) {
           if (el.mobileBottomNav) el.mobileBottomNav.classList.add('hidden');
@@ -3491,7 +3665,7 @@
         }
 
         const bd = state.session.basicData || {};
-        if (el.shellPrimaryTitle) el.shellPrimaryTitle.textContent = bd.schoolName || 'Exam Marks Entry';
+        if (el.shellPrimaryTitle) el.shellPrimaryTitle.textContent = bd.schoolName || 'ExamSuite';
         if (el.dashExamTitle) el.dashExamTitle.textContent = bd.examName ? (bd.examName + (bd.academicSession ? ' · ' + bd.academicSession : '')) : (state.session.examTitle || 'Exam Marks Portal');
 
         const uName = state.session.teacherName || 'User';
@@ -3555,6 +3729,7 @@
       function showScreen(name, opts) {
         state.currentScreen = name;
         el.screenLogin.classList.add('hidden');
+        if (el.screenRegisterSchool) el.screenRegisterSchool.classList.add('hidden');
         el.screenDashboard.classList.add('hidden');
         el.screenMarks.classList.add('hidden');
         el.screenUsers.classList.add('hidden');
@@ -3566,6 +3741,7 @@
         if (el.screenExamOps) el.screenExamOps.classList.add('hidden');
 
         if (name === 'login') el.screenLogin.classList.remove('hidden');
+        if (name === 'register-school' && el.screenRegisterSchool) el.screenRegisterSchool.classList.remove('hidden');
         if (name === 'dashboard') el.screenDashboard.classList.remove('hidden');
         if (name === 'marks') el.screenMarks.classList.remove('hidden');
         if (name === 'users') el.screenUsers.classList.remove('hidden');
@@ -4612,6 +4788,29 @@
           };
         }
         return await apiPost(Object.assign({ action: 'switchActiveTerm' }, payload));
+      }
+
+      async function apiRegisterSchool(payload) {
+        if (isDemoMode) {
+          await new Promise(function (r) { setTimeout(r, 350); });
+          const cleanName = String(payload.schoolName || 'Demo School').trim();
+          const code = 'DEMO-' + String(Math.floor(1000 + Math.random() * 9000));
+          const pin = generateUniqueClientPin('');
+          const endDt = new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
+          return {
+            ok: true,
+            schoolCode: code,
+            schoolName: cleanName,
+            district: payload.district || '',
+            adminName: payload.adminName || 'Admin',
+            adminPin: pin,
+            trialDays: 14,
+            trialEnds: endDt,
+            classesCreated: String(payload.classes || '6th-A, 7th-A, 8th-A').split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+            spreadsheetUrl: SPREADSHEET_URL
+          };
+        }
+        return await apiPost(Object.assign({ action: 'registerSchool' }, payload));
       }
 
       // =========================================================================
@@ -7909,6 +8108,144 @@
         el.applySchoolCodeBtn.addEventListener('click', handleApplySchoolSwitch);
         el.switchSchoolInput.addEventListener('keydown', function (e) {
           if (e.key === 'Enter') { e.preventDefault(); handleApplySchoolSwitch(); }
+        });
+      }
+
+      // ---- PHASE 4B: SELF-SERVICE SCHOOL ONBOARDING CONTROLLER ----
+      state.lastRegisteredSchool = null;
+
+      function openRegisterSchoolScreen() {
+        if (el.regSchoolFormCard) el.regSchoolFormCard.classList.remove('hidden');
+        if (el.regSchoolSuccessCard) el.regSchoolSuccessCard.classList.add('hidden');
+        if (el.regSchoolError) el.regSchoolError.classList.add('hidden');
+        const y = new Date().getFullYear();
+        if (el.regExamSession && !el.regExamSession.value) el.regExamSession.value = y + '-' + (y + 1);
+        showScreen('register-school', { skipHistory: true });
+        if (el.regSchoolName) el.regSchoolName.focus();
+      }
+
+      if (el.openRegisterSchoolBtn) el.openRegisterSchoolBtn.addEventListener('click', openRegisterSchoolScreen);
+      if (el.backFromRegSchoolBtn) {
+        el.backFromRegSchoolBtn.addEventListener('click', function () {
+          showScreen('login', { skipHistory: true });
+        });
+      }
+      if (el.regClassPresets) {
+        el.regClassPresets.addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-reg-preset]');
+          if (btn && el.regClassesInput) el.regClassesInput.value = btn.getAttribute('data-reg-preset') || '';
+        });
+      }
+      if (el.regSchoolForm) {
+        el.regSchoolForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          if (el.regSchoolError) el.regSchoolError.classList.add('hidden');
+          const schoolName = el.regSchoolName ? el.regSchoolName.value.trim() : '';
+          const district = el.regSchoolDistrict ? el.regSchoolDistrict.value.trim() : '';
+          const emisCode = el.regSchoolEmis ? el.regSchoolEmis.value.trim() : '';
+          const adminName = el.regAdminName ? el.regAdminName.value.trim() : '';
+          const phone = el.regAdminPhone ? el.regAdminPhone.value.trim() : '';
+          const session = el.regExamSession ? el.regExamSession.value.trim() : '';
+          const examName = el.regExamName ? el.regExamName.value.trim() : '';
+          const classes = el.regClassesInput ? el.regClassesInput.value.trim() : '';
+          const isTwoSemester = el.regTwoSemRadio ? el.regTwoSemRadio.checked : true;
+
+          if (schoolName.length < 3) { el.regSchoolError.textContent = 'Please enter your School Name (at least 3 characters).'; el.regSchoolError.classList.remove('hidden'); return; }
+          if (!district) { el.regSchoolError.textContent = 'Please enter your District or City.'; el.regSchoolError.classList.remove('hidden'); return; }
+          if (adminName.length < 2) { el.regSchoolError.textContent = 'Please enter the Admin / Headmaster Name.'; el.regSchoolError.classList.remove('hidden'); return; }
+          if (normalizeClientPhone(phone).length < 10) { el.regSchoolError.textContent = 'Please enter a valid WhatsApp / Mobile Number.'; el.regSchoolError.classList.remove('hidden'); return; }
+
+          el.regSchoolSubmitBtn.disabled = true;
+          el.regSchoolSubmitLabel.textContent = 'Creating private Google Sheet...';
+          el.regSchoolSpinner.classList.remove('hidden');
+          try {
+            const res = await apiRegisterSchool({
+              schoolName: schoolName, district: district, emisCode: emisCode,
+              adminName: adminName, phone: phone, session: session, examName: examName,
+              classes: classes, isTwoSemester: isTwoSemester, sem1Weight: 45, sem2Weight: 55
+            });
+            if (!res || !res.ok) {
+              el.regSchoolError.textContent = (res && res.error) || 'Could not create school workspace.';
+              el.regSchoolError.classList.remove('hidden');
+              return;
+            }
+            state.lastRegisteredSchool = res;
+            setActiveSchoolCode(res.schoolCode);
+            const directLink = getDirectSchoolLoginUrl(res.schoolCode);
+            if (el.regDoneSchoolTitle) el.regDoneSchoolTitle.textContent = res.schoolName + ' is Ready!';
+            if (el.regDoneSubtitle) el.regDoneSubtitle.textContent = (res.classesCreated ? res.classesCreated.length : 0) + ' classes created · ' + (res.trialDays || 14) + '-Day Free Trial valid until ' + (res.trialEnds || '');
+            if (el.regDoneCode) el.regDoneCode.textContent = res.schoolCode;
+            if (el.regDoneAdminName) el.regDoneAdminName.textContent = res.adminName;
+            if (el.regDoneAdminPin) el.regDoneAdminPin.textContent = res.adminPin;
+            if (el.regDoneLinkInput) el.regDoneLinkInput.value = directLink;
+            if (el.regSchoolFormCard) el.regSchoolFormCard.classList.add('hidden');
+            if (el.regSchoolSuccessCard) el.regSchoolSuccessCard.classList.remove('hidden');
+            try { window.history.replaceState({}, '', window.location.pathname + '?school=' + encodeURIComponent(res.schoolCode)); } catch (hErr) {}
+            showToast('Welcome to ExamSuite! Your school workspace is ready.', 'success');
+          } catch (err) {
+            el.regSchoolError.textContent = 'Network error while creating school workspace. Please try again.';
+            el.regSchoolError.classList.remove('hidden');
+          } finally {
+            el.regSchoolSubmitBtn.disabled = false;
+            el.regSchoolSubmitLabel.textContent = 'Create School Workspace (14-Day Free Trial)';
+            el.regSchoolSpinner.classList.add('hidden');
+          }
+        });
+      }
+      if (el.regCopyPinBtn) {
+        el.regCopyPinBtn.addEventListener('click', function () {
+          const pin = state.lastRegisteredSchool && state.lastRegisteredSchool.adminPin;
+          if (pin && navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(pin).then(function () { showToast('Copied 6-digit Admin PIN!', 'success'); }).catch(function () {});
+          }
+        });
+      }
+      if (el.regCopyLinkBtn) {
+        el.regCopyLinkBtn.addEventListener('click', function () {
+          const link = el.regDoneLinkInput ? el.regDoneLinkInput.value : '';
+          if (link && navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(link).then(function () { showToast('Copied school login link!', 'success'); }).catch(function () {});
+          }
+        });
+      }
+      if (el.regShareWaBtn) {
+        el.regShareWaBtn.addEventListener('click', function () {
+          const r = state.lastRegisteredSchool;
+          if (!r) return;
+          const link = getDirectSchoolLoginUrl(r.schoolCode);
+          const msg = '*' + r.schoolName + ' — ExamSuite Portal*\n\nOur school exam portal is now live! Staff can bookmark or install the app from this link:\n🔗 ' + link + '\n🏫 School Code: ' + r.schoolCode;
+          window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+        });
+      }
+      if (el.regAutoSignInBtn) {
+        el.regAutoSignInBtn.addEventListener('click', async function () {
+          const r = state.lastRegisteredSchool;
+          if (!r) { showScreen('login', { skipHistory: true }); return; }
+          el.regAutoSignInBtn.disabled = true;
+          el.regAutoSignInBtn.textContent = 'Signing in...';
+          try {
+            setActiveSchoolCode(r.schoolCode);
+            if (isDemoMode) {
+              DEMO_USERS.push({ rowNumber: DEMO_USERS.length + 2, userName: r.adminName, pin: r.adminPin, role: 'Admin', assignedClass: '', phone: '' });
+            }
+            const loginRes = await apiLogin(r.adminName, r.adminPin);
+            if (loginRes && loginRes.ok) {
+              applyLoginResponse(loginRes, r.adminPin);
+              renderDashboard();
+              showScreen('dashboard', { replace: true });
+              return;
+            }
+            showScreen('login', { skipHistory: true });
+            await loadTeachersList();
+            selectTeacher(r.adminName);
+            el.pinInput.value = r.adminPin;
+          } catch (e) {
+            showScreen('login', { skipHistory: true });
+            loadTeachersList();
+          } finally {
+            el.regAutoSignInBtn.disabled = false;
+            el.regAutoSignInBtn.textContent = 'Sign In to My School Now →';
+          }
         });
       }
 
