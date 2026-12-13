@@ -228,7 +228,11 @@
         </div>
       </div>
 
-      <footer class="text-center text-[11px] text-slate-400 pt-6 safe-bottom">ExamSuite · Multi-School Exam Platform · Synced with Google Sheets</footer>
+      <footer class="text-center text-[11px] text-slate-400 pt-6 safe-bottom flex items-center justify-center gap-2 flex-wrap">
+        <span>ExamSuite · Multi-School Exam Platform</span>
+        <span class="text-slate-300">·</span>
+        <button id="openPlatformLoginBtn" type="button" class="text-slate-400 hover:text-indigo-600 font-semibold transition">Platform Console</button>
+      </footer>
     </section>
 
     <!-- ========================================================= -->
@@ -365,6 +369,256 @@
       </div>
 
       <footer class="text-center text-[11px] text-slate-400 pt-6 safe-bottom">ExamSuite · Isolated Google Sheet per School · Zero Server Lock-In</footer>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 1C: PLATFORM OWNER LOGIN (SUPER ADMIN ONLY)        -->
+    <!-- ========================================================= -->
+    <section id="screen-platform-login" class="hidden flex-1 flex flex-col justify-between px-5 py-8 bg-gradient-to-b from-slate-900 via-slate-900 to-indigo-950">
+      <div class="my-auto w-full max-w-[400px] mx-auto space-y-4">
+        <button id="backFromPlatLoginBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-slate-200 transition">← Back to School Sign In</button>
+
+        <div class="bg-white rounded-3xl shadow-2xl p-6 space-y-5">
+          <div>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200/80 text-[10px] font-bold uppercase tracking-wider text-indigo-700">Super Admin</span>
+            <h2 class="text-xl font-bold tracking-tight text-slate-900 mt-1.5">ExamSuite Platform Console</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Manage registered schools, subscriptions, payments &amp; platform settings.</p>
+          </div>
+
+          <div id="platLoginError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
+
+          <form id="platLoginForm" class="space-y-3.5" novalidate>
+            <div>
+              <label for="platUserInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Platform Admin Name</label>
+              <input id="platUserInput" type="text" value="Platform Admin" required class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+            </div>
+            <div>
+              <label for="platPinInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">6-Digit Platform PIN</label>
+              <input id="platPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" required class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-lg font-bold font-mono tracking-[0.35em] text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+            </div>
+            <button id="platLoginSubmitBtn" type="submit" class="w-full min-h-[46px] rounded-xl bg-slate-900 hover:bg-indigo-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition disabled:opacity-60">
+              <span id="platLoginBtnLabel">Sign In to Console</span>
+              <svg id="platLoginSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+      <footer class="text-center text-[11px] text-slate-400 pt-6 safe-bottom">ExamSuite Platform Administration</footer>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 1D: PLATFORM OWNER CONSOLE (4 CLEAN TABS)          -->
+    <!-- ========================================================= -->
+    <section id="screen-platform-console" class="hidden flex-1 flex flex-col bg-[#F4F7FA]">
+      <!-- Platform Sticky Header -->
+      <header class="sticky top-0 z-30 bg-slate-900 text-white border-b border-slate-800 safe-top">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-[56px] py-2 flex items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+              <h1 class="text-sm font-bold tracking-tight">ExamSuite Platform Console</h1>
+            </div>
+            <p id="platHeaderUser" class="text-[11px] text-slate-400 mt-0.5">Super Admin</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <a id="platMasterSheetLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex min-h-[34px] px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-semibold text-slate-100 items-center transition">Master Sheet ↗</a>
+            <button id="platRefreshBtn" type="button" class="min-h-[34px] px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-semibold text-white transition">Sync</button>
+            <button id="platLogoutBtn" type="button" class="min-h-[34px] px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-xs font-semibold text-rose-200 transition">Sign Out</button>
+          </div>
+        </div>
+        <!-- 4 Clean Platform Tabs -->
+        <div class="bg-white text-slate-700 border-b border-slate-200/80">
+          <div id="platTabsBar" class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto no-scrollbar">
+            <button type="button" data-plat-tab="overview" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 whitespace-nowrap transition">Overview</button>
+            <button type="button" data-plat-tab="schools" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
+              <span>Schools</span>
+              <span id="platTabSchoolsCount" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 tabular-nums">0</span>
+            </button>
+            <button type="button" data-plat-tab="billing" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition">Billing &amp; Earnings</button>
+            <button type="button" data-plat-tab="settings" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition">Settings</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-10 space-y-4">
+        <!-- TAB 1: OVERVIEW -->
+        <div id="platPanelOverview" class="space-y-4">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-[0_1px_2px_rgba(15,23,42,0.025)]">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Schools</div>
+              <div id="platKpiTotalSchools" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">0</div>
+              <div id="platKpiTotalSub" class="text-[11px] text-slate-500 mt-0.5">0 classes tracked</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-[0_1px_2px_rgba(15,23,42,0.025)]">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Active &amp; Paid</div>
+              <div id="platKpiActivePaid" class="text-2xl font-extrabold text-emerald-700 mt-1 tabular-nums">0</div>
+              <div id="platKpiActiveSub" class="text-[11px] text-slate-500 mt-0.5">0 paid · 0 lifetime</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-[0_1px_2px_rgba(15,23,42,0.025)]">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Trials &amp; Attention</div>
+              <div id="platKpiTrials" class="text-2xl font-extrabold text-amber-700 mt-1 tabular-nums">0</div>
+              <div id="platKpiTrialsSub" class="text-[11px] text-slate-500 mt-0.5">0 expiring ≤7d · 0 expired</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-[0_1px_2px_rgba(15,23,42,0.025)]">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Earnings</div>
+              <div id="platKpiEarnings" class="text-2xl font-extrabold text-indigo-700 mt-1 tabular-nums">Rs 0</div>
+              <div id="platKpiEarningsSub" class="text-[11px] text-slate-500 mt-0.5">This month: Rs 0</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">6-Month Earnings Trend (PKR)</div>
+                <span id="platYearEarningsPill" class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200/70 px-2 py-0.5 rounded-full tabular-nums">This year: Rs 0</span>
+              </div>
+              <div id="platTrendChart" class="grid grid-cols-6 gap-2 items-end h-36 pt-4"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Needs Attention (Expiring / Expired)</div>
+                <span id="platAttentionCountPill" class="text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200/70 px-2 py-0.5 rounded-full tabular-nums">0</span>
+              </div>
+              <div id="platAttentionList" class="divide-y divide-slate-100 rounded-xl border border-slate-100 overflow-hidden"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: SCHOOLS DIRECTORY (ZERO-MODAL INLINE MANAGEMENT) -->
+        <div id="platPanelSchools" class="hidden space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="relative flex-1">
+              <input id="platSchoolSearchInput" type="search" placeholder="Search schools by name, code, district, or phone..." class="w-full min-h-[40px] px-3.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <div id="platSchoolFilterBar" class="flex items-center gap-1 flex-wrap">
+                <button type="button" data-plat-filter="ALL" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">All</button>
+                <button type="button" data-plat-filter="Active" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:text-slate-900 transition">Active</button>
+                <button type="button" data-plat-filter="Trial" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:text-slate-900 transition">Trial</button>
+                <button type="button" data-plat-filter="Expired" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:text-slate-900 transition">Expired</button>
+                <button type="button" data-plat-filter="Suspended" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:text-slate-900 transition">Suspended</button>
+              </div>
+              <button id="platOnboardSchoolBtn" type="button" class="min-h-[34px] px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs transition">+ New School</button>
+            </div>
+          </div>
+
+          <div id="platSchoolsList" class="bg-white rounded-2xl border border-slate-200/80 divide-y divide-slate-100 overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.025)]"></div>
+        </div>
+
+        <!-- TAB 3: BILLING & EARNINGS (INLINE RECORD PAYMENT + LEDGER) -->
+        <div id="platPanelBilling" class="hidden space-y-4">
+          <form id="platRecordPaymentForm" class="bg-white rounded-2xl border border-slate-200/80 p-5 space-y-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.025)]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Record Payment &amp; Activate School</div>
+                <p class="text-xs text-slate-500 mt-0.5">Logging a payment automatically sets the school to <strong>Active</strong> and extends its expiry date.</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+              <div class="lg:col-span-2">
+                <label for="platPaySchool" class="block text-[11px] font-semibold text-slate-600 mb-1">School</label>
+                <select id="platPaySchool" required class="w-full min-h-[38px] px-2.5 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white text-xs font-semibold text-slate-900"></select>
+              </div>
+              <div>
+                <label for="platPayPlan" class="block text-[11px] font-semibold text-slate-600 mb-1">Plan</label>
+                <select id="platPayPlan" class="w-full min-h-[38px] px-2.5 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white text-xs font-semibold text-slate-900">
+                  <option value="Standard">Standard</option>
+                  <option value="Pro">Pro</option>
+                  <option value="Pro (Lifetime)">Pro (Lifetime)</option>
+                </select>
+              </div>
+              <div>
+                <label for="platPayAmount" class="block text-[11px] font-semibold text-slate-600 mb-1">Amount (PKR)</label>
+                <input id="platPayAmount" type="text" inputmode="numeric" required placeholder="4000" class="w-full min-h-[38px] px-2.5 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white text-xs font-bold tabular-nums text-slate-900" />
+              </div>
+              <div>
+                <label for="platPayMethod" class="block text-[11px] font-semibold text-slate-600 mb-1">Method</label>
+                <select id="platPayMethod" class="w-full min-h-[38px] px-2.5 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white text-xs font-semibold text-slate-900">
+                  <option value="JazzCash">JazzCash</option>
+                  <option value="EasyPaisa">EasyPaisa</option>
+                  <option value="Bank Transfer">Bank Transfer</option>
+                  <option value="Cash">Cash</option>
+                </select>
+              </div>
+              <div>
+                <label for="platPayValidUntil" class="block text-[11px] font-semibold text-slate-600 mb-1">Valid Until</label>
+                <input id="platPayValidUntil" type="date" required class="w-full min-h-[38px] px-2.5 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white text-xs font-semibold text-slate-900" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[1fr_1.5fr_auto] gap-2.5 items-end">
+              <div>
+                <label for="platPayRef" class="block text-[11px] font-semibold text-slate-600 mb-1">Transaction / Ref # <span class="font-normal text-slate-400">(Optional)</span></label>
+                <input id="platPayRef" type="text" placeholder="e.g. TID-982341" class="w-full min-h-[38px] px-2.5 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white text-xs font-mono text-slate-900" />
+              </div>
+              <div>
+                <label for="platPayNotes" class="block text-[11px] font-semibold text-slate-600 mb-1">Notes <span class="font-normal text-slate-400">(Optional)</span></label>
+                <input id="platPayNotes" type="text" placeholder="e.g. Annual renewal 2026-27" class="w-full min-h-[38px] px-2.5 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white text-xs text-slate-900" />
+              </div>
+              <button id="platRecordPayBtn" type="submit" class="min-h-[38px] px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">+ Record &amp; Activate</button>
+            </div>
+          </form>
+
+          <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.025)]">
+            <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Payments Ledger</span>
+                <span id="platLedgerTotalPill" class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-800 tabular-nums">Rs 0</span>
+              </div>
+              <button id="platExportPaymentsCsvBtn" type="button" class="min-h-[30px] px-3 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-700 transition">Export CSV</button>
+            </div>
+            <div id="platPaymentsList" class="divide-y divide-slate-100"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: PLATFORM SETTINGS & ADMIN PIN -->
+        <div id="platPanelSettings" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+          <form id="platConfigForm" class="bg-white rounded-2xl border border-slate-200/80 p-5 space-y-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.025)]">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Pricing, Trial &amp; Support Settings</div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <label for="platCfgTrialDays" class="block text-[11px] font-semibold text-slate-600 mb-1">Free Trial (Days)</label>
+                <input id="platCfgTrialDays" type="text" inputmode="numeric" class="w-full min-h-[38px] px-2.5 rounded-lg border border-slate-200 text-xs font-bold tabular-nums text-slate-900" />
+              </div>
+              <div>
+                <label for="platCfgStdPkr" class="block text-[11px] font-semibold text-slate-600 mb-1">Standard (PKR/yr)</label>
+                <input id="platCfgStdPkr" type="text" inputmode="numeric" class="w-full min-h-[38px] px-2.5 rounded-lg border border-slate-200 text-xs font-bold tabular-nums text-slate-900" />
+              </div>
+              <div>
+                <label for="platCfgProPkr" class="block text-[11px] font-semibold text-slate-600 mb-1">Pro (PKR/yr)</label>
+                <input id="platCfgProPkr" type="text" inputmode="numeric" class="w-full min-h-[38px] px-2.5 rounded-lg border border-slate-200 text-xs font-bold tabular-nums text-slate-900" />
+              </div>
+            </div>
+            <div>
+              <label for="platCfgSupportWa" class="block text-[11px] font-semibold text-slate-600 mb-1">ExamSuite Support WhatsApp Number</label>
+              <input id="platCfgSupportWa" type="tel" placeholder="e.g. 0300-1234567" class="w-full min-h-[38px] px-3 rounded-lg border border-slate-200 text-xs font-medium text-slate-900" />
+              <p class="text-[11px] text-slate-400 mt-1">Used automatically in school renewal buttons when a trial or subscription is expiring.</p>
+            </div>
+            <div>
+              <label for="platCfgTemplateId" class="block text-[11px] font-semibold text-slate-600 mb-1">Custom Template Workbook ID <span class="font-normal text-slate-400">(Optional)</span></label>
+              <input id="platCfgTemplateId" type="text" placeholder="Leave blank to clone clean copy of Master structure" class="w-full min-h-[38px] px-3 rounded-lg border border-slate-200 text-xs font-mono text-slate-800" />
+            </div>
+            <div class="flex justify-end pt-1">
+              <button id="platSaveConfigBtn" type="submit" class="min-h-[38px] px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">Save Platform Settings</button>
+            </div>
+          </form>
+
+          <form id="platChangePinForm" class="bg-white rounded-2xl border border-slate-200/80 p-5 space-y-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.025)]">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Super Admin Security</div>
+            <p class="text-xs text-slate-500">Change your Platform Owner 6-digit PIN from the default (<code>900900</code>) to a private strong PIN.</p>
+            <div>
+              <label for="platNewPinInput" class="block text-[11px] font-semibold text-slate-600 mb-1">New 6-Digit Platform PIN</label>
+              <div class="flex gap-2">
+                <input id="platNewPinInput" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 749261" class="flex-1 min-h-[40px] px-3 rounded-xl border border-slate-200 font-mono text-sm font-bold tracking-[0.25em] text-slate-900" />
+                <button id="platGenPinBtn" type="button" class="px-3 min-h-[40px] rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 shrink-0">🎲 Generate</button>
+              </div>
+            </div>
+            <div class="flex justify-end pt-1">
+              <button id="platSavePinBtn" type="submit" class="min-h-[38px] px-4 rounded-xl bg-slate-900 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">Update Platform PIN</button>
+            </div>
+          </form>
+        </div>
+      </main>
     </section>
 
     <!-- ========================================================= -->
@@ -2912,6 +3166,66 @@
         regCopyLinkBtn: document.getElementById('regCopyLinkBtn'),
         regShareWaBtn: document.getElementById('regShareWaBtn'),
         regAutoSignInBtn: document.getElementById('regAutoSignInBtn'),
+        openPlatformLoginBtn: document.getElementById('openPlatformLoginBtn'),
+        screenPlatformLogin: document.getElementById('screen-platform-login'),
+        backFromPlatLoginBtn: document.getElementById('backFromPlatLoginBtn'),
+        platLoginError: document.getElementById('platLoginError'),
+        platLoginForm: document.getElementById('platLoginForm'),
+        platUserInput: document.getElementById('platUserInput'),
+        platPinInput: document.getElementById('platPinInput'),
+        platLoginSubmitBtn: document.getElementById('platLoginSubmitBtn'),
+        platLoginBtnLabel: document.getElementById('platLoginBtnLabel'),
+        platLoginSpinner: document.getElementById('platLoginSpinner'),
+        screenPlatformConsole: document.getElementById('screen-platform-console'),
+        platHeaderUser: document.getElementById('platHeaderUser'),
+        platMasterSheetLink: document.getElementById('platMasterSheetLink'),
+        platRefreshBtn: document.getElementById('platRefreshBtn'),
+        platLogoutBtn: document.getElementById('platLogoutBtn'),
+        platTabsBar: document.getElementById('platTabsBar'),
+        platTabSchoolsCount: document.getElementById('platTabSchoolsCount'),
+        platPanelOverview: document.getElementById('platPanelOverview'),
+        platPanelSchools: document.getElementById('platPanelSchools'),
+        platPanelBilling: document.getElementById('platPanelBilling'),
+        platPanelSettings: document.getElementById('platPanelSettings'),
+        platKpiTotalSchools: document.getElementById('platKpiTotalSchools'),
+        platKpiTotalSub: document.getElementById('platKpiTotalSub'),
+        platKpiActivePaid: document.getElementById('platKpiActivePaid'),
+        platKpiActiveSub: document.getElementById('platKpiActiveSub'),
+        platKpiTrials: document.getElementById('platKpiTrials'),
+        platKpiTrialsSub: document.getElementById('platKpiTrialsSub'),
+        platKpiEarnings: document.getElementById('platKpiEarnings'),
+        platKpiEarningsSub: document.getElementById('platKpiEarningsSub'),
+        platYearEarningsPill: document.getElementById('platYearEarningsPill'),
+        platTrendChart: document.getElementById('platTrendChart'),
+        platAttentionCountPill: document.getElementById('platAttentionCountPill'),
+        platAttentionList: document.getElementById('platAttentionList'),
+        platSchoolSearchInput: document.getElementById('platSchoolSearchInput'),
+        platSchoolFilterBar: document.getElementById('platSchoolFilterBar'),
+        platOnboardSchoolBtn: document.getElementById('platOnboardSchoolBtn'),
+        platSchoolsList: document.getElementById('platSchoolsList'),
+        platRecordPaymentForm: document.getElementById('platRecordPaymentForm'),
+        platPaySchool: document.getElementById('platPaySchool'),
+        platPayPlan: document.getElementById('platPayPlan'),
+        platPayAmount: document.getElementById('platPayAmount'),
+        platPayMethod: document.getElementById('platPayMethod'),
+        platPayValidUntil: document.getElementById('platPayValidUntil'),
+        platPayRef: document.getElementById('platPayRef'),
+        platPayNotes: document.getElementById('platPayNotes'),
+        platRecordPayBtn: document.getElementById('platRecordPayBtn'),
+        platLedgerTotalPill: document.getElementById('platLedgerTotalPill'),
+        platExportPaymentsCsvBtn: document.getElementById('platExportPaymentsCsvBtn'),
+        platPaymentsList: document.getElementById('platPaymentsList'),
+        platConfigForm: document.getElementById('platConfigForm'),
+        platCfgTrialDays: document.getElementById('platCfgTrialDays'),
+        platCfgStdPkr: document.getElementById('platCfgStdPkr'),
+        platCfgProPkr: document.getElementById('platCfgProPkr'),
+        platCfgSupportWa: document.getElementById('platCfgSupportWa'),
+        platCfgTemplateId: document.getElementById('platCfgTemplateId'),
+        platSaveConfigBtn: document.getElementById('platSaveConfigBtn'),
+        platChangePinForm: document.getElementById('platChangePinForm'),
+        platNewPinInput: document.getElementById('platNewPinInput'),
+        platGenPinBtn: document.getElementById('platGenPinBtn'),
+        platSavePinBtn: document.getElementById('platSavePinBtn'),
         screenDashboard: document.getElementById('screen-dashboard'),
         screenMarks: document.getElementById('screen-marks'),
         screenUsers: document.getElementById('screen-users'),
@@ -3657,7 +3971,7 @@
       }
 
       function renderAppShell(activeScreen) {
-        const showShell = Boolean(state.session) && activeScreen !== 'login' && activeScreen !== 'register-school' && activeScreen !== 'marks';
+        const showShell = Boolean(state.session) && activeScreen !== 'login' && activeScreen !== 'register-school' && activeScreen !== 'platform-login' && activeScreen !== 'platform-console' && activeScreen !== 'marks';
         if (el.appShellHeader) el.appShellHeader.classList.toggle('hidden', !showShell);
         if (!showShell) {
           if (el.mobileBottomNav) el.mobileBottomNav.classList.add('hidden');
@@ -3730,6 +4044,8 @@
         state.currentScreen = name;
         el.screenLogin.classList.add('hidden');
         if (el.screenRegisterSchool) el.screenRegisterSchool.classList.add('hidden');
+        if (el.screenPlatformLogin) el.screenPlatformLogin.classList.add('hidden');
+        if (el.screenPlatformConsole) el.screenPlatformConsole.classList.add('hidden');
         el.screenDashboard.classList.add('hidden');
         el.screenMarks.classList.add('hidden');
         el.screenUsers.classList.add('hidden');
@@ -3742,6 +4058,8 @@
 
         if (name === 'login') el.screenLogin.classList.remove('hidden');
         if (name === 'register-school' && el.screenRegisterSchool) el.screenRegisterSchool.classList.remove('hidden');
+        if (name === 'platform-login' && el.screenPlatformLogin) el.screenPlatformLogin.classList.remove('hidden');
+        if (name === 'platform-console' && el.screenPlatformConsole) el.screenPlatformConsole.classList.remove('hidden');
         if (name === 'dashboard') el.screenDashboard.classList.remove('hidden');
         if (name === 'marks') el.screenMarks.classList.remove('hidden');
         if (name === 'users') el.screenUsers.classList.remove('hidden');
@@ -4811,6 +5129,41 @@
           };
         }
         return await apiPost(Object.assign({ action: 'registerSchool' }, payload));
+      }
+
+      async function apiPlatformPost(action, payload) {
+        if (isDemoMode) {
+          await new Promise(function (r) { setTimeout(r, 180); });
+          if (action === 'platformLogin' && String(payload.platformPin || '') !== '900900') {
+            return { ok: false, error: 'Demo Platform PIN is 900900.' };
+          }
+          if (action === 'platformUpdateMyPin') return { ok: true, newPin: payload.newPin };
+          const demoSchools = [
+            { schoolCode: 'GHS-35678', schoolName: 'GHS Julagram', district: 'Malakand', contactPhone: '923001234567', headmasterName: 'Sultan Zeb', plan: 'Pro (Lifetime)', status: 'Active', subExpires: '2099-12-31', feePkr: '0', classesCount: '5', studentsCount: '185', daysRemaining: 9999, isLifetime: true, isReadOnlyExpired: false, isSuspended: false, isDefaultMaster: true, spreadsheetUrl: SPREADSHEET_URL },
+            { schoolCode: 'AFPS-4821', schoolName: 'Al-Falah Public School', district: 'Swat', contactPhone: '923459876543', headmasterName: 'M. Tariq', plan: '14-Day Free Trial', status: 'Trial', trialEnds: new Date(Date.now() + 4 * 86400000).toISOString().slice(0, 10), subExpires: new Date(Date.now() + 4 * 86400000).toISOString().slice(0, 10), feePkr: '0', classesCount: '6', studentsCount: '210', daysRemaining: 4, isLifetime: false, isReadOnlyExpired: false, isSuspended: false, isDefaultMaster: false, spreadsheetUrl: SPREADSHEET_URL }
+          ];
+          const demoPayments = [
+            { paymentId: 'PAY-1001', schoolCode: 'AFPS-4821', schoolName: 'Al-Falah Public School', plan: 'Standard', period: '2026-27', amountPkr: 4000, method: 'JazzCash', refNo: 'TID-8812', validUntil: '2027-04-01', paidAt: new Date().toISOString().slice(0, 10), recordedBy: 'Platform Admin', notes: 'Demo payment' }
+          ];
+          return {
+            ok: true, brandName: 'ExamSuite', platformUser: { userName: payload.platformUser || 'Platform Admin', role: 'Super Admin' },
+            masterSheetUrl: SPREADSHEET_URL,
+            config: { Trial_Days: '14', Standard_Yearly_PKR: '4000', Pro_Yearly_PKR: '8000', Support_WhatsApp: '923001234567', Template_Workbook_ID: '' },
+            kpis: { totalSchools: 2, activePaidCount: 0, lifetimeCount: 1, trialCount: 1, expiringSoonCount: 1, expiredCount: 0, suspendedCount: 0, totalClasses: 11, totalStudents: 395, totalEarningsPkr: 4000, thisMonthEarningsPkr: 4000, thisYearEarningsPkr: 4000, paymentsCount: 1 },
+            monthlyTrend: [
+              { key: '2026-07', label: 'Jul 26', amountPkr: 0, count: 0 }, { key: '2026-08', label: 'Aug 26', amountPkr: 4000, count: 1 },
+              { key: '2026-09', label: 'Sep 26', amountPkr: 8000, count: 1 }, { key: '2026-10', label: 'Oct 26', amountPkr: 4000, count: 1 },
+              { key: '2026-11', label: 'Nov 26', amountPkr: 12000, count: 2 }, { key: '2026-12', label: 'Dec 26', amountPkr: 4000, count: 1 }
+            ],
+            needsAttention: [demoSchools[1]],
+            schools: demoSchools,
+            payments: demoPayments
+          };
+        }
+        const body = Object.assign({ action: action }, payload || {});
+        const res = await fetch(WEB_APP_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return await res.json();
       }
 
       // =========================================================================
@@ -8245,6 +8598,512 @@
           } finally {
             el.regAutoSignInBtn.disabled = false;
             el.regAutoSignInBtn.textContent = 'Sign In to My School Now →';
+          }
+        });
+      }
+
+      // ---- PHASE 4C: EXAMSUITE PLATFORM OWNER CONSOLE CONTROLLER ----
+      state.platform = {
+        userName: '',
+        pin: '',
+        activeTab: 'overview',
+        search: '',
+        filter: 'ALL',
+        expandedSchoolCode: '',
+        data: null
+      };
+
+      function formatPkr(num) {
+        const n = Number(num) || 0;
+        return 'Rs ' + n.toLocaleString('en-PK');
+      }
+
+      function setPlatformTab(tab) {
+        state.platform.activeTab = tab || 'overview';
+        if (el.platPanelOverview) el.platPanelOverview.classList.toggle('hidden', state.platform.activeTab !== 'overview');
+        if (el.platPanelSchools) el.platPanelSchools.classList.toggle('hidden', state.platform.activeTab !== 'schools');
+        if (el.platPanelBilling) el.platPanelBilling.classList.toggle('hidden', state.platform.activeTab !== 'billing');
+        if (el.platPanelSettings) el.platPanelSettings.classList.toggle('hidden', state.platform.activeTab !== 'settings');
+        if (el.platTabsBar) {
+          el.platTabsBar.querySelectorAll('[data-plat-tab]').forEach(function (b) {
+            const active = b.getAttribute('data-plat-tab') === state.platform.activeTab;
+            b.className = 'px-3.5 py-2.5 text-xs font-semibold border-b-2 flex items-center gap-1.5 whitespace-nowrap transition ' +
+              (active ? 'border-indigo-600 text-indigo-700' : 'border-transparent text-slate-500 hover:text-slate-800');
+          });
+        }
+      }
+
+      function getPlatformSchoolBadgeHtml(s) {
+        if (s.isSuspended) return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 border border-rose-200 text-rose-700">Suspended</span>';
+        if (s.isReadOnlyExpired) return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 border border-rose-200 text-rose-700">Expired</span>';
+        if (s.isLifetime) return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 border border-emerald-200 text-emerald-800">Lifetime</span>';
+        if (s.status === 'Trial') return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 border border-amber-200 text-amber-800">Trial' + (s.daysRemaining !== null ? (' · ' + s.daysRemaining + 'd') : '') + '</span>';
+        return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 border border-emerald-200 text-emerald-800">Active' + (s.daysRemaining !== null ? (' · ' + s.daysRemaining + 'd') : '') + '</span>';
+      }
+
+      function renderPlatformSchoolsList() {
+        if (!el.platSchoolsList || !state.platform.data) return;
+        const all = state.platform.data.schools || [];
+        const q = (state.platform.search || '').trim().toLowerCase();
+        const flt = state.platform.filter || 'ALL';
+
+        const filtered = all.filter(function (s) {
+          if (flt === 'Active' && (s.isSuspended || s.isReadOnlyExpired || s.status === 'Trial')) return false;
+          if (flt === 'Trial' && (s.status !== 'Trial' || s.isReadOnlyExpired || s.isSuspended)) return false;
+          if (flt === 'Expired' && !s.isReadOnlyExpired) return false;
+          if (flt === 'Suspended' && !s.isSuspended) return false;
+          if (q) {
+            const hay = (s.schoolName + ' ' + s.schoolCode + ' ' + s.district + ' ' + s.headmasterName + ' ' + s.contactPhone).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          el.platSchoolsList.innerHTML = '<div class="p-8 text-center text-xs text-slate-400">No schools match this filter.</div>';
+          return;
+        }
+
+        el.platSchoolsList.innerHTML = filtered.map(function (s) {
+          const isExp = state.platform.expandedSchoolCode === s.schoolCode;
+          const cleanPhone = normalizeClientPhone(s.contactPhone || '');
+          const waMsg = 'Assalam-o-Alaikum ' + (s.headmasterName || 'Sir') + ', ExamSuite Support here regarding ' + s.schoolName + ' (' + s.schoolCode + ').';
+          const waUrl = (cleanPhone ? ('https://wa.me/' + cleanPhone + '?text=') : 'https://wa.me/?text=') + encodeURIComponent(waMsg);
+          const expDate = s.isLifetime ? 'Never' : (s.subExpires || s.trialEnds || '—');
+          return (
+            '<div class="p-3.5 sm:px-4 space-y-2.5 ' + (isExp ? 'bg-indigo-50/30' : 'hover:bg-slate-50/70') + ' transition">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2.5">' +
+                '<div class="min-w-0 flex-1">' +
+                  '<div class="flex items-center gap-1.5 flex-wrap">' +
+                    '<span class="text-sm font-bold text-slate-900">' + escapeHtml(s.schoolName) + '</span>' +
+                    '<span class="px-1.5 py-0.5 rounded bg-slate-100 text-[10px] font-mono font-bold text-slate-700">' + escapeHtml(s.schoolCode) + '</span>' +
+                    getPlatformSchoolBadgeHtml(s) +
+                  '</div>' +
+                  '<div class="text-[11px] text-slate-500 mt-0.5 flex items-center gap-1.5 flex-wrap">' +
+                    '<span>' + escapeHtml(s.district || '—') + '</span>' +
+                    '<span class="text-slate-300">·</span>' +
+                    '<span>' + escapeHtml(s.plan || 'Trial') + '</span>' +
+                    '<span class="text-slate-300">·</span>' +
+                    '<span>Exp: ' + escapeHtml(expDate) + '</span>' +
+                    '<span class="text-slate-300">·</span>' +
+                    '<span>' + escapeHtml(s.classesCount || '0') + ' classes</span>' +
+                    (s.headmasterName ? ('<span class="text-slate-300">·</span><span>HM: ' + escapeHtml(s.headmasterName) + '</span>') : '') +
+                  '</div>' +
+                '</div>' +
+                '<div class="flex items-center gap-1.5 flex-wrap shrink-0">' +
+                  '<a href="' + escapeHtml(s.spreadsheetUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="min-h-[30px] px-2.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-700 inline-flex items-center">Sheet ↗</a>' +
+                  '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="min-h-[30px] px-2.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[11px] font-semibold text-emerald-800 inline-flex items-center">WhatsApp</a>' +
+                  '<button type="button" data-plat-open-school="' + escapeHtml(s.schoolCode) + '" class="plat-open-school-btn min-h-[30px] px-2.5 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200 text-[11px] font-semibold text-indigo-700 transition">Login ↗</button>' +
+                  '<button type="button" data-plat-manage="' + escapeHtml(s.schoolCode) + '" class="plat-manage-btn min-h-[30px] px-2.5 rounded-lg text-[11px] font-semibold border transition ' + (isExp ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white hover:bg-slate-100 border-slate-200 text-slate-700') + '">' + (isExp ? 'Close' : 'Manage') + '</button>' +
+                '</div>' +
+              '</div>' +
+              (isExp
+                ? '<div class="pt-2.5 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] gap-2 items-end">' +
+                    '<div><label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Plan</label>' +
+                      '<select data-pe-plan="' + escapeHtml(s.schoolCode) + '" class="w-full min-h-[34px] px-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold">' +
+                        ['14-Day Free Trial', 'Standard', 'Pro', 'Pro (Lifetime)'].map(function (pl) {
+                          return '<option value="' + pl + '" ' + (s.plan === pl ? 'selected' : '') + '>' + pl + '</option>';
+                        }).join('') +
+                      '</select></div>' +
+                    '<div><label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Status</label>' +
+                      '<select data-pe-status="' + escapeHtml(s.schoolCode) + '" class="w-full min-h-[34px] px-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold">' +
+                        ['Active', 'Trial', 'Expired', 'Suspended'].map(function (st) {
+                          return '<option value="' + st + '" ' + (s.status === st ? 'selected' : '') + '>' + st + '</option>';
+                        }).join('') +
+                      '</select></div>' +
+                    '<div><label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Expiry Date</label>' +
+                      '<input type="date" data-pe-exp="' + escapeHtml(s.schoolCode) + '" value="' + escapeHtml((s.subExpires || s.trialEnds || '').slice(0, 10)) + '" class="w-full min-h-[34px] px-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold" /></div>' +
+                    '<div class="flex items-center gap-1.5 flex-wrap">' +
+                      '<button type="button" data-plat-ext="' + escapeHtml(s.schoolCode) + '" data-plat-days="30" class="plat-ext-btn min-h-[34px] px-2.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[11px] font-semibold text-amber-900">+30d</button>' +
+                      '<button type="button" data-plat-ext="' + escapeHtml(s.schoolCode) + '" data-plat-days="365" class="plat-ext-btn min-h-[34px] px-2.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[11px] font-semibold text-emerald-800">+1 Yr</button>' +
+                      '<button type="button" data-plat-save="' + escapeHtml(s.schoolCode) + '" class="plat-save-btn min-h-[34px] px-3.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Save</button>' +
+                    '</div>' +
+                  '</div>'
+                : '') +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderPlatformConsole() {
+        const d = state.platform.data;
+        if (!d) return;
+        const k = d.kpis || {};
+        if (el.platHeaderUser) el.platHeaderUser.textContent = (d.platformUser ? d.platformUser.userName : 'Platform Admin') + ' · Super Admin';
+        if (el.platMasterSheetLink && d.masterSheetUrl) el.platMasterSheetLink.href = d.masterSheetUrl;
+        if (el.platTabSchoolsCount) el.platTabSchoolsCount.textContent = String(k.totalSchools || 0);
+
+        // KPIs
+        if (el.platKpiTotalSchools) el.platKpiTotalSchools.textContent = String(k.totalSchools || 0);
+        if (el.platKpiTotalSub) el.platKpiTotalSub.textContent = (k.totalClasses || 0) + ' classes tracked';
+        if (el.platKpiActivePaid) el.platKpiActivePaid.textContent = String((k.activePaidCount || 0) + (k.lifetimeCount || 0));
+        if (el.platKpiActiveSub) el.platKpiActiveSub.textContent = (k.activePaidCount || 0) + ' paid · ' + (k.lifetimeCount || 0) + ' lifetime';
+        if (el.platKpiTrials) el.platKpiTrials.textContent = String(k.trialCount || 0);
+        if (el.platKpiTrialsSub) el.platKpiTrialsSub.textContent = (k.expiringSoonCount || 0) + ' expiring ≤7d · ' + (k.expiredCount || 0) + ' expired';
+        if (el.platKpiEarnings) el.platKpiEarnings.textContent = formatPkr(k.totalEarningsPkr || 0);
+        if (el.platKpiEarningsSub) el.platKpiEarningsSub.textContent = 'This month: ' + formatPkr(k.thisMonthEarningsPkr || 0);
+        if (el.platYearEarningsPill) el.platYearEarningsPill.textContent = 'This year: ' + formatPkr(k.thisYearEarningsPkr || 0);
+
+        // 6-Month Earnings Trend Chart
+        if (el.platTrendChart) {
+          const trend = d.monthlyTrend || [];
+          const maxVal = Math.max(1, trend.reduce(function (m, t) { return Math.max(m, Number(t.amountPkr) || 0); }, 0));
+          el.platTrendChart.innerHTML = trend.map(function (t) {
+            const pct = Math.max(6, Math.round(((Number(t.amountPkr) || 0) / maxVal) * 100));
+            return (
+              '<div class="flex flex-col items-center gap-1 h-full justify-end">' +
+                '<span class="text-[10px] font-bold text-slate-600 tabular-nums">' + (t.amountPkr > 0 ? Math.round(t.amountPkr / 1000) + 'k' : '0') + '</span>' +
+                '<div class="w-full max-w-[34px] rounded-t-lg transition-all ' + (t.amountPkr > 0 ? 'bg-indigo-600' : 'bg-slate-100') + '" style="height:' + pct + '%" title="' + escapeHtml(t.label + ': ' + formatPkr(t.amountPkr)) + '"></div>' +
+                '<span class="text-[10px] font-medium text-slate-400 whitespace-nowrap">' + escapeHtml(t.label) + '</span>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        // Needs Attention Queue
+        const attn = d.needsAttention || [];
+        if (el.platAttentionCountPill) el.platAttentionCountPill.textContent = String(attn.length);
+        if (el.platAttentionList) {
+          if (attn.length === 0) {
+            el.platAttentionList.innerHTML = '<div class="px-4 py-6 text-center text-xs text-emerald-700 font-medium">All schools are healthy — zero urgent renewals.</div>';
+          } else {
+            el.platAttentionList.innerHTML = attn.map(function (s) {
+              const cleanPhone = normalizeClientPhone(s.contactPhone || '');
+              const txt = 'Assalam-o-Alaikum ' + (s.headmasterName || 'Sir') + ', your ExamSuite ' + (s.plan || 'Trial') + ' for ' + s.schoolName + ' (' + s.schoolCode + ') ' + (s.isReadOnlyExpired ? 'has expired.' : ('ends in ' + s.daysRemaining + ' day(s).')) + ' Reply to renew via JazzCash / EasyPaisa / Bank Transfer.';
+              const waUrl = (cleanPhone ? ('https://wa.me/' + cleanPhone + '?text=') : 'https://wa.me/?text=') + encodeURIComponent(txt);
+              return (
+                '<div class="px-3.5 py-2.5 flex items-center justify-between gap-2">' +
+                  '<div class="min-w-0">' +
+                    '<div class="text-xs font-bold text-slate-900 truncate">' + escapeHtml(s.schoolName) + ' <span class="font-mono text-slate-400 font-normal">(' + escapeHtml(s.schoolCode) + ')</span></div>' +
+                    '<div class="text-[11px] ' + (s.isReadOnlyExpired ? 'text-rose-600 font-semibold' : 'text-amber-700 font-medium') + '">' +
+                      (s.isReadOnlyExpired ? 'Expired · Read-Only Mode' : ('Ends in ' + s.daysRemaining + ' day' + (s.daysRemaining === 1 ? '' : 's'))) +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="flex items-center gap-1.5 shrink-0">' +
+                    '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold">WhatsApp</a>' +
+                    '<button type="button" data-plat-ext="' + escapeHtml(s.schoolCode) + '" data-plat-days="14" class="plat-attn-ext-btn px-2 py-1 rounded-lg bg-white hover:bg-amber-50 border border-slate-200 text-[11px] font-semibold text-slate-700">+14d</button>' +
+                  '</div>' +
+                '</div>'
+              );
+            }).join('');
+          }
+        }
+
+        // Schools Directory + Billing Dropdown
+        renderPlatformSchoolsList();
+        const schools = d.schools || [];
+        if (el.platPaySchool) {
+          el.platPaySchool.innerHTML = schools.map(function (s) {
+            return '<option value="' + escapeHtml(s.schoolCode) + '">' + escapeHtml(s.schoolName + ' (' + s.schoolCode + ')') + '</option>';
+          }).join('');
+        }
+        if (el.platPayValidUntil && !el.platPayValidUntil.value) {
+          const nextYr = new Date(Date.now() + 365 * 86400000).toISOString().slice(0, 10);
+          el.platPayValidUntil.value = nextYr;
+        }
+        if (el.platPayAmount && !el.platPayAmount.value && d.config) {
+          el.platPayAmount.value = d.config.Standard_Yearly_PKR || '4000';
+        }
+
+        // Payments Ledger
+        const pays = d.payments || [];
+        if (el.platLedgerTotalPill) el.platLedgerTotalPill.textContent = formatPkr(k.totalEarningsPkr || 0) + ' (' + pays.length + ')';
+        if (el.platPaymentsList) {
+          if (pays.length === 0) {
+            el.platPaymentsList.innerHTML = '<div class="p-8 text-center text-xs text-slate-400">No payments recorded yet.</div>';
+          } else {
+            el.platPaymentsList.innerHTML = pays.map(function (p) {
+              return (
+                '<div class="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs hover:bg-slate-50/70">' +
+                  '<div class="min-w-0">' +
+                    '<div class="font-bold text-slate-900">' + escapeHtml(p.schoolName || p.schoolCode) + ' <span class="font-mono text-[11px] text-slate-400 font-normal">(' + escapeHtml(p.schoolCode) + ')</span></div>' +
+                    '<div class="text-[11px] text-slate-500">' + escapeHtml(p.paidAt || '') + ' · ' + escapeHtml(p.plan || '') + ' · ' + escapeHtml(p.method || '') + (p.refNo ? (' · Ref ' + escapeHtml(p.refNo)) : '') + (p.validUntil ? (' · Valid until ' + escapeHtml(p.validUntil)) : '') + '</div>' +
+                  '</div>' +
+                  '<div class="font-extrabold text-emerald-700 tabular-nums shrink-0">' + formatPkr(p.amountPkr) + '</div>' +
+                '</div>'
+              );
+            }).join('');
+          }
+        }
+
+        // Settings Inputs
+        const cfg = d.config || {};
+        if (el.platCfgTrialDays) el.platCfgTrialDays.value = cfg.Trial_Days || '14';
+        if (el.platCfgStdPkr) el.platCfgStdPkr.value = cfg.Standard_Yearly_PKR || '4000';
+        if (el.platCfgProPkr) el.platCfgProPkr.value = cfg.Pro_Yearly_PKR || '8000';
+        if (el.platCfgSupportWa) el.platCfgSupportWa.value = cfg.Support_WhatsApp || '';
+        if (el.platCfgTemplateId) el.platCfgTemplateId.value = cfg.Template_Workbook_ID || '';
+      }
+
+      if (el.openPlatformLoginBtn) {
+        el.openPlatformLoginBtn.addEventListener('click', function () {
+          if (el.platLoginError) el.platLoginError.classList.add('hidden');
+          if (el.platPinInput) el.platPinInput.value = '';
+          showScreen('platform-login', { skipHistory: true });
+          if (el.platPinInput) el.platPinInput.focus();
+        });
+      }
+      if (el.backFromPlatLoginBtn) {
+        el.backFromPlatLoginBtn.addEventListener('click', function () { showScreen('login', { skipHistory: true }); });
+      }
+      if (el.platPinInput) {
+        el.platPinInput.addEventListener('input', function () { el.platPinInput.value = el.platPinInput.value.replace(/\D/g, '').slice(0, 6); });
+      }
+      if (el.platLoginForm) {
+        el.platLoginForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          if (el.platLoginError) el.platLoginError.classList.add('hidden');
+          const uName = el.platUserInput ? el.platUserInput.value.trim() : '';
+          const uPin = el.platPinInput ? el.platPinInput.value.trim() : '';
+          if (!uName || !/^\d{4,6}$/.test(uPin)) {
+            if (el.platLoginError) { el.platLoginError.textContent = 'Enter Platform Admin Name and 6-digit PIN.'; el.platLoginError.classList.remove('hidden'); }
+            return;
+          }
+          el.platLoginSubmitBtn.disabled = true;
+          el.platLoginBtnLabel.textContent = 'Signing in...';
+          el.platLoginSpinner.classList.remove('hidden');
+          try {
+            const res = await apiPlatformPost('platformLogin', { platformUser: uName, platformPin: uPin });
+            if (!res || !res.ok) {
+              if (el.platLoginError) { el.platLoginError.textContent = (res && res.error) || 'Platform sign-in failed.'; el.platLoginError.classList.remove('hidden'); }
+              return;
+            }
+            state.platform.userName = uName;
+            state.platform.pin = uPin;
+            state.platform.data = res;
+            setPlatformTab('overview');
+            renderPlatformConsole();
+            showScreen('platform-console', { skipHistory: true });
+          } catch (err) {
+            if (el.platLoginError) { el.platLoginError.textContent = 'Network error connecting to Platform API.'; el.platLoginError.classList.remove('hidden'); }
+          } finally {
+            el.platLoginSubmitBtn.disabled = false;
+            el.platLoginBtnLabel.textContent = 'Sign In to Console';
+            el.platLoginSpinner.classList.add('hidden');
+          }
+        });
+      }
+
+      if (el.platTabsBar) {
+        el.platTabsBar.addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-plat-tab]');
+          if (btn) setPlatformTab(btn.getAttribute('data-plat-tab'));
+        });
+      }
+      if (el.platRefreshBtn) {
+        el.platRefreshBtn.addEventListener('click', async function () {
+          if (!state.platform.userName) return;
+          el.platRefreshBtn.disabled = true;
+          el.platRefreshBtn.textContent = 'Syncing...';
+          try {
+            const res = await apiPlatformPost('platformDashboard', { platformUser: state.platform.userName, platformPin: state.platform.pin });
+            if (res && res.ok) { state.platform.data = res; renderPlatformConsole(); showToast('Platform data synced.', 'success'); }
+          } catch (e) { showToast('Sync failed.', 'error'); }
+          finally { el.platRefreshBtn.disabled = false; el.platRefreshBtn.textContent = 'Sync'; }
+        });
+      }
+      if (el.platLogoutBtn) {
+        el.platLogoutBtn.addEventListener('click', function () {
+          state.platform.userName = ''; state.platform.pin = ''; state.platform.data = null;
+          showScreen('login', { skipHistory: true });
+        });
+      }
+      if (el.platOnboardSchoolBtn) {
+        el.platOnboardSchoolBtn.addEventListener('click', openRegisterSchoolScreen);
+      }
+      if (el.platSchoolSearchInput) {
+        el.platSchoolSearchInput.addEventListener('input', function () {
+          state.platform.search = el.platSchoolSearchInput.value;
+          renderPlatformSchoolsList();
+        });
+      }
+      if (el.platSchoolFilterBar) {
+        el.platSchoolFilterBar.addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-plat-filter]');
+          if (!btn) return;
+          state.platform.filter = btn.getAttribute('data-plat-filter') || 'ALL';
+          el.platSchoolFilterBar.querySelectorAll('[data-plat-filter]').forEach(function (b) {
+            const active = b.getAttribute('data-plat-filter') === state.platform.filter;
+            b.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition ' + (active ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900');
+          });
+          renderPlatformSchoolsList();
+        });
+      }
+
+      async function runPlatformSchoolUpdate(updatePayload, successMsg) {
+        try {
+          const res = await apiPlatformPost('platformUpdateSchool', Object.assign({ platformUser: state.platform.userName, platformPin: state.platform.pin }, updatePayload));
+          if (!res || !res.ok) { showToast((res && res.error) || 'Update failed.', 'error'); return; }
+          state.platform.data = res;
+          renderPlatformConsole();
+          showToast(successMsg || 'Updated school subscription.', 'success');
+        } catch (err) {
+          showToast('Network error updating school.', 'error');
+        }
+      }
+
+      if (el.platAttentionList) {
+        el.platAttentionList.addEventListener('click', function (e) {
+          const btn = e.target.closest('.plat-attn-ext-btn');
+          if (!btn) return;
+          const code = btn.getAttribute('data-plat-ext');
+          const days = parseInt(btn.getAttribute('data-plat-days'), 10) || 14;
+          runPlatformSchoolUpdate({ schoolCode: code, extendDays: days }, 'Extended ' + code + ' by +' + days + ' days!');
+        });
+      }
+
+      if (el.platSchoolsList) {
+        el.platSchoolsList.addEventListener('click', function (e) {
+          const manageBtn = e.target.closest('.plat-manage-btn');
+          if (manageBtn) {
+            const code = manageBtn.getAttribute('data-plat-manage');
+            state.platform.expandedSchoolCode = state.platform.expandedSchoolCode === code ? '' : code;
+            renderPlatformSchoolsList();
+            return;
+          }
+          const openBtn = e.target.closest('.plat-open-school-btn');
+          if (openBtn) {
+            const code = openBtn.getAttribute('data-plat-open-school');
+            setActiveSchoolCode(code);
+            try { window.history.replaceState({}, '', window.location.pathname + '?school=' + encodeURIComponent(code)); } catch (hErr) {}
+            showScreen('login', { skipHistory: true });
+            loadTeachersList();
+            return;
+          }
+          const extBtn = e.target.closest('.plat-ext-btn');
+          if (extBtn) {
+            const code = extBtn.getAttribute('data-plat-ext');
+            const days = parseInt(extBtn.getAttribute('data-plat-days'), 10) || 30;
+            runPlatformSchoolUpdate({ schoolCode: code, extendDays: days }, 'Extended ' + code + ' by +' + days + ' days!');
+            return;
+          }
+          const saveBtn = e.target.closest('.plat-save-btn');
+          if (saveBtn) {
+            const code = saveBtn.getAttribute('data-plat-save');
+            const plEl = el.platSchoolsList.querySelector('[data-pe-plan="' + code + '"]');
+            const stEl = el.platSchoolsList.querySelector('[data-pe-status="' + code + '"]');
+            const exEl = el.platSchoolsList.querySelector('[data-pe-exp="' + code + '"]');
+            runPlatformSchoolUpdate({
+              schoolCode: code,
+              plan: plEl ? plEl.value : undefined,
+              status: stEl ? stEl.value : undefined,
+              subExpires: exEl ? exEl.value : undefined
+            }, 'Saved subscription changes for ' + code + '!');
+          }
+        });
+      }
+
+      if (el.platPayPlan) {
+        el.platPayPlan.addEventListener('change', function () {
+          const cfg = (state.platform.data && state.platform.data.config) || {};
+          if (el.platPayPlan.value === 'Pro') el.platPayAmount.value = cfg.Pro_Yearly_PKR || '8000';
+          else if (el.platPayPlan.value === 'Standard') el.platPayAmount.value = cfg.Standard_Yearly_PKR || '4000';
+        });
+      }
+
+      if (el.platRecordPaymentForm) {
+        el.platRecordPaymentForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          el.platRecordPayBtn.disabled = true;
+          el.platRecordPayBtn.textContent = 'Saving...';
+          try {
+            const res = await apiPlatformPost('platformRecordPayment', {
+              platformUser: state.platform.userName, platformPin: state.platform.pin,
+              schoolCode: el.platPaySchool.value,
+              plan: el.platPayPlan.value,
+              amountPkr: el.platPayAmount.value.replace(/[^\d]/g, ''),
+              method: el.platPayMethod.value,
+              validUntil: el.platPayValidUntil.value,
+              refNo: el.platPayRef.value.trim(),
+              notes: el.platPayNotes.value.trim()
+            });
+            if (!res || !res.ok) { showToast((res && res.error) || 'Could not record payment.', 'error'); return; }
+            state.platform.data = res;
+            if (el.platPayRef) el.platPayRef.value = '';
+            if (el.platPayNotes) el.platPayNotes.value = '';
+            renderPlatformConsole();
+            showToast('Payment recorded & school activated!', 'success');
+          } catch (err) {
+            showToast('Network error recording payment.', 'error');
+          } finally {
+            el.platRecordPayBtn.disabled = false;
+            el.platRecordPayBtn.textContent = '+ Record & Activate';
+          }
+        });
+      }
+
+      if (el.platExportPaymentsCsvBtn) {
+        el.platExportPaymentsCsvBtn.addEventListener('click', function () {
+          const pays = (state.platform.data && state.platform.data.payments) || [];
+          if (pays.length === 0) { showToast('No payments to export yet.', 'info'); return; }
+          const header = ['Payment_ID', 'Paid_At', 'School_Code', 'School_Name', 'Plan', 'Amount_PKR', 'Method', 'Ref_No', 'Valid_Until', 'Recorded_By', 'Notes'];
+          const csvLines = [header.join(',')].concat(pays.map(function (p) {
+            return [p.paymentId, p.paidAt, p.schoolCode, p.schoolName, p.plan, p.amountPkr, p.method, p.refNo, p.validUntil, p.recordedBy, p.notes]
+              .map(function (v) { return '"' + String(v === undefined || v === null ? '' : v).replace(/"/g, '""') + '"'; }).join(',');
+          }));
+          const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+          triggerFileDownload(blob, 'ExamSuite_Payments_' + new Date().toISOString().slice(0, 10) + '.csv');
+          showToast('Exported Payments CSV!', 'success');
+        });
+      }
+
+      if (el.platConfigForm) {
+        el.platConfigForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          el.platSaveConfigBtn.disabled = true;
+          el.platSaveConfigBtn.textContent = 'Saving...';
+          try {
+            const res = await apiPlatformPost('platformSaveConfig', {
+              platformUser: state.platform.userName, platformPin: state.platform.pin,
+              trialDays: el.platCfgTrialDays.value,
+              standardYearlyPkr: el.platCfgStdPkr.value,
+              proYearlyPkr: el.platCfgProPkr.value,
+              supportWhatsApp: el.platCfgSupportWa.value,
+              templateWorkbookId: el.platCfgTemplateId.value
+            });
+            if (!res || !res.ok) { showToast((res && res.error) || 'Could not save settings.', 'error'); return; }
+            state.platform.data = res;
+            renderPlatformConsole();
+            showToast('Platform settings saved!', 'success');
+          } catch (err) {
+            showToast('Network error saving settings.', 'error');
+          } finally {
+            el.platSaveConfigBtn.disabled = false;
+            el.platSaveConfigBtn.textContent = 'Save Platform Settings';
+          }
+        });
+      }
+
+      if (el.platGenPinBtn && el.platNewPinInput) {
+        el.platGenPinBtn.addEventListener('click', function () {
+          el.platNewPinInput.value = generateUniqueClientPin('');
+        });
+      }
+      if (el.platNewPinInput) {
+        el.platNewPinInput.addEventListener('input', function () {
+          el.platNewPinInput.value = el.platNewPinInput.value.replace(/\D/g, '').slice(0, 6);
+        });
+      }
+      if (el.platChangePinForm) {
+        el.platChangePinForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const nextPin = el.platNewPinInput ? el.platNewPinInput.value.trim() : '';
+          if (!/^\d{6}$/.test(nextPin)) { showToast('Enter a strong 6-digit PIN.', 'error'); return; }
+          el.platSavePinBtn.disabled = true;
+          el.platSavePinBtn.textContent = 'Updating...';
+          try {
+            const res = await apiPlatformPost('platformUpdateMyPin', {
+              platformUser: state.platform.userName, platformPin: state.platform.pin, newPin: nextPin
+            });
+            if (!res || !res.ok) { showToast((res && res.error) || 'Could not update PIN.', 'error'); return; }
+            state.platform.pin = nextPin;
+            if (el.platNewPinInput) el.platNewPinInput.value = '';
+            showToast('Platform Admin PIN updated! Save your new PIN safely.', 'success');
+          } catch (err) {
+            showToast('Network error updating PIN.', 'error');
+          } finally {
+            el.platSavePinBtn.disabled = false;
+            el.platSavePinBtn.textContent = 'Update Platform PIN';
           }
         });
       }
