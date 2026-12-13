@@ -1085,7 +1085,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div>
               <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Two-Stage Exam Protection (Lock Entries &amp; Lock Result)</div>
-              <p class="text-xs text-slate-500 mt-0.5"><strong>Lock Entries</strong> freezes teacher marks submission after deadline. <strong>Lock Result</strong> seals the final Award List &amp; publishes an official snapshot to <code>Result_Summary</code>.</p>
+              <p class="text-xs text-slate-500 mt-0.5"><strong>Lock Entries</strong> freezes teachers after deadline (Exam Office can still moderate). <strong>Lock Result</strong> seals the final result as read-only for <em>everyone</em> — only <strong>Headmaster or Admin</strong> can unlock a sealed result.</p>
             </div>
             <span id="policyLockSummaryPill" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 whitespace-nowrap shrink-0">0 locked</span>
           </div>
@@ -2376,12 +2376,14 @@
         DEMO_SHEETS.forEach(function (cls) {
           const isCT = user.role === 'Class Teacher' && assignedClasses.indexOf(cls.className) !== -1;
           const canSeeAll = isExamManager || isCT;
-          const isLocked = Boolean(cls.isLocked);
+          const entriesLocked = Boolean(cls.entriesLocked || cls.isLocked);
+          const resultLocked = Boolean(cls.resultLocked);
+          const isLocked = Boolean(entriesLocked || resultLocked);
           const matchedSubjects = cls.subjects
             .filter(function (s) { return canSeeAll || s.assignedTeacher === user.userName; })
             .map(function (s) {
               const isOwn = s.assignedTeacher === user.userName;
-              return JSON.parse(JSON.stringify(Object.assign({}, s, { isOwnSubject: isOwn, canEditMaxMarks: isExamManager || ((!isLocked) && (isCT || isOwn)), canEditAssignedTeacher: isExamManager })));
+              return JSON.parse(JSON.stringify(Object.assign({}, s, { isOwnSubject: isOwn, canEditMaxMarks: (!resultLocked) && (isExamManager || ((!isLocked) && (isCT || isOwn))), canEditAssignedTeacher: (!resultLocked) && isExamManager })));
             });
           if (matchedSubjects.length > 0) {
             const ctUser = DEMO_USERS.find(function (u) {
@@ -2392,12 +2394,12 @@
               classTeacherName: ctUser ? ctUser.userName : '',
               examTitle: cls.examTitle,
               isPrimary: Boolean(cls.isPrimary), primarySchoolName: cls.primarySchoolName || '',
-              isLocked: isLocked,
+              isLocked: isLocked, entriesLocked: entriesLocked, resultLocked: resultLocked,
               hasFatherName: cls.hasFatherName !== false,
               isTwoSemester: Boolean(cls.isTwoSemester), sem1Weight: cls.sem1Weight || 45, sem2Weight: cls.sem2Weight || 55,
               sem1ColIndex: cls.isTwoSemester ? 15 : null, sem1MaxMarks: cls.sem1MaxMarks || 0,
               sem1Students: (cls.isTwoSemester && canSeeAll) ? JSON.parse(JSON.stringify(cls.sem1Students || [])) : null,
-              isClassTeacherHere: isCT, canEditStudents: isExamManager || (isCT && !isLocked), canEditSubjectSettings: isExamManager, canManageSubjects: isExamManager, canExportPdf: canSeeAll,
+              isClassTeacherHere: isCT, canEditStudents: (!resultLocked) && (isExamManager || (isCT && !isLocked)), canEditSubjectSettings: (!resultLocked) && isExamManager, canManageSubjects: (!resultLocked) && isExamManager, canExportPdf: canSeeAll,
               subjects: matchedSubjects
             });
           }
@@ -3918,7 +3920,11 @@
           if (payload.subAction === 'setLock') {
             const target = DEMO_SHEETS.find(function (c) { return c.className === payload.className; });
             const lt = String(payload.lockType || 'entries').toLowerCase();
+            const isAdm = isAdminSession();
             if (target) {
+              if (!payload.locked && target.resultLocked && !isAdm) {
+                return { ok: false, error: 'Permission denied: Only Headmaster or Admin can unlock a sealed Official Result.' };
+              }
               if (lt === 'result') {
                 target.resultLocked = Boolean(payload.locked);
                 if (target.resultLocked) target.entriesLocked = true;
@@ -3926,13 +3932,19 @@
                 target.entriesLocked = Boolean(payload.locked);
                 target.resultLocked = Boolean(payload.locked);
               } else {
+                if (!payload.locked && target.resultLocked) {
+                  return { ok: false, error: 'Official Result is sealed. Headmaster or Admin must unlock Result first.' };
+                }
                 target.entriesLocked = Boolean(payload.locked);
-                if (!target.entriesLocked) target.resultLocked = false;
               }
               target.isLocked = Boolean(target.entriesLocked || target.resultLocked);
             }
           } else if (payload.subAction === 'setLockAll') {
             const lt = String(payload.lockType || 'entries').toLowerCase();
+            const isAdm = isAdminSession();
+            if (!payload.locked && !isAdm && (lt === 'result' || lt === 'both') && DEMO_SHEETS.some(function (c) { return Boolean(c.resultLocked); })) {
+              return { ok: false, error: 'Permission denied: Only Headmaster or Admin can unlock sealed Official Results.' };
+            }
             DEMO_SHEETS.forEach(function (c) {
               if (lt === 'result') {
                 c.resultLocked = Boolean(payload.locked);
@@ -3941,8 +3953,8 @@
                 c.entriesLocked = Boolean(payload.locked);
                 c.resultLocked = Boolean(payload.locked);
               } else {
+                if (!payload.locked && c.resultLocked) return;
                 c.entriesLocked = Boolean(payload.locked);
-                if (!c.entriesLocked) c.resultLocked = false;
               }
               c.isLocked = Boolean(c.entriesLocked || c.resultLocked);
             });
@@ -6544,16 +6556,30 @@
 
       function updateReportLockUI() {
         const isMgr = isExamManagerSession();
+        const isAdm = isAdminSession();
         const clsObj = (state.session && state.session.assignments || []).find(function (c) { return c.className === state.reports.selectedClass; });
-        const locked = Boolean((state.reports.data && state.reports.data.isLocked) || (clsObj && clsObj.isLocked));
-        if (el.repClassLockedPill) el.repClassLockedPill.classList.toggle('hidden', !locked);
+        const rLocked = Boolean((state.reports.data && state.reports.data.resultLocked) || (clsObj && clsObj.resultLocked));
+        const eLocked = Boolean((state.reports.data && (state.reports.data.entriesLocked || state.reports.data.isLocked)) || (clsObj && (clsObj.entriesLocked || clsObj.isLocked)));
+        if (el.repClassLockedPill) {
+          el.repClassLockedPill.classList.toggle('hidden', !(rLocked || eLocked));
+          el.repClassLockedPill.textContent = rLocked ? '🛡️ Result Sealed' : '🔒 Entries Locked';
+          el.repClassLockedPill.className = (rLocked || eLocked ? 'inline-flex ' : 'hidden ') + 'items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ' +
+            (rLocked ? 'bg-emerald-50 border border-emerald-200 text-emerald-800' : 'bg-amber-50 border border-amber-200 text-amber-800');
+        }
         if (el.repToggleLockBtn) {
           el.repToggleLockBtn.classList.toggle('hidden', !isMgr);
-          if (el.repToggleLockLabel) el.repToggleLockLabel.textContent = locked ? '🔓 Unlock' : '🔒 Lock';
-          el.repToggleLockBtn.className = 'min-h-[34px] px-3 rounded-xl text-xs font-semibold flex items-center gap-1 transition disabled:opacity-50 ' +
-            (locked
-              ? 'bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900'
-              : 'bg-white hover:bg-amber-50 border border-slate-200/90 hover:border-amber-200 text-slate-700 hover:text-amber-800');
+          const blockedUnlock = rLocked && !isAdm;
+          el.repToggleLockBtn.disabled = blockedUnlock;
+          el.repToggleLockBtn.title = blockedUnlock ? 'Only Headmaster or Admin can unlock a sealed Official Result' : '';
+          if (el.repToggleLockLabel) {
+            el.repToggleLockLabel.textContent = rLocked ? (isAdm ? '🔓 Unlock Result' : '🛡️ Sealed (HM/Admin)') : (eLocked ? '🛡️ Seal Result' : '🔒 Lock Entries');
+          }
+          el.repToggleLockBtn.className = 'min-h-[34px] px-3 rounded-xl text-xs font-semibold flex items-center gap-1 transition disabled:opacity-55 disabled:cursor-not-allowed ' +
+            (rLocked
+              ? 'bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900'
+              : (eLocked
+                ? 'bg-amber-50 hover:bg-emerald-50 border border-amber-300 text-amber-900'
+                : 'bg-white hover:bg-amber-50 border border-slate-200/90 hover:border-amber-200 text-slate-700 hover:text-amber-800'));
         }
       }
 
@@ -7182,8 +7208,16 @@
         el.repToggleLockBtn.addEventListener('click', function () {
           if (!isExamManagerSession() || !state.reports.selectedClass) return;
           const clsObj = (state.session.assignments || []).find(function (c) { return c.className === state.reports.selectedClass; });
-          const curLocked = Boolean((state.reports.data && state.reports.data.isLocked) || (clsObj && clsObj.isLocked));
-          toggleClassResultLock(state.reports.selectedClass, !curLocked);
+          const rLocked = Boolean((state.reports.data && state.reports.data.resultLocked) || (clsObj && clsObj.resultLocked));
+          const eLocked = Boolean((state.reports.data && (state.reports.data.entriesLocked || state.reports.data.isLocked)) || (clsObj && (clsObj.entriesLocked || clsObj.isLocked)));
+          if (rLocked) {
+            if (!isAdminSession()) { showToast('Only Headmaster or Admin can unlock a sealed Official Result.', 'error'); return; }
+            toggleClassResultLock(state.reports.selectedClass, false, 'result');
+          } else if (eLocked) {
+            toggleClassResultLock(state.reports.selectedClass, true, 'result');
+          } else {
+            toggleClassResultLock(state.reports.selectedClass, true, 'entries');
+          }
         });
       }
       if (el.repExportPdfBtn) {
@@ -7803,9 +7837,11 @@
                     '</div>' +
                   '</div>' +
                   '<div class="flex items-center gap-1.5 shrink-0">' +
-                    (cls.isLocked
-                      ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 border border-amber-200/80 text-amber-800 whitespace-nowrap">🔒 Locked</span>'
-                      : '') +
+                    (cls.resultLocked
+                      ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 border border-emerald-200/80 text-emerald-800 whitespace-nowrap">🛡️ Result Sealed</span>'
+                      : (cls.entriesLocked || cls.isLocked)
+                        ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 border border-amber-200/80 text-amber-800 whitespace-nowrap">🔒 Entries Locked</span>'
+                        : '') +
                     '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums ' +
                       (classPct === 100 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80' : 'bg-slate-100 text-slate-600') + '">' +
                       (classPct === 100 ? 'Done' : classPct + '%') +
@@ -8082,8 +8118,22 @@
           }
         }
 
-        const isReadOnlyLocked = Boolean(cls.isLocked && !isExamManagerSession());
-        if (el.marksLockedBanner) el.marksLockedBanner.classList.toggle('hidden', !isReadOnlyLocked);
+        function isClassReadOnlyForSession(c) {
+          if (!c) return false;
+          if (c.resultLocked) return true; // Final Seal: read-only for EVERYONE including Admin, Headmaster & Exam Incharge
+          return Boolean((c.entriesLocked || c.isLocked) && !isExamManagerSession());
+        }
+        const isReadOnlyLocked = isClassReadOnlyForSession(cls);
+        if (el.marksLockedBanner) {
+          el.marksLockedBanner.classList.toggle('hidden', !isReadOnlyLocked);
+          el.marksLockedBanner.className = (isReadOnlyLocked ? 'flex ' : 'hidden ') + 'mx-4 sm:mx-5 mt-3 rounded-xl px-3.5 py-2.5 text-xs items-center gap-2 ' +
+            (cls.resultLocked ? 'bg-emerald-50 border border-emerald-300/80 text-emerald-950' : 'bg-amber-50 border border-amber-300/80 text-amber-950');
+        }
+        if (el.marksLockedBannerText && isReadOnlyLocked) {
+          el.marksLockedBannerText.textContent = cls.resultLocked
+            ? ('Official Result is sealed (Read-Only for everyone).' + (isAdminSession() ? ' Unlock Result under Exams → Policy & Locks to make changes.' : ' Only Headmaster or Admin can unlock a sealed result.'))
+            : 'Marks entry is locked by the Exam Office (Read-Only). Contact Exam Incharge, Headmaster, or Admin.';
+        }
         if (el.openVoiceModeBtn) el.openVoiceModeBtn.classList.toggle('hidden', isReadOnlyLocked);
         if (el.clearAllMarksBtn) el.clearAllMarksBtn.classList.toggle('hidden', isReadOnlyLocked);
 
@@ -8529,7 +8579,7 @@
 
         const targetWeight = cls.sem2Weight || 55;
         const showScalingChip = !isSem1 && cls.isTwoSemester && Number(subj.maxMarks) > 0 && Number(subj.maxMarks) !== targetWeight;
-        const isLockedRO = Boolean(cls.isLocked && !isExamManagerSession());
+        const isLockedRO = Boolean(cls.resultLocked || ((cls.entriesLocked || cls.isLocked) && !isExamManagerSession()));
 
         el.studentListContainer.innerHTML = visibleStudents.map(function (st) {
           const val = state.workingMarks[st.rowNumber] !== undefined ? state.workingMarks[st.rowNumber] : '';
@@ -8627,7 +8677,7 @@
 
       function updateEntryStatsAndFooter() {
         const active = getActiveClassAndTarget();
-        const isLockedRO = Boolean(active && active.cls && active.cls.isLocked && !isExamManagerSession());
+        const isLockedRO = Boolean(active && active.cls && (active.cls.resultLocked || ((active.cls.entriesLocked || active.cls.isLocked) && !isExamManagerSession())));
         const summary = computeEntrySummary();
         el.statEntered.textContent = summary.entered + '/' + summary.total;
         el.statAbsent.textContent = String(summary.absent);
@@ -8639,7 +8689,7 @@
         }
         if (el.clearAllMarksBtn) el.clearAllMarksBtn.disabled = isLockedRO || summary.entered === 0;
         if (isLockedRO) {
-          el.submitBarLabel.textContent = '🔒 Result Locked (Read-Only)';
+          el.submitBarLabel.textContent = (active && active.cls && active.cls.resultLocked) ? '🛡️ Official Result Sealed (Read-Only)' : '🔒 Entries Locked (Read-Only)';
           el.validationSummaryBar.classList.add('hidden');
           el.openConfirmModalBtn.disabled = true;
           return;
@@ -9555,8 +9605,13 @@
 
       function updatePolicyLockSummaryUI() {
         const assignments = (state.session && state.session.assignments) || [];
+        const isAdm = isAdminSession();
         const entriesCount = assignments.filter(function (c) { return Boolean(c.entriesLocked || c.isLocked); }).length;
         const resultCount = assignments.filter(function (c) { return Boolean(c.resultLocked); }).length;
+        if (el.unlockAllClassesBtn) {
+          el.unlockAllClassesBtn.textContent = isAdm ? '🔓 Unlock All' : '🔓 Unlock Entries';
+          el.unlockAllClassesBtn.title = isAdm ? 'Unlock Entries and Official Result Seals across all classes' : 'Unlock Entries on unsealed classes (only Headmaster/Admin can unseal Results)';
+        }
         if (el.policyLockSummaryPill) {
           el.policyLockSummaryPill.textContent = entriesCount + ' entries locked · ' + resultCount + ' results sealed';
           el.policyLockSummaryPill.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap shrink-0 ' +
@@ -9569,23 +9624,25 @@
             el.policyPerClassLocksList.innerHTML = assignments.map(function (cls) {
               const eLock = Boolean(cls.entriesLocked || cls.isLocked);
               const rLock = Boolean(cls.resultLocked);
+              const entriesBtnDisabled = rLock;
+              const resultBtnDisabled = rLock && !isAdm;
               return (
                 '<div class="px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-white hover:bg-slate-50/70 transition">' +
                   '<div class="min-w-0">' +
                     '<div class="text-xs font-bold text-slate-900">Class ' + escapeHtml(cls.className) + '</div>' +
                     '<div class="text-[11px] text-slate-500">' +
-                      (rLock ? '🛡️ Official Result Sealed' : (eLock ? '🔒 Marks Entry Frozen' : 'Open for Marks Entry')) +
+                      (rLock ? '🛡️ Official Result Sealed (Read-Only for everyone)' : (eLock ? '🔒 Entries Frozen (Teachers read-only · Exam Office can moderate)' : 'Open for Marks Entry')) +
                       (cls.lockedBy ? (' · by ' + escapeHtml(cls.lockedBy)) : '') +
                     '</div>' +
                   '</div>' +
                   '<div class="flex items-center gap-1.5 shrink-0">' +
-                    '<button type="button" data-policy-lock-cls="' + escapeHtml(cls.className) + '" data-policy-lock-type="entries" data-policy-lock-next="' + (!eLock) + '" class="policy-class-lock-btn min-h-[30px] px-2.5 rounded-lg text-[11px] font-semibold border transition ' +
+                    '<button type="button" data-policy-lock-cls="' + escapeHtml(cls.className) + '" data-policy-lock-type="entries" data-policy-lock-next="' + (!eLock) + '" ' + (entriesBtnDisabled ? 'disabled title="Unseal Official Result first" ' : '') + 'class="policy-class-lock-btn min-h-[30px] px-2.5 rounded-lg text-[11px] font-semibold border transition disabled:opacity-50 disabled:cursor-not-allowed ' +
                       (eLock ? 'bg-amber-50 border-amber-300 text-amber-900 hover:bg-amber-100' : 'bg-white border-slate-200 text-slate-600 hover:bg-amber-50') + '">' +
-                      (eLock ? '🔒 Entries Locked' : 'Lock Entries') +
+                      (rLock ? '🔒 Frozen by Seal' : (eLock ? '🔒 Entries Locked' : 'Lock Entries')) +
                     '</button>' +
-                    '<button type="button" data-policy-lock-cls="' + escapeHtml(cls.className) + '" data-policy-lock-type="result" data-policy-lock-next="' + (!rLock) + '" class="policy-class-lock-btn min-h-[30px] px-2.5 rounded-lg text-[11px] font-semibold border transition ' +
+                    '<button type="button" data-policy-lock-cls="' + escapeHtml(cls.className) + '" data-policy-lock-type="result" data-policy-lock-next="' + (!rLock) + '" ' + (resultBtnDisabled ? 'disabled title="Only Headmaster or Admin can unlock a sealed Official Result" ' : '') + 'class="policy-class-lock-btn min-h-[30px] px-2.5 rounded-lg text-[11px] font-semibold border transition disabled:opacity-55 disabled:cursor-not-allowed ' +
                       (rLock ? 'bg-emerald-50 border-emerald-300 text-emerald-900 hover:bg-emerald-100' : 'bg-white border-slate-200 text-slate-600 hover:bg-emerald-50') + '">' +
-                      (rLock ? '🛡️ Result Sealed' : 'Lock Result') +
+                      (rLock ? (isAdm ? '🛡️ Result Sealed · Unlock' : '🛡️ Sealed (HM/Admin)') : 'Lock Result') +
                     '</button>' +
                   '</div>' +
                 '</div>'
@@ -9658,7 +9715,7 @@
       }
 
       if (el.lockAllClassesBtn) el.lockAllClassesBtn.addEventListener('click', function () { toggleAllClassResultLocks(true, 'entries'); });
-      if (el.unlockAllClassesBtn) el.unlockAllClassesBtn.addEventListener('click', function () { toggleAllClassResultLocks(false, 'both'); });
+      if (el.unlockAllClassesBtn) el.unlockAllClassesBtn.addEventListener('click', function () { toggleAllClassResultLocks(false, isAdminSession() ? 'both' : 'entries'); });
       if (el.sealAllResultsBtn) el.sealAllResultsBtn.addEventListener('click', function () { toggleAllClassResultLocks(true, 'result'); });
       if (el.policyPerClassLocksList) {
         el.policyPerClassLocksList.addEventListener('click', function (e) {
@@ -9938,9 +9995,11 @@
                       (cls.isTwoSemester
                         ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-sky-50 border border-sky-200/80 text-sky-700 text-[10px] font-semibold tabular-nums">' + (cls.sem1Weight || 45) + '/' + (cls.sem2Weight || 55) + '%</span>'
                         : '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-semibold">Single Term</span>') +
-                      (cls.isLocked
-                        ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-[10px] font-semibold">🔒 Locked</span>'
-                        : '') +
+                      (cls.resultLocked
+                        ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-[10px] font-semibold">🛡️ Sealed</span>'
+                        : (cls.entriesLocked || cls.isLocked)
+                          ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-[10px] font-semibold">🔒 Entries Locked</span>'
+                          : '') +
                       (cls.isPrimary && cls.primarySchoolName
                         ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-[10px] font-semibold leading-snug break-words">' + escapeHtml(cls.primarySchoolName) + '</span>'
                         : '') +
@@ -9967,7 +10026,7 @@
                     (!cls.isTwoSemester
                       ? '<button type="button" data-cp-action="upgrade" data-cp-class="' + escapeHtml(cls.className) + '" class="cp-action-btn w-full px-3.5 py-2 text-left text-xs font-medium text-sky-700 hover:bg-sky-50/80 flex items-center gap-2.5 transition"><span>Upgrade to 45/55%</span></button>'
                       : '') +
-                    '<button type="button" data-cp-action="toggleLock" data-cp-class="' + escapeHtml(cls.className) + '" class="cp-action-btn w-full px-3.5 py-2 text-left text-xs font-medium text-amber-800 hover:bg-amber-50 flex items-center gap-2.5 transition"><span>' + (cls.isLocked ? '🔓 Unlock Result' : '🔒 Lock Result') + '</span></button>' +
+                    '<button type="button" data-cp-action="toggleLock" data-cp-class="' + escapeHtml(cls.className) + '" ' + ((cls.resultLocked && !isAdminSession()) ? 'disabled ' : '') + 'class="cp-action-btn w-full px-3.5 py-2 text-left text-xs font-medium text-amber-800 hover:bg-amber-50 flex items-center gap-2.5 transition disabled:opacity-45 disabled:cursor-not-allowed"><span>' + (cls.resultLocked ? (isAdminSession() ? '🔓 Unlock Sealed Result' : '🛡️ Sealed (HM/Admin)') : (cls.isLocked ? '🔓 Unlock Entries' : '🔒 Lock Entries')) + '</span></button>' +
                     '<div class="my-1 border-t border-slate-100"></div>' +
                     '<button type="button" data-cp-action="delete" data-cp-class="' + escapeHtml(cls.className) + '" ' + (assignments.length <= 1 ? 'disabled ' : '') + 'class="cp-action-btn w-full px-3.5 py-2 text-left text-xs font-medium text-rose-600 hover:bg-rose-50 flex items-center gap-2.5 transition disabled:opacity-40"><span>Delete Class</span></button>' +
                   '</div>' +
@@ -10106,7 +10165,14 @@
             else if (action === 'upgrade') runUpgradeClassToTwoSem(cname);
             else if (action === 'toggleLock') {
               const targetCls = (state.session.assignments || []).find(function (c) { return c.className === cname; });
-              if (targetCls) toggleClassResultLock(cname, !targetCls.isLocked);
+              if (targetCls) {
+                if (targetCls.resultLocked) {
+                  if (!isAdminSession()) { showToast('Only Headmaster or Admin can unlock a sealed Official Result.', 'error'); return; }
+                  toggleClassResultLock(cname, false, 'result');
+                } else {
+                  toggleClassResultLock(cname, !targetCls.isLocked, 'entries');
+                }
+              }
             }
             else if (action === 'delete') promptDeleteSingleClass(cname);
             return;
@@ -10278,14 +10344,26 @@
           (cls.isTwoSemester ? 'bg-sky-50 border border-sky-200/80 text-sky-700' : 'bg-slate-100 text-slate-600');
         el.detailClassSubtitle.textContent = stats.studentCount + ' students · ' + stats.subjectCount + ' subjects' + (cls.examTitle ? ' · ' + cls.examTitle : '');
 
-        if (el.detailLockBadge) el.detailLockBadge.classList.toggle('hidden', !cls.isLocked);
+        if (el.detailLockBadge) {
+          el.detailLockBadge.classList.toggle('hidden', !cls.isLocked);
+          el.detailLockBadge.textContent = cls.resultLocked ? '🛡️ Result Sealed' : '🔒 Entries Locked';
+          el.detailLockBadge.className = (cls.isLocked ? 'inline-flex ' : 'hidden ') + 'items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold whitespace-nowrap ' +
+            (cls.resultLocked ? 'bg-emerald-50 border border-emerald-200/80 text-emerald-800' : 'bg-amber-50 border border-amber-200/80 text-amber-800');
+        }
         if (el.detailToggleLockBtn) {
           el.detailToggleLockBtn.classList.toggle('hidden', !isExamManager);
-          if (el.detailToggleLockLabel) el.detailToggleLockLabel.textContent = cls.isLocked ? '🔓 Unlock Result' : '🔒 Lock Result';
-          el.detailToggleLockBtn.className = 'min-h-[36px] px-3 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition disabled:opacity-50 ' +
-            (cls.isLocked
-              ? 'bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900'
-              : 'bg-white hover:bg-amber-50 border border-slate-200/90 hover:border-amber-200 text-slate-700 hover:text-amber-800');
+          const blockedUnlock = Boolean(cls.resultLocked && !isAdminSession());
+          el.detailToggleLockBtn.disabled = blockedUnlock;
+          el.detailToggleLockBtn.title = blockedUnlock ? 'Only Headmaster or Admin can unlock a sealed Official Result' : '';
+          if (el.detailToggleLockLabel) {
+            el.detailToggleLockLabel.textContent = cls.resultLocked ? (isAdminSession() ? '🔓 Unlock Result' : '🛡️ Sealed (HM/Admin)') : (cls.isLocked ? '🛡️ Seal Result' : '🔒 Lock Entries');
+          }
+          el.detailToggleLockBtn.className = 'min-h-[36px] px-3 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition disabled:opacity-55 disabled:cursor-not-allowed ' +
+            (cls.resultLocked
+              ? 'bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900'
+              : (cls.isLocked
+                ? 'bg-amber-50 hover:bg-emerald-50 border border-amber-300 text-amber-900'
+                : 'bg-white hover:bg-amber-50 border border-slate-200/90 hover:border-amber-200 text-slate-700 hover:text-amber-800'));
         }
         if (el.detailHeaderEditClassBtn) el.detailHeaderEditClassBtn.classList.toggle('hidden', !isExamManager);
 
@@ -10534,7 +10612,14 @@
           if (!state.session || !state.detailClassName) return;
           const cls = (state.session.assignments || []).find(function (c) { return c.className === state.detailClassName; });
           if (!cls) return;
-          toggleClassResultLock(cls.className, !cls.isLocked);
+          if (cls.resultLocked) {
+            if (!isAdminSession()) { showToast('Only Headmaster or Admin can unlock a sealed Official Result.', 'error'); return; }
+            toggleClassResultLock(cls.className, false, 'result');
+          } else if (cls.isLocked) {
+            toggleClassResultLock(cls.className, true, 'result');
+          } else {
+            toggleClassResultLock(cls.className, true, 'entries');
+          }
         });
       }
 
