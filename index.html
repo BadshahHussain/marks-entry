@@ -1015,6 +1015,101 @@
           <button type="button" data-exams-jump="policy" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 whitespace-nowrap transition">Policy &amp; Locks</button>
         </div>
 
+        <!-- Card 0: Academic Sessions & Exam Terms (Multi-Term Workbook Manager) -->
+        <div id="examTermsManagerCard" class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Academic Sessions &amp; Exam Terms</div>
+              <p class="text-xs text-slate-500 mt-0.5">Manage separate Google Sheet workbooks per Term &amp; Session without disturbing past exam records.</p>
+            </div>
+            <span id="activeTermBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 border border-emerald-200/80 text-emerald-800 whitespace-nowrap shrink-0">Active Term</span>
+          </div>
+
+          <!-- Registered Workbooks Inline List -->
+          <div id="examTermsList" class="rounded-xl border border-slate-200/80 divide-y divide-slate-100 overflow-hidden"></div>
+
+          <!-- Admin / Headmaster Inline Creation Bar (Zero Modals!) -->
+          <div id="examTermsAdminControls" class="hidden pt-2 border-t border-slate-100 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="inline-flex items-center rounded-xl border border-slate-200/90 bg-slate-50 p-0.5 text-xs font-semibold">
+                <button id="termModeSingleBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-2xs transition">+ New Exam Term</button>
+                <button id="termModeSessionBtn" type="button" class="px-3 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition">⚡ New Session / School</button>
+              </div>
+              <span class="text-[11px] text-slate-400">Live marks in source sheet are never touched</span>
+            </div>
+
+            <!-- Mode 1: Copy into a Single New Term Workbook -->
+            <div id="termCreateSinglePanel" class="rounded-xl bg-slate-50/70 border border-slate-200/80 p-3.5 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                <div>
+                  <label for="newTermSession" class="block text-[11px] font-semibold text-slate-600 mb-1">Session</label>
+                  <input id="newTermSession" type="text" placeholder="e.g. 2026-2027" class="w-full min-h-[38px] px-2.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+                </div>
+                <div>
+                  <label for="newTermName" class="block text-[11px] font-semibold text-slate-600 mb-1">Term / Exam Name</label>
+                  <input id="newTermName" type="text" placeholder="e.g. Autumn Exam" class="w-full min-h-[38px] px-2.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+                </div>
+                <div>
+                  <label for="newTermWeight" class="block text-[11px] font-semibold text-slate-600 mb-1">Weight (%)</label>
+                  <input id="newTermWeight" type="text" inputmode="numeric" value="55" placeholder="55" class="w-full min-h-[38px] px-2.5 rounded-lg border border-slate-200 bg-white text-xs font-bold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+                </div>
+                <div>
+                  <label for="newTermSourceSelect" class="block text-[11px] font-semibold text-slate-600 mb-1">Copy Structure From</label>
+                  <select id="newTermSourceSelect" class="w-full min-h-[38px] px-2 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"></select>
+                </div>
+                <div>
+                  <label for="newTermCarrySelect" class="block text-[11px] font-semibold text-slate-600 mb-1">Marks Handling</label>
+                  <select id="newTermCarrySelect" class="w-full min-h-[38px] px-2 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                    <option value="blank">Blank Marks (Keep Students)</option>
+                    <option value="carry_sem1">Carry Source Totals → Spring (Sem-I)</option>
+                    <option value="blank_all">Blank Students &amp; Marks</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2.5 pt-0.5">
+                <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+                  <input id="newTermSetActiveCb" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-600" />
+                  <span>Switch school to this new term immediately</span>
+                </label>
+                <button id="createTermWorkbookBtn" type="button" class="min-h-[36px] px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">+ Create Term Workbook</button>
+              </div>
+            </div>
+
+            <!-- Mode 2: Auto-Create All Terms for a New Academic Session / New School -->
+            <div id="termBootstrapSessionPanel" class="hidden rounded-xl bg-sky-50/60 border border-sky-200/80 p-3.5 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-[1fr_1.4fr_auto] gap-2.5 items-end">
+                <div>
+                  <label for="bootSessionInput" class="block text-[11px] font-semibold text-sky-900 mb-1">New Academic Session</label>
+                  <input id="bootSessionInput" type="text" placeholder="e.g. 2026-2027" class="w-full min-h-[38px] px-2.5 rounded-lg border border-sky-200 bg-white text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20" />
+                </div>
+                <div>
+                  <label for="bootSourceSelect" class="block text-[11px] font-semibold text-sky-900 mb-1">Copy Class Structure From</label>
+                  <select id="bootSourceSelect" class="w-full min-h-[38px] px-2 rounded-lg border border-sky-200 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/20"></select>
+                </div>
+                <span id="bootWeightSumBadge" class="inline-flex items-center justify-center min-h-[38px] px-3 rounded-lg text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald-700 tabular-nums whitespace-nowrap">Total: 100%</span>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-semibold text-sky-900">Terms to Auto-Create (1 blank workbook per term)</span>
+                  <button id="bootAddTermBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-50 border border-sky-200 text-[11px] font-semibold text-sky-800 transition">+ Add Term</button>
+                </div>
+                <div id="bootTermsRows" class="space-y-1.5"></div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2.5 pt-0.5">
+                <label class="inline-flex items-center gap-2 text-xs text-sky-950 cursor-pointer select-none">
+                  <input id="bootClearStudentsCb" type="checkbox" class="w-4 h-4 rounded accent-sky-600" />
+                  <span>Clear student names too (blank template for new school / fresh admissions)</span>
+                </label>
+                <button id="bootstrapSessionBtn" type="button" class="min-h-[36px] px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">⚡ Auto-Create Session Workbooks</button>
+              </div>
+            </div>
+
+            <div id="examTermsError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2 text-xs text-rose-700 font-medium"></div>
+          </div>
+        </div>
+
         <!-- Card 1: Exam & Weighting Rules -->
         <form id="examPolicyForm" class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] p-5 space-y-4">
           <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Examination &amp; Grading Rules</div>
@@ -2781,6 +2876,29 @@
 
         examPolicyHeading: document.getElementById('examPolicyHeading'),
         examPolicySettingsSubtabs: document.getElementById('examPolicySettingsSubtabs'),
+        examTermsManagerCard: document.getElementById('examTermsManagerCard'),
+        activeTermBadge: document.getElementById('activeTermBadge'),
+        examTermsList: document.getElementById('examTermsList'),
+        examTermsAdminControls: document.getElementById('examTermsAdminControls'),
+        termModeSingleBtn: document.getElementById('termModeSingleBtn'),
+        termModeSessionBtn: document.getElementById('termModeSessionBtn'),
+        termCreateSinglePanel: document.getElementById('termCreateSinglePanel'),
+        termBootstrapSessionPanel: document.getElementById('termBootstrapSessionPanel'),
+        newTermSession: document.getElementById('newTermSession'),
+        newTermName: document.getElementById('newTermName'),
+        newTermWeight: document.getElementById('newTermWeight'),
+        newTermSourceSelect: document.getElementById('newTermSourceSelect'),
+        newTermCarrySelect: document.getElementById('newTermCarrySelect'),
+        newTermSetActiveCb: document.getElementById('newTermSetActiveCb'),
+        createTermWorkbookBtn: document.getElementById('createTermWorkbookBtn'),
+        bootSessionInput: document.getElementById('bootSessionInput'),
+        bootSourceSelect: document.getElementById('bootSourceSelect'),
+        bootWeightSumBadge: document.getElementById('bootWeightSumBadge'),
+        bootAddTermBtn: document.getElementById('bootAddTermBtn'),
+        bootTermsRows: document.getElementById('bootTermsRows'),
+        bootClearStudentsCb: document.getElementById('bootClearStudentsCb'),
+        bootstrapSessionBtn: document.getElementById('bootstrapSessionBtn'),
+        examTermsError: document.getElementById('examTermsError'),
         examPolicyForm: document.getElementById('examPolicyForm'),
         policyWeightSumBadge: document.getElementById('policyWeightSumBadge'),
         examPolicyError: document.getElementById('examPolicyError'),
@@ -4274,6 +4392,104 @@
           return { ok: true, count: rotatedNames.length, mode: mode, rotatedNames: rotatedNames, selfNewPin: selfNewPin, users: JSON.parse(JSON.stringify(DEMO_USERS)), teacherPhones: phoneMap, allTeacherNames: DEMO_USERS.map(function (u) { return u.userName; }).sort() };
         }
         return await apiPost(Object.assign({ action: 'regeneratePins' }, payload));
+      }
+
+      // ---- PHASE 3C: MULTI-TERM & MULTI-SESSION WORKBOOK APIs ----
+      let DEMO_EXAM_REGISTRY = {
+        activeWorkbookId: 'DEMO_MASTER',
+        masterWorkbookId: 'DEMO_MASTER',
+        terms: [
+          { workbookId: 'DEMO_MASTER', session: '2025-2026', termName: 'Autumn Examination', weightPct: '55', status: 'Active', url: SPREADSHEET_URL, carryFromId: '', createdAt: '2026-01-15T08:00:00Z', createdBy: 'Admin', isActive: true, isMaster: true }
+        ]
+      };
+
+      async function apiCreateTermWorkbook(payload) {
+        if (isDemoMode) {
+          await new Promise(function (r) { setTimeout(r, 250); });
+          const newId = 'DEMO_WB_' + Date.now();
+          const setActive = payload.setAsActive !== false;
+          if (setActive) {
+            DEMO_EXAM_REGISTRY.activeWorkbookId = newId;
+            DEMO_EXAM_REGISTRY.terms.forEach(function (t) { t.isActive = false; if (t.status === 'Active') t.status = 'Archived'; });
+          }
+          DEMO_EXAM_REGISTRY.terms.push({
+            workbookId: newId, session: payload.session, termName: payload.termName, weightPct: String(payload.weightPct || 55),
+            status: setActive ? 'Active' : 'Draft', url: SPREADSHEET_URL, carryFromId: payload.carryMarksMode === 'carry_sem1' ? (payload.sourceWorkbookId || 'DEMO_MASTER') : '',
+            createdAt: new Date().toISOString(), createdBy: payload.teacherName || 'Admin', isActive: setActive, isMaster: false
+          });
+          if (setActive) {
+            DEMO_BASIC_DATA.examName = payload.termName;
+            DEMO_BASIC_DATA.academicSession = payload.session;
+          }
+          const user = DEMO_USERS.find(function (u) { return u.userName === payload.teacherName; }) || DEMO_USERS[0];
+          return {
+            ok: true, switched: setActive, activeWorkbookId: DEMO_EXAM_REGISTRY.activeWorkbookId, spreadsheetUrl: SPREADSHEET_URL,
+            examTitle: DEMO_BASIC_DATA.examName + ' · ' + DEMO_BASIC_DATA.academicSession,
+            basicData: JSON.parse(JSON.stringify(DEMO_BASIC_DATA)), classTabs: DEMO_SHEETS.map(function (c) { return c.className; }),
+            assignments: buildDemoAssignments(user), examRegistry: JSON.parse(JSON.stringify(DEMO_EXAM_REGISTRY))
+          };
+        }
+        return await apiPost(Object.assign({ action: 'createTermWorkbook' }, payload));
+      }
+
+      async function apiBootstrapSession(payload) {
+        if (isDemoMode) {
+          await new Promise(function (r) { setTimeout(r, 280); });
+          const terms = Array.isArray(payload.terms) ? payload.terms : [];
+          terms.forEach(function (t, idx) {
+            const newId = 'DEMO_WB_' + Date.now() + '_' + idx;
+            const isFirst = idx === 0 && payload.setFirstActive !== false;
+            if (isFirst) {
+              DEMO_EXAM_REGISTRY.activeWorkbookId = newId;
+              DEMO_EXAM_REGISTRY.terms.forEach(function (x) { x.isActive = false; if (x.status === 'Active') x.status = 'Archived'; });
+              DEMO_BASIC_DATA.examName = t.termName;
+              DEMO_BASIC_DATA.academicSession = payload.session;
+            }
+            DEMO_EXAM_REGISTRY.terms.push({
+              workbookId: newId, session: payload.session, termName: t.termName, weightPct: String(t.weightPct),
+              status: isFirst ? 'Active' : 'Draft', url: SPREADSHEET_URL, carryFromId: '',
+              createdAt: new Date().toISOString(), createdBy: payload.teacherName || 'Admin', isActive: isFirst, isMaster: false
+            });
+          });
+          const user = DEMO_USERS.find(function (u) { return u.userName === payload.teacherName; }) || DEMO_USERS[0];
+          return {
+            ok: true, createdCount: terms.length, activeWorkbookId: DEMO_EXAM_REGISTRY.activeWorkbookId, spreadsheetUrl: SPREADSHEET_URL,
+            examTitle: DEMO_BASIC_DATA.examName + ' · ' + DEMO_BASIC_DATA.academicSession,
+            basicData: JSON.parse(JSON.stringify(DEMO_BASIC_DATA)), classTabs: DEMO_SHEETS.map(function (c) { return c.className; }),
+            assignments: buildDemoAssignments(user), examRegistry: JSON.parse(JSON.stringify(DEMO_EXAM_REGISTRY))
+          };
+        }
+        return await apiPost(Object.assign({ action: 'bootstrapSession' }, payload));
+      }
+
+      async function apiSwitchActiveTerm(payload) {
+        if (isDemoMode) {
+          await new Promise(function (r) { setTimeout(r, 180); });
+          const sub = payload.subAction || 'switch';
+          const target = DEMO_EXAM_REGISTRY.terms.find(function (t) { return t.workbookId === payload.workbookId; });
+          if (!target) return { ok: false, error: 'Term not found.' };
+          if (sub === 'archive') { target.status = 'Archived'; return { ok: true, examRegistry: JSON.parse(JSON.stringify(DEMO_EXAM_REGISTRY)) }; }
+          if (sub === 'removeEntry') {
+            DEMO_EXAM_REGISTRY.terms = DEMO_EXAM_REGISTRY.terms.filter(function (t) { return t.workbookId !== payload.workbookId; });
+            return { ok: true, examRegistry: JSON.parse(JSON.stringify(DEMO_EXAM_REGISTRY)) };
+          }
+          DEMO_EXAM_REGISTRY.activeWorkbookId = target.workbookId;
+          DEMO_EXAM_REGISTRY.terms.forEach(function (t) {
+            t.isActive = t.workbookId === target.workbookId;
+            if (t.isActive) t.status = 'Active';
+            else if (t.status === 'Active') t.status = 'Archived';
+          });
+          DEMO_BASIC_DATA.examName = target.termName;
+          DEMO_BASIC_DATA.academicSession = target.session;
+          const user = DEMO_USERS.find(function (u) { return u.userName === payload.teacherName; }) || DEMO_USERS[0];
+          return {
+            ok: true, activeWorkbookId: target.workbookId, spreadsheetUrl: SPREADSHEET_URL,
+            examTitle: DEMO_BASIC_DATA.examName + ' · ' + DEMO_BASIC_DATA.academicSession,
+            basicData: JSON.parse(JSON.stringify(DEMO_BASIC_DATA)), classTabs: DEMO_SHEETS.map(function (c) { return c.className; }),
+            assignments: buildDemoAssignments(user), examRegistry: JSON.parse(JSON.stringify(DEMO_EXAM_REGISTRY))
+          };
+        }
+        return await apiPost(Object.assign({ action: 'switchActiveTerm' }, payload));
       }
 
       // =========================================================================
@@ -7564,6 +7780,8 @@
           allTeacherNames: Array.isArray(res.allTeacherNames) ? res.allTeacherNames : state.teachers.slice(),
           teacherPhones: (res.teacherPhones && typeof res.teacherPhones === 'object') ? res.teacherPhones : {},
           spreadsheetUrl: res.spreadsheetUrl || SPREADSHEET_URL,
+          activeWorkbookId: res.activeWorkbookId || '',
+          examRegistry: res.examRegistry || (isDemoMode ? JSON.parse(JSON.stringify(DEMO_EXAM_REGISTRY)) : null),
           assignments: Array.isArray(res.assignments) ? res.assignments : []
         };
         if (state.session.spreadsheetUrl && el.openGoogleSheetLink) el.openGoogleSheetLink.href = state.session.spreadsheetUrl;
@@ -9790,14 +10008,314 @@
         });
       }
 
+      // ---- PHASE 3C: INLINE ACADEMIC SESSIONS & EXAM TERMS CONTROLLER ----
+      state.termMgr = {
+        mode: 'single',
+        bootTerms: [
+          { termName: 'Spring Exam', weightPct: 45 },
+          { termName: 'Autumn Exam', weightPct: 55 }
+        ]
+      };
+
+      function getNextSessionLabel(curSession) {
+        const s = String(curSession || '').trim();
+        const rangeMatch = s.match(/(\d{4})\s*[–\-]\s*(\d{4})/);
+        if (rangeMatch) return (parseInt(rangeMatch[1], 10) + 1) + '-' + (parseInt(rangeMatch[2], 10) + 1);
+        const yrMatch = s.match(/(\d{4})/);
+        if (yrMatch) {
+          const y = parseInt(yrMatch[1], 10);
+          return y + '-' + (y + 1);
+        }
+        const nowY = new Date().getFullYear();
+        return nowY + '-' + (nowY + 1);
+      }
+
+      function renderBootTermsRows() {
+        if (!el.bootTermsRows) return;
+        const rows = state.termMgr.bootTerms || [];
+        const sum = rows.reduce(function (acc, t) { return acc + (parseInt(t.weightPct, 10) || 0); }, 0);
+        if (el.bootWeightSumBadge) {
+          el.bootWeightSumBadge.textContent = 'Total: ' + sum + '%';
+          el.bootWeightSumBadge.className = 'inline-flex items-center justify-center min-h-[38px] px-3 rounded-lg text-xs font-bold tabular-nums whitespace-nowrap border ' +
+            (sum === 100 ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-rose-50 border-rose-200 text-rose-700');
+        }
+        el.bootTermsRows.innerHTML = rows.map(function (t, idx) {
+          return (
+            '<div class="grid grid-cols-[1fr_92px_34px] gap-2 items-center">' +
+              '<input type="text" data-boot-idx="' + idx + '" data-boot-field="termName" value="' + escapeHtml(t.termName || '') + '" placeholder="Term Name (e.g. Spring Exam)" class="boot-term-input min-h-[36px] px-2.5 rounded-lg border border-sky-200 bg-white text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20" />' +
+              '<input type="text" inputmode="numeric" data-boot-idx="' + idx + '" data-boot-field="weightPct" value="' + escapeHtml(String(t.weightPct || '')) + '" placeholder="%" class="boot-term-input min-h-[36px] px-2.5 rounded-lg border border-sky-200 bg-white text-xs font-bold tabular-nums text-center text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20" />' +
+              '<button type="button" data-boot-del="' + idx + '" ' + (rows.length <= 1 ? 'disabled ' : '') + 'class="boot-term-del-btn w-8 h-8 rounded-lg bg-white hover:bg-rose-50 border border-slate-200 text-slate-400 hover:text-rose-600 text-xs font-bold transition disabled:opacity-35">×</button>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderExamRegistryUI() {
+        if (!el.examTermsManagerCard || !state.session) return;
+        const isAdm = isAdminSession();
+        const reg = state.session.examRegistry || { activeWorkbookId: state.session.activeWorkbookId || '', terms: [] };
+        const terms = Array.isArray(reg.terms) ? reg.terms : [];
+        const activeTerm = terms.find(function (t) { return t.isActive || t.workbookId === reg.activeWorkbookId; }) || terms[0] || null;
+
+        if (el.activeTermBadge) {
+          el.activeTermBadge.textContent = activeTerm
+            ? ('Active: ' + activeTerm.termName + (activeTerm.session ? (' · ' + activeTerm.session) : '') + (activeTerm.weightPct ? (' (' + activeTerm.weightPct + '%)') : ''))
+            : (state.session.examTitle || 'Current Workbook');
+        }
+
+        if (el.examTermsList) {
+          if (terms.length === 0) {
+            el.examTermsList.innerHTML = '<div class="px-4 py-4 text-xs text-slate-400 text-center">Using default spreadsheet. Create a new term below to start multi-term tracking.</div>';
+          } else {
+            el.examTermsList.innerHTML = terms.map(function (t) {
+              const isActive = Boolean(t.isActive || t.workbookId === reg.activeWorkbookId);
+              const statusPill = isActive
+                ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 border border-emerald-200 text-emerald-800">● Active</span>'
+                : (t.status === 'Archived'
+                  ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600">Archived</span>'
+                  : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-50 border border-sky-200 text-sky-700">Draft</span>');
+              return (
+                '<div class="px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 transition ' + (isActive ? 'bg-emerald-50/35' : 'bg-white hover:bg-slate-50/70') + '">' +
+                  '<div class="min-w-0">' +
+                    '<div class="flex items-center gap-1.5 flex-wrap">' +
+                      '<span class="text-xs font-bold text-slate-900">' + escapeHtml(t.termName || 'Exam') + '</span>' +
+                      (t.session ? '<span class="text-[11px] font-medium text-slate-500">· ' + escapeHtml(t.session) + '</span>' : '') +
+                      (t.weightPct ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 tabular-nums">' + escapeHtml(t.weightPct) + '%</span>' : '') +
+                      statusPill +
+                      (t.isMaster ? '<span class="text-[10px] font-medium text-slate-400">Master</span>' : '') +
+                    '</div>' +
+                    '<div class="text-[11px] text-slate-400 mt-0.5">' +
+                      (t.carryFromId ? 'Carried Spring totals into Sem-I · ' : '') +
+                      (t.createdBy ? ('By ' + escapeHtml(t.createdBy)) : 'Primary workbook') +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="flex items-center gap-1.5 shrink-0">' +
+                    (isAdm && t.url ? '<a href="' + escapeHtml(t.url) + '" target="_blank" rel="noopener noreferrer" class="min-h-[28px] px-2.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-600 inline-flex items-center">Sheet ↗</a>' : '') +
+                    (isAdm && !isActive ? '<button type="button" data-term-action="switch" data-term-id="' + escapeHtml(t.workbookId) + '" class="term-row-btn min-h-[28px] px-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold transition">Switch Active</button>' : '') +
+                    (isAdm && !isActive && t.status !== 'Archived' ? '<button type="button" data-term-action="archive" data-term-id="' + escapeHtml(t.workbookId) + '" class="term-row-btn min-h-[28px] px-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-600 transition">Archive</button>' : '') +
+                    (isAdm && !isActive && !t.isMaster ? '<button type="button" data-term-action="removeEntry" data-term-id="' + escapeHtml(t.workbookId) + '" title="Remove from list (Google Drive file stays safe)" class="term-row-btn w-7 h-7 rounded-lg bg-white hover:bg-rose-50 border border-slate-200 text-slate-400 hover:text-rose-600 text-xs font-bold transition">×</button>' : '') +
+                  '</div>' +
+                '</div>'
+              );
+            }).join('');
+          }
+        }
+
+        if (el.examTermsAdminControls) {
+          el.examTermsAdminControls.classList.toggle('hidden', !isAdm);
+        }
+        if (isAdm) {
+          const optsHtml = terms.map(function (t) {
+            return '<option value="' + escapeHtml(t.workbookId) + '">' + escapeHtml(t.termName + (t.session ? (' · ' + t.session) : '')) + (t.isActive ? ' (Active)' : '') + '</option>';
+          }).join('');
+          if (el.newTermSourceSelect && optsHtml) {
+            el.newTermSourceSelect.innerHTML = optsHtml;
+            if (reg.activeWorkbookId) el.newTermSourceSelect.value = reg.activeWorkbookId;
+          }
+          if (el.bootSourceSelect && optsHtml) {
+            el.bootSourceSelect.innerHTML = optsHtml;
+            if (reg.activeWorkbookId) el.bootSourceSelect.value = reg.activeWorkbookId;
+          }
+          const curSess = (state.session.basicData && state.session.basicData.academicSession) || (activeTerm && activeTerm.session) || '';
+          if (el.newTermSession && !el.newTermSession.value) el.newTermSession.value = curSess || getNextSessionLabel('');
+          if (el.bootSessionInput && !el.bootSessionInput.value) el.bootSessionInput.value = getNextSessionLabel(curSess);
+
+          const isSingle = state.termMgr.mode !== 'session';
+          if (el.termCreateSinglePanel) el.termCreateSinglePanel.classList.toggle('hidden', !isSingle);
+          if (el.termBootstrapSessionPanel) el.termBootstrapSessionPanel.classList.toggle('hidden', isSingle);
+          if (el.termModeSingleBtn) el.termModeSingleBtn.className = 'px-3 py-1.5 rounded-lg transition ' + (isSingle ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-500 hover:text-slate-800');
+          if (el.termModeSessionBtn) el.termModeSessionBtn.className = 'px-3 py-1.5 rounded-lg transition ' + (!isSingle ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-500 hover:text-slate-800');
+          renderBootTermsRows();
+        }
+      }
+
+      function applyWorkbookSwitchPayload(res) {
+        if (!res || !state.session) return;
+        if (res.examRegistry) state.session.examRegistry = res.examRegistry;
+        if (res.activeWorkbookId) state.session.activeWorkbookId = res.activeWorkbookId;
+        if (res.spreadsheetUrl) {
+          state.session.spreadsheetUrl = res.spreadsheetUrl;
+          if (el.openGoogleSheetLink) el.openGoogleSheetLink.href = res.spreadsheetUrl;
+        }
+        if (res.basicData) state.session.basicData = res.basicData;
+        if (res.examTitle) state.session.examTitle = res.examTitle;
+        if (Array.isArray(res.classTabs)) state.session.classTabs = res.classTabs;
+        if (Array.isArray(res.assignments)) state.session.assignments = res.assignments;
+        state.examOps.loaded = false;
+        state.reports.data = null;
+        state.selectedClassFilter = 'ALL';
+        renderAppShell();
+        renderDashboard();
+        renderExamPolicyPage();
+        syncClassesAndDetailViews();
+      }
+
+      if (el.termModeSingleBtn) el.termModeSingleBtn.addEventListener('click', function () { state.termMgr.mode = 'single'; renderExamRegistryUI(); });
+      if (el.termModeSessionBtn) el.termModeSessionBtn.addEventListener('click', function () { state.termMgr.mode = 'session'; renderExamRegistryUI(); });
+      if (el.bootAddTermBtn) {
+        el.bootAddTermBtn.addEventListener('click', function () {
+          if (state.termMgr.bootTerms.length >= 4) { showToast('Maximum 4 terms per session.', 'info'); return; }
+          state.termMgr.bootTerms.push({ termName: 'Term ' + (state.termMgr.bootTerms.length + 1), weightPct: 0 });
+          renderBootTermsRows();
+        });
+      }
+      if (el.bootTermsRows) {
+        el.bootTermsRows.addEventListener('input', function (e) {
+          const inp = e.target.closest('.boot-term-input');
+          if (!inp) return;
+          const idx = parseInt(inp.getAttribute('data-boot-idx'), 10);
+          const field = inp.getAttribute('data-boot-field');
+          if (!state.termMgr.bootTerms[idx]) return;
+          if (field === 'weightPct') {
+            inp.value = inp.value.replace(/\D/g, '').slice(0, 3);
+            state.termMgr.bootTerms[idx].weightPct = parseInt(inp.value, 10) || 0;
+            const sum = state.termMgr.bootTerms.reduce(function (a, t) { return a + (parseInt(t.weightPct, 10) || 0); }, 0);
+            if (el.bootWeightSumBadge) {
+              el.bootWeightSumBadge.textContent = 'Total: ' + sum + '%';
+              el.bootWeightSumBadge.className = 'inline-flex items-center justify-center min-h-[38px] px-3 rounded-lg text-xs font-bold tabular-nums whitespace-nowrap border ' +
+                (sum === 100 ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-rose-50 border-rose-200 text-rose-700');
+            }
+          } else {
+            state.termMgr.bootTerms[idx][field] = inp.value;
+          }
+        });
+        el.bootTermsRows.addEventListener('click', function (e) {
+          const btn = e.target.closest('.boot-term-del-btn');
+          if (!btn || btn.disabled) return;
+          const idx = parseInt(btn.getAttribute('data-boot-del'), 10);
+          if (state.termMgr.bootTerms.length > 1) {
+            state.termMgr.bootTerms.splice(idx, 1);
+            renderBootTermsRows();
+          }
+        });
+      }
+
+      if (el.createTermWorkbookBtn) {
+        el.createTermWorkbookBtn.addEventListener('click', async function () {
+          if (!isAdminSession()) return;
+          if (el.examTermsError) el.examTermsError.classList.add('hidden');
+          const session = el.newTermSession ? el.newTermSession.value.trim() : '';
+          const termName = el.newTermName ? el.newTermName.value.trim() : '';
+          const weightPct = parseInt(el.newTermWeight ? el.newTermWeight.value : '55', 10) || 55;
+          const sourceId = el.newTermSourceSelect ? el.newTermSourceSelect.value : '';
+          const rawCarry = el.newTermCarrySelect ? el.newTermCarrySelect.value : 'blank';
+          const carryMarksMode = rawCarry === 'carry_sem1' ? 'carry_sem1' : 'blank';
+          const clearStudents = rawCarry === 'blank_all';
+          const setAsActive = el.newTermSetActiveCb ? el.newTermSetActiveCb.checked : true;
+
+          if (!session || !termName) {
+            if (el.examTermsError) { el.examTermsError.textContent = 'Enter both Session (e.g. 2026-2027) and Term Name (e.g. Autumn Exam).'; el.examTermsError.classList.remove('hidden'); }
+            return;
+          }
+          el.createTermWorkbookBtn.disabled = true;
+          el.createTermWorkbookBtn.textContent = 'Creating Workbook...';
+          try {
+            const res = await apiCreateTermWorkbook({
+              teacherName: state.session.teacherName, pin: state.session.pin,
+              session: session, termName: termName, weightPct: weightPct,
+              sourceWorkbookId: sourceId, carryMarksMode: carryMarksMode,
+              clearStudents: clearStudents, setAsActive: setAsActive
+            });
+            if (!res || !res.ok) {
+              if (el.examTermsError) { el.examTermsError.textContent = (res && res.error) || 'Could not create term workbook.'; el.examTermsError.classList.remove('hidden'); }
+              return;
+            }
+            if (el.newTermName) el.newTermName.value = '';
+            applyWorkbookSwitchPayload(res);
+            const carried = res.created && res.created.carryStats && res.created.carryStats.carriedStudents;
+            showToast('Created "' + termName + '" (' + session + ')' + (carried ? (' · carried ' + carried + ' Spring totals!') : ' with blank marks!'), 'success');
+          } catch (err) {
+            if (el.examTermsError) { el.examTermsError.textContent = 'Network error while creating workbook.'; el.examTermsError.classList.remove('hidden'); }
+          } finally {
+            el.createTermWorkbookBtn.disabled = false;
+            el.createTermWorkbookBtn.textContent = '+ Create Term Workbook';
+          }
+        });
+      }
+
+      if (el.bootstrapSessionBtn) {
+        el.bootstrapSessionBtn.addEventListener('click', async function () {
+          if (!isAdminSession()) return;
+          if (el.examTermsError) el.examTermsError.classList.add('hidden');
+          const session = el.bootSessionInput ? el.bootSessionInput.value.trim() : '';
+          const sourceId = el.bootSourceSelect ? el.bootSourceSelect.value : '';
+          const clearStudents = el.bootClearStudentsCb ? el.bootClearStudentsCb.checked : false;
+          const terms = (state.termMgr.bootTerms || []).filter(function (t) { return String(t.termName || '').trim() && (parseInt(t.weightPct, 10) || 0) > 0; });
+          const sum = terms.reduce(function (a, t) { return a + (parseInt(t.weightPct, 10) || 0); }, 0);
+          if (!session) {
+            if (el.examTermsError) { el.examTermsError.textContent = 'Please enter the New Academic Session (e.g. 2026-2027).'; el.examTermsError.classList.remove('hidden'); }
+            return;
+          }
+          if (terms.length === 0 || sum !== 100) {
+            if (el.examTermsError) { el.examTermsError.textContent = 'Term weights must add up to exactly 100% (currently ' + sum + '%).'; el.examTermsError.classList.remove('hidden'); }
+            return;
+          }
+          el.bootstrapSessionBtn.disabled = true;
+          el.bootstrapSessionBtn.textContent = 'Creating ' + terms.length + ' Workbooks...';
+          try {
+            const res = await apiBootstrapSession({
+              teacherName: state.session.teacherName, pin: state.session.pin,
+              session: session, terms: terms, sourceWorkbookId: sourceId,
+              clearStudents: clearStudents, setFirstActive: true
+            });
+            if (!res || !res.ok) {
+              if (el.examTermsError) { el.examTermsError.textContent = (res && res.error) || 'Could not bootstrap new session.'; el.examTermsError.classList.remove('hidden'); }
+              return;
+            }
+            applyWorkbookSwitchPayload(res);
+            showToast('Auto-created ' + (res.createdCount || terms.length) + ' blank term workbooks for Session ' + session + '!', 'success');
+          } catch (err) {
+            if (el.examTermsError) { el.examTermsError.textContent = 'Network error while creating session workbooks.'; el.examTermsError.classList.remove('hidden'); }
+          } finally {
+            el.bootstrapSessionBtn.disabled = false;
+            el.bootstrapSessionBtn.textContent = '⚡ Auto-Create Session Workbooks';
+          }
+        });
+      }
+
+      if (el.examTermsList) {
+        el.examTermsList.addEventListener('click', async function (e) {
+          const btn = e.target.closest('.term-row-btn');
+          if (!btn || !isAdminSession()) return;
+          const subAction = btn.getAttribute('data-term-action');
+          const wbId = btn.getAttribute('data-term-id');
+          if (!subAction || !wbId) return;
+          btn.disabled = true;
+          try {
+            const res = await apiSwitchActiveTerm({
+              teacherName: state.session.teacherName, pin: state.session.pin,
+              subAction: subAction, workbookId: wbId
+            });
+            if (!res || !res.ok) {
+              showToast((res && res.error) || 'Action failed.', 'error');
+              return;
+            }
+            if (subAction === 'switch') {
+              applyWorkbookSwitchPayload(res);
+              showToast('Switched active exam workbook to ' + (res.examTitle || 'selected term') + '!', 'success');
+            } else {
+              if (res.examRegistry) state.session.examRegistry = res.examRegistry;
+              renderExamRegistryUI();
+              showToast(subAction === 'archive' ? 'Marked term as Archived.' : 'Removed entry from registry (Drive file preserved).', 'info');
+            }
+          } catch (err) {
+            showToast('Network error while updating exam term.', 'error');
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      }
+
       function renderExamPolicyPage() {
         if (!isExamManagerSession()) return;
         syncBasicDataInputsFromState();
         populateBulkMaxScope();
         updatePolicyLockSummaryUI();
+        renderExamRegistryUI();
         if (el.examPolicyHeading) el.examPolicyHeading.textContent = 'Exams Management';
         if (el.examPolicySettingsSubtabs) el.examPolicySettingsSubtabs.classList.remove('hidden');
         if (el.examPolicyError) el.examPolicyError.classList.add('hidden');
+        if (el.examTermsError) el.examTermsError.classList.add('hidden');
       }
 
       function openExamPolicyScreen(opts) {
