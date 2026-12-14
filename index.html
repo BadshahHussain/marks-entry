@@ -4502,7 +4502,47 @@
 
       function persistSessionStorage() {
         if (!state.session) return;
-        try { sessionStorage.setItem(SESSION_KEY, JSON.stringify({ teacherName: state.session.teacherName, pin: state.session.pin })); } catch (e) {}
+        try {
+          // Security (Phase S2): Store ONLY the temporary session token (NEVER raw PIN in sessionStorage!)
+          sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+            teacherName: state.session.teacherName,
+            sessionToken: state.session.sessionToken || '',
+            schoolCode: state.activeSchoolCode || ''
+          }));
+        } catch (e) {}
+      }
+
+      function forceSchoolLogout(reasonMsg, skipRevoke) {
+        const oldTok = state.session && state.session.sessionToken;
+        if (!skipRevoke && oldTok && !isDemoMode) {
+          try { fetch(WEB_APP_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'logout', sessionToken: oldTok }) }).catch(function () {}); } catch (e) {}
+        }
+        if (state.voice && state.voice.open) closeVoiceModal();
+        if (el.accountMenuDropdown) el.accountMenuDropdown.classList.add('hidden');
+        if (state.syncMeta && state.syncMeta.timerId) { clearInterval(state.syncMeta.timerId); state.syncMeta.timerId = null; }
+        if (state.syncMeta) state.syncMeta.baselineVer = 0;
+        if (el.syncUpdateBanner) el.syncUpdateBanner.classList.add('hidden');
+        if (el.schoolSubBanner) el.schoolSubBanner.classList.add('hidden');
+        state.session = null; state.activeClassIdx = null; state.activeSubjectIdx = null; state.editStudentsMode = false;
+        if (el.pinInput) el.pinInput.value = '';
+        try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+        try { window.history.replaceState({}, '', window.location.pathname + window.location.search); } catch (e) {}
+        showScreen('login', { skipHistory: true });
+        if (reasonMsg) showToast(reasonMsg, 'info');
+      }
+
+      function forcePlatformLogout(reasonMsg, skipRevoke) {
+        const oldTok = state.platform && state.platform.token;
+        if (!skipRevoke && oldTok && !isDemoMode) {
+          try { fetch(WEB_APP_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'platformLogout', platformToken: oldTok }) }).catch(function () {}); } catch (e) {}
+        }
+        state.platform.userName = '';
+        state.platform.pin = '';
+        state.platform.token = '';
+        state.platform.data = null;
+        if (el.platPinInput) el.platPinInput.value = '';
+        showScreen('login', { skipHistory: true });
+        if (reasonMsg) showToast(reasonMsg, 'info');
       }
 
       // =========================================================================
@@ -4567,9 +4607,17 @@
       async function apiPost(payload) {
         const finalPayload = Object.assign({}, payload || {});
         if (state.activeSchoolCode && !finalPayload.schoolCode) finalPayload.schoolCode = state.activeSchoolCode;
+        // Phase S2: Attach 4-hour sessionToken automatically and strip raw PIN from post-login requests!
+        if (finalPayload.action !== 'registerSchool' && finalPayload.action !== 'login' && state.session && state.session.sessionToken) {
+          finalPayload.sessionToken = state.session.sessionToken;
+          delete finalPayload.pin;
+        }
         const res = await fetch(WEB_APP_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(finalPayload) });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
+        if (data && data.sessionExpired && state.session) {
+          forceSchoolLogout(data.error || 'Your session expired. Please sign in again.', true);
+        }
         if (data && data.ok && data.sync && typeof recordSyncBaseline === 'function') recordSyncBaseline(data.sync);
         return data;
       }
@@ -4592,18 +4640,19 @@
         return await apiGet({ action: 'getTeachers' });
       }
 
-      async function apiLogin(teacherName, pin) {
+      async function apiLogin(teacherName, pinOrToken, isToken) {
         if (isDemoMode) {
           await new Promise(function (r) { setTimeout(r, 150); });
           const user = DEMO_USERS.find(function (u) { return u.userName === teacherName; });
           if (!user) return { ok: false, error: 'User not found.' };
-          if (user.pin !== pin) return { ok: false, error: 'Incorrect PIN. Demo PINs: Admin=1001, Siddiq Akbar=1006, Fazal Ghaffar=1003, Ghulam Sher=1004.' };
+          if (!isToken && user.pin !== pinOrToken) return { ok: false, error: 'Incorrect PIN. Demo PINs: Admin=1001, Siddiq Akbar=1006, Fazal Ghaffar=1003, Ghulam Sher=1004.' };
           const isAdmin = user.role === 'Admin' || user.role === 'Headmaster';
           const isExamManager = isAdmin || user.role === 'Exam Incharge';
           const phoneMap = {};
           if (isExamManager) { DEMO_USERS.forEach(function (u) { if (u.phone) phoneMap[u.userName] = u.phone; }); }
           return {
-            ok: true, teacherName: user.userName, role: user.role, assignedClass: user.assignedClass, isAdmin: isAdmin, isExamManager: isExamManager,
+            ok: true, sessionToken: 'DEMO_TOK_' + user.userName,
+            teacherName: user.userName, role: user.role, assignedClass: user.assignedClass, isAdmin: isAdmin, isExamManager: isExamManager,
             examTitle: DEMO_BASIC_DATA.examName + ' · ' + DEMO_BASIC_DATA.academicSession,
             basicData: JSON.parse(JSON.stringify(DEMO_BASIC_DATA)),
             classTabs: DEMO_SHEETS.map(function (s) { return s.className; }),
@@ -4613,7 +4662,11 @@
             assignments: buildDemoAssignmentsForUser(user)
           };
         }
-        return await apiGet({ action: 'login', teacher: teacherName, pin: pin });
+        // Phase S2: Authenticate strictly over HTTPS POST body (NEVER send PIN in GET URL!)
+        const body = isToken
+          ? { action: 'login', teacherName: teacherName, sessionToken: pinOrToken }
+          : { action: 'login', teacherName: teacherName, pin: pinOrToken };
+        return await apiPost(body);
       }
 
       async function apiSubmitMarks(payload) {
@@ -5071,7 +5124,7 @@
             }
           };
         }
-        return await apiGet({ action: 'getClassResult', teacher: teacherName, pin: pin, className: className });
+        return await apiPost({ action: 'getClassResult', teacherName: teacherName, pin: pin, className: className });
       }
 
       async function apiGetAllClassResults(teacherName, pin) {
@@ -5083,7 +5136,7 @@
           }
           return { ok: true, basicData: DEMO_BASIC_DATA, classes: classes };
         }
-        return await apiGet({ action: 'getAllClassResults', teacher: teacherName, pin: pin });
+        return await apiPost({ action: 'getAllClassResults', teacherName: teacherName, pin: pin });
       }
 
       async function apiGetUsers(teacherName, pin) {
@@ -5091,7 +5144,7 @@
           await new Promise(function (r) { setTimeout(r, 140); });
           return { ok: true, users: JSON.parse(JSON.stringify(DEMO_USERS)), classTabs: DEMO_SHEETS.map(function (c) { return c.className; }) };
         }
-        return await apiGet({ action: 'getUsers', teacher: teacherName, pin: pin });
+        return await apiPost({ action: 'getUsers', teacherName: teacherName, pin: pin });
       }
 
       async function apiSaveUser(payload) {
@@ -5313,9 +5366,17 @@
           };
         }
         const body = Object.assign({ action: action }, payload || {});
+        if (action !== 'platformLogin' && state.platform && state.platform.token) {
+          body.platformToken = state.platform.token;
+          delete body.platformPin;
+        }
         const res = await fetch(WEB_APP_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        return await res.json();
+        const data = await res.json();
+        if (data && data.sessionExpired && state.platform && state.platform.token) {
+          forcePlatformLogout(data.error || 'Platform session expired. Please sign in again.', true);
+        }
+        return data;
       }
 
       // =========================================================================
@@ -5358,7 +5419,7 @@
 
       async function apiGetExamOps(teacherName, pin) {
         if (isDemoMode) { await new Promise(function (r) { setTimeout(r, 120); }); return buildDemoExamOpsPayload(teacherName); }
-        return await apiGet({ action: 'getExamOps', teacher: teacherName, pin: pin });
+        return await apiPost({ action: 'getExamOps', teacherName: teacherName, pin: pin });
       }
       async function apiSaveDateSheet(payload) {
         if (isDemoMode) { await new Promise(function (r) { setTimeout(r, 120); }); DEMO_DATESHEET = JSON.parse(JSON.stringify(payload.rows || [])); return buildDemoExamOpsPayload(payload.teacherName); }
@@ -8673,7 +8734,7 @@
           if (adminName.length < 2) { el.regSchoolError.textContent = 'Please enter the Admin / Headmaster Name.'; el.regSchoolError.classList.remove('hidden'); return; }
           if (normalizeClientPhone(phone).length < 10) { el.regSchoolError.textContent = 'Please enter a valid WhatsApp / Mobile Number.'; el.regSchoolError.classList.remove('hidden'); return; }
 
-          const isPlatDirect = Boolean(state.platform && state.platform.userName && state.platform.pin);
+          const isPlatDirect = Boolean(state.platform && state.platform.userName && (state.platform.token || state.platform.pin));
           el.regSchoolSubmitBtn.disabled = true;
           el.regSchoolSubmitLabel.textContent = isPlatDirect ? 'Creating private Google Sheet...' : 'Submitting request...';
           el.regSchoolSpinner.classList.remove('hidden');
@@ -8686,7 +8747,8 @@
             };
             if (isPlatDirect) {
               reqBody.platformUser = state.platform.userName;
-              reqBody.platformPin = state.platform.pin;
+              if (state.platform.token) reqBody.platformToken = state.platform.token;
+              else reqBody.platformPin = state.platform.pin;
             }
             const res = await apiRegisterSchool(reqBody);
             if (!res || !res.ok) {
@@ -9134,8 +9196,11 @@
               return;
             }
             state.platform.userName = uName;
-            state.platform.pin = uPin;
+            state.platform.pin = '';
+            state.platform.token = res.platformToken || '';
             state.platform.data = res;
+            if (el.platPinInput) el.platPinInput.value = '';
+            touchIdleActivity();
             setPlatformTab('overview');
             renderPlatformConsole();
             showScreen('platform-console', { skipHistory: true });
@@ -9169,8 +9234,7 @@
       }
       if (el.platLogoutBtn) {
         el.platLogoutBtn.addEventListener('click', function () {
-          state.platform.userName = ''; state.platform.pin = ''; state.platform.data = null;
-          showScreen('login', { skipHistory: true });
+          forcePlatformLogout('Signed out of Platform Console.');
         });
       }
       if (el.platOnboardSchoolBtn) {
@@ -9525,9 +9589,10 @@
               platformUser: state.platform.userName, platformPin: state.platform.pin, newPin: nextPin
             });
             if (!res || !res.ok) { showToast((res && res.error) || 'Could not update PIN.', 'error'); return; }
-            state.platform.pin = nextPin;
+            if (res.platformToken) state.platform.token = res.platformToken;
+            state.platform.pin = '';
             if (el.platNewPinInput) el.platNewPinInput.value = '';
-            showToast('Platform Admin PIN updated! Save your new PIN safely.', 'success');
+            showToast('Platform Admin PIN updated & salted SHA-256 secured!', 'success');
           } catch (err) {
             showToast('Network error updating PIN.', 'error');
           } finally {
@@ -9598,7 +9663,8 @@
         const isExamManager = Boolean(res.isExamManager || isAdmin || res.role === 'Exam Incharge');
         state.session = {
           apiVersion: Number(res.apiVersion || (isDemoMode ? 4 : 3)),
-          teacherName: res.teacherName, pin: pin, role: res.role || 'Teacher', assignedClass: res.assignedClass || '',
+          sessionToken: res.sessionToken || (state.session && state.session.sessionToken) || '',
+          teacherName: res.teacherName, pin: res.sessionToken ? '' : (pin || ''), role: res.role || 'Teacher', assignedClass: res.assignedClass || '',
           isAdmin: isAdmin, isExamManager: isExamManager,
           examTitle: res.examTitle || 'Exam Marks Entry', basicData: res.basicData || {},
           classTabs: Array.isArray(res.classTabs) && res.classTabs.length ? res.classTabs : DEFAULT_CLASS_TABS.slice(),
@@ -9621,6 +9687,7 @@
         state.selectedClassFilter = 'ALL';
         if (res.sync && typeof recordSyncBaseline === 'function') recordSyncBaseline(res.sync);
         if (typeof startSyncWatcher === 'function') startSyncWatcher();
+        touchIdleActivity();
         persistSessionStorage();
       }
 
@@ -10116,7 +10183,9 @@
         el.refreshIcon.classList.add('animate-spin');
         el.refreshDataBtn.disabled = true;
         try {
-          const res = await apiLogin(state.session.teacherName, state.session.pin);
+          const res = state.session.sessionToken
+            ? await apiLogin(state.session.teacherName, state.session.sessionToken, true)
+            : await apiLogin(state.session.teacherName, state.session.pin, false);
           if (!res.ok) { showToast(res.error || 'Could not refresh sheet data.', 'error'); return; }
           const prevFilter = state.selectedClassFilter;
           const prevScreen = state.currentScreen || 'dashboard';
@@ -10152,17 +10221,7 @@
       if (el.syncUpdateDismissBtn) el.syncUpdateDismissBtn.addEventListener('click', function () { if (el.syncUpdateBanner) el.syncUpdateBanner.classList.add('hidden'); });
 
       el.logoutBtn.addEventListener('click', function () {
-        if (state.voice && state.voice.open) closeVoiceModal();
-        if (el.accountMenuDropdown) el.accountMenuDropdown.classList.add('hidden');
-        if (state.syncMeta && state.syncMeta.timerId) { clearInterval(state.syncMeta.timerId); state.syncMeta.timerId = null; }
-        if (state.syncMeta) state.syncMeta.baselineVer = 0;
-        if (el.syncUpdateBanner) el.syncUpdateBanner.classList.add('hidden');
-        if (el.schoolSubBanner) el.schoolSubBanner.classList.add('hidden');
-        state.session = null; state.activeClassIdx = null; state.activeSubjectIdx = null; state.editStudentsMode = false;
-        el.pinInput.value = '';
-        try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
-        try { window.history.replaceState({}, '', window.location.pathname + window.location.search); } catch (e) {}
-        showScreen('login', { skipHistory: true });
+        forceSchoolLogout();
       });
 
       // =========================================================================
@@ -14396,7 +14455,11 @@
             showToast((res && res.error) || 'Could not generate new PINs.', 'error');
             return;
           }
-          if (res.selfNewPin) {
+          if (res.sessionToken) {
+            state.session.sessionToken = res.sessionToken;
+            state.session.pin = '';
+            persistSessionStorage();
+          } else if (res.selfNewPin) {
             state.session.pin = res.selfNewPin;
             persistSessionStorage();
           }
@@ -14684,7 +14747,13 @@
         try {
           const res = await apiSaveUser({ teacherName: state.session.teacherName, pin: state.session.pin, originalUserName: state.editingUserOriginalName, userName: newName, newPin: targetPin, role: newRole, assignedClass: assignedClassStr, phone: phoneVal });
           if (!res.ok) { el.userModalError.textContent = res.error || 'Could not save user.'; el.userModalError.classList.remove('hidden'); return; }
-          if (state.editingUserOriginalName === state.session.teacherName) { state.session.teacherName = newName; state.session.pin = targetPin; state.session.role = newRole; persistSessionStorage(); }
+          if (state.editingUserOriginalName === state.session.teacherName) {
+            state.session.teacherName = newName;
+            if (res.sessionToken) { state.session.sessionToken = res.sessionToken; state.session.pin = ''; }
+            else state.session.pin = targetPin;
+            state.session.role = newRole;
+            persistSessionStorage();
+          }
           state.usersList = Array.isArray(res.users) ? res.users : state.usersList;
           if (res.teacherPhones && typeof res.teacherPhones === 'object') state.session.teacherPhones = res.teacherPhones;
           if (Array.isArray(res.allTeacherNames)) { state.session.allTeacherNames = res.allTeacherNames; state.teachers = res.allTeacherNames; }
@@ -15845,6 +15914,36 @@
       }
 
       // =========================================================================
+      // SHARED-DEVICE IDLE AUTO-LOGOUT (15m Platform · 30m Admin/ExamMgr · 60m Staff)
+      // =========================================================================
+      let lastIdleActivityAt = Date.now();
+      let idleTouchThrottle = 0;
+      function touchIdleActivity() {
+        const now = Date.now();
+        if (now - idleTouchThrottle < 10000) return;
+        idleTouchThrottle = now;
+        lastIdleActivityAt = now;
+      }
+      ['pointerdown', 'keydown', 'input', 'touchstart'].forEach(function (evName) {
+        document.addEventListener(evName, touchIdleActivity, { passive: true });
+      });
+      setInterval(function () {
+        const idleMs = Date.now() - lastIdleActivityAt;
+        if (state.platform && (state.platform.token || state.platform.userName) && state.activeScreen === 'platform-console') {
+          if (idleMs >= 15 * 60 * 1000) {
+            forcePlatformLogout('Platform Console auto-locked after 15 minutes of inactivity.');
+          }
+          return;
+        }
+        if (state.session) {
+          const limitMin = isExamManagerSession() ? 30 : 60;
+          if (idleMs >= limitMin * 60 * 1000) {
+            forceSchoolLogout('Signed out automatically after ' + limitMin + ' minutes of inactivity (shared-device protection).');
+          }
+        }
+      }, 30000);
+
+      // =========================================================================
       // INITIALIZATION
       // =========================================================================
       async function init() {
@@ -15856,10 +15955,10 @@
           const savedSessionRaw = sessionStorage.getItem(SESSION_KEY);
           if (savedSessionRaw) {
             const saved = JSON.parse(savedSessionRaw);
-            if (saved && saved.teacherName && saved.pin) {
-              const res = await apiLogin(saved.teacherName, saved.pin);
-              if (res.ok) {
-                applyLoginResponse(res, saved.pin);
+            if (saved && saved.teacherName && saved.sessionToken) {
+              const res = await apiLogin(saved.teacherName, saved.sessionToken, true);
+              if (res && res.ok) {
+                applyLoginResponse(res, '');
                 if (window.location.hash && window.location.hash.length > 1) {
                   navigateFromHash(window.location.hash);
                 } else {
@@ -15868,6 +15967,17 @@
                 }
                 return;
               }
+              try { sessionStorage.removeItem(SESSION_KEY); } catch (rmErr) {}
+            } else if (saved && saved.teacherName && saved.pin) {
+              // Seamless one-time upgrade from legacy pre-S2 sessionStorage to token-only!
+              const res = await apiLogin(saved.teacherName, saved.pin, false);
+              if (res && res.ok) {
+                applyLoginResponse(res, saved.pin);
+                renderDashboard();
+                showScreen('dashboard', { replace: true });
+                return;
+              }
+              try { sessionStorage.removeItem(SESSION_KEY); } catch (rmErr) {}
             }
           }
         } catch (e) {}

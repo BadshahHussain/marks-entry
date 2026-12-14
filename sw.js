@@ -1,5 +1,5 @@
 // ExamSuite — Lightweight Offline-Ready Service Worker
-const CACHE_NAME = 'marks-entry-pwa-v21';
+const CACHE_NAME = 'marks-entry-pwa-v22';
 const APP_SHELL = [
   './',
   './index.html',
