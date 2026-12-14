@@ -1298,10 +1298,17 @@
             <h2 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-snug">Reports &amp; Exports</h2>
             <p id="repHeaderSubtitle" class="text-xs text-slate-500 mt-0.5 leading-snug">Official Award Lists, Student DMCs, Result Sharing &amp; Teacher Alerts</p>
           </div>
-          <button id="repExportWholeSchoolBtn" type="button" class="hidden w-full sm:w-auto min-h-[38px] px-3.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200/90 hover:border-emerald-200 text-slate-700 hover:text-emerald-800 text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs shrink-0 transition disabled:opacity-50">
-            <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-            <span id="repExportWholeSchoolLabel">Export Whole School (.xlsx)</span>
-          </button>
+          <div class="flex items-center gap-2 flex-wrap shrink-0">
+            <select id="repTermHistorySelect" aria-label="View exam term history" class="hidden min-h-[36px] max-w-[230px] px-3 rounded-xl border border-slate-200/90 bg-white text-xs font-semibold text-slate-700 shadow-2xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20"></select>
+            <button id="repExportWholeSchoolBtn" type="button" class="hidden w-full sm:w-auto min-h-[38px] px-3.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200/90 hover:border-emerald-200 text-slate-700 hover:text-emerald-800 text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs shrink-0 transition disabled:opacity-50">
+              <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <span id="repExportWholeSchoolLabel">Export Whole School (.xlsx)</span>
+            </button>
+          </div>
+        </div>
+        <div id="repHistoryBanner" class="hidden rounded-xl bg-amber-50 border border-amber-200/90 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900">
+          <span id="repHistoryBannerText" class="font-medium">Viewing archived exam results (Read-Only). Active exam for teachers is unaffected.</span>
+          <button id="repHistoryBackBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-[11px] font-bold text-amber-900 shrink-0">Return to Active Term</button>
         </div>
 
         <!-- Clean Sub-Tabs: Award List Studio | Student DMCs & Slips | Teacher Alerts -->
@@ -1897,6 +1904,7 @@
             <p id="examOpsSubtitle" class="text-xs text-slate-500 mt-0.5 leading-snug">DateSheet, Exam Rooms, Duty Roster, Syllabus, Terms &amp; Locks</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <select id="examOpsTermHistorySelect" aria-label="View exam term history" class="hidden min-h-[36px] max-w-[230px] px-3 rounded-xl border border-slate-200/90 bg-white text-xs font-semibold text-slate-700 shadow-2xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20"></select>
             <button id="examOpsDateSheetPdfBtn" type="button" class="min-h-[36px] px-3 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200/90 hover:border-indigo-200 text-slate-700 hover:text-indigo-700 text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition disabled:opacity-50">
               <span>DateSheet PDF</span>
             </button>
@@ -1904,6 +1912,10 @@
               <span>All Days Duty PDF</span>
             </button>
           </div>
+        </div>
+        <div id="examOpsHistoryBanner" class="hidden rounded-xl bg-amber-50 border border-amber-200/90 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900">
+          <span id="examOpsHistoryBannerText" class="font-medium">Viewing archived exam DateSheet, Duties &amp; Syllabus (Read-Only). Active exam for teachers is unaffected.</span>
+          <button id="examOpsHistoryBackBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-[11px] font-bold text-amber-900 shrink-0">Return to Active Term</button>
         </div>
 
         <!-- Clean Sub-Tab Bar (Exam Manager: DateSheet · Rooms · Duties · Syllabus · Policy & Locks | Teacher: My Duties · DateSheet · Syllabus) -->
@@ -3377,6 +3389,10 @@
         screenClasses: document.getElementById('screen-classes'),
         screenClassDetail: document.getElementById('screen-class-detail'),
         screenReports: document.getElementById('screen-reports'),
+        repTermHistorySelect: document.getElementById('repTermHistorySelect'),
+        repHistoryBanner: document.getElementById('repHistoryBanner'),
+        repHistoryBannerText: document.getElementById('repHistoryBannerText'),
+        repHistoryBackBtn: document.getElementById('repHistoryBackBtn'),
         screenExamPolicy: document.getElementById('screen-exam-policy'),
         screenSchool: document.getElementById('screen-school'),
         screenExamOps: document.getElementById('screen-exam-ops'),
@@ -3386,6 +3402,10 @@
         syncUpdateDismissBtn: document.getElementById('syncUpdateDismissBtn'),
 
         examOpsTitle: document.getElementById('examOpsTitle'),
+        examOpsTermHistorySelect: document.getElementById('examOpsTermHistorySelect'),
+        examOpsHistoryBanner: document.getElementById('examOpsHistoryBanner'),
+        examOpsHistoryBannerText: document.getElementById('examOpsHistoryBannerText'),
+        examOpsHistoryBackBtn: document.getElementById('examOpsHistoryBackBtn'),
         examOpsSubtitle: document.getElementById('examOpsSubtitle'),
         examOpsDateSheetPdfBtn: document.getElementById('examOpsDateSheetPdfBtn'),
         examOpsAllDutiesPdfBtn: document.getElementById('examOpsAllDutiesPdfBtn'),
@@ -5062,7 +5082,7 @@
         return 'E';
       }
 
-      async function apiGetClassResult(teacherName, pin, className) {
+      async function apiGetClassResult(teacherName, pin, className, workbookId) {
         if (isDemoMode) {
           await new Promise(function (r) { setTimeout(r, 180); });
           const cls = DEMO_SHEETS.find(function (c) { return c.className === className; });
@@ -5124,19 +5144,19 @@
             }
           };
         }
-        return await apiPost({ action: 'getClassResult', teacherName: teacherName, pin: pin, className: className });
+        return await apiPost({ action: 'getClassResult', teacherName: teacherName, pin: pin, className: className, workbookId: workbookId || '' });
       }
 
-      async function apiGetAllClassResults(teacherName, pin) {
+      async function apiGetAllClassResults(teacherName, pin, workbookId) {
         if (isDemoMode) {
           const classes = [];
           for (let i = 0; i < DEMO_SHEETS.length; i++) {
-            const r = await apiGetClassResult(teacherName, pin, DEMO_SHEETS[i].className);
+            const r = await apiGetClassResult(teacherName, pin, DEMO_SHEETS[i].className, workbookId);
             if (r && r.ok) classes.push(r);
           }
           return { ok: true, basicData: DEMO_BASIC_DATA, classes: classes };
         }
-        return await apiPost({ action: 'getAllClassResults', teacherName: teacherName, pin: pin });
+        return await apiPost({ action: 'getAllClassResults', teacherName: teacherName, pin: pin, workbookId: workbookId || '' });
       }
 
       async function apiGetUsers(teacherName, pin) {
@@ -5417,9 +5437,9 @@
         };
       }
 
-      async function apiGetExamOps(teacherName, pin) {
+      async function apiGetExamOps(teacherName, pin, workbookId) {
         if (isDemoMode) { await new Promise(function (r) { setTimeout(r, 120); }); return buildDemoExamOpsPayload(teacherName); }
-        return await apiPost({ action: 'getExamOps', teacherName: teacherName, pin: pin });
+        return await apiPost({ action: 'getExamOps', teacherName: teacherName, pin: pin, workbookId: workbookId || '' });
       }
       async function apiSaveDateSheet(payload) {
         if (isDemoMode) { await new Promise(function (r) { setTimeout(r, 120); }); DEMO_DATESHEET = JSON.parse(JSON.stringify(payload.rows || [])); return buildDemoExamOpsPayload(payload.teacherName); }
@@ -6231,17 +6251,87 @@
         }).join('');
       }
 
+      function syncTermHistorySelectors() {
+        const reg = state.session && state.session.examRegistry;
+        const terms = (reg && Array.isArray(reg.terms)) ? reg.terms : [];
+        const activeId = (reg && reg.activeWorkbookId) || (state.session && state.session.activeWorkbookId) || '';
+        const showPicker = Boolean(isExamManagerSession() && terms.length > 1);
+        const optionsHtml = terms.map(function (t) {
+          const isAct = Boolean(t.isActive || t.workbookId === activeId);
+          const lbl = (t.session ? (t.session + ' · ') : '') + (t.termName || 'Exam') + (isAct ? ' (Active)' : ' (' + (t.status || 'Archived') + ')');
+          return '<option value="' + escapeHtml(t.workbookId) + '">' + escapeHtml(lbl) + '</option>';
+        }).join('');
+
+        if (el.examOpsTermHistorySelect) {
+          el.examOpsTermHistorySelect.classList.toggle('hidden', !showPicker);
+          if (showPicker) {
+            el.examOpsTermHistorySelect.innerHTML = optionsHtml;
+            el.examOpsTermHistorySelect.value = state.examOps.viewingWorkbookId || activeId;
+          }
+        }
+        if (el.repTermHistorySelect) {
+          el.repTermHistorySelect.classList.toggle('hidden', !showPicker);
+          if (showPicker) {
+            el.repTermHistorySelect.innerHTML = optionsHtml;
+            el.repTermHistorySelect.value = state.reports.viewingWorkbookId || activeId;
+          }
+        }
+      }
+
+      if (el.examOpsTermHistorySelect) {
+        el.examOpsTermHistorySelect.addEventListener('change', function () {
+          const activeId = (state.session && state.session.examRegistry && state.session.examRegistry.activeWorkbookId) || (state.session && state.session.activeWorkbookId) || '';
+          const val = el.examOpsTermHistorySelect.value || '';
+          state.examOps.viewingWorkbookId = (val && val !== activeId) ? val : '';
+          loadExamOpsData();
+        });
+      }
+      if (el.examOpsHistoryBackBtn) {
+        el.examOpsHistoryBackBtn.addEventListener('click', function () {
+          state.examOps.viewingWorkbookId = '';
+          loadExamOpsData();
+        });
+      }
+      if (el.repTermHistorySelect) {
+        el.repTermHistorySelect.addEventListener('change', function () {
+          const activeId = (state.session && state.session.examRegistry && state.session.examRegistry.activeWorkbookId) || (state.session && state.session.activeWorkbookId) || '';
+          const val = el.repTermHistorySelect.value || '';
+          state.reports.viewingWorkbookId = (val && val !== activeId) ? val : '';
+          loadSelectedReportClass();
+        });
+      }
+      if (el.repHistoryBackBtn) {
+        el.repHistoryBackBtn.addEventListener('click', function () {
+          state.reports.viewingWorkbookId = '';
+          syncTermHistorySelectors();
+          loadSelectedReportClass();
+        });
+      }
+
       async function loadExamOpsData() {
         if (!state.session) return;
+        syncTermHistorySelectors();
         if (el.examOpsErrorBox) el.examOpsErrorBox.classList.add('hidden');
         if (el.examOpsLoadingBox) el.examOpsLoadingBox.classList.remove('hidden');
+        const reqWbId = state.examOps.viewingWorkbookId || '';
         try {
-          const res = await apiGetExamOps(state.session.teacherName, state.session.pin);
+          const res = await apiGetExamOps(state.session.teacherName, state.session.pin, reqWbId);
           if (!res || !res.ok) {
             if (el.examOpsErrorBox) { el.examOpsErrorBox.textContent = (res && res.error) || 'Could not load Exams data.'; el.examOpsErrorBox.classList.remove('hidden'); }
             return;
           }
           state.examOps.loaded = true;
+          state.examOps.isHistoryView = Boolean(res.isHistoryView);
+          state.examOps.viewingTermLabel = res.viewingTermLabel || '';
+          if (el.examOpsHistoryBanner) {
+            el.examOpsHistoryBanner.classList.toggle('hidden', !state.examOps.isHistoryView);
+            if (state.examOps.isHistoryView && el.examOpsHistoryBannerText) {
+              el.examOpsHistoryBannerText.textContent = 'Viewing archived exam "' + (state.examOps.viewingTermLabel || 'Past Term') + '" (Read-Only). Active exam for teachers is unaffected.';
+            }
+          }
+          if (el.opsSaveDateSheetBtn) el.opsSaveDateSheetBtn.disabled = state.examOps.isHistoryView;
+          if (el.opsSaveDutiesBtn) el.opsSaveDutiesBtn.disabled = state.examOps.isHistoryView;
+          if (el.opsSaveSyllabusBtn) el.opsSaveSyllabusBtn.disabled = state.examOps.isHistoryView;
           state.examOps.dateSheet = Array.isArray(res.dateSheet) ? res.dateSheet : [];
           state.examOps.dsGridRows = buildDsGridFromFlat(state.examOps.dateSheet);
           state.examOps.dsDirty = false;
@@ -8274,7 +8364,7 @@
         if (el.repReloadIcon) el.repReloadIcon.classList.add('animate-spin');
 
         try {
-          const res = await apiGetClassResult(state.session.teacherName, state.session.pin, cname);
+          const res = await apiGetClassResult(state.session.teacherName, state.session.pin, cname, state.reports.viewingWorkbookId || '');
           if (!res || !res.ok) {
             if (state.reports.activeTab !== 'alerts') {
               el.repErrorBox.textContent = (res && res.error) || 'Could not load class result.';
@@ -8284,6 +8374,14 @@
             return;
           }
           state.reports.data = res;
+          if (el.repHistoryBanner) {
+            const isHist = Boolean(res.isHistoryView);
+            el.repHistoryBanner.classList.toggle('hidden', !isHist);
+            if (isHist && el.repHistoryBannerText) {
+              const b = res.basicData || {};
+              el.repHistoryBannerText.textContent = 'Viewing archived results for "' + (b.examName || 'Past Term') + (b.academicSession ? (' · ' + b.academicSession) : '') + '" (Read-Only). Exports use this archived term.';
+            }
+          }
           if (el.repStatusMeta) {
             el.repStatusMeta.textContent = (res.students || []).length + ' students · ' + (res.subjects || []).length + ' subjects · Pass ' + ((res.stats && res.stats.passRate) || 0) + '%';
           }
@@ -8303,6 +8401,7 @@
 
       function openReportsScreen(opts) {
         if (!state.session) return;
+        syncTermHistorySelectors();
         const allowed = getReportableClassesForUser();
         if (allowed.length === 0) { showToast('No classes available for reports.', 'info'); return; }
 
@@ -8448,7 +8547,7 @@
           el.repExportWholeSchoolBtn.disabled = true;
           el.repExportWholeSchoolLabel.textContent = 'Exporting...';
           try {
-            const res = await apiGetAllClassResults(state.session.teacherName, state.session.pin);
+            const res = await apiGetAllClassResults(state.session.teacherName, state.session.pin, state.reports.viewingWorkbookId || '');
             if (!res || !res.ok) { showToast((res && res.error) || 'Could not load school results.', 'error'); return; }
             await exportWholeSchoolExcel(res);
           } catch (err) {
@@ -12157,7 +12256,10 @@
         if (Array.isArray(res.classTabs)) state.session.classTabs = res.classTabs;
         if (Array.isArray(res.assignments)) state.session.assignments = res.assignments;
         state.examOps.loaded = false;
+        state.examOps.viewingWorkbookId = '';
         state.reports.data = null;
+        state.reports.viewingWorkbookId = '';
+        syncTermHistorySelectors();
         state.selectedClassFilter = 'ALL';
         renderAppShell();
         renderDashboard();
