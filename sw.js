@@ -1,5 +1,5 @@
 // ExamSuite — Lightweight Offline-Ready Service Worker
-const CACHE_NAME = 'marks-entry-pwa-v24';
+const CACHE_NAME = 'marks-entry-pwa-v25';
 const APP_SHELL = [
   './',
   './index.html',
@@ -96,4 +96,51 @@ self.addEventListener('fetch', function (event) {
       })
     );
   }
+});
+
+// Phase 1 & 2 Ready: Native OS Push + Notification Click -> Focus/Open App & Deep-Link Directly to Target Area
+self.addEventListener('push', function (event) {
+  let data = { title: 'ExamSuite Update', body: 'New exam update available — tap to open.', targetHash: '#dashboard', schoolCode: '' };
+  try {
+    if (event.data) {
+      const parsed = event.data.json();
+      if (parsed && typeof parsed === 'object') data = Object.assign(data, parsed);
+    }
+  } catch (e) {
+    try { if (event.data) data.body = event.data.text(); } catch (e2) {}
+  }
+  event.waitUntil(
+    self.registration.showNotification(data.title || 'ExamSuite', {
+      body: data.body || 'Tap to view update',
+      icon: './icon-192.png',
+      badge: './icon-192.png',
+      vibrate: [120, 60, 120],
+      tag: 'examsuite-live-sync',
+      renotify: true,
+      data: { targetHash: data.targetHash || '#dashboard', schoolCode: data.schoolCode || '' }
+    })
+  );
+});
+
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close();
+  const notifData = (event.notification && event.notification.data) || {};
+  const targetHash = notifData.targetHash || '#dashboard';
+  const schoolParam = notifData.schoolCode ? ('?school=' + encodeURIComponent(notifData.schoolCode)) : '';
+  const targetUrl = new URL('./index.html' + schoolParam + targetHash, self.registration.scope).href;
+
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clientList) {
+      for (let i = 0; i < clientList.length; i++) {
+        const client = clientList[i];
+        if ('focus' in client) {
+          return client.focus().then(function (focused) {
+            try { focused.postMessage({ type: 'EXAMSUITE_DEEP_LINK', targetHash: targetHash }); } catch (e) {}
+            return focused;
+          });
+        }
+      }
+      if (self.clients.openWindow) return self.clients.openWindow(targetUrl);
+    })
+  );
 });

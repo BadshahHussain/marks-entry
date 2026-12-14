@@ -753,6 +753,17 @@
                 </div>
               </div>
               <div class="py-1">
+                <button id="toggleSoundAlertBtn" type="button" class="w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center justify-between gap-2 transition">
+                  <span class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                    <span>Alert Sound</span>
+                  </span>
+                  <span id="toggleSoundAlertBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">ON</span>
+                </button>
+                <button id="enableOsNotifBtn" type="button" class="hidden w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-indigo-50/70 hover:text-indigo-800 flex items-center gap-2.5 transition">
+                  <svg class="w-4 h-4 text-sky-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                  <span id="enableOsNotifLabel">Enable Phone Alerts</span>
+                </button>
                 <button id="dashInstallAppBtn" type="button" class="hidden w-full px-3.5 py-2 text-left text-xs font-medium text-indigo-700 hover:bg-indigo-50/80 flex items-center gap-2.5 transition">
                   <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                   <span>Install App on Device</span>
@@ -778,35 +789,23 @@
     </header>
 
     <!-- ========================================================= -->
-    <!-- TAB 1: MARKS & RESULTS (ALL ROLES — CLEAN & NOISE-FREE)   -->
+    <!-- TAB 1: OVERVIEW / MARKS (ROLE-AWARE PROGRESS & ENTRY)     -->
     <!-- ========================================================= -->
     <section id="screen-dashboard" class="hidden flex-1 flex flex-col">
       <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-3.5 bottom-nav-pad">
-        <!-- Compact Single-Row Readiness Strip + Inline Draft Resume -->
-        <div id="dashOverviewStrip" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span id="overviewPctCircle" class="inline-flex items-center justify-center px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200/70 text-xs font-bold tabular-nums shrink-0">0%</span>
-            <div class="min-w-0">
-              <div id="overviewProgressTitle" class="text-xs font-semibold text-slate-800 leading-snug">Marks Progress</div>
-              <div id="overviewProgressMeta" class="text-[11px] text-slate-500 tabular-nums leading-snug">0 classes · 0 students</div>
-            </div>
-          </div>
+        <!-- Role-Aware Executive / Class Teacher / Subject Teacher Progress Hub -->
+        <div id="dashProgressHub" class="space-y-3"></div>
 
-          <div class="flex items-center gap-3 shrink-0">
-            <div class="hidden sm:flex items-center gap-3 text-[11px] text-slate-500 tabular-nums">
-              <span><strong id="overviewStudentsCount" class="text-slate-800">0</strong> students</span>
-              <span class="text-slate-300">·</span>
-              <span><strong id="overviewReadyPdfCount" class="text-emerald-700">0/0</strong> ready for PDF</span>
-            </div>
-            <div class="hidden md:block w-24 h-1.5 bg-slate-100 rounded-full overflow-hidden">
-              <div id="overviewProgressBar" class="h-full rounded-full bg-indigo-500 transition-all duration-300" style="width:0%"></div>
-            </div>
-            <div id="dashResumeDraftWrap" class="hidden">
-              <button id="dashResumeDraftBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200/90 text-amber-800 text-[11px] font-semibold transition text-left">
-                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>
-                <span id="dashResumeDraftText" class="leading-snug">Resume draft</span>
-              </button>
-            </div>
+        <!-- Hidden legacy readiness strip compatibility hooks -->
+        <div id="dashOverviewStrip" class="hidden" aria-hidden="true">
+          <span id="overviewPctCircle">0%</span>
+          <div id="overviewProgressTitle">Marks Progress</div>
+          <div id="overviewProgressMeta">0 classes · 0 students</div>
+          <strong id="overviewStudentsCount">0</strong>
+          <strong id="overviewReadyPdfCount">0/0</strong>
+          <div id="overviewProgressBar" style="width:0%"></div>
+          <div id="dashResumeDraftWrap" class="hidden">
+            <button id="dashResumeDraftBtn" type="button"><span id="dashResumeDraftText">Resume draft</span></button>
           </div>
         </div>
 
@@ -819,12 +818,13 @@
         </div>
 
         <!-- Clean Section Header + Controls (wraps gracefully on narrow screens) -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+        <div id="dashSectionHeader" class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
           <div class="min-w-0">
             <h2 id="dashHeading" class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-snug">Marks &amp; Results</h2>
             <p id="dashSubheading" class="hidden"></p>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
+          <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+            <button id="dashMarksMissingToggle" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white hover:bg-slate-100 border border-slate-200/90 text-slate-600 transition whitespace-nowrap">Missing Only</button>
             <button id="toggleAllClassesBtn" type="button" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white hover:bg-slate-100 border border-slate-200/90 text-slate-600 transition whitespace-nowrap">Expand All</button>
             <span id="dashCountBadge" class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-500 border border-slate-200/80 tabular-nums whitespace-nowrap">0 subjects</span>
           </div>
@@ -3192,7 +3192,16 @@
         promoteTargetMode: 'new',
         promoteRows: [],
         activeSchoolCode: '',
-        schoolContext: null
+        schoolContext: null,
+        dashProgress: {
+          adminView: 'classes', // 'classes' | 'teachers' | 'marks'
+          teacherFilter: 'pending', // 'pending' | 'all' | 'done'
+          waLang: 'en', // 'en' | 'ur'
+          ctView: 'my-class', // 'my-class' | 'my-subjects'
+          marksOnlyMissing: false,
+          expandedClassCards: {},
+          expandedTeacherCards: {}
+        }
       };
 
       const ACTIVE_SCHOOL_KEY = 'examsuite_school_code_v1';
@@ -3257,6 +3266,10 @@
         shellPrimaryTitle: document.getElementById('shellPrimaryTitle'),
         accountMenuBtn: document.getElementById('accountMenuBtn'),
         accountMenuDropdown: document.getElementById('accountMenuDropdown'),
+        toggleSoundAlertBtn: document.getElementById('toggleSoundAlertBtn'),
+        toggleSoundAlertBadge: document.getElementById('toggleSoundAlertBadge'),
+        enableOsNotifBtn: document.getElementById('enableOsNotifBtn'),
+        enableOsNotifLabel: document.getElementById('enableOsNotifLabel'),
         dashUserInitial: document.getElementById('dashUserInitial'),
         accountMenuFullName: document.getElementById('accountMenuFullName'),
         desktopTabBar: document.getElementById('desktopTabBar'),
@@ -3522,6 +3535,9 @@
         dashHeading: document.getElementById('dashHeading'),
         dashSubheading: document.getElementById('dashSubheading'),
         dashCountBadge: document.getElementById('dashCountBadge'),
+        dashProgressHub: document.getElementById('dashProgressHub'),
+        dashSectionHeader: document.getElementById('dashSectionHeader'),
+        dashMarksMissingToggle: document.getElementById('dashMarksMissingToggle'),
         toggleAllClassesBtn: document.getElementById('toggleAllClassesBtn'),
         adminControlsBar: document.getElementById('adminControlsBar'),
         openUsersMgmtBtn: document.getElementById('openUsersMgmtBtn'),
@@ -4104,6 +4120,7 @@
 
       function getAppNavTabsForUser() {
         if (!state.session) return [];
+        const overviewIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10-2a1 1 0 011-1h4a1 1 0 011 1v6a1 1 0 01-1 1h-4a1 1 0 01-1-1v-6z"/>';
         const marksIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>';
         const classesIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>';
         const opsIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>';
@@ -4112,7 +4129,7 @@
 
         if (state.session.isAdmin) {
           return [
-            { id: 'dashboard', hash: '#marks', label: 'Marks', shortLabel: 'Marks', icon: marksIcon },
+            { id: 'dashboard', hash: '#marks', label: 'Overview', shortLabel: 'Overview', icon: overviewIcon },
             { id: 'exam-ops', hash: '#exams', label: 'Exams', shortLabel: 'Exams', icon: opsIcon },
             { id: 'classes', hash: '#classes', label: 'Classes', shortLabel: 'Classes', icon: classesIcon },
             { id: 'reports', hash: '#reports', label: 'Reports', shortLabel: 'Reports', icon: reportsIcon },
@@ -4121,7 +4138,7 @@
         }
         if (isExamManagerSession()) {
           return [
-            { id: 'dashboard', hash: '#marks', label: 'Marks', shortLabel: 'Marks', icon: marksIcon },
+            { id: 'dashboard', hash: '#marks', label: 'Overview', shortLabel: 'Overview', icon: overviewIcon },
             { id: 'exam-ops', hash: '#exams', label: 'Exams', shortLabel: 'Exams', icon: opsIcon },
             { id: 'classes', hash: '#classes', label: 'Classes', shortLabel: 'Classes', icon: classesIcon },
             { id: 'reports', hash: '#reports', label: 'Reports', shortLabel: 'Reports', icon: reportsIcon }
@@ -4350,9 +4367,17 @@
           renderClassesPage(); showScreen('classes', { skipHistory: true }); return;
         }
         if (root === 'duties' || root === 'exams') {
+          const sub = (parts[1] || '').toLowerCase();
+          if (sub === 'policy' && isExamManagerSession()) {
+            renderExamPolicyPage(); showScreen('exam-policy', { skipHistory: true }); return;
+          }
+          if (['datesheet', 'rooms', 'duties', 'syllabus', 'my-duties'].indexOf(sub) !== -1) {
+            state.examOps.activeTab = sub;
+          }
           openExamOpsScreen({ skipHistory: true }); return;
         }
         if (root === 'reports' && (isExamManagerSession() || state.session.role === 'Class Teacher')) {
+          if (parts[1] === 'award' && parts[2]) state.reports.selectedClass = parts[2];
           openReportsScreen({ skipHistory: true }); return;
         }
         if (root === 'staff' && state.session.isAdmin) {
@@ -4364,12 +4389,14 @@
         if (root === 'school' && state.session.isAdmin) {
           renderSchoolProfilePage(); showScreen('school', { skipHistory: true }); return;
         }
-        if (root === 'entry' && parts[1] && parts[2]) {
+        if ((root === 'entry' || root === 'marks') && parts[1] && parts[2]) {
           const cIdx = (state.session.assignments || []).findIndex(function (c) { return c.className === parts[1]; });
           if (cIdx !== -1) {
             const cls = state.session.assignments[cIdx];
             if (parts[2] === 'SEM1' && cls.isTwoSemester) { openMarksEntry(cIdx, 'SEM1', false, true); return; }
-            const sIdx = (cls.subjects || []).findIndex(function (s) { return String(s.colIndex) === parts[2]; });
+            const sIdx = (cls.subjects || []).findIndex(function (s) {
+              return String(s.colIndex) === parts[2] || String(s.subjectName || '').toLowerCase() === String(parts[2] || '').toLowerCase();
+            });
             if (sIdx !== -1) { openMarksEntry(cIdx, sIdx, false, true); return; }
           }
         }
@@ -5485,18 +5512,145 @@
         return await apiGet({ action: 'checkSync' });
       }
 
-      // ---- SILENT LIVE AUTO-SYNC WATCHER (45s + TAB FOCUS, NEVER INTERRUPTS TYPING) ----
-      state.syncMeta = { baselineVer: 0, timerId: null, checking: false };
+      // ---- COOL WEB AUDIO CHIME, OS TRAY ALERTS & DEEP-LINK LIVE AUTO-SYNC ----
+      const SOUND_MUTE_KEY = 'examsuite_sound_muted_v1';
+      const DEEP_LINK_KEY = 'examsuite_pending_deeplink_v1';
+      let sharedAudioCtx = null;
+
+      function isSoundMuted() {
+        try { return localStorage.getItem(SOUND_MUTE_KEY) === '1'; } catch (e) { return false; }
+      }
+      function updateSoundAndNotifMenuUI() {
+        const muted = isSoundMuted();
+        if (el.toggleSoundAlertBadge) {
+          el.toggleSoundAlertBadge.textContent = muted ? 'OFF' : 'ON';
+          el.toggleSoundAlertBadge.className = muted
+            ? 'px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200'
+            : 'px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+        }
+        if (el.enableOsNotifBtn && typeof Notification !== 'undefined') {
+          const perm = Notification.permission;
+          el.enableOsNotifBtn.classList.toggle('hidden', perm === 'denied');
+          if (el.enableOsNotifLabel) {
+            el.enableOsNotifLabel.textContent = perm === 'granted' ? 'Phone Alerts: Active ✓' : 'Enable Phone Alerts';
+          }
+        }
+      }
+      function unlockAudioOnce() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!sharedAudioCtx) sharedAudioCtx = new AC();
+          if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume().catch(function () {});
+        } catch (e) {}
+      }
+      document.addEventListener('pointerdown', unlockAudioOnce, { once: true, passive: true });
+      document.addEventListener('keydown', unlockAudioOnce, { once: true, passive: true });
+
+      function playExamSuiteChime(forcePlay) {
+        if (!forcePlay && isSoundMuted()) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!sharedAudioCtx) sharedAudioCtx = new AC();
+          if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume().catch(function () {});
+          const now = sharedAudioCtx.currentTime;
+          // Crisp, pleasant 2-note soft marimba chime (E5 -> A5, ~240ms)
+          const notes = [{ freq: 659.25, t: 0, dur: 0.14 }, { freq: 880.0, t: 0.09, dur: 0.22 }];
+          notes.forEach(function (n) {
+            const osc = sharedAudioCtx.createOscillator();
+            const gain = sharedAudioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(n.freq, now + n.t);
+            gain.gain.setValueAtTime(0.0001, now + n.t);
+            gain.gain.exponentialRampToValueAtTime(0.11, now + n.t + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.dur);
+            osc.connect(gain);
+            gain.connect(sharedAudioCtx.destination);
+            osc.start(now + n.t);
+            osc.stop(now + n.t + n.dur + 0.02);
+          });
+        } catch (e) {}
+      }
+
+      function showOsTrayNotification(title, body, targetHash) {
+        if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+        const payload = {
+          body: body || 'Tap to view latest exam update.',
+          icon: './icon-192.png',
+          badge: './icon-192.png',
+          vibrate: [100, 50, 100],
+          tag: 'examsuite-live-sync',
+          renotify: true,
+          data: { targetHash: targetHash || '#dashboard', schoolCode: state.activeSchoolCode || '' }
+        };
+        try {
+          if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+            navigator.serviceWorker.ready.then(function (reg) {
+              if (reg && reg.showNotification) reg.showNotification(title, payload);
+            }).catch(function () {});
+          } else {
+            const n = new Notification(title, payload);
+            n.onclick = function () {
+              window.focus();
+              if (state.session) navigateFromHash(targetHash || '#dashboard');
+              else try { sessionStorage.setItem(DEEP_LINK_KEY, targetHash || '#dashboard'); } catch (e) {}
+            };
+          }
+        } catch (e) {}
+      }
+
+      if (el.toggleSoundAlertBtn) {
+        el.toggleSoundAlertBtn.addEventListener('click', function () {
+          const nextMuted = !isSoundMuted();
+          try { localStorage.setItem(SOUND_MUTE_KEY, nextMuted ? '1' : '0'); } catch (e) {}
+          updateSoundAndNotifMenuUI();
+          if (!nextMuted) playExamSuiteChime(true);
+          showToast(nextMuted ? 'Notification sound muted.' : 'Notification sound enabled!', 'info');
+        });
+      }
+      if (el.enableOsNotifBtn) {
+        el.enableOsNotifBtn.addEventListener('click', async function () {
+          if (typeof Notification === 'undefined') { showToast('Phone alerts are not supported on this browser.', 'info'); return; }
+          try {
+            const perm = await Notification.requestPermission();
+            updateSoundAndNotifMenuUI();
+            if (perm === 'granted') {
+              playExamSuiteChime(true);
+              showOsTrayNotification('ExamSuite Alerts Active', 'You will be notified with sound when exam updates arrive.', '#dashboard');
+              showToast('Phone alerts enabled!', 'success');
+            } else {
+              showToast('Notification permission was not granted.', 'info');
+            }
+          } catch (e) {}
+        });
+      }
+      if (navigator.serviceWorker) {
+        navigator.serviceWorker.addEventListener('message', function (ev) {
+          if (!ev || !ev.data || ev.data.type !== 'EXAMSUITE_DEEP_LINK') return;
+          const th = ev.data.targetHash || '#dashboard';
+          if (state.session) {
+            refreshActiveAppData(true, th);
+          } else {
+            try { sessionStorage.setItem(DEEP_LINK_KEY, th); } catch (e) {}
+            showToast('Sign in to open the linked notification area.', 'info');
+          }
+        });
+      }
+
+      state.syncMeta = { baselineVer: 0, alertedVer: 0, pendingTargetHash: '', timerId: null, checking: false };
 
       function recordSyncBaseline(syncObj) {
         if (syncObj && syncObj.globalVer) {
           state.syncMeta.baselineVer = Number(syncObj.globalVer) || 0;
+          state.syncMeta.alertedVer = state.syncMeta.baselineVer;
         }
+        state.syncMeta.pendingTargetHash = '';
         if (el.syncUpdateBanner) el.syncUpdateBanner.classList.add('hidden');
       }
 
       async function checkForRemoteUpdates() {
-        if (isDemoMode || !state.session || !navigator.onLine || document.hidden || state.syncMeta.checking) return;
+        if (isDemoMode || !state.session || !navigator.onLine || state.syncMeta.checking) return;
         if (state.currentScreen === 'login') return;
         state.syncMeta.checking = true;
         try {
@@ -5505,15 +5659,15 @@
           const remoteVer = Number(res.sync.globalVer) || 0;
           if (!state.syncMeta.baselineVer) {
             state.syncMeta.baselineVer = remoteVer;
+            state.syncMeta.alertedVer = remoteVer;
             return;
           }
           if (remoteVer <= state.syncMeta.baselineVer) return;
-          // Ignore our own just-saved edits
           if (res.sync.lastBy && res.sync.lastBy === state.session.teacherName && (Date.now() - remoteVer) < 8000) {
             state.syncMeta.baselineVer = remoteVer;
+            state.syncMeta.alertedVer = remoteVer;
             return;
           }
-          // Scope check: teachers only alerted if their own class or exam ops changed
           let relevant = isExamManagerSession() || res.sync.lastScope === 'ops' || res.sync.lastScope === 'policy';
           if (!relevant && res.sync.classes) {
             const myClasses = (state.session.assignments || []).map(function (c) { return c.className; });
@@ -5521,12 +5675,23 @@
           }
           if (!relevant) {
             state.syncMeta.baselineVer = remoteVer;
+            state.syncMeta.alertedVer = remoteVer;
             return;
           }
+          const who = res.sync.lastBy ? (' by ' + res.sync.lastBy) : '';
+          const msg = (res.sync.lastSummary || 'Sheet data updated') + who;
+          const targetHash = res.sync.lastTargetHash || '#dashboard';
+          state.syncMeta.pendingTargetHash = targetHash;
+
           if (el.syncUpdateText && el.syncUpdateBanner) {
-            const who = res.sync.lastBy ? (' by ' + res.sync.lastBy) : '';
-            el.syncUpdateText.textContent = (res.sync.lastSummary || 'Sheet data updated') + who + ' — tap Refresh to load latest changes.';
+            el.syncUpdateText.textContent = msg + ' — tap Refresh to open.';
             el.syncUpdateBanner.classList.remove('hidden');
+          }
+          // Play chime & fire OS tray notification ONCE per new remote version!
+          if (remoteVer > (state.syncMeta.alertedVer || 0)) {
+            state.syncMeta.alertedVer = remoteVer;
+            playExamSuiteChime(false);
+            showOsTrayNotification('ExamSuite Update', msg, targetHash);
           }
         } catch (e) {} finally {
           state.syncMeta.checking = false;
@@ -9811,6 +9976,7 @@
         state.selectedClassFilter = 'ALL';
         if (res.sync && typeof recordSyncBaseline === 'function') recordSyncBaseline(res.sync);
         if (typeof startSyncWatcher === 'function') startSyncWatcher();
+        if (typeof updateSoundAndNotifMenuUI === 'function') updateSoundAndNotifMenuUI();
         touchIdleActivity();
         persistSessionStorage();
       }
@@ -9833,8 +9999,19 @@
           const res = await apiLogin(chosenTeacher, pin);
           if (!res.ok) { setLoginError(res.error || 'Login failed. Please verify your PIN.'); return; }
           applyLoginResponse(res, pin);
-          renderDashboard();
-          showScreen('dashboard');
+          updateSoundAndNotifMenuUI();
+          let pendingHash = '';
+          try {
+            pendingHash = sessionStorage.getItem(DEEP_LINK_KEY) || '';
+            if (pendingHash) sessionStorage.removeItem(DEEP_LINK_KEY);
+          } catch (e) {}
+          const initialHash = pendingHash || (window.location.hash && window.location.hash.length > 1 ? window.location.hash : '');
+          if (initialHash && initialHash !== '#login') {
+            navigateFromHash(initialHash);
+          } else {
+            renderDashboard();
+            showScreen('dashboard');
+          }
         } catch (err) {
           setLoginError('Could not connect to Google Sheet. Please check your internet connection.');
         } finally {
@@ -9843,8 +10020,673 @@
       });
 
       // =========================================================================
-      // SCREEN 2: ROLE-AWARE DASHBOARD
+      // SCREEN 2: ROLE-AWARE PROGRESS DASHBOARD (OVERVIEW / MARKS)
       // =========================================================================
+      function buildProgressRingSvg(pct, size, stroke) {
+        const s = size || 64;
+        const sw = stroke || 6;
+        const p = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+        const r = (s - sw) / 2;
+        const c = 2 * Math.PI * r;
+        const offset = c - (p / 100) * c;
+        const color = p >= 100 ? '#10B981' : (p >= 50 ? '#4F46E5' : (p > 0 ? '#F59E0B' : '#CBD5E1'));
+        const textColor = p >= 100 ? 'text-emerald-700' : (p >= 50 ? 'text-indigo-700' : (p > 0 ? 'text-amber-700' : 'text-slate-500'));
+        return (
+          '<div class="relative inline-flex items-center justify-center shrink-0" style="width:' + s + 'px;height:' + s + 'px">' +
+            '<svg width="' + s + '" height="' + s + '" viewBox="0 0 ' + s + ' ' + s + '" class="-rotate-90">' +
+              '<circle cx="' + (s / 2) + '" cy="' + (s / 2) + '" r="' + r.toFixed(2) + '" fill="none" stroke="#E2E8F0" stroke-width="' + sw + '"/>' +
+              '<circle cx="' + (s / 2) + '" cy="' + (s / 2) + '" r="' + r.toFixed(2) + '" fill="none" stroke="' + color + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + offset.toFixed(2) + '"/>' +
+            '</svg>' +
+            '<span class="absolute text-xs font-extrabold tabular-nums ' + textColor + '">' + p + '%</span>' +
+          '</div>'
+        );
+      }
+
+      function buildQuickWaRemindHref(teacherRec, lang) {
+        const msg = buildTeacherAlertMessage(teacherRec, lang || 'en', 'pending', '');
+        const cleanPhone = normalizeClientPhone(teacherRec && teacherRec.phone ? teacherRec.phone : '');
+        const base = cleanPhone ? ('https://wa.me/' + cleanPhone + '?text=') : 'https://wa.me/?text=';
+        return base + encodeURIComponent(msg);
+      }
+
+      function computeRoleProgressStats() {
+        const assignments = (state.session && state.session.assignments) || [];
+        const phones = (state.session && state.session.teacherPhones) || {};
+        const selfNameLower = String((state.session && state.session.teacherName) || '').trim().toLowerCase();
+
+        let totalSubjects = 0;
+        let doneSubjects = 0;
+        let inProgressSubjects = 0;
+        let notStartedSubjects = 0;
+        let totalStudentsAll = 0;
+        let readyClasses = 0;
+        let sealedClasses = 0;
+        let lockedClasses = 0;
+        let globalEntered = 0;
+        let globalTotal = 0;
+        let firstDraftFound = null;
+
+        const classStats = [];
+        const teacherMap = {};
+        let myDoneSubj = 0;
+        let myTotalSubj = 0;
+        let myEntered = 0;
+        let myTotal = 0;
+
+        assignments.forEach(function (cls, cIdx) {
+          const subjs = cls.subjects || [];
+          const stuCount = subjs[0] ? subjs[0].students.length : (cls.sem1Students ? cls.sem1Students.length : 0);
+          totalStudentsAll += stuCount;
+          if (cls.resultLocked) sealedClasses++;
+          if (cls.entriesLocked || cls.isLocked || cls.resultLocked) lockedClasses++;
+
+          let cEntered = 0;
+          let cTotal = 0;
+          let cDone = 0;
+          const subjItems = [];
+
+          subjs.forEach(function (subj, sIdx) {
+            totalSubjects++;
+            const draft = loadDraft(state.session.teacherName, cls.className, subj.colIndex);
+            const hasDraft = Boolean(draft && hasDraftDiff(subj.students, draft.marks));
+            if (hasDraft && !firstDraftFound) {
+              firstDraftFound = { classIdx: cIdx, subjIdx: sIdx, label: cls.className + ' · ' + subj.subjectName };
+            }
+            const tot = (subj.students || []).length;
+            let ent = 0;
+            (subj.students || []).forEach(function (st) {
+              const val = hasDraft && draft.marks[st.rowNumber] !== undefined ? String(draft.marks[st.rowNumber]).trim() : String(st.mark === null || st.mark === undefined ? '' : st.mark).trim();
+              if (val !== '') ent++;
+            });
+            const missing = Math.max(0, tot - ent);
+            const pct = tot > 0 ? Math.round((ent / tot) * 100) : 0;
+            const isComplete = tot > 0 && ent === tot;
+
+            cEntered += ent;
+            cTotal += tot;
+            globalEntered += ent;
+            globalTotal += tot;
+
+            if (isComplete) { doneSubjects++; cDone++; }
+            else if (ent > 0) inProgressSubjects++;
+            else notStartedSubjects++;
+
+            const tName = String(subj.assignedTeacher || '').trim() || '(Unassigned)';
+            const isMine = tName.toLowerCase() === selfNameLower;
+            if (isMine) {
+              myTotalSubj++;
+              myEntered += ent;
+              myTotal += tot;
+              if (isComplete) myDoneSubj++;
+            }
+
+            subjItems.push({
+              classIdx: cIdx,
+              subjIdx: sIdx,
+              className: cls.className,
+              subjectName: subj.subjectName,
+              assignedTeacher: tName,
+              phone: phones[tName] || '',
+              maxMarks: subj.maxMarks,
+              entered: ent,
+              total: tot,
+              missing: missing,
+              pct: pct,
+              isComplete: isComplete,
+              hasDraft: hasDraft
+            });
+
+            if (!teacherMap[tName]) {
+              teacherMap[tName] = {
+                teacherName: tName,
+                phone: phones[tName] || '',
+                totalSubjects: 0,
+                completedSubjects: 0,
+                pendingSubjects: [],
+                allSubjects: [],
+                missingCount: 0,
+                totalMarksSlots: 0,
+                enteredMarksSlots: 0
+              };
+            }
+            const tSubjRec = {
+              classIdx: cIdx,
+              subjIdx: sIdx,
+              className: cls.className,
+              subjectName: subj.subjectName,
+              entered: ent,
+              total: tot,
+              missing: missing,
+              pct: pct,
+              isComplete: isComplete
+            };
+            teacherMap[tName].totalSubjects++;
+            teacherMap[tName].totalMarksSlots += tot;
+            teacherMap[tName].enteredMarksSlots += ent;
+            teacherMap[tName].allSubjects.push(tSubjRec);
+            if (isComplete) teacherMap[tName].completedSubjects++;
+            else if (tot > 0) {
+              teacherMap[tName].pendingSubjects.push(tSubjRec);
+              teacherMap[tName].missingCount += missing;
+            }
+          });
+
+          if (cTotal > 0 && cEntered === cTotal) readyClasses++;
+          const cPct = cTotal > 0 ? Math.round((cEntered / cTotal) * 100) : 0;
+
+          let sem1Entered = 0;
+          let sem1Total = 0;
+          if (cls.isTwoSemester && Array.isArray(cls.sem1Students)) {
+            sem1Total = cls.sem1Students.length;
+            sem1Entered = cls.sem1Students.filter(function (s) { return String(s.mark || '').trim() !== ''; }).length;
+          }
+
+          classStats.push({
+            classIdx: cIdx,
+            className: cls.className,
+            classTeacherName: String(cls.classTeacherName || '').trim(),
+            isClassTeacherHere: Boolean(cls.isClassTeacherHere),
+            isPrimary: Boolean(cls.isPrimary),
+            primarySchoolName: cls.primarySchoolName || '',
+            isTwoSemester: Boolean(cls.isTwoSemester),
+            sem1Weight: cls.sem1Weight || 45,
+            sem2Weight: cls.sem2Weight || 55,
+            sem1MaxMarks: cls.sem1MaxMarks || 45,
+            sem1Entered: sem1Entered,
+            sem1Total: sem1Total,
+            entriesLocked: Boolean(cls.entriesLocked),
+            resultLocked: Boolean(cls.resultLocked),
+            isLocked: Boolean(cls.isLocked),
+            studentCount: stuCount,
+            totalSubjects: subjs.length,
+            doneSubjects: cDone,
+            entered: cEntered,
+            total: cTotal,
+            missing: Math.max(0, cTotal - cEntered),
+            pct: cPct,
+            subjects: subjItems
+          });
+        });
+
+        const classStatsByNeed = classStats.slice().sort(function (a, b) {
+          if (a.pct !== b.pct) return a.pct - b.pct;
+          return a.className.localeCompare(b.className);
+        });
+
+        const teacherStats = Object.keys(teacherMap).map(function (k) {
+          const rec = teacherMap[k];
+          rec.pct = rec.totalMarksSlots > 0 ? Math.round((rec.enteredMarksSlots / rec.totalMarksSlots) * 100) : 0;
+          return rec;
+        }).sort(function (a, b) {
+          if (b.missingCount !== a.missingCount) return b.missingCount - a.missingCount;
+          if (a.pct !== b.pct) return a.pct - b.pct;
+          return a.teacherName.localeCompare(b.teacherName);
+        });
+
+        const ownClassStat = classStats.find(function (c) { return c.isClassTeacherHere; }) || null;
+        const overallPct = globalTotal > 0 ? Math.round((globalEntered / globalTotal) * 100) : 0;
+        const myPct = myTotal > 0 ? Math.round((myEntered / myTotal) * 100) : overallPct;
+
+        return {
+          totalClasses: assignments.length,
+          totalSubjects: totalSubjects,
+          doneSubjects: doneSubjects,
+          inProgressSubjects: inProgressSubjects,
+          notStartedSubjects: notStartedSubjects,
+          pendingSubjects: Math.max(0, totalSubjects - doneSubjects),
+          totalStudentsAll: totalStudentsAll,
+          readyClasses: readyClasses,
+          sealedClasses: sealedClasses,
+          lockedClasses: lockedClasses,
+          globalEntered: globalEntered,
+          globalTotal: globalTotal,
+          globalMissing: Math.max(0, globalTotal - globalEntered),
+          overallPct: overallPct,
+          firstDraftFound: firstDraftFound,
+          classStats: classStats,
+          classStatsByNeed: classStatsByNeed,
+          teacherStats: teacherStats,
+          ownClassStat: ownClassStat,
+          mySubjects: {
+            totalSubjects: myTotalSubj,
+            doneSubjects: myDoneSubj,
+            entered: myEntered,
+            total: myTotal,
+            missing: Math.max(0, myTotal - myEntered),
+            pct: myPct
+          }
+        };
+      }
+
+      function renderRoleProgressHub(stats) {
+        if (!el.dashProgressHub || !state.session) return;
+        if (!stats || stats.totalSubjects === 0) {
+          el.dashProgressHub.innerHTML = '';
+          return;
+        }
+
+        const dp = state.dashProgress;
+        const resumeBtnHtml = stats.firstDraftFound
+          ? '<button type="button" data-prog-resume="1" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200/90 text-amber-800 text-[11px] font-semibold transition">' +
+              '<span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>' +
+              '<span>Resume: ' + escapeHtml(stats.firstDraftFound.label) + '</span>' +
+            '</button>'
+          : '';
+
+        // ============================================================
+        // 1) ADMIN / HEADMASTER / EXAM INCHARGE — EXECUTIVE OVERVIEW
+        // ============================================================
+        if (isExamManagerSession()) {
+          const doneW = stats.totalSubjects > 0 ? (stats.doneSubjects / stats.totalSubjects) * 100 : 0;
+          const progW = stats.totalSubjects > 0 ? (stats.inProgressSubjects / stats.totalSubjects) * 100 : 0;
+          const noneW = Math.max(0, 100 - doneW - progW);
+          const pendingTeachersList = stats.teacherStats.filter(function (t) { return t.missingCount > 0 && t.teacherName !== '(Unassigned)'; });
+          const doneTeachersList = stats.teacherStats.filter(function (t) { return t.missingCount === 0 && t.totalMarksSlots > 0; });
+
+          let heroHtml =
+            '<div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.03)] p-4 sm:p-5 space-y-4">' +
+              '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">' +
+                '<div class="flex items-center gap-3.5 min-w-0">' +
+                  buildProgressRingSvg(stats.overallPct, 66, 6) +
+                  '<div class="min-w-0">' +
+                    '<div class="flex items-center gap-2 flex-wrap">' +
+                      '<h2 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-snug">' +
+                        (stats.overallPct === 100 ? 'All School Marks Complete' : 'School Marks Overview') +
+                      '</h2>' +
+                      (stats.overallPct === 100
+                        ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80">Ready to Publish</span>'
+                        : '') +
+                    '</div>' +
+                    '<p class="text-xs text-slate-500 mt-0.5 tabular-nums leading-snug">' +
+                      stats.totalClasses + ' classes · ' + stats.totalStudentsAll + ' students · ' +
+                      '<strong class="text-slate-700">' + stats.globalEntered.toLocaleString() + '/' + stats.globalTotal.toLocaleString() + '</strong> entries' +
+                    '</p>' +
+                    (resumeBtnHtml ? '<div class="mt-2">' + resumeBtnHtml + '</div>' : '') +
+                  '</div>' +
+                '</div>' +
+                '<div class="grid grid-cols-3 gap-2 sm:w-auto shrink-0">' +
+                  '<div class="rounded-xl bg-emerald-50/70 border border-emerald-200/70 px-3 py-2 text-center">' +
+                    '<div class="text-sm sm:text-base font-extrabold text-emerald-700 tabular-nums">' + stats.doneSubjects + '<span class="text-[11px] font-semibold text-emerald-600/80">/' + stats.totalSubjects + '</span></div>' +
+                    '<div class="text-[10px] font-semibold text-emerald-800/80 uppercase tracking-wide">Done</div>' +
+                  '</div>' +
+                  '<button type="button" data-dash-jump-missing="1" class="rounded-xl ' + (stats.pendingSubjects > 0 ? 'bg-amber-50/80 hover:bg-amber-100/80 border-amber-200/80 text-amber-800' : 'bg-slate-50 border-slate-200/70 text-slate-600') + ' border px-3 py-2 text-center transition">' +
+                    '<div class="text-sm sm:text-base font-extrabold tabular-nums">' + stats.pendingSubjects + '</div>' +
+                    '<div class="text-[10px] font-semibold uppercase tracking-wide">Pending</div>' +
+                  '</button>' +
+                  '<div class="rounded-xl bg-indigo-50/60 border border-indigo-200/70 px-3 py-2 text-center">' +
+                    '<div class="text-sm sm:text-base font-extrabold text-indigo-700 tabular-nums">' + stats.sealedClasses + '<span class="text-[11px] font-semibold text-indigo-500">/' + stats.totalClasses + '</span></div>' +
+                    '<div class="text-[10px] font-semibold text-indigo-800/80 uppercase tracking-wide">Sealed</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              // Stacked Status Bar + Mini Legend
+              '<div class="space-y-1.5">' +
+                '<div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden flex">' +
+                  (doneW > 0 ? '<div class="h-full bg-emerald-500 transition-all duration-300" style="width:' + doneW.toFixed(1) + '%"></div>' : '') +
+                  (progW > 0 ? '<div class="h-full bg-amber-400 transition-all duration-300" style="width:' + progW.toFixed(1) + '%"></div>' : '') +
+                  (noneW > 0 ? '<div class="h-full bg-slate-200 transition-all duration-300" style="width:' + noneW.toFixed(1) + '%"></div>' : '') +
+                '</div>' +
+                '<div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 tabular-nums">' +
+                  '<div class="flex flex-wrap items-center gap-3">' +
+                    '<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Complete (' + stats.doneSubjects + ')</span>' +
+                    '<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span>In Progress (' + stats.inProgressSubjects + ')</span>' +
+                    '<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-300"></span>Not Started (' + stats.notStartedSubjects + ')</span>' +
+                  '</div>' +
+                  (stats.globalMissing > 0 ? '<span class="font-semibold text-amber-700">' + stats.globalMissing.toLocaleString() + ' marks remaining</span>' : '<span class="font-semibold text-emerald-700">0 marks remaining</span>') +
+                '</div>' +
+              '</div>' +
+            '</div>';
+
+          // 3-Segment Switcher: By Class | By Teacher | Enter Marks
+          const segBtn = function (id, label, badgeHtml) {
+            const active = dp.adminView === id;
+            return '<button type="button" data-admin-dash-view="' + id + '" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition whitespace-nowrap ' +
+              (active ? 'bg-slate-900 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80') + '">' +
+              '<span>' + label + '</span>' + (badgeHtml || '') +
+            '</button>';
+          };
+
+          const switcherHtml =
+            '<div class="bg-white rounded-2xl border border-slate-200/80 p-1.5 flex items-center gap-1 shadow-[0_1px_2px_rgba(15,23,42,0.02)]">' +
+              segBtn('classes', 'By Class', '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold tabular-nums ' + (dp.adminView === 'classes' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600') + '">' + stats.totalClasses + '</span>') +
+              segBtn('teachers', 'By Teacher', pendingTeachersList.length > 0 ? '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold tabular-nums ' + (dp.adminView === 'teachers' ? 'bg-amber-400 text-slate-950' : 'bg-amber-100 text-amber-800') + '">' + pendingTeachersList.length + '</span>' : '') +
+              segBtn('marks', 'Enter Marks', '') +
+            '</div>';
+
+          let bodyHtml = '';
+
+          if (dp.adminView === 'classes') {
+            bodyHtml =
+              '<div class="space-y-2.5">' +
+                stats.classStatsByNeed.map(function (c) {
+                  const isExp = Boolean(dp.expandedClassCards[c.className]);
+                  const barCol = c.pct >= 100 ? 'bg-emerald-500' : (c.pct >= 50 ? 'bg-indigo-500' : (c.pct > 0 ? 'bg-amber-500' : 'bg-slate-300'));
+                  const pctBadge = c.pct >= 100
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80'
+                    : (c.pct > 0 ? 'bg-amber-50 text-amber-800 border-amber-200/80' : 'bg-slate-100 text-slate-600 border-slate-200/80');
+                  const lockChip = c.resultLocked
+                    ? '<span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">Sealed</span>'
+                    : (c.entriesLocked || c.isLocked)
+                      ? '<span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200/80">Locked</span>'
+                      : '';
+
+                  let chipsHtml = '';
+                  if (isExp) {
+                    const sem1Chip = c.isTwoSemester
+                      ? '<button type="button" data-prog-open-class="' + c.classIdx + '" data-prog-open-subj="SEM1" class="text-left p-2.5 rounded-xl border border-sky-200/80 bg-sky-50/70 hover:bg-sky-50 transition flex items-center justify-between gap-2">' +
+                          '<div class="min-w-0">' +
+                            '<div class="text-xs font-semibold text-sky-950 truncate">Spring (' + c.sem1Weight + '%)</div>' +
+                            '<div class="text-[10px] text-sky-700 tabular-nums">' + c.sem1Entered + '/' + c.sem1Total + ' entered</div>' +
+                          '</div>' +
+                          '<span class="text-[11px] font-bold text-sky-700 shrink-0">Enter →</span>' +
+                        '</button>'
+                      : '';
+
+                    chipsHtml =
+                      '<div class="px-3.5 pb-3.5 pt-2.5 border-t border-slate-100 space-y-2.5">' +
+                        '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">' +
+                          sem1Chip +
+                          c.subjects.map(function (s) {
+                            const chipCls = s.isComplete
+                              ? 'border-emerald-200/80 bg-emerald-50/40 hover:bg-emerald-50'
+                              : (s.entered > 0 ? 'border-amber-200/90 bg-amber-50/40 hover:bg-amber-50' : 'border-slate-200/80 bg-slate-50/70 hover:bg-white');
+                            const dotCls = s.isComplete ? 'bg-emerald-500' : (s.entered > 0 ? 'bg-amber-500' : 'bg-slate-300');
+                            return (
+                              '<button type="button" data-prog-open-class="' + s.classIdx + '" data-prog-open-subj="' + s.subjIdx + '" class="text-left p-2.5 rounded-xl border transition flex items-center justify-between gap-2 ' + chipCls + '">' +
+                                '<div class="min-w-0">' +
+                                  '<div class="flex items-center gap-1.5">' +
+                                    '<span class="w-1.5 h-1.5 rounded-full shrink-0 ' + dotCls + '"></span>' +
+                                    '<span class="text-xs font-semibold text-slate-900 truncate">' + escapeHtml(s.subjectName) + '</span>' +
+                                  '</div>' +
+                                  '<div class="text-[10px] text-slate-500 truncate mt-0.5">' + escapeHtml(s.assignedTeacher) + '</div>' +
+                                '</div>' +
+                                '<div class="text-right shrink-0">' +
+                                  '<div class="text-[11px] font-bold tabular-nums ' + (s.isComplete ? 'text-emerald-700' : 'text-slate-700') + '">' + s.entered + '/' + s.total + '</div>' +
+                                  '<div class="text-[10px] font-medium ' + (s.isComplete ? 'text-emerald-600' : 'text-indigo-600') + '">' + (s.isComplete ? 'Done' : (s.missing + ' left →')) + '</div>' +
+                                '</div>' +
+                              '</button>'
+                            );
+                          }).join('') +
+                        '</div>' +
+                        '<div class="flex items-center justify-end">' +
+                          '<button type="button" data-prog-class-detail="' + escapeHtml(c.className) + '" class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 transition">Open Class ' + escapeHtml(c.className) + ' Details →</button>' +
+                        '</div>' +
+                      '</div>';
+                  }
+
+                  return (
+                    '<div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] overflow-hidden">' +
+                      '<button type="button" data-toggle-prog-class="' + escapeHtml(c.className) + '" class="w-full text-left px-3.5 sm:px-4 py-3 hover:bg-slate-50/70 transition flex items-center justify-between gap-3">' +
+                        '<div class="flex items-center gap-2.5 min-w-0 flex-1">' +
+                          '<svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ' + (isExp ? 'rotate-90 text-indigo-600' : '') + '" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>' +
+                          '<div class="min-w-0 flex-1">' +
+                            '<div class="flex items-center gap-1.5 flex-wrap">' +
+                              '<span class="text-sm font-bold text-slate-900">Class ' + escapeHtml(c.className) + '</span>' +
+                              (c.classTeacherName ? '<span class="text-[11px] text-slate-500 font-medium">· CT: ' + escapeHtml(c.classTeacherName) + '</span>' : '') +
+                              lockChip +
+                            '</div>' +
+                            '<div class="mt-1.5 flex items-center gap-2.5">' +
+                              '<div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full rounded-full transition-all ' + barCol + '" style="width:' + c.pct + '%"></div></div>' +
+                              '<span class="text-[11px] text-slate-500 font-medium tabular-nums shrink-0">' + c.doneSubjects + '/' + c.totalSubjects + ' subj</span>' +
+                            '</div>' +
+                          '</div>' +
+                        '</div>' +
+                        '<div class="text-right shrink-0">' +
+                          '<span class="inline-flex items-center px-2 py-0.5 rounded-lg border text-xs font-bold tabular-nums ' + pctBadge + '">' + c.pct + '%</span>' +
+                          (c.missing > 0 ? '<div class="text-[10px] text-slate-400 tabular-nums mt-0.5">' + c.missing + ' left</div>' : '') +
+                        '</div>' +
+                      '</button>' +
+                      chipsHtml +
+                    '</div>'
+                  );
+                }).join('') +
+              '</div>';
+          } else if (dp.adminView === 'teachers') {
+            const visibleTeachers = stats.teacherStats.filter(function (t) {
+              if (dp.teacherFilter === 'pending') return t.missingCount > 0;
+              if (dp.teacherFilter === 'done') return t.missingCount === 0 && t.totalMarksSlots > 0;
+              return true;
+            });
+
+            const tfBtn = function (id, label) {
+              const active = dp.teacherFilter === id;
+              return '<button type="button" data-prog-teacher-filter="' + id + '" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ' +
+                (active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200/90 hover:bg-slate-50') + '">' + label + '</button>';
+            };
+
+            const langBtn = function (code, label) {
+              const active = dp.waLang === code;
+              return '<button type="button" data-prog-wa-lang="' + code + '" class="px-2 py-1 rounded-md text-[10px] font-bold transition ' +
+                (active ? 'bg-emerald-600 text-white' : 'text-slate-500 hover:text-slate-800') + '">' + label + '</button>';
+            };
+
+            const rowsHtml = visibleTeachers.length === 0
+              ? '<div class="bg-white rounded-2xl border border-slate-200/80 p-6 text-center">' +
+                  '<div class="text-sm font-semibold text-emerald-700">' + (dp.teacherFilter === 'pending' ? '🎉 All teachers have completed their marks!' : 'No teachers match this filter.') + '</div>' +
+                  (dp.teacherFilter === 'pending' ? '<button type="button" data-prog-teacher-filter="all" class="mt-2 text-xs font-semibold text-indigo-600 hover:underline">Show all teachers</button>' : '') +
+                '</div>'
+              : visibleTeachers.map(function (t) {
+                  const isExp = Boolean(dp.expandedTeacherCards[t.teacherName]);
+                  const barCol = t.pct >= 100 ? 'bg-emerald-500' : (t.pct >= 50 ? 'bg-indigo-500' : (t.pct > 0 ? 'bg-amber-500' : 'bg-slate-300'));
+                  const canRemind = t.missingCount > 0 && t.teacherName !== '(Unassigned)';
+                  const waHref = canRemind ? buildQuickWaRemindHref(t, dp.waLang) : '';
+
+                  const expHtml = isExp
+                    ? '<div class="px-3.5 pb-3.5 pt-2.5 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">' +
+                        t.allSubjects.map(function (s) {
+                          const chipCls = s.isComplete
+                            ? 'border-emerald-200/80 bg-emerald-50/40 hover:bg-emerald-50'
+                            : (s.entered > 0 ? 'border-amber-200/90 bg-amber-50/40 hover:bg-amber-50' : 'border-slate-200/80 bg-slate-50/70 hover:bg-white');
+                          return (
+                            '<button type="button" data-prog-open-class="' + s.classIdx + '" data-prog-open-subj="' + s.subjIdx + '" class="text-left p-2.5 rounded-xl border transition flex items-center justify-between gap-2 ' + chipCls + '">' +
+                              '<div class="min-w-0">' +
+                                '<div class="text-xs font-semibold text-slate-900 truncate">Class ' + escapeHtml(s.className) + ' · ' + escapeHtml(s.subjectName) + '</div>' +
+                                '<div class="text-[10px] text-slate-500 tabular-nums mt-0.5">' + s.entered + '/' + s.total + ' marks (' + s.pct + '%)</div>' +
+                              '</div>' +
+                              '<span class="text-[11px] font-semibold ' + (s.isComplete ? 'text-emerald-700' : 'text-indigo-600') + ' shrink-0">' + (s.isComplete ? 'Done' : 'Enter →') + '</span>' +
+                            '</button>'
+                          );
+                        }).join('') +
+                      '</div>'
+                    : '';
+
+                  return (
+                    '<div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] overflow-hidden">' +
+                      '<div class="px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2.5">' +
+                        '<button type="button" data-toggle-prog-teacher="' + escapeHtml(t.teacherName) + '" class="flex items-center gap-2.5 min-w-0 flex-1 text-left hover:opacity-85 transition">' +
+                          '<svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ' + (isExp ? 'rotate-90 text-indigo-600' : '') + '" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>' +
+                          '<div class="min-w-0 flex-1">' +
+                            '<div class="flex items-center gap-2 flex-wrap">' +
+                              '<span class="text-sm font-bold text-slate-900 break-words">' + escapeHtml(t.teacherName) + '</span>' +
+                              '<span class="text-[11px] font-bold tabular-nums ' + (t.pct >= 100 ? 'text-emerald-700' : 'text-slate-600') + '">' + t.pct + '%</span>' +
+                            '</div>' +
+                            '<div class="mt-1.5 flex items-center gap-2.5">' +
+                              '<div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full rounded-full transition-all ' + barCol + '" style="width:' + t.pct + '%"></div></div>' +
+                              '<span class="text-[11px] text-slate-500 tabular-nums shrink-0">' + t.completedSubjects + '/' + t.totalSubjects + ' subj' + (t.missingCount > 0 ? ' · ' + t.missingCount + ' left' : '') + '</span>' +
+                            '</div>' +
+                          '</div>' +
+                        '</button>' +
+                        (canRemind
+                          ? '<a href="' + escapeHtml(waHref) + '" target="_blank" rel="noopener noreferrer" title="Send WhatsApp Reminder" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/90 text-emerald-800 text-[11px] font-semibold transition shrink-0">' +
+                              '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>' +
+                              '<span class="hidden sm:inline">Remind</span>' +
+                            '</a>'
+                          : '<span class="inline-flex items-center px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[10px] font-bold shrink-0">100%</span>') +
+                      '</div>' +
+                      expHtml +
+                    '</div>'
+                  );
+                }).join('');
+
+            bodyHtml =
+              '<div class="space-y-2.5">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                  '<div class="flex items-center gap-1.5 flex-wrap">' +
+                    tfBtn('pending', 'Pending (' + pendingTeachersList.length + ')') +
+                    tfBtn('all', 'All (' + stats.teacherStats.length + ')') +
+                    tfBtn('done', '100% Done (' + doneTeachersList.length + ')') +
+                  '</div>' +
+                  '<div class="inline-flex items-center gap-0.5 bg-white border border-slate-200/90 rounded-lg p-0.5" title="WhatsApp reminder language">' +
+                    '<span class="px-1.5 text-[10px] font-semibold text-slate-400">WA:</span>' +
+                    langBtn('en', 'EN') +
+                    langBtn('ur', 'اردو') +
+                  '</div>' +
+                '</div>' +
+                rowsHtml +
+              '</div>';
+          }
+
+          el.dashProgressHub.innerHTML = heroHtml + switcherHtml + bodyHtml;
+          return;
+        }
+
+        // ============================================================
+        // 2) CLASS TEACHER — DUAL PROGRESS HUB (MY CLASS | MY SUBJECTS)
+        // ============================================================
+        if (state.session.role === 'Class Teacher' && stats.ownClassStat) {
+          const own = stats.ownClassStat;
+          const my = stats.mySubjects;
+          const selfLower = String(state.session.teacherName || '').trim().toLowerCase();
+          const showMyClass = dp.ctView !== 'my-subjects';
+
+          const switcherHtml =
+            '<div class="bg-white rounded-2xl border border-slate-200/80 p-1.5 flex items-center gap-1 shadow-[0_1px_2px_rgba(15,23,42,0.02)]">' +
+              '<button type="button" data-ct-dash-view="my-class" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition ' +
+                (showMyClass ? 'bg-slate-900 text-white shadow-2xs' : 'text-slate-600 hover:bg-slate-100/80') + '">' +
+                '<span>My Class (' + escapeHtml(own.className) + ')</span>' +
+                '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold tabular-nums ' + (showMyClass ? 'bg-white/20 text-white' : 'bg-indigo-50 text-indigo-700') + '">' + own.pct + '%</span>' +
+              '</button>' +
+              '<button type="button" data-ct-dash-view="my-subjects" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition ' +
+                (!showMyClass ? 'bg-slate-900 text-white shadow-2xs' : 'text-slate-600 hover:bg-slate-100/80') + '">' +
+                '<span>My Subjects</span>' +
+                '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold tabular-nums ' + (!showMyClass ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600') + '">' + (my.totalSubjects > 0 ? my.pct : stats.overallPct) + '%</span>' +
+              '</button>' +
+            '</div>';
+
+          if (showMyClass) {
+            const lockChip = own.resultLocked
+              ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">🛡️ Result Sealed</span>'
+              : (own.entriesLocked || own.isLocked)
+                ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200/80">🔒 Entries Locked</span>'
+                : '';
+
+            const sem1Row = own.isTwoSemester
+              ? '<button type="button" data-prog-open-class="' + own.classIdx + '" data-prog-open-subj="SEM1" class="w-full text-left px-3.5 py-3 bg-sky-50/60 hover:bg-sky-50 border border-sky-200/80 rounded-2xl flex items-center justify-between gap-3 transition">' +
+                  '<div class="min-w-0">' +
+                    '<div class="text-sm font-bold text-sky-950">Spring (' + own.sem1Weight + '%)</div>' +
+                    '<div class="text-[11px] text-sky-700 tabular-nums mt-0.5">' + own.sem1Entered + '/' + own.sem1Total + ' students entered · Max ' + escapeHtml(own.sem1MaxMarks) + '</div>' +
+                  '</div>' +
+                  '<span class="px-2.5 py-1 rounded-xl bg-white border border-sky-200 text-sky-700 text-xs font-semibold shrink-0">Enter →</span>' +
+                '</button>'
+              : '';
+
+            const subjRows = own.subjects.map(function (s) {
+              const barCol = s.isComplete ? 'bg-emerald-500' : (s.entered > 0 ? 'bg-indigo-500' : 'bg-slate-300');
+              const isOtherTeacher = s.assignedTeacher && s.assignedTeacher !== '(Unassigned)' && s.assignedTeacher.toLowerCase() !== selfLower;
+              const waHref = (!s.isComplete && isOtherTeacher)
+                ? buildQuickWaRemindHref({
+                    teacherName: s.assignedTeacher,
+                    phone: s.phone,
+                    pendingSubjects: [{ className: own.className, subjectName: s.subjectName, entered: s.entered, total: s.total, missing: s.missing }],
+                    allSubjects: [{ className: own.className, subjectName: s.subjectName, entered: s.entered, total: s.total, missing: s.missing }]
+                  }, dp.waLang)
+                : '';
+
+              return (
+                '<div class="bg-white rounded-2xl border border-slate-200/80 px-3.5 py-3 flex items-center justify-between gap-2.5">' +
+                  '<button type="button" data-prog-open-class="' + s.classIdx + '" data-prog-open-subj="' + s.subjIdx + '" class="min-w-0 flex-1 text-left hover:opacity-85 transition">' +
+                    '<div class="flex items-center gap-1.5 flex-wrap">' +
+                      '<span class="text-sm font-bold text-slate-900">' + escapeHtml(s.subjectName) + '</span>' +
+                      '<span class="text-[11px] text-slate-500">· ' + escapeHtml(s.assignedTeacher) + '</span>' +
+                      (s.hasDraft ? '<span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200/80">Draft</span>' : '') +
+                    '</div>' +
+                    '<div class="mt-1.5 flex items-center gap-2.5">' +
+                      '<div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full rounded-full ' + barCol + '" style="width:' + s.pct + '%"></div></div>' +
+                      '<span class="text-[11px] font-semibold tabular-nums ' + (s.isComplete ? 'text-emerald-700' : 'text-slate-600') + ' shrink-0">' + s.entered + '/' + s.total + '</span>' +
+                    '</div>' +
+                  '</button>' +
+                  '<div class="flex items-center gap-1.5 shrink-0">' +
+                    (waHref
+                      ? '<a href="' + escapeHtml(waHref) + '" target="_blank" rel="noopener noreferrer" title="Remind ' + escapeHtml(s.assignedTeacher) + ' on WhatsApp" class="w-8 h-8 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/90 text-emerald-700 flex items-center justify-center transition">' +
+                          '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>' +
+                        '</a>'
+                      : '') +
+                    '<button type="button" data-prog-open-class="' + s.classIdx + '" data-prog-open-subj="' + s.subjIdx + '" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border transition ' +
+                      (s.isComplete ? 'bg-emerald-50/70 border-emerald-200 text-emerald-700 hover:bg-emerald-100' : 'bg-indigo-50 border-indigo-200 text-indigo-700 hover:bg-indigo-100') + '">' +
+                      (s.isComplete ? 'View' : 'Enter') +
+                    '</button>' +
+                  '</div>' +
+                '</div>'
+              );
+            }).join('');
+
+            el.dashProgressHub.innerHTML =
+              switcherHtml +
+              '<div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.03)] p-4 flex items-center justify-between gap-3.5">' +
+                '<div class="flex items-center gap-3.5 min-w-0">' +
+                  buildProgressRingSvg(own.pct, 62, 6) +
+                  '<div class="min-w-0">' +
+                    '<div class="flex items-center gap-2 flex-wrap">' +
+                      '<h2 class="text-base font-bold text-slate-900">Class ' + escapeHtml(own.className) + ' Progress</h2>' +
+                      lockChip +
+                    '</div>' +
+                    '<p class="text-xs text-slate-500 mt-0.5 tabular-nums">' +
+                      own.doneSubjects + '/' + own.totalSubjects + ' subjects complete · ' + own.studentCount + ' students' +
+                      (own.missing > 0 ? ' · <strong class="text-amber-700">' + own.missing + ' marks left</strong>' : ' · <strong class="text-emerald-700">All Ready</strong>') +
+                    '</p>' +
+                    (resumeBtnHtml ? '<div class="mt-2">' + resumeBtnHtml + '</div>' : '') +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="space-y-2">' + sem1Row + subjRows + '</div>';
+          } else {
+            const p = my.totalSubjects > 0 ? my.pct : stats.overallPct;
+            const dS = my.totalSubjects > 0 ? my.doneSubjects : stats.doneSubjects;
+            const tS = my.totalSubjects > 0 ? my.totalSubjects : stats.totalSubjects;
+            const miss = my.totalSubjects > 0 ? my.missing : stats.globalMissing;
+            el.dashProgressHub.innerHTML =
+              switcherHtml +
+              '<div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.03)] p-4 flex items-center justify-between gap-3">' +
+                '<div class="flex items-center gap-3 min-w-0">' +
+                  buildProgressRingSvg(p, 58, 5.5) +
+                  '<div class="min-w-0">' +
+                    '<div class="text-sm font-bold text-slate-900">' + (p === 100 ? 'All Your Subjects Complete!' : 'Your Subject Entry Progress') + '</div>' +
+                    '<div class="text-xs text-slate-500 mt-0.5 tabular-nums">' + dS + '/' + tS + ' subjects done · ' + (miss > 0 ? (miss + ' marks left') : '0 marks left') + '</div>' +
+                    (resumeBtnHtml ? '<div class="mt-1.5">' + resumeBtnHtml + '</div>' : '') +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+          }
+          return;
+        }
+
+        // ============================================================
+        // 3) SUBJECT TEACHER — PERSONAL PROGRESS STRIP
+        // ============================================================
+        const barCol = stats.overallPct >= 100 ? 'bg-emerald-500' : (stats.overallPct >= 50 ? 'bg-indigo-500' : 'bg-amber-500');
+        el.dashProgressHub.innerHTML =
+          '<div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.03)] p-4 space-y-2.5">' +
+            '<div class="flex items-center justify-between gap-3">' +
+              '<div class="flex items-center gap-3 min-w-0">' +
+                buildProgressRingSvg(stats.overallPct, 58, 5.5) +
+                '<div class="min-w-0">' +
+                  '<div class="text-sm sm:text-base font-bold text-slate-900 leading-snug">' +
+                    (stats.overallPct === 100 ? '🎉 All Your Marks Completed!' : 'Your Marks Progress') +
+                  '</div>' +
+                  '<div class="text-xs text-slate-500 tabular-nums mt-0.5">' +
+                    stats.doneSubjects + '/' + stats.totalSubjects + ' subjects complete · ' +
+                    (stats.globalMissing > 0 ? '<strong class="text-amber-700">' + stats.globalMissing + ' marks remaining</strong>' : '<strong class="text-emerald-700">All caught up</strong>') +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              (resumeBtnHtml ? '<div class="shrink-0">' + resumeBtnHtml + '</div>' : '') +
+            '</div>' +
+            '<div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">' +
+              '<div class="h-full rounded-full transition-all duration-300 ' + barCol + '" style="width:' + stats.overallPct + '%"></div>' +
+            '</div>' +
+          '</div>';
+      }
+
       function renderDashboard() {
         if (!state.session) return;
 
@@ -9857,62 +10699,36 @@
         if (el.openGoogleSheetLink) el.openGoogleSheetLink.classList.toggle('hidden', !state.session.isAdmin);
         syncSchoolSheetLinks();
         if (isExamManagerSession()) {
-          el.dashHeading.textContent = 'Marks & Results';
-          el.dashSubheading.textContent = 'Tap any subject to enter marks, or use Classes & Reports for full exam controls';
+          el.dashHeading.textContent = 'Direct Marks Entry';
+          el.dashSubheading.textContent = 'Tap any subject to enter or update marks';
         } else if (state.session.role === 'Class Teacher') {
-          el.dashHeading.textContent = 'Your Class & Subjects';
-          el.dashSubheading.textContent = 'Enter marks, manage your class students, or view your class Award List in Reports';
+          el.dashHeading.textContent = 'Your Subjects';
+          el.dashSubheading.textContent = 'Enter marks for your assigned subjects';
         } else {
           el.dashHeading.textContent = 'Your Assigned Subjects';
           el.dashSubheading.textContent = 'Tap any subject to enter marks or edit its paper max marks';
         }
 
         const assignments = state.session.assignments || [];
-        let totalSubjects = 0;
-        let totalStudentsAll = 0;
-        let readyPdfClasses = 0;
-        let globalEnteredCells = 0;
-        let globalTotalCells = 0;
-        let firstDraftFound = null;
-
-        assignments.forEach(function (c, cIdx) {
-          const subjs = c.subjects || [];
-          totalSubjects += subjs.length;
-          const stuCount = subjs[0] ? subjs[0].students.length : (c.sem1Students ? c.sem1Students.length : 0);
-          totalStudentsAll += stuCount;
-          let cEntered = 0;
-          let cTotal = 0;
-          subjs.forEach(function (subj, sIdx) {
-            const draft = loadDraft(state.session.teacherName, c.className, subj.colIndex);
-            const hasDraft = draft && hasDraftDiff(subj.students, draft.marks);
-            if (hasDraft && !firstDraftFound) {
-              firstDraftFound = { classIdx: cIdx, subjIdx: sIdx, label: c.className + ' · ' + subj.subjectName };
-            }
-            subj.students.forEach(function (st) {
-              globalTotalCells++; cTotal++;
-              const val = hasDraft && draft.marks[st.rowNumber] !== undefined ? String(draft.marks[st.rowNumber]).trim() : String(st.mark || '').trim();
-              if (val !== '') { globalEnteredCells++; cEntered++; }
-            });
-          });
-          if (cTotal > 0 && cEntered === cTotal) readyPdfClasses++;
-        });
+        const stats = computeRoleProgressStats();
+        const totalSubjects = stats.totalSubjects;
+        const totalStudentsAll = stats.totalStudentsAll;
+        const readyPdfClasses = stats.readyClasses;
+        const globalEnteredCells = stats.globalEntered;
+        const globalTotalCells = stats.globalTotal;
+        const firstDraftFound = stats.firstDraftFound;
 
         el.dashCountBadge.textContent = totalSubjects + (totalSubjects === 1 ? ' subject' : ' subjects');
 
-        // Update calm Executive Readiness & Resume Draft Strip
+        // Keep legacy hidden strip hooks updated cleanly for backwards compatibility
         if (totalSubjects > 0) {
-          const overallPct = globalTotalCells > 0 ? Math.round((globalEnteredCells / globalTotalCells) * 100) : 0;
-          el.dashOverviewStrip.classList.remove('hidden');
+          const overallPct = stats.overallPct;
           el.overviewPctCircle.textContent = overallPct + '%';
-          el.overviewPctCircle.className = 'w-10 h-10 rounded-xl flex items-center justify-center text-xs font-bold tabular-nums shrink-0 ' +
-            (overallPct === 100 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80' : 'bg-indigo-50 text-indigo-700 border border-indigo-200/70');
           el.overviewProgressTitle.textContent = overallPct === 100 ? 'All Marks Ready for Publishing' : 'Overall Marks Readiness';
           el.overviewProgressMeta.textContent = assignments.length + (assignments.length === 1 ? ' class' : ' classes') + ' · ' + totalStudentsAll + ' students · ' + globalEnteredCells + '/' + globalTotalCells + ' entries';
           if (el.overviewStudentsCount) el.overviewStudentsCount.textContent = String(totalStudentsAll);
           if (el.overviewReadyPdfCount) el.overviewReadyPdfCount.textContent = readyPdfClasses + '/' + assignments.length;
           el.overviewProgressBar.style.width = overallPct + '%';
-          el.overviewProgressBar.className = 'h-full rounded-full transition-all duration-300 ' + (overallPct === 100 ? 'bg-emerald-500' : 'bg-indigo-500');
-
           state.resumeDraftTarget = firstDraftFound;
           if (firstDraftFound) {
             el.dashResumeDraftText.textContent = 'Resume draft: ' + firstDraftFound.label;
@@ -9921,9 +10737,41 @@
             el.dashResumeDraftWrap.classList.add('hidden');
           }
         } else {
-          el.dashOverviewStrip.classList.add('hidden');
           state.resumeDraftTarget = null;
         }
+
+        // Render the Role-Aware Progress Dashboard Hub
+        renderRoleProgressHub(stats);
+
+        // Decide whether to show the collapsible Enter Marks subject grid below the hub
+        const isAdminOverviewMode = isExamManagerSession() && state.dashProgress.adminView !== 'marks';
+        const isCtMyClassMode = state.session.role === 'Class Teacher' && Boolean(stats.ownClassStat) && state.dashProgress.ctView !== 'my-subjects';
+        const hideMarksGrid = isAdminOverviewMode || isCtMyClassMode;
+
+        if (el.dashSectionHeader) el.dashSectionHeader.classList.toggle('hidden', hideMarksGrid || totalSubjects === 0);
+        if (el.dashMarksMissingToggle) {
+          const onlyMissing = Boolean(state.dashProgress.marksOnlyMissing);
+          el.dashMarksMissingToggle.textContent = onlyMissing ? 'Missing Only ✓' : 'Missing Only';
+          el.dashMarksMissingToggle.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition whitespace-nowrap ' +
+            (onlyMissing ? 'bg-amber-500 text-white border-amber-500 shadow-2xs' : 'bg-white hover:bg-slate-100 border-slate-200/90 text-slate-600');
+        }
+
+        if (totalSubjects === 0) {
+          el.classFilterBox.classList.add('hidden');
+          el.assignmentsContainer.innerHTML = '';
+          el.noAssignmentsState.classList.remove('hidden');
+          syncClassesAndDetailViews();
+          return;
+        }
+        el.noAssignmentsState.classList.add('hidden');
+
+        if (hideMarksGrid) {
+          el.classFilterBox.classList.add('hidden');
+          el.assignmentsContainer.classList.add('hidden');
+          syncClassesAndDetailViews();
+          return;
+        }
+        el.assignmentsContainer.classList.remove('hidden');
 
         if (assignments.length >= 2) {
           el.classFilterBox.classList.remove('hidden');
@@ -9942,13 +10790,6 @@
           state.selectedClassFilter = 'ALL';
         }
 
-        if (totalSubjects === 0) {
-          el.assignmentsContainer.innerHTML = '';
-          el.noAssignmentsState.classList.remove('hidden');
-          return;
-        }
-        el.noAssignmentsState.classList.add('hidden');
-
         const visibleAssignments = assignments
           .map(function (cls, idx) { return { cls: cls, classIdx: idx }; })
           .filter(function (entry) { return state.selectedClassFilter === 'ALL' || entry.cls.className === state.selectedClassFilter; });
@@ -9959,7 +10800,7 @@
         });
 
         // Smart default expand state: expand when 1-2 classes visible, collapse when viewing 3+ classes together
-        const defaultExpanded = visibleAssignments.length <= 2;
+        const defaultExpanded = visibleAssignments.length <= 2 || Boolean(state.dashProgress.marksOnlyMissing);
         visibleAssignments.forEach(function (entry) {
           if (state.expandedClasses[entry.cls.className] === undefined) {
             state.expandedClasses[entry.cls.className] = defaultExpanded;
@@ -9975,42 +10816,52 @@
           el.toggleAllClassesBtn.classList.add('hidden');
         }
 
-        el.assignmentsContainer.innerHTML = visibleAssignments
+        const onlyMissingFilter = Boolean(state.dashProgress.marksOnlyMissing);
+        const selfNameLowerForCt = String(state.session.teacherName || '').trim().toLowerCase();
+        const filterCtOwnSubjects = state.session.role === 'Class Teacher' && state.dashProgress.ctView === 'my-subjects' && stats.mySubjects.totalSubjects > 0;
+
+        const renderedClassCards = visibleAssignments
           .map(function (entry) {
             const cls = entry.cls;
             const classIdx = entry.classIdx;
-            const isExpanded = visibleAssignments.length === 1 ? true : Boolean(state.expandedClasses[cls.className]);
+            const isExpanded = visibleAssignments.length === 1 || onlyMissingFilter ? true : Boolean(state.expandedClasses[cls.className]);
 
             // Compute per-class completion % for calm header indicator
             let classEntered = 0;
             let classTotal = 0;
             let classDraftCount = 0;
+            let visibleSubjectCount = 0;
 
             // Optional Sem-I (45%) quick card for Admin & Class Teacher on 2-Semester classes
             let sem1CardHtml = '';
-            if (cls.isTwoSemester && Array.isArray(cls.sem1Students)) {
+            if (!filterCtOwnSubjects && cls.isTwoSemester && Array.isArray(cls.sem1Students)) {
               const s1Total = cls.sem1Students.length;
               const s1Entered = cls.sem1Students.filter(function (s) { return String(s.mark || '').trim() !== ''; }).length;
               const s1Pct = s1Total > 0 ? Math.round((s1Entered / s1Total) * 100) : 0;
-              sem1CardHtml =
-                '<button type="button" data-class-idx="' + classIdx + '" data-subj-idx="SEM1" ' +
-                'class="subject-card md:col-span-2 w-full text-left p-3.5 bg-sky-50/60 hover:bg-sky-50 rounded-xl border border-sky-200/80 transition flex items-center justify-between gap-3">' +
-                  '<div class="min-w-0 flex-1">' +
-                    '<div class="flex items-center gap-2 flex-wrap">' +
-                      '<span class="font-semibold text-sky-950 text-sm">Spring (' + (cls.sem1Weight || 45) + '%)</span>' +
-                      '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-white/90 text-sky-800 border border-sky-200/80 tabular-nums">Max ' + escapeHtml(cls.sem1MaxMarks) + '</span>' +
+              if (!onlyMissingFilter || s1Entered < s1Total) {
+                sem1CardHtml =
+                  '<button type="button" data-class-idx="' + classIdx + '" data-subj-idx="SEM1" ' +
+                  'class="subject-card md:col-span-2 w-full text-left p-3.5 bg-sky-50/60 hover:bg-sky-50 rounded-xl border border-sky-200/80 transition flex items-center justify-between gap-3">' +
+                    '<div class="min-w-0 flex-1">' +
+                      '<div class="flex items-center gap-2 flex-wrap">' +
+                        '<span class="font-semibold text-sky-950 text-sm">Spring (' + (cls.sem1Weight || 45) + '%)</span>' +
+                        '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-white/90 text-sky-800 border border-sky-200/80 tabular-nums">Max ' + escapeHtml(cls.sem1MaxMarks) + '</span>' +
+                      '</div>' +
+                      '<div class="mt-2 flex items-center gap-2.5">' +
+                        '<div class="flex-1 h-1.5 bg-sky-200/60 rounded-full overflow-hidden"><div class="h-full rounded-full bg-sky-500 transition-all" style="width:' + s1Pct + '%"></div></div>' +
+                        '<span class="text-[11px] font-semibold text-sky-800 tabular-nums shrink-0">' + s1Entered + '/' + s1Total + '</span>' +
+                      '</div>' +
                     '</div>' +
-                    '<div class="mt-2 flex items-center gap-2.5">' +
-                      '<div class="flex-1 h-1.5 bg-sky-200/60 rounded-full overflow-hidden"><div class="h-full rounded-full bg-sky-500 transition-all" style="width:' + s1Pct + '%"></div></div>' +
-                      '<span class="text-[11px] font-semibold text-sky-800 tabular-nums shrink-0">' + s1Entered + '/' + s1Total + '</span>' +
-                    '</div>' +
-                  '</div>' +
-                  '<svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>' +
-                '</button>';
+                    '<svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>' +
+                  '</button>';
+              }
             }
 
             const subjectCardsHtml = cls.subjects
               .map(function (subj, subjIdx) {
+                if (filterCtOwnSubjects && String(subj.assignedTeacher || '').trim().toLowerCase() !== selfNameLowerForCt) {
+                  return '';
+                }
                 const draft = loadDraft(state.session.teacherName, cls.className, subj.colIndex);
                 const hasDraft = draft && hasDraftDiff(subj.students, draft.marks);
                 if (hasDraft) classDraftCount++;
@@ -10023,6 +10874,8 @@
                 });
                 const pct = totalStudents > 0 ? Math.round((enteredCount / totalStudents) * 100) : 0;
                 const isComplete = totalStudents > 0 && enteredCount === totalStudents;
+                if (onlyMissingFilter && isComplete) return '';
+                visibleSubjectCount++;
                 const showAssignedTeacher = (isExamManagerSession() || cls.isClassTeacherHere) && subj.assignedTeacher;
                 const canEditSubj = subj.canEditMaxMarks !== false;
 
@@ -10059,64 +10912,10 @@
                 );
               }).join('');
 
+            if (visibleSubjectCount === 0 && !sem1CardHtml) return '';
+
             const classPct = classTotal > 0 ? Math.round((classEntered / classTotal) * 100) : 0;
             const studentCount = cls.subjects[0] ? cls.subjects[0].students.length : (cls.sem1Students ? cls.sem1Students.length : 0);
-            const canDirectEditStudents = Boolean(cls.canEditStudents && (cls.subjects.length > 0 || Array.isArray(cls.sem1Students)));
-            const hasSwapItem = Boolean(cls.canEditStudents && studentCount >= 2);
-            const hasAddSubjItem = Boolean(cls.canManageSubjects);
-            const hasDelSubjItem = Boolean(cls.canManageSubjects && cls.subjects.length >= 2);
-            const hasPdfItem = Boolean(cls.canExportPdf);
-            const hasMenu = canDirectEditStudents || hasSwapItem || hasAddSubjItem || hasDelSubjItem || hasPdfItem;
-            const isMenuOpen = state.openClassMenu === cls.className;
-
-            // Logically grouped 3-dot Class Actions menu
-            const hasStudentsGroup = canDirectEditStudents || hasSwapItem;
-            const hasSubjectsGroup = hasAddSubjItem || hasDelSubjItem;
-            let menuItemsHtml = '';
-            if (hasStudentsGroup) {
-              menuItemsHtml += '<div class="px-3 pt-1.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Students</div>';
-              if (canDirectEditStudents) {
-                menuItemsHtml +=
-                  '<button type="button" data-edit-students-class-idx="' + classIdx + '" class="edit-students-direct-btn w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-indigo-50/80 hover:text-indigo-700 flex items-center gap-2.5 transition">' +
-                    '<svg class="w-4 h-4 text-indigo-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>' +
-                    '<span>Edit Student List</span>' +
-                  '</button>';
-              }
-              if (hasSwapItem) {
-                menuItemsHtml +=
-                  '<button type="button" data-swap-class="' + escapeHtml(cls.className) + '" class="swap-roll-btn w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-amber-50/80 hover:text-amber-800 flex items-center gap-2.5 transition">' +
-                    '<svg class="w-4 h-4 text-amber-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>' +
-                    '<span>Swap Roll Numbers</span>' +
-                  '</button>';
-              }
-            }
-            if (hasSubjectsGroup) {
-              if (hasStudentsGroup) menuItemsHtml += '<div class="my-1 border-t border-slate-100"></div>';
-              menuItemsHtml += '<div class="px-3 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Subjects</div>';
-              if (hasAddSubjItem) {
-                menuItemsHtml +=
-                  '<button type="button" data-add-subject-class="' + escapeHtml(cls.className) + '" class="add-subject-btn w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-indigo-50/80 hover:text-indigo-700 flex items-center gap-2.5 transition">' +
-                    '<svg class="w-4 h-4 text-indigo-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>' +
-                    '<span>Add Subject</span>' +
-                  '</button>';
-              }
-              if (hasDelSubjItem) {
-                menuItemsHtml +=
-                  '<button type="button" data-delete-subjects-class="' + escapeHtml(cls.className) + '" class="delete-subjects-btn w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-rose-50/80 hover:text-rose-700 flex items-center gap-2.5 transition">' +
-                    '<svg class="w-4 h-4 text-rose-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>' +
-                    '<span>Delete Subjects</span>' +
-                  '</button>';
-              }
-            }
-            if (hasPdfItem) {
-              if (hasStudentsGroup || hasSubjectsGroup) menuItemsHtml += '<div class="my-1 border-t border-slate-100"></div>';
-              menuItemsHtml += '<div class="px-3 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Result Export</div>';
-              menuItemsHtml +=
-                '<button type="button" data-pdf-class="' + escapeHtml(cls.className) + '" class="export-pdf-btn w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-emerald-50/80 hover:text-emerald-800 flex items-center gap-2.5 transition disabled:opacity-50">' +
-                  '<svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>' +
-                  '<span>Download PDF Result</span>' +
-                '</button>';
-            }
 
             return (
               '<div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)] relative">' +
@@ -10132,7 +10931,7 @@
                         (classDraftCount > 0 ? '<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-amber-50 border border-amber-200/70 text-amber-800 text-[10px] font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>' + classDraftCount + ' draft</span>' : '') +
                       '</div>' +
                       '<div class="text-[11px] text-slate-500 font-medium flex items-center gap-1.5 flex-wrap mt-0.5 tabular-nums">' +
-                        '<span class="whitespace-nowrap">' + cls.subjects.length + ' <span class="sm:hidden">subj</span><span class="hidden sm:inline">' + (cls.subjects.length === 1 ? 'subject' : 'subjects') + '</span></span>' +
+                        '<span class="whitespace-nowrap">' + visibleSubjectCount + ' <span class="sm:hidden">subj</span><span class="hidden sm:inline">' + (visibleSubjectCount === 1 ? 'subject' : 'subjects') + '</span></span>' +
                         '<span class="text-slate-300">·</span>' +
                         '<span class="whitespace-nowrap">' + studentCount + ' students</span>' +
                         (cls.isPrimary && cls.primarySchoolName
@@ -10156,8 +10955,106 @@
                 '<div class="' + (isExpanded ? '' : 'hidden ') + 'px-3.5 pb-3.5 pt-2.5 border-t border-slate-100 rounded-b-2xl grid grid-cols-1 md:grid-cols-2 gap-2.5">' + sem1CardHtml + subjectCardsHtml + '</div>' +
               '</div>'
             );
-          }).join('');
+          }).filter(Boolean).join('');
+
+        if (!renderedClassCards && onlyMissingFilter) {
+          el.assignmentsContainer.innerHTML =
+            '<div class="bg-white rounded-2xl border border-emerald-200/80 p-6 text-center">' +
+              '<div class="text-sm font-bold text-emerald-700">🎉 No missing marks in this view!</div>' +
+              '<p class="text-xs text-slate-500 mt-1">All visible subjects have 100% entries recorded.</p>' +
+              '<button type="button" data-clear-dash-missing="1" class="mt-3 px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition">Show All Subjects</button>' +
+            '</div>';
+        } else {
+          el.assignmentsContainer.innerHTML = renderedClassCards;
+        }
         syncClassesAndDetailViews();
+      }
+
+      if (el.dashMarksMissingToggle) {
+        el.dashMarksMissingToggle.addEventListener('click', function () {
+          state.dashProgress.marksOnlyMissing = !state.dashProgress.marksOnlyMissing;
+          renderDashboard();
+        });
+      }
+
+      if (el.dashProgressHub) {
+        el.dashProgressHub.addEventListener('click', function (e) {
+          if (e.target.closest('a[href]')) return; // Let WhatsApp links open normally
+
+          const resumeBtn = e.target.closest('[data-prog-resume]');
+          if (resumeBtn && state.resumeDraftTarget) {
+            openMarksEntry(state.resumeDraftTarget.classIdx, state.resumeDraftTarget.subjIdx);
+            return;
+          }
+
+          const jumpMissing = e.target.closest('[data-dash-jump-missing]');
+          if (jumpMissing) {
+            state.dashProgress.adminView = 'marks';
+            state.dashProgress.marksOnlyMissing = true;
+            renderDashboard();
+            return;
+          }
+
+          const adminTab = e.target.closest('[data-admin-dash-view]');
+          if (adminTab) {
+            state.dashProgress.adminView = adminTab.getAttribute('data-admin-dash-view');
+            renderDashboard();
+            return;
+          }
+
+          const ctTab = e.target.closest('[data-ct-dash-view]');
+          if (ctTab) {
+            state.dashProgress.ctView = ctTab.getAttribute('data-ct-dash-view');
+            renderDashboard();
+            return;
+          }
+
+          const tFilter = e.target.closest('[data-prog-teacher-filter]');
+          if (tFilter) {
+            state.dashProgress.teacherFilter = tFilter.getAttribute('data-prog-teacher-filter');
+            renderDashboard();
+            return;
+          }
+
+          const waLangBtn = e.target.closest('[data-prog-wa-lang]');
+          if (waLangBtn) {
+            state.dashProgress.waLang = waLangBtn.getAttribute('data-prog-wa-lang');
+            renderDashboard();
+            return;
+          }
+
+          const togClass = e.target.closest('[data-toggle-prog-class]');
+          if (togClass) {
+            const cname = togClass.getAttribute('data-toggle-prog-class');
+            state.dashProgress.expandedClassCards[cname] = !state.dashProgress.expandedClassCards[cname];
+            renderDashboard();
+            return;
+          }
+
+          const togTeacher = e.target.closest('[data-toggle-prog-teacher]');
+          if (togTeacher) {
+            const tname = togTeacher.getAttribute('data-toggle-prog-teacher');
+            state.dashProgress.expandedTeacherCards[tname] = !state.dashProgress.expandedTeacherCards[tname];
+            renderDashboard();
+            return;
+          }
+
+          const openSubj = e.target.closest('[data-prog-open-class]');
+          if (openSubj) {
+            const cIdx = parseInt(openSubj.getAttribute('data-prog-open-class'), 10);
+            const rawS = openSubj.getAttribute('data-prog-open-subj');
+            const sIdx = rawS === 'SEM1' ? 'SEM1' : parseInt(rawS, 10);
+            state.marksReturnScreen = 'dashboard';
+            openMarksEntry(cIdx, sIdx);
+            return;
+          }
+
+          const classDetailBtn = e.target.closest('[data-prog-class-detail]');
+          if (classDetailBtn) {
+            openClassDetailScreen(classDetailBtn.getAttribute('data-prog-class-detail'), 'overview', 'dashboard');
+            return;
+          }
+        });
       }
 
       el.toggleAllClassesBtn.addEventListener('click', function () {
@@ -10202,6 +11099,13 @@
       });
 
       el.assignmentsContainer.addEventListener('click', async function (e) {
+        const clearMissingBtn = e.target.closest('[data-clear-dash-missing]');
+        if (clearMissingBtn) {
+          state.dashProgress.marksOnlyMissing = false;
+          renderDashboard();
+          return;
+        }
+
         const openDetailBtn = e.target.closest('.open-class-detail-btn');
         if (openDetailBtn) {
           e.stopPropagation();
@@ -10302,7 +11206,7 @@
         openMarksEntry(cIdx, rawSubj === 'SEM1' ? 'SEM1' : parseInt(rawSubj, 10));
       });
 
-      async function refreshActiveAppData(silentToast) {
+      async function refreshActiveAppData(silentToast, deepLinkHash) {
         if (!state.session) return;
         el.refreshIcon.classList.add('animate-spin');
         el.refreshDataBtn.disabled = true;
@@ -10317,7 +11221,9 @@
           state.selectedClassFilter = prevFilter;
           if (el.syncUpdateBanner) el.syncUpdateBanner.classList.add('hidden');
           renderDashboard();
-          if (prevScreen === 'users' && state.session.isAdmin) {
+          if (deepLinkHash) {
+            navigateFromHash(deepLinkHash);
+          } else if (prevScreen === 'users' && state.session.isAdmin) {
             await openUsersManagementScreen({ skipHistory: true });
           } else if (prevScreen === 'exam-ops') {
             await loadExamOpsData();
@@ -10341,7 +11247,12 @@
       }
 
       el.refreshDataBtn.addEventListener('click', function () { refreshActiveAppData(false); });
-      if (el.syncUpdateRefreshBtn) el.syncUpdateRefreshBtn.addEventListener('click', function () { refreshActiveAppData(false); });
+      if (el.syncUpdateRefreshBtn) {
+        el.syncUpdateRefreshBtn.addEventListener('click', function () {
+          const target = (state.syncMeta && state.syncMeta.pendingTargetHash) || '';
+          refreshActiveAppData(false, target);
+        });
+      }
       if (el.syncUpdateDismissBtn) el.syncUpdateDismissBtn.addEventListener('click', function () { if (el.syncUpdateBanner) el.syncUpdateBanner.classList.add('hidden'); });
 
       el.logoutBtn.addEventListener('click', function () {
@@ -16075,6 +16986,10 @@
       // =========================================================================
       async function init() {
         initPWA();
+        updateSoundAndNotifMenuUI();
+        if (window.location.hash && window.location.hash.length > 1 && window.location.hash !== '#login') {
+          try { sessionStorage.setItem(DEEP_LINK_KEY, window.location.hash); } catch (e) {}
+        }
         if (isDemoMode) el.demoBanner.classList.remove('hidden');
         await loadTeachersList();
 
