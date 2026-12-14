@@ -8984,6 +8984,9 @@
                     '<div class="flex items-center gap-1.5 flex-wrap">' +
                       '<button type="button" data-plat-ext="' + escapeHtml(s.schoolCode) + '" data-plat-days="30" class="plat-ext-btn min-h-[34px] px-2.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[11px] font-semibold text-amber-900">+30d</button>' +
                       '<button type="button" data-plat-ext="' + escapeHtml(s.schoolCode) + '" data-plat-days="365" class="plat-ext-btn min-h-[34px] px-2.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[11px] font-semibold text-emerald-800">+1 Yr</button>' +
+                      (!s.isTwoSheet
+                        ? '<button type="button" data-plat-migrate="' + escapeHtml(s.schoolCode) + '" class="plat-migrate-btn min-h-[34px] px-2.5 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200 text-[11px] font-semibold text-sky-900 transition">⚡ Split Hub + Marks</button>'
+                        : '') +
                       '<button type="button" data-plat-save="' + escapeHtml(s.schoolCode) + '" class="plat-save-btn min-h-[34px] px-3.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Save</button>' +
                     '</div>' +
                   '</div>'
@@ -9378,6 +9381,28 @@
             const code = extBtn.getAttribute('data-plat-ext');
             const days = parseInt(extBtn.getAttribute('data-plat-days'), 10) || 30;
             runPlatformSchoolUpdate({ schoolCode: code, extendDays: days }, 'Extended ' + code + ' by +' + days + ' days!');
+            return;
+          }
+          const migBtn = e.target.closest('.plat-migrate-btn');
+          if (migBtn) {
+            const code = migBtn.getAttribute('data-plat-migrate');
+            if (!window.confirm('Split "' + code + '" into a separate School Hub (management/staff/ops) + Pure Class Marks sheet inside its Drive folder?\n\nAll live student marks stay 100% untouched.')) return;
+            migBtn.disabled = true; migBtn.textContent = 'Splitting...';
+            showToast('Splitting ' + code + ' into School Hub + Pure Marks sheet...', 'info');
+            (async function () {
+              try {
+                const res = await apiPlatformPost('platformMigrateSchoolTwoSheet', { schoolCode: code });
+                if (!res || !res.ok) { showToast((res && res.error) || 'Migration failed.', 'error'); return; }
+                state.platform.data = res;
+                renderPlatformConsole();
+                const ms = res.migratedSchool || {};
+                showToast('✓ Split ' + code + '! Created School Hub (' + (ms.migratedUsersCount || 0) + ' staff) & kept ' + (ms.liveClassTabsCount || 0) + ' live class tab(s) untouched.', 'success');
+              } catch (err) {
+                showToast('Network error during migration.', 'error');
+              } finally {
+                migBtn.disabled = false; migBtn.textContent = '⚡ Split Hub + Marks';
+              }
+            })();
             return;
           }
           const saveBtn = e.target.closest('.plat-save-btn');
