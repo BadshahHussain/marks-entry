@@ -1,5 +1,5 @@
 // ExamSuite — Lightweight Offline-Ready Service Worker
-const CACHE_NAME = 'marks-entry-pwa-v25';
+const CACHE_NAME = 'marks-entry-pwa-v26';
 const APP_SHELL = [
   './',
   './index.html',
@@ -98,9 +98,9 @@ self.addEventListener('fetch', function (event) {
   }
 });
 
-// Phase 1 & 2 Ready: Native OS Push + Notification Click -> Focus/Open App & Deep-Link Directly to Target Area
+// Phase 1 & 2: Native OS Web Push + Notification Click -> Focus/Open App & Deep-Link Directly to Target Area
 self.addEventListener('push', function (event) {
-  let data = { title: 'ExamSuite Update', body: 'New exam update available — tap to open.', targetHash: '#dashboard', schoolCode: '' };
+  let data = { title: 'ExamSuite Update', body: 'New exam update available — tap to open.', targetHash: '#marks', schoolCode: '' };
   try {
     if (event.data) {
       const parsed = event.data.json();
@@ -117,7 +117,7 @@ self.addEventListener('push', function (event) {
       vibrate: [120, 60, 120],
       tag: 'examsuite-live-sync',
       renotify: true,
-      data: { targetHash: data.targetHash || '#dashboard', schoolCode: data.schoolCode || '' }
+      data: { targetHash: data.targetHash || '#marks', schoolCode: data.schoolCode || '' }
     })
   );
 });
@@ -125,9 +125,9 @@ self.addEventListener('push', function (event) {
 self.addEventListener('notificationclick', function (event) {
   event.notification.close();
   const notifData = (event.notification && event.notification.data) || {};
-  const targetHash = notifData.targetHash || '#dashboard';
+  const targetHash = notifData.targetHash || '#marks';
   const schoolParam = notifData.schoolCode ? ('?school=' + encodeURIComponent(notifData.schoolCode)) : '';
-  const targetUrl = new URL('./index.html' + schoolParam + targetHash, self.registration.scope).href;
+  const targetUrl = new URL('./' + schoolParam + targetHash, self.registration.scope).href;
 
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clientList) {

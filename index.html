@@ -712,6 +712,30 @@
                 <button id="platOrganizeDriveBtn" type="button" class="min-h-[38px] px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">🗂️ Organize Drive Folders Now</button>
               </div>
             </div>
+
+            <!-- Background Web Push Relay (Cloudflare Worker + VAPID — Free Tier) -->
+            <form id="platPushForm" class="bg-white rounded-2xl border border-slate-200/80 p-5 space-y-3 shadow-[0_1px_2px_rgba(15,23,42,0.025)]">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Background Push Relay (Cloudflare Worker)</div>
+                <span id="platPushStatusBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200">Not Configured</span>
+              </div>
+              <p class="text-xs text-slate-500 leading-relaxed">Connect your free Cloudflare Worker push relay so staff receive sound &amp; lock-screen notifications even when the app is completely closed. Credentials are stored privately in Apps Script Properties.</p>
+              <div>
+                <label for="platPushWorkerUrl" class="block text-[11px] font-semibold text-slate-600 mb-1">Push Worker URL</label>
+                <input id="platPushWorkerUrl" type="url" placeholder="https://examsuite-push-relay.yourname.workers.dev" class="w-full min-h-[38px] px-3 rounded-lg border border-slate-200 text-xs font-mono text-slate-800" />
+              </div>
+              <div>
+                <label for="platPushVapidPub" class="block text-[11px] font-semibold text-slate-600 mb-1">VAPID Public Key</label>
+                <input id="platPushVapidPub" type="text" placeholder="Base64url P-256 public key from generate-vapid.mjs" class="w-full min-h-[38px] px-3 rounded-lg border border-slate-200 text-xs font-mono text-slate-800" />
+              </div>
+              <div>
+                <label for="platPushRelaySecret" class="block text-[11px] font-semibold text-slate-600 mb-1">Push Relay Bearer Secret</label>
+                <input id="platPushRelaySecret" type="password" autocomplete="new-password" placeholder="Paste PUSH_RELAY_SECRET (leave blank to keep existing)" class="w-full min-h-[38px] px-3 rounded-lg border border-slate-200 text-xs font-mono text-slate-800" />
+              </div>
+              <div class="flex justify-end pt-0.5">
+                <button id="platSavePushBtn" type="submit" class="min-h-[38px] px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">Save Push Relay</button>
+              </div>
+            </form>
           </div>
         </div>
       </main>
@@ -760,9 +784,16 @@
                   </span>
                   <span id="toggleSoundAlertBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">ON</span>
                 </button>
-                <button id="enableOsNotifBtn" type="button" class="hidden w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-indigo-50/70 hover:text-indigo-800 flex items-center gap-2.5 transition">
-                  <svg class="w-4 h-4 text-sky-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                  <span id="enableOsNotifLabel">Enable Phone Alerts</span>
+                <button id="enableOsNotifBtn" type="button" class="hidden w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-indigo-50/70 hover:text-indigo-800 flex items-center justify-between gap-2 transition">
+                  <span class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-sky-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                    <span id="enableOsNotifLabel">Enable Phone Alerts</span>
+                  </span>
+                  <span id="enableOsNotifBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200">OFF</span>
+                </button>
+                <button id="sendTestPushBtn" type="button" class="hidden w-full px-3.5 py-2 text-left text-xs font-medium text-emerald-700 hover:bg-emerald-50/70 flex items-center gap-2.5 transition">
+                  <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                  <span>Send Test Push Alert</span>
                 </button>
                 <button id="dashInstallAppBtn" type="button" class="hidden w-full px-3.5 py-2 text-left text-xs font-medium text-indigo-700 hover:bg-indigo-50/80 flex items-center gap-2.5 transition">
                   <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
@@ -3270,6 +3301,8 @@
         toggleSoundAlertBadge: document.getElementById('toggleSoundAlertBadge'),
         enableOsNotifBtn: document.getElementById('enableOsNotifBtn'),
         enableOsNotifLabel: document.getElementById('enableOsNotifLabel'),
+        enableOsNotifBadge: document.getElementById('enableOsNotifBadge'),
+        sendTestPushBtn: document.getElementById('sendTestPushBtn'),
         dashUserInitial: document.getElementById('dashUserInitial'),
         accountMenuFullName: document.getElementById('accountMenuFullName'),
         desktopTabBar: document.getElementById('desktopTabBar'),
@@ -3396,6 +3429,12 @@
         platNewPinInput: document.getElementById('platNewPinInput'),
         platGenPinBtn: document.getElementById('platGenPinBtn'),
         platSavePinBtn: document.getElementById('platSavePinBtn'),
+        platPushForm: document.getElementById('platPushForm'),
+        platPushStatusBadge: document.getElementById('platPushStatusBadge'),
+        platPushWorkerUrl: document.getElementById('platPushWorkerUrl'),
+        platPushVapidPub: document.getElementById('platPushVapidPub'),
+        platPushRelaySecret: document.getElementById('platPushRelaySecret'),
+        platSavePushBtn: document.getElementById('platSavePushBtn'),
         screenDashboard: document.getElementById('screen-dashboard'),
         screenMarks: document.getElementById('screen-marks'),
         screenUsers: document.getElementById('screen-users'),
@@ -4570,6 +4609,7 @@
         if (state.syncMeta) state.syncMeta.baselineVer = 0;
         if (el.syncUpdateBanner) el.syncUpdateBanner.classList.add('hidden');
         if (el.schoolSubBanner) el.schoolSubBanner.classList.add('hidden');
+        state.pushSubscribed = false;
         state.session = null; state.activeClassIdx = null; state.activeSubjectIdx = null; state.editStudentsMode = false;
         if (el.pinInput) el.pinInput.value = '';
         try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
@@ -5520,6 +5560,23 @@
       function isSoundMuted() {
         try { return localStorage.getItem(SOUND_MUTE_KEY) === '1'; } catch (e) { return false; }
       }
+      function urlBase64ToUint8Array(base64String) {
+        const clean = String(base64String || '').trim();
+        const padding = '='.repeat((4 - (clean.length % 4)) % 4);
+        const base64 = (clean + padding).replace(/-/g, '+').replace(/_/g, '/');
+        const rawData = window.atob(base64);
+        const out = new Uint8Array(rawData.length);
+        for (let i = 0; i < rawData.length; i++) out[i] = rawData.charCodeAt(i);
+        return out;
+      }
+
+      function getPushDeviceLabel() {
+        const ua = navigator.userAgent || '';
+        const os = /Android/i.test(ua) ? 'Android' : (/iPhone|iPad|iPod/i.test(ua) ? 'iOS' : (/Windows/i.test(ua) ? 'Windows' : (/Mac/i.test(ua) ? 'macOS' : 'Device')));
+        const br = /Edg\//i.test(ua) ? 'Edge' : (/Chrome\//i.test(ua) ? 'Chrome' : (/Firefox\//i.test(ua) ? 'Firefox' : (/Safari\//i.test(ua) ? 'Safari' : 'Browser')));
+        return os + ' · ' + br;
+      }
+
       function updateSoundAndNotifMenuUI() {
         const muted = isSoundMuted();
         if (el.toggleSoundAlertBadge) {
@@ -5530,11 +5587,95 @@
         }
         if (el.enableOsNotifBtn && typeof Notification !== 'undefined') {
           const perm = Notification.permission;
+          const isBgSub = Boolean(state.pushSubscribed);
           el.enableOsNotifBtn.classList.toggle('hidden', perm === 'denied');
           if (el.enableOsNotifLabel) {
-            el.enableOsNotifLabel.textContent = perm === 'granted' ? 'Phone Alerts: Active ✓' : 'Enable Phone Alerts';
+            el.enableOsNotifLabel.textContent = isBgSub ? 'Background Alerts' : (perm === 'granted' ? 'Phone Alerts' : 'Enable Phone Alerts');
+          }
+          if (el.enableOsNotifBadge) {
+            if (isBgSub) {
+              el.enableOsNotifBadge.textContent = 'BG ON';
+              el.enableOsNotifBadge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+            } else if (perm === 'granted') {
+              el.enableOsNotifBadge.textContent = 'ON';
+              el.enableOsNotifBadge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200';
+            } else {
+              el.enableOsNotifBadge.textContent = 'OFF';
+              el.enableOsNotifBadge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200';
+            }
           }
         }
+        if (el.sendTestPushBtn) {
+          el.sendTestPushBtn.classList.toggle('hidden', !Boolean(state.pushSubscribed && state.session && state.session.vapidPublicKey && !isDemoMode));
+        }
+      }
+
+      async function subscribeDeviceToWebPush(silent) {
+        if (!state.session || isDemoMode) return false;
+        const vapidKey = String(state.session.vapidPublicKey || '').trim();
+        if (!vapidKey || typeof Notification === 'undefined' || Notification.permission !== 'granted') return false;
+        if (!('serviceWorker' in navigator) || !('PushManager' in window)) return false;
+        try {
+          const reg = await navigator.serviceWorker.ready;
+          if (!reg || !reg.pushManager) return false;
+          const targetKeyBytes = urlBase64ToUint8Array(vapidKey);
+          let sub = await reg.pushManager.getSubscription();
+          if (sub && sub.options && sub.options.applicationServerKey) {
+            const curBytes = new Uint8Array(sub.options.applicationServerKey);
+            let sameKey = curBytes.length === targetKeyBytes.length;
+            if (sameKey) {
+              for (let i = 0; i < curBytes.length; i++) {
+                if (curBytes[i] !== targetKeyBytes[i]) { sameKey = false; break; }
+              }
+            }
+            if (!sameKey) {
+              try { await sub.unsubscribe(); } catch (e) {}
+              sub = null;
+            }
+          }
+          if (!sub) {
+            sub = await reg.pushManager.subscribe({
+              userVisibleOnly: true,
+              applicationServerKey: targetKeyBytes
+            });
+          }
+          const res = await apiPost({
+            action: 'savePushSubscription',
+            teacherName: state.session.teacherName,
+            pin: state.session.pin,
+            subscription: sub.toJSON(),
+            deviceLabel: getPushDeviceLabel()
+          });
+          if (res && res.ok) {
+            state.pushSubscribed = true;
+            updateSoundAndNotifMenuUI();
+            return true;
+          }
+        } catch (err) {
+          if (!silent) showToast('Could not activate background push: ' + (err && err.message ? err.message : 'Browser blocked'), 'info');
+        }
+        return false;
+      }
+
+      async function unsubscribeDeviceFromWebPush() {
+        try {
+          if ('serviceWorker' in navigator && 'PushManager' in window) {
+            const reg = await navigator.serviceWorker.ready;
+            const sub = reg && reg.pushManager ? await reg.pushManager.getSubscription() : null;
+            const endpoint = sub ? sub.endpoint : '';
+            if (sub) { try { await sub.unsubscribe(); } catch (e) {} }
+            if (endpoint && state.session && !isDemoMode) {
+              await apiPost({
+                action: 'removePushSubscription',
+                teacherName: state.session.teacherName,
+                pin: state.session.pin,
+                endpoint: endpoint
+              }).catch(function () {});
+            }
+          }
+        } catch (e) {}
+        state.pushSubscribed = false;
+        updateSoundAndNotifMenuUI();
       }
       function unlockAudioOnce() {
         try {
@@ -5612,17 +5753,49 @@
       if (el.enableOsNotifBtn) {
         el.enableOsNotifBtn.addEventListener('click', async function () {
           if (typeof Notification === 'undefined') { showToast('Phone alerts are not supported on this browser.', 'info'); return; }
+          if (state.pushSubscribed) {
+            await unsubscribeDeviceFromWebPush();
+            showToast('Background phone alerts paused for this device.', 'info');
+            return;
+          }
           try {
             const perm = await Notification.requestPermission();
             updateSoundAndNotifMenuUI();
             if (perm === 'granted') {
               playExamSuiteChime(true);
-              showOsTrayNotification('ExamSuite Alerts Active', 'You will be notified with sound when exam updates arrive.', '#dashboard');
-              showToast('Phone alerts enabled!', 'success');
+              const bgOk = await subscribeDeviceToWebPush(false);
+              if (bgOk) {
+                showToast('Background phone alerts active! You will be notified even when the app is closed.', 'success');
+              } else {
+                showOsTrayNotification('ExamSuite Alerts Active', 'You will be notified with sound when exam updates arrive.', '#marks');
+                showToast('Phone alerts enabled!', 'success');
+              }
             } else {
               showToast('Notification permission was not granted.', 'info');
             }
           } catch (e) {}
+        });
+      }
+      if (el.sendTestPushBtn) {
+        el.sendTestPushBtn.addEventListener('click', async function () {
+          if (!state.session || isDemoMode) return;
+          el.sendTestPushBtn.disabled = true;
+          try {
+            const res = await apiPost({
+              action: 'sendTestPush',
+              teacherName: state.session.teacherName,
+              pin: state.session.pin
+            });
+            if (res && res.ok) {
+              showToast('Test push sent (' + (res.sent || 1) + ' device)! Check your notification tray.', 'success');
+            } else {
+              showToast((res && res.error) || 'Could not send test push.', 'error');
+            }
+          } catch (err) {
+            showToast('Network error sending test push.', 'error');
+          } finally {
+            el.sendTestPushBtn.disabled = false;
+          }
         });
       }
       if (navigator.serviceWorker) {
@@ -9427,6 +9600,25 @@
         if (el.platCfgSupportWa) el.platCfgSupportWa.value = cfg.Support_WhatsApp || '';
         if (el.platCfgRequireApproval) el.platCfgRequireApproval.value = String(cfg.Require_Approval || 'TRUE').toUpperCase() === 'FALSE' ? 'FALSE' : 'TRUE';
         if (el.platCfgTemplateId) el.platCfgTemplateId.value = cfg.Template_Workbook_ID || '';
+
+        const pr = d.pushRelay || {};
+        if (el.platPushWorkerUrl) el.platPushWorkerUrl.value = pr.workerUrl || '';
+        if (el.platPushVapidPub) el.platPushVapidPub.value = pr.vapidPublicKey || '';
+        if (el.platPushRelaySecret) {
+          el.platPushRelaySecret.value = '';
+          el.platPushRelaySecret.placeholder = pr.hasRelaySecret
+            ? 'Secret saved securely (leave blank to keep existing)'
+            : 'Paste PUSH_RELAY_SECRET from generate-vapid.mjs';
+        }
+        if (el.platPushStatusBadge) {
+          if (pr.configured) {
+            el.platPushStatusBadge.textContent = 'Active ✓';
+            el.platPushStatusBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+          } else {
+            el.platPushStatusBadge.textContent = 'Not Configured';
+            el.platPushStatusBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200';
+          }
+        }
       }
 
       if (el.openPlatformLoginBtn) {
@@ -9856,6 +10048,33 @@
         });
       }
 
+      if (el.platPushForm) {
+        el.platPushForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          el.platSavePushBtn.disabled = true;
+          el.platSavePushBtn.textContent = 'Saving...';
+          try {
+            const res = await apiPlatformPost('platformSavePushConfig', {
+              platformUser: state.platform.userName,
+              platformPin: state.platform.pin,
+              workerUrl: el.platPushWorkerUrl ? el.platPushWorkerUrl.value.trim() : '',
+              vapidPublicKey: el.platPushVapidPub ? el.platPushVapidPub.value.trim() : '',
+              relaySecret: el.platPushRelaySecret ? el.platPushRelaySecret.value.trim() : ''
+            });
+            if (!res || !res.ok) { showToast((res && res.error) || 'Could not save Push Relay settings.', 'error'); return; }
+            state.platform.data = res;
+            renderPlatformConsole();
+            const isActive = Boolean(res.pushRelay && res.pushRelay.configured);
+            showToast(isActive ? 'Background Push Relay saved & active!' : 'Push Relay config saved.', 'success');
+          } catch (err) {
+            showToast('Network error saving Push Relay settings.', 'error');
+          } finally {
+            el.platSavePushBtn.disabled = false;
+            el.platSavePushBtn.textContent = 'Save Push Relay';
+          }
+        });
+      }
+
       if (el.platGenPinBtn && el.platNewPinInput) {
         el.platGenPinBtn.addEventListener('click', function () {
           el.platNewPinInput.value = generateUniqueClientPin('');
@@ -9965,6 +10184,7 @@
           activeWorkbookId: res.activeWorkbookId || '',
           schoolContext: res.schoolContext || state.schoolContext || null,
           examRegistry: res.examRegistry || (isDemoMode ? JSON.parse(JSON.stringify(DEMO_EXAM_REGISTRY)) : null),
+          vapidPublicKey: String(res.vapidPublicKey || '').trim(),
           assignments: Array.isArray(res.assignments) ? res.assignments : []
         };
         if (state.session.schoolContext) {
@@ -9977,6 +10197,9 @@
         if (res.sync && typeof recordSyncBaseline === 'function') recordSyncBaseline(res.sync);
         if (typeof startSyncWatcher === 'function') startSyncWatcher();
         if (typeof updateSoundAndNotifMenuUI === 'function') updateSoundAndNotifMenuUI();
+        if (state.session.vapidPublicKey && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+          subscribeDeviceToWebPush(true);
+        }
         touchIdleActivity();
         persistSessionStorage();
       }
