@@ -255,6 +255,7 @@
           </div>
 
           <form id="regSchoolForm" class="space-y-3.5" novalidate>
+            <input id="regWebsiteHoneypot" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
             <div class="grid grid-cols-1 sm:grid-cols-[1.5fr_1fr] gap-3">
               <div>
                 <label for="regSchoolName" class="block text-xs font-semibold text-slate-600 mb-1">Full Official School Name *</label>
@@ -519,6 +520,28 @@
             </div>
           </div>
 
+          <!-- Pending Term / New Session Requests from School Admins (1-Click Platform Admin Approval) -->
+          <div id="platTermRequestsCard" class="hidden bg-white rounded-2xl border border-sky-200/80 p-5 space-y-3 shadow-[0_1px_2px_rgba(15,23,42,0.025)]">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-sky-700">Pending Term &amp; Session Requests</div>
+                <p class="text-[11px] text-slate-500 mt-0.5">School Admins cannot create Drive files directly — approve in 1 click to provision inside their folder.</p>
+              </div>
+              <span id="platTermRequestsCountPill" class="text-[11px] font-bold text-sky-800 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full tabular-nums">0</span>
+            </div>
+            <div id="platTermApprovedBanner" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+              <div class="min-w-0 flex-1">
+                <div id="platTermApprovedTitle" class="text-xs font-bold text-emerald-900">✓ Term Workbook Created!</div>
+                <div id="platTermApprovedDetails" class="text-[11px] text-emerald-800 mt-0.5"></div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a id="platTermApprovedWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="min-h-[32px] px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold inline-flex items-center">WhatsApp Headmaster</a>
+                <button id="platTermApprovedDismissBtn" type="button" class="min-h-[32px] px-2.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-600">Dismiss</button>
+              </div>
+            </div>
+            <div id="platTermRequestsList" class="divide-y divide-slate-100 rounded-xl border border-slate-100 overflow-hidden"></div>
+          </div>
+
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
             <div class="bg-white rounded-2xl border border-slate-200/80 p-5 space-y-3">
               <div class="flex items-center justify-between">
@@ -664,20 +687,32 @@
             </div>
           </form>
 
-          <form id="platChangePinForm" class="bg-white rounded-2xl border border-slate-200/80 p-5 space-y-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.025)]">
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Super Admin Security</div>
-            <p class="text-xs text-slate-500">Change your Platform Owner 6-digit PIN from the default (<code>900900</code>) to a private strong PIN.</p>
-            <div>
-              <label for="platNewPinInput" class="block text-[11px] font-semibold text-slate-600 mb-1">New 6-Digit Platform PIN</label>
-              <div class="flex gap-2">
-                <input id="platNewPinInput" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 749261" class="flex-1 min-h-[40px] px-3 rounded-xl border border-slate-200 font-mono text-sm font-bold tracking-[0.25em] text-slate-900" />
-                <button id="platGenPinBtn" type="button" class="px-3 min-h-[40px] rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 shrink-0">🎲 Generate</button>
+          <div class="space-y-4">
+            <form id="platChangePinForm" class="bg-white rounded-2xl border border-slate-200/80 p-5 space-y-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.025)]">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Super Admin Security</div>
+              <p class="text-xs text-slate-500">Change your Platform Owner 6-digit PIN from the default (<code>900900</code>) to a private strong PIN.</p>
+              <div>
+                <label for="platNewPinInput" class="block text-[11px] font-semibold text-slate-600 mb-1">New 6-Digit Platform PIN</label>
+                <div class="flex gap-2">
+                  <input id="platNewPinInput" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 749261" class="flex-1 min-h-[40px] px-3 rounded-xl border border-slate-200 font-mono text-sm font-bold tracking-[0.25em] text-slate-900" />
+                  <button id="platGenPinBtn" type="button" class="px-3 min-h-[40px] rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 shrink-0">🎲 Generate</button>
+                </div>
+              </div>
+              <div class="flex justify-end pt-1">
+                <button id="platSavePinBtn" type="submit" class="min-h-[38px] px-4 rounded-xl bg-slate-900 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">Update Platform PIN</button>
+              </div>
+            </form>
+
+            <!-- Google Drive Folder Organizer (Platform_Admin + Per-School Folders for existing & new schools!) -->
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 space-y-3 shadow-[0_1px_2px_rgba(15,23,42,0.025)]">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Google Drive Folder Organizer</div>
+              <p class="text-xs text-slate-500 leading-relaxed">Automatically creates <code>ExamSuite / Platform_Admin</code> (for Master &amp; Template) and a dedicated <code>ExamSuite / Schools / &lt;Code&gt; — &lt;Name&gt;</code> folder for every already-registered school, moving their sheets cleanly without breaking any IDs or marks.</p>
+              <div id="platOrganizeDriveResult" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs text-emerald-900 font-medium"></div>
+              <div class="flex flex-wrap items-center justify-end gap-2 pt-0.5">
+                <button id="platOrganizeDriveBtn" type="button" class="min-h-[38px] px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">🗂️ Organize Drive Folders Now</button>
               </div>
             </div>
-            <div class="flex justify-end pt-1">
-              <button id="platSavePinBtn" type="submit" class="min-h-[38px] px-4 rounded-xl bg-slate-900 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">Update Platform PIN</button>
-            </div>
-          </form>
+          </div>
         </div>
       </main>
     </section>
@@ -819,27 +854,38 @@
     <!-- FOCUSED SCREEN: MARKS ENTRY (DISTRACTION-FREE MODE)       -->
     <!-- ========================================================= -->
     <section id="screen-marks" class="hidden flex-1 flex flex-col">
-      <header class="sticky top-0 z-20 bg-white/92 backdrop-blur-md border-b border-slate-200/80 safe-top">
-        <div class="max-w-3xl mx-auto px-3 sm:px-5 py-2.5 flex items-center gap-2.5">
-          <button id="backToDashBtn" type="button" aria-label="Go back" class="min-h-[38px] min-w-[38px] rounded-xl bg-slate-100 hover:bg-slate-200/80 flex items-center justify-center text-slate-700 shrink-0 transition">
+      <!-- Ultra-Slim Single-Row Sticky Header (44px on mobile for maximum data-entry space!) -->
+      <header id="marksTopHeader" class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200/80 safe-top">
+        <div class="max-w-3xl mx-auto px-2.5 sm:px-5 py-1.5 sm:py-2.5 flex items-center gap-2 sm:gap-2.5">
+          <button id="backToDashBtn" type="button" aria-label="Go back" class="min-h-[34px] min-w-[34px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl bg-slate-100 hover:bg-slate-200/80 flex items-center justify-center text-slate-700 shrink-0 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
           </button>
           <div class="min-w-0 flex-1">
-            <h2 id="entryClassSubject" class="text-sm sm:text-base font-bold text-slate-900 leading-snug break-words">10th · English</h2>
-            <p id="entrySubtitle" class="text-[11px] text-slate-500 leading-snug break-words">Spring, 2026 · Col C</p>
+            <div class="flex items-center gap-1.5 min-w-0">
+              <h2 id="entryClassSubject" class="text-[13px] sm:text-base font-bold text-slate-900 leading-tight truncate">10th · English</h2>
+              <span id="statEnteredCompact" class="sm:hidden inline-flex items-center px-1.5 py-0.5 rounded-md bg-slate-100 text-[10px] font-bold text-slate-700 tabular-nums shrink-0">0/0</span>
+            </div>
+            <p id="entrySubtitle" class="hidden sm:block text-[11px] text-slate-500 leading-snug truncate">Spring, 2026 · Col C</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <select id="quickSubjectSelect" aria-label="Switch subject in this class" class="hidden max-w-[120px] sm:max-w-[165px] min-h-[34px] px-2.5 rounded-xl border border-slate-200/90 bg-slate-50 hover:bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 cursor-pointer transition"></select>
-            <button id="entryMaxMarksBtn" type="button" title="Edit Paper Max Marks" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-indigo-700 text-xs font-bold tracking-wide transition disabled:opacity-75 disabled:hover:bg-indigo-50">
+            <button id="entryMaxMarksBtn" type="button" title="Edit Paper Max Marks" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 min-h-[32px] sm:min-h-[34px] rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-indigo-700 text-[11px] sm:text-xs font-bold tracking-wide transition disabled:opacity-75 disabled:hover:bg-indigo-50">
               <span id="entryMaxMarksBadge" class="tabular-nums">Max 55</span>
               <svg id="entryMaxEditIcon" class="w-3 h-3 opacity-85" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
             </button>
+            <button id="marksKeyboardDoneBtn" type="button" class="hidden sm:hidden min-h-[32px] px-2.5 rounded-xl bg-slate-900 text-white text-[11px] font-bold tracking-wide transition active:scale-95">Done</button>
           </div>
         </div>
+        <div class="h-[2px] w-full bg-slate-200/60 overflow-hidden">
+          <div id="marksProgressFill" class="h-full bg-indigo-500 transition-all duration-300" style="width:0%"></div>
+        </div>
+      </header>
 
-        <div id="marksStatsBar" class="bg-slate-50/90 border-t border-slate-200/60">
-          <div class="max-w-3xl mx-auto px-4 sm:px-5 py-2 flex items-center justify-between gap-2 text-xs">
+      <div class="w-full max-w-3xl mx-auto flex-1 flex flex-col">
+        <!-- Non-Sticky Scrollable Stats & Subject Controls (glides away while entering marks on mobile!) -->
+        <div id="marksStatsBar" class="bg-slate-50/90 border-b border-slate-200/70">
+          <div class="px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2 text-slate-600 min-w-0 tabular-nums">
+              <select id="quickSubjectSelect" aria-label="Switch subject in this class" class="hidden max-w-[135px] sm:max-w-[175px] min-h-[30px] px-2 rounded-lg border border-slate-200/90 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 cursor-pointer transition"></select>
               <span>Entered <strong id="statEntered" class="text-slate-900">0/0</strong></span>
               <span id="statAbsentDivider" class="text-slate-300">·</span>
               <span id="statAbsentWrap">Absent <strong id="statAbsent" class="text-amber-700">0</strong></span>
@@ -859,20 +905,14 @@
               </button>
             </div>
           </div>
-          <div class="h-[2px] w-full bg-slate-200/60 overflow-hidden">
-            <div id="marksProgressFill" class="h-full bg-indigo-500 transition-all duration-300" style="width:0%"></div>
-          </div>
         </div>
 
-        <div id="studentsStatsBar" class="hidden bg-slate-50/90 border-t border-slate-200/60">
-          <div class="max-w-3xl mx-auto px-4 sm:px-5 py-2 flex items-center justify-between text-xs">
+        <div id="studentsStatsBar" class="hidden bg-slate-50/90 border-b border-slate-200/70">
+          <div class="px-3 sm:px-5 py-2 flex items-center justify-between text-xs">
             <div class="text-slate-600 tabular-nums">Total Students: <strong id="statTotalStudents" class="text-slate-900">0</strong></div>
             <div id="studentPendingBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">All changes saved</div>
           </div>
         </div>
-      </header>
-
-      <div class="w-full max-w-3xl mx-auto flex-1 flex flex-col">
         <div id="marksLockedBanner" class="hidden mx-4 sm:mx-5 mt-3 rounded-xl bg-amber-50 border border-amber-300/80 px-3.5 py-2.5 text-xs text-amber-950 flex items-center gap-2">
           <span class="text-sm shrink-0">🔒</span>
           <span id="marksLockedBannerText" class="leading-snug font-semibold">This class result is locked by the Exam Office (Read-Only). Contact Exam Incharge to make changes.</span>
@@ -903,32 +943,32 @@
           <button id="discardDraftBtn" type="button" class="text-xs font-semibold text-amber-800 hover:text-amber-950 underline shrink-0">Discard</button>
         </div>
 
-        <div class="px-4 sm:px-5 pt-3.5 pb-2 flex items-center gap-2">
+        <div class="px-3 sm:px-5 pt-2.5 sm:pt-3.5 pb-1.5 sm:pb-2 flex items-center gap-2">
           <div class="relative flex-1 min-w-0">
-            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
-            <input id="studentFilterInput" type="search" placeholder="Search roll no. or student name..." class="w-full min-h-[40px] pl-10 pr-3 py-2 rounded-xl border border-slate-200/90 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+            <input id="studentFilterInput" type="search" placeholder="Search roll or name..." class="w-full min-h-[36px] sm:min-h-[40px] pl-9 pr-3 py-1.5 rounded-xl border border-slate-200/90 bg-white text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
           </div>
           <div id="marksFilterPills" class="flex items-center rounded-xl bg-slate-200/70 p-0.5 shrink-0">
-            <button id="filterAllMarksBtn" type="button" class="min-h-[34px] px-3 rounded-[10px] text-xs font-semibold bg-white text-slate-900 shadow-2xs transition">All</button>
-            <button id="filterMissingMarksBtn" type="button" class="min-h-[34px] px-3 rounded-[10px] text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Missing <span id="filterMissingCount" class="opacity-75 tabular-nums">(0)</span></button>
+            <button id="filterAllMarksBtn" type="button" class="min-h-[30px] sm:min-h-[34px] px-2.5 sm:px-3 rounded-[10px] text-[11px] sm:text-xs font-semibold bg-white text-slate-900 shadow-2xs transition">All</button>
+            <button id="filterMissingMarksBtn" type="button" class="min-h-[30px] sm:min-h-[34px] px-2.5 sm:px-3 rounded-[10px] text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Missing <span id="filterMissingCount" class="opacity-75 tabular-nums">(0)</span></button>
           </div>
         </div>
 
-        <div id="marksColHeader" class="px-5 py-1.5 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-          <span>Roll No. &amp; Student</span>
-          <div class="flex items-center gap-2 pr-0.5">
-            <span class="w-[84px] text-center">Marks</span>
-            <span id="absentColLabel" class="w-[52px] text-center">Absent</span>
+        <div id="marksColHeader" class="px-3.5 sm:px-5 py-1 flex items-center justify-between text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          <span>Roll &amp; Student</span>
+          <div class="flex items-center gap-1.5 sm:gap-2 pr-0.5">
+            <span class="w-[76px] sm:w-[84px] text-center">Marks</span>
+            <span id="absentColLabel" class="w-[42px] sm:w-[52px] text-center">Abs</span>
           </div>
         </div>
-        <div id="editStudentsColHeader" class="hidden px-5 py-1.5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-indigo-600">
+        <div id="editStudentsColHeader" class="hidden px-4 sm:px-5 py-1.5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-indigo-600">
           <label class="w-6 flex items-center justify-center cursor-pointer"><input id="selectAllStudentsCb" type="checkbox" class="w-4 h-4 rounded accent-rose-600 cursor-pointer" /></label>
           <span class="w-[64px] text-center">Roll No.</span>
           <span class="flex-1">Student Name</span>
           <span class="w-[40px] text-center">Del</span>
         </div>
 
-        <main id="studentListContainer" class="flex-1 px-4 sm:px-5 pb-36 space-y-2"></main>
+        <main id="studentListContainer" class="flex-1 px-2.5 sm:px-5 pb-32 sm:pb-36 space-y-1 sm:space-y-2"></main>
       </div>
 
       <div id="marksSubmitFooter" class="fixed bottom-0 inset-x-0 z-20 bg-white/92 backdrop-blur-md border-t border-slate-200/80 shadow-[0_-4px_20px_rgba(15,23,42,0.05)]">
@@ -1628,14 +1668,17 @@
           <!-- Registered Workbooks Inline List -->
           <div id="examTermsList" class="rounded-xl border border-slate-200/80 divide-y divide-slate-100 overflow-hidden"></div>
 
-          <!-- Admin / Headmaster Inline Creation Bar (Zero Modals!) -->
+          <!-- Pending Term / Session Requests awaiting Platform Admin 1-click approval -->
+          <div id="termPendingRequestsBox" class="hidden rounded-xl border border-amber-200 bg-amber-50/60 p-3 space-y-2"></div>
+
+          <!-- Admin / Headmaster Inline Request Bar (Zero Modals — Approved in 1 Click by Platform Admin!) -->
           <div id="examTermsAdminControls" class="hidden pt-2 border-t border-slate-100 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="inline-flex items-center rounded-xl border border-slate-200/90 bg-slate-50 p-0.5 text-xs font-semibold">
-                <button id="termModeSingleBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-2xs transition">+ New Exam Term</button>
-                <button id="termModeSessionBtn" type="button" class="px-3 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition">⚡ New Session / School</button>
+                <button id="termModeSingleBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-2xs transition">+ Request Exam Term</button>
+                <button id="termModeSessionBtn" type="button" class="px-3 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition">⚡ Request New Session</button>
               </div>
-              <span class="text-[11px] text-slate-400">Live marks in source sheet are never touched</span>
+              <span class="text-[11px] text-slate-500">Sent to Platform Admin for 1-click creation · live marks stay untouched</span>
             </div>
 
             <!-- Mode 1: Copy into a Single New Term Workbook -->
@@ -1671,7 +1714,7 @@
                   <input id="newTermSetActiveCb" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-600" />
                   <span>Switch school to this new term immediately</span>
                 </label>
-                <button id="createTermWorkbookBtn" type="button" class="min-h-[36px] px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">+ Create Term Workbook</button>
+                <button id="createTermWorkbookBtn" type="button" class="min-h-[36px] px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">Send Term Request</button>
               </div>
             </div>
 
@@ -1702,7 +1745,7 @@
                   <input id="bootClearStudentsCb" type="checkbox" class="w-4 h-4 rounded accent-sky-600" />
                   <span>Clear student names too (blank template for new school / fresh admissions)</span>
                 </label>
-                <button id="bootstrapSessionBtn" type="button" class="min-h-[36px] px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">⚡ Auto-Create Session Workbooks</button>
+                <button id="bootstrapSessionBtn" type="button" class="min-h-[36px] px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">⚡ Send Session Request</button>
               </div>
             </div>
 
@@ -3215,6 +3258,7 @@
         backFromRegSchoolBtn: document.getElementById('backFromRegSchoolBtn'),
         regSchoolFormCard: document.getElementById('regSchoolFormCard'),
         regSchoolForm: document.getElementById('regSchoolForm'),
+        regWebsiteHoneypot: document.getElementById('regWebsiteHoneypot'),
         regSchoolName: document.getElementById('regSchoolName'),
         regSchoolShortName: document.getElementById('regSchoolShortName'),
         regSchoolDistrict: document.getElementById('regSchoolDistrict'),
@@ -3290,6 +3334,16 @@
         platTrendChart: document.getElementById('platTrendChart'),
         platAttentionCountPill: document.getElementById('platAttentionCountPill'),
         platAttentionList: document.getElementById('platAttentionList'),
+        platTermRequestsCard: document.getElementById('platTermRequestsCard'),
+        platTermRequestsCountPill: document.getElementById('platTermRequestsCountPill'),
+        platTermApprovedBanner: document.getElementById('platTermApprovedBanner'),
+        platTermApprovedTitle: document.getElementById('platTermApprovedTitle'),
+        platTermApprovedDetails: document.getElementById('platTermApprovedDetails'),
+        platTermApprovedWaBtn: document.getElementById('platTermApprovedWaBtn'),
+        platTermApprovedDismissBtn: document.getElementById('platTermApprovedDismissBtn'),
+        platTermRequestsList: document.getElementById('platTermRequestsList'),
+        platOrganizeDriveBtn: document.getElementById('platOrganizeDriveBtn'),
+        platOrganizeDriveResult: document.getElementById('platOrganizeDriveResult'),
         platSchoolSearchInput: document.getElementById('platSchoolSearchInput'),
         platSchoolFilterBar: document.getElementById('platSchoolFilterBar'),
         platOnboardSchoolBtn: document.getElementById('platOnboardSchoolBtn'),
@@ -3575,6 +3629,7 @@
         examTermsManagerCard: document.getElementById('examTermsManagerCard'),
         activeTermBadge: document.getElementById('activeTermBadge'),
         examTermsList: document.getElementById('examTermsList'),
+        termPendingRequestsBox: document.getElementById('termPendingRequestsBox'),
         examTermsAdminControls: document.getElementById('examTermsAdminControls'),
         termModeSingleBtn: document.getElementById('termModeSingleBtn'),
         termModeSessionBtn: document.getElementById('termModeSessionBtn'),
@@ -3699,6 +3754,8 @@
         statTotalStudents: document.getElementById('statTotalStudents'),
         studentPendingBadge: document.getElementById('studentPendingBadge'),
         statEntered: document.getElementById('statEntered'),
+        statEnteredCompact: document.getElementById('statEnteredCompact'),
+        marksKeyboardDoneBtn: document.getElementById('marksKeyboardDoneBtn'),
         statAbsent: document.getElementById('statAbsent'),
         statAbsentDivider: document.getElementById('statAbsentDivider'),
         statAbsentWrap: document.getElementById('statAbsentWrap'),
@@ -8622,6 +8679,7 @@
           el.regSchoolSpinner.classList.remove('hidden');
           try {
             const reqBody = {
+              website: el.regWebsiteHoneypot ? el.regWebsiteHoneypot.value : '',
               schoolName: schoolName, schoolShortName: schoolShortName, district: district, emisCode: emisCode,
               adminName: adminName, phone: phone, session: session, examName: examName,
               classes: classes, isTwoSemester: isTwoSemester, sem1Weight: 45, sem2Weight: 55
@@ -8841,7 +8899,7 @@
                 '</div>' +
               '</div>' +
               (isExp
-                ? '<div class="pt-2.5 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] gap-2 items-end">' +
+                ? '<div class="pt-2.5 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1fr_auto] gap-2 items-end">' +
                     '<div><label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Plan</label>' +
                       '<select data-pe-plan="' + escapeHtml(s.schoolCode) + '" class="w-full min-h-[34px] px-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold">' +
                         ['14-Day Free Trial', 'Standard', 'Pro', 'Pro (Lifetime)'].map(function (pl) {
@@ -8856,6 +8914,11 @@
                       '</select></div>' +
                     '<div><label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Expiry Date</label>' +
                       '<input type="date" data-pe-exp="' + escapeHtml(s.schoolCode) + '" value="' + escapeHtml((s.subExpires || s.trialEnds || '').slice(0, 10)) + '" class="w-full min-h-[34px] px-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold" /></div>' +
+                    '<div><label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Direct Sheet Link</label>' +
+                      '<select data-pe-sheet-access="' + escapeHtml(s.schoolCode) + '" class="w-full min-h-[34px] px-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold">' +
+                        '<option value="FALSE" ' + (!s.allowSheetAccess ? 'selected' : '') + '>Private (App Only)</option>' +
+                        '<option value="TRUE" ' + (s.allowSheetAccess ? 'selected' : '') + '>Allow Sheet Link</option>' +
+                      '</select></div>' +
                     '<div class="flex items-center gap-1.5 flex-wrap">' +
                       '<button type="button" data-plat-ext="' + escapeHtml(s.schoolCode) + '" data-plat-days="30" class="plat-ext-btn min-h-[34px] px-2.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[11px] font-semibold text-amber-900">+30d</button>' +
                       '<button type="button" data-plat-ext="' + escapeHtml(s.schoolCode) + '" data-plat-days="365" class="plat-ext-btn min-h-[34px] px-2.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[11px] font-semibold text-emerald-800">+1 Yr</button>' +
@@ -8915,6 +8978,46 @@
               '</div>'
             );
           }).join('');
+        }
+
+        // Pending Term / Session Requests Queue (1-Click Platform Admin Approval)
+        const pendingTermReqs = (d.termRequests || []).filter(function (r) { return String(r.status || '') === 'Pending'; });
+        if (el.platTermRequestsCard) {
+          const showReqCard = pendingTermReqs.length > 0 || (el.platTermApprovedBanner && !el.platTermApprovedBanner.classList.contains('hidden'));
+          el.platTermRequestsCard.classList.toggle('hidden', !showReqCard);
+        }
+        if (el.platTermRequestsCountPill) el.platTermRequestsCountPill.textContent = String(pendingTermReqs.length);
+        if (el.platTermRequestsList) {
+          if (pendingTermReqs.length === 0) {
+            el.platTermRequestsList.innerHTML = '<div class="px-4 py-4 text-center text-xs text-emerald-700 font-medium">No pending Term or Session requests right now.</div>';
+          } else {
+            el.platTermRequestsList.innerHTML = pendingTermReqs.map(function (rq) {
+              const typeBadge = rq.requestType === 'session'
+                ? '<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">New Session</span>'
+                : '<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[10px] font-bold">New Term</span>';
+              return (
+                '<div class="px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-sky-50/30">' +
+                  '<div class="min-w-0">' +
+                    '<div class="flex items-center gap-1.5 flex-wrap">' +
+                      typeBadge +
+                      '<span class="text-xs font-bold text-slate-900">' + escapeHtml(rq.schoolName || rq.schoolCode) + '</span>' +
+                      '<span class="text-[11px] font-mono text-slate-400">(' + escapeHtml(rq.schoolCode) + ')</span>' +
+                    '</div>' +
+                    '<div class="text-[11px] text-slate-600 mt-0.5">' +
+                      '<strong>' + escapeHtml(rq.termName) + '</strong> · Session ' + escapeHtml(rq.session) +
+                      (rq.carryMarksMode === 'carry_sem1' ? ' · Carry Sem-I' : '') +
+                      (rq.clearStudents === 'TRUE' ? ' · Blank Students' : '') +
+                      ' · By ' + escapeHtml(rq.requestedBy || 'Admin') +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="flex items-center gap-1.5 shrink-0">' +
+                    '<button type="button" data-plat-approve-term="' + escapeHtml(rq.requestId) + '" class="plat-approve-term-btn min-h-[30px] px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold shadow-2xs transition">✓ Approve &amp; Create</button>' +
+                    '<button type="button" data-plat-reject-term="' + escapeHtml(rq.requestId) + '" class="plat-reject-term-btn min-h-[30px] px-2.5 rounded-lg bg-white hover:bg-rose-50 border border-rose-200 text-[11px] font-semibold text-rose-600 transition">× Reject</button>' +
+                  '</div>' +
+                '</div>'
+              );
+            }).join('');
+          }
         }
 
         // Needs Attention Queue
@@ -9219,12 +9322,101 @@
             const plEl = el.platSchoolsList.querySelector('[data-pe-plan="' + code + '"]');
             const stEl = el.platSchoolsList.querySelector('[data-pe-status="' + code + '"]');
             const exEl = el.platSchoolsList.querySelector('[data-pe-exp="' + code + '"]');
+            const saEl = el.platSchoolsList.querySelector('[data-pe-sheet-access="' + code + '"]');
             runPlatformSchoolUpdate({
               schoolCode: code,
               plan: plEl ? plEl.value : undefined,
               status: stEl ? stEl.value : undefined,
-              subExpires: exEl ? exEl.value : undefined
-            }, 'Saved subscription changes for ' + code + '!');
+              subExpires: exEl ? exEl.value : undefined,
+              allowSheetAccess: saEl ? saEl.value : undefined
+            }, 'Saved subscription & security settings for ' + code + '!');
+          }
+        });
+      }
+
+      if (el.platTermApprovedDismissBtn) {
+        el.platTermApprovedDismissBtn.addEventListener('click', function () {
+          if (el.platTermApprovedBanner) el.platTermApprovedBanner.classList.add('hidden');
+          renderPlatformConsole();
+        });
+      }
+      if (el.platTermRequestsList) {
+        el.platTermRequestsList.addEventListener('click', async function (e) {
+          const appBtn = e.target.closest('.plat-approve-term-btn');
+          if (appBtn) {
+            const reqId = appBtn.getAttribute('data-plat-approve-term');
+            appBtn.disabled = true; appBtn.textContent = 'Creating Sheet...';
+            showToast('Creating Term workbook in school folder...', 'info');
+            try {
+              const res = await apiPlatformPost('platformApproveTermRequest', {
+                platformUser: state.platform.userName, platformPin: state.platform.pin, requestId: reqId
+              });
+              if (!res || !res.ok) { showToast((res && res.error) || 'Approval failed.', 'error'); return; }
+              state.platform.data = res;
+              if (res.approvedTermRequest && el.platTermApprovedBanner) {
+                const tr = res.approvedTermRequest;
+                if (el.platTermApprovedTitle) el.platTermApprovedTitle.textContent = '✓ Created ' + tr.termName + ' for ' + tr.schoolName + '!';
+                if (el.platTermApprovedDetails) el.platTermApprovedDetails.textContent = 'Session ' + tr.session + ' · ' + (tr.createdCount || 1) + ' workbook(s) created in school Drive folder.';
+                if (el.platTermApprovedWaBtn) {
+                  const cleanPhone = normalizeClientPhone(tr.phone || '');
+                  const msg = 'Assalam-o-Alaikum ' + (tr.requestedBy || 'Sir') + ',\nYour requested exam term *' + tr.termName + '* (Session ' + tr.session + ') for *' + tr.schoolName + '* has been created and activated on ExamSuite.\n\nPlease tap Sync or reload ExamSuite to start entering marks.';
+                  el.platTermApprovedWaBtn.href = (cleanPhone ? ('https://wa.me/' + cleanPhone + '?text=') : 'https://wa.me/?text=') + encodeURIComponent(msg);
+                }
+                el.platTermApprovedBanner.classList.remove('hidden');
+              }
+              renderPlatformConsole();
+              showToast('Approved & created Term workbook!', 'success');
+            } catch (err) {
+              showToast('Network error approving term request.', 'error');
+            } finally {
+              appBtn.disabled = false; appBtn.textContent = '✓ Approve & Create';
+            }
+            return;
+          }
+          const rejBtn = e.target.closest('.plat-reject-term-btn');
+          if (rejBtn) {
+            const reqId = rejBtn.getAttribute('data-plat-reject-term');
+            rejBtn.disabled = true;
+            try {
+              const res = await apiPlatformPost('platformRejectTermRequest', {
+                platformUser: state.platform.userName, platformPin: state.platform.pin, requestId: reqId
+              });
+              if (!res || !res.ok) { showToast((res && res.error) || 'Could not reject request.', 'error'); return; }
+              state.platform.data = res;
+              renderPlatformConsole();
+              showToast('Rejected Term request.', 'info');
+            } catch (err) {
+              showToast('Network error rejecting request.', 'error');
+            } finally {
+              rejBtn.disabled = false;
+            }
+          }
+        });
+      }
+
+      if (el.platOrganizeDriveBtn) {
+        el.platOrganizeDriveBtn.addEventListener('click', async function () {
+          el.platOrganizeDriveBtn.disabled = true;
+          el.platOrganizeDriveBtn.textContent = 'Organizing Drive Folders...';
+          if (el.platOrganizeDriveResult) el.platOrganizeDriveResult.classList.add('hidden');
+          try {
+            const res = await apiPlatformPost('platformOrganizeDrive', {
+              platformUser: state.platform.userName, platformPin: state.platform.pin
+            });
+            if (!res || !res.ok) { showToast((res && res.error) || 'Could not organize Drive folders.', 'error'); return; }
+            state.platform.data = res;
+            renderPlatformConsole();
+            const sum = res.driveOrgSummary || {};
+            if (el.platOrganizeDriveResult) {
+              el.platOrganizeDriveResult.textContent = '✓ Organized ' + (sum.foldersOrganized || 0) + ' school folder(s), filed ' + (sum.schoolFilesMoved || 0) + ' school sheet(s) & moved Platform_Admin files cleanly!';
+              el.platOrganizeDriveResult.classList.remove('hidden');
+            }
+            showToast('Google Drive folders organized!', 'success');
+          } catch (err) {
+            showToast('Network error organizing Drive folders.', 'error');
+          } finally {
+            el.platOrganizeDriveBtn.disabled = false;
+            el.platOrganizeDriveBtn.textContent = '🗂️ Organize Drive Folders Now';
           }
         });
       }
@@ -9375,19 +9567,26 @@
       function syncSchoolSheetLinks() {
         const s = state.session;
         if (!s) return;
-        const examUrl = s.spreadsheetUrl || SPREADSHEET_URL;
-        const hubUrl = s.hubSheetUrl || (s.schoolContext && s.schoolContext.hubSheetUrl) || '';
-        const folderUrl = s.schoolFolderUrl || (s.schoolContext && s.schoolContext.folderUrl) || '';
-        if (el.openGoogleSheetLink) el.openGoogleSheetLink.href = examUrl;
-        if (el.schoolOpenExamSheetLink) el.schoolOpenExamSheetLink.href = examUrl;
+        const allowSheet = Boolean(s.isAdmin && s.spreadsheetUrl);
+        const examUrl = allowSheet ? s.spreadsheetUrl : '';
+        const hubUrl = allowSheet ? (s.hubSheetUrl || (s.schoolContext && s.schoolContext.hubSheetUrl) || '') : '';
+        const folderUrl = allowSheet ? (s.schoolFolderUrl || (s.schoolContext && s.schoolContext.folderUrl) || '') : '';
+        if (el.openGoogleSheetLink) {
+          el.openGoogleSheetLink.href = examUrl || '#';
+          el.openGoogleSheetLink.classList.toggle('hidden', !allowSheet);
+        }
+        if (el.schoolOpenExamSheetLink) {
+          el.schoolOpenExamSheetLink.href = examUrl || '#';
+          el.schoolOpenExamSheetLink.classList.toggle('hidden', !allowSheet);
+        }
         if (el.schoolOpenHubLink) {
-          const showHub = Boolean(hubUrl && hubUrl !== examUrl);
+          const showHub = Boolean(allowSheet && hubUrl && hubUrl !== examUrl);
           el.schoolOpenHubLink.href = hubUrl || '#';
           el.schoolOpenHubLink.classList.toggle('hidden', !showHub);
           el.schoolOpenHubLink.classList.toggle('inline-flex', showHub);
         }
         if (el.schoolOpenFolderLink) {
-          const showFolder = Boolean(folderUrl);
+          const showFolder = Boolean(allowSheet && folderUrl);
           el.schoolOpenFolderLink.href = folderUrl || '#';
           el.schoolOpenFolderLink.classList.toggle('hidden', !showFolder);
           el.schoolOpenFolderLink.classList.toggle('inline-flex', showFolder);
@@ -9405,9 +9604,9 @@
           classTabs: Array.isArray(res.classTabs) && res.classTabs.length ? res.classTabs : DEFAULT_CLASS_TABS.slice(),
           allTeacherNames: Array.isArray(res.allTeacherNames) ? res.allTeacherNames : state.teachers.slice(),
           teacherPhones: (res.teacherPhones && typeof res.teacherPhones === 'object') ? res.teacherPhones : {},
-          spreadsheetUrl: res.spreadsheetUrl || SPREADSHEET_URL,
-          hubSheetUrl: res.hubSheetUrl || (res.schoolContext && res.schoolContext.hubSheetUrl) || '',
-          schoolFolderUrl: res.schoolFolderUrl || (res.schoolContext && res.schoolContext.folderUrl) || '',
+          spreadsheetUrl: res.spreadsheetUrl !== undefined ? res.spreadsheetUrl : (isDemoMode ? SPREADSHEET_URL : ''),
+          hubSheetUrl: res.hubSheetUrl || '',
+          schoolFolderUrl: res.schoolFolderUrl || '',
           activeWorkbookId: res.activeWorkbookId || '',
           schoolContext: res.schoolContext || state.schoolContext || null,
           examRegistry: res.examRegistry || (isDemoMode ? JSON.parse(JSON.stringify(DEMO_EXAM_REGISTRY)) : null),
@@ -10512,20 +10711,20 @@
           const absentBtnClasses = isAbsent ? 'bg-amber-500 text-white border-amber-600 shadow-xs' : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-amber-50 hover:text-amber-800 hover:border-amber-200';
 
           return (
-            '<div data-row-card="' + st.rowNumber + '" class="bg-white rounded-2xl border ' + (errMsg ? 'border-rose-300' : 'border-slate-200/80 hover:border-slate-300/90') + ' px-3.5 py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.025)] transition">' +
-              '<div class="flex items-center justify-between gap-2.5">' +
+            '<div data-row-card="' + st.rowNumber + '" class="bg-white rounded-xl sm:rounded-2xl border ' + (errMsg ? 'border-rose-300' : 'border-slate-200/80 hover:border-slate-300/90') + ' px-2.5 py-1.5 sm:px-3.5 sm:py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.02)] transition">' +
+              '<div class="flex items-center justify-between gap-2 sm:gap-2.5">' +
                 '<div class="min-w-0 flex-1">' +
-                  '<div class="flex items-center gap-2.5">' +
-                    '<span class="inline-flex items-center justify-center min-w-[34px] px-2 py-0.5 rounded-lg bg-slate-100/90 text-slate-600 text-xs font-semibold tabular-nums shrink-0">' + escapeHtml(st.rollNo || '—') + '</span>' +
-                    '<span class="font-semibold text-sm ' + (st.name ? 'text-slate-800' : 'text-slate-400 italic') + ' leading-snug break-words">' + escapeHtml(st.name || '(Blank Name)') + '</span>' +
+                  '<div class="flex items-center gap-2 sm:gap-2.5">' +
+                    '<span class="inline-flex items-center justify-center min-w-[28px] sm:min-w-[34px] px-1.5 sm:px-2 py-0.5 rounded-md sm:rounded-lg bg-slate-100/90 text-slate-600 text-[11px] sm:text-xs font-semibold tabular-nums shrink-0">' + escapeHtml(st.rollNo || '—') + '</span>' +
+                    '<span class="font-semibold text-[13px] sm:text-sm ' + (st.name ? 'text-slate-800' : 'text-slate-400 italic') + ' leading-tight truncate sm:whitespace-normal sm:break-words">' + escapeHtml(st.name || '(Blank Name)') + '</span>' +
                   '</div>' +
-                  '<p data-row-error="' + st.rowNumber + '" class="' + (errMsg ? '' : 'hidden ') + 'text-[11px] font-semibold text-rose-600 mt-1 pl-1">' + escapeHtml(errMsg) + '</p>' +
-                  '<p data-row-scaled="' + st.rowNumber + '" class="' + (scaledText ? '' : 'hidden ') + 'text-[11px] font-medium text-sky-700 mt-0.5 pl-1 tabular-nums">' + escapeHtml(scaledText) + '</p>' +
+                  '<p data-row-error="' + st.rowNumber + '" class="' + (errMsg ? '' : 'hidden ') + 'text-[11px] font-semibold text-rose-600 mt-0.5 pl-1">' + escapeHtml(errMsg) + '</p>' +
+                  '<p data-row-scaled="' + st.rowNumber + '" class="' + (scaledText ? '' : 'hidden ') + 'text-[10px] sm:text-[11px] font-medium text-sky-700 mt-0.5 pl-1 tabular-nums">' + escapeHtml(scaledText) + '</p>' +
                 '</div>' +
-                '<div class="flex items-center gap-2 shrink-0">' +
-                  '<input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-mark-input="' + st.rowNumber + '" value="' + escapeHtml(val) + '" ' + ((isAbsent || isLockedRO) ? 'readonly ' : '') + (isLockedRO ? 'disabled ' : '') + 'placeholder="0–' + escapeHtml(subj.maxMarks) + '" class="mark-input w-[84px] min-h-[44px] px-2 rounded-xl border text-center text-base font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition ' + inputClasses + '" />' +
+                '<div class="flex items-center gap-1.5 sm:gap-2 shrink-0">' +
+                  '<input type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-form-type="other" data-lpignore="true" name="mk_' + st.rowNumber + '" data-mark-input="' + st.rowNumber + '" value="' + escapeHtml(val) + '" ' + ((isAbsent || isLockedRO) ? 'readonly ' : '') + (isLockedRO ? 'disabled ' : '') + 'placeholder="0–' + escapeHtml(subj.maxMarks) + '" class="mark-input w-[76px] sm:w-[84px] min-h-[38px] sm:min-h-[44px] px-1.5 sm:px-2 rounded-lg sm:rounded-xl border text-center text-sm sm:text-base font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-indigo-500 transition ' + inputClasses + '" />' +
                   (!isSem1
-                    ? '<button type="button" data-absent-btn="' + st.rowNumber + '" ' + (isLockedRO ? 'disabled ' : '') + 'aria-pressed="' + isAbsent + '" class="absent-btn w-[52px] min-h-[44px] rounded-xl border text-xs font-bold flex flex-col items-center justify-center leading-none transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed ' + absentBtnClasses + '"><span>A</span><span class="text-[9px] font-semibold opacity-75 mt-0.5">' + (isAbsent ? 'ABS' : 'Abs') + '</span></button>'
+                    ? '<button type="button" tabindex="-1" data-absent-btn="' + st.rowNumber + '" ' + (isLockedRO ? 'disabled ' : '') + 'aria-pressed="' + isAbsent + '" class="absent-btn w-[42px] sm:w-[52px] min-h-[38px] sm:min-h-[44px] rounded-lg sm:rounded-xl border text-xs font-bold flex flex-col items-center justify-center leading-none transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed ' + absentBtnClasses + '"><span>A</span><span class="hidden sm:inline text-[9px] font-semibold opacity-75 mt-0.5">' + (isAbsent ? 'ABS' : 'Abs') + '</span></button>'
                     : '') +
                 '</div>' +
               '</div>' +
@@ -10548,10 +10747,11 @@
         const isAbsent = !active.isSem1Mode && val.toUpperCase() === 'A';
         const errMsg = state.validationErrors[rowNumber] || '';
 
-        card.className = 'bg-white rounded-2xl border ' + (errMsg ? 'border-rose-300' : 'border-slate-200/80 hover:border-slate-300/90') + ' px-3.5 py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.025)] transition';
+        const isFocused = document.activeElement === input;
+        card.className = (isFocused ? 'bg-indigo-50/50 border-indigo-300 ' : (errMsg ? 'bg-white border-rose-300 ' : 'bg-white border-slate-200/80 hover:border-slate-300/90 ')) + 'rounded-xl sm:rounded-2xl border px-2.5 py-1.5 sm:px-3.5 sm:py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.02)] transition';
         input.readOnly = isAbsent;
         if (input.value !== val) input.value = val;
-        input.className = 'mark-input w-[84px] min-h-[44px] px-2 rounded-xl border text-center text-base font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition ' +
+        input.className = 'mark-input w-[76px] sm:w-[84px] min-h-[38px] sm:min-h-[44px] px-1.5 sm:px-2 rounded-lg sm:rounded-xl border text-center text-sm sm:text-base font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-indigo-500 transition ' +
           (isAbsent ? 'border-amber-300 bg-amber-50 text-amber-800'
             : errMsg ? 'border-rose-500 bg-rose-50 text-rose-800 ring-1 ring-rose-400'
             : val !== '' ? 'border-emerald-300 bg-emerald-50/40 text-slate-900'
@@ -10559,9 +10759,9 @@
 
         if (absBtn) {
           absBtn.setAttribute('aria-pressed', String(isAbsent));
-          absBtn.className = 'absent-btn w-[52px] min-h-[44px] rounded-xl border text-xs font-bold flex flex-col items-center justify-center leading-none transition active:scale-95 ' +
+          absBtn.className = 'absent-btn w-[42px] sm:w-[52px] min-h-[38px] sm:min-h-[44px] rounded-lg sm:rounded-xl border text-xs font-bold flex flex-col items-center justify-center leading-none transition active:scale-95 ' +
             (isAbsent ? 'bg-amber-500 text-white border-amber-600 shadow-xs' : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-amber-50 hover:text-amber-800 hover:border-amber-200');
-          absBtn.innerHTML = '<span>A</span><span class="text-[9px] font-semibold opacity-75 mt-0.5">' + (isAbsent ? 'ABS' : 'Abs') + '</span>';
+          absBtn.innerHTML = '<span>A</span><span class="hidden sm:inline text-[9px] font-semibold opacity-75 mt-0.5">' + (isAbsent ? 'ABS' : 'Abs') + '</span>';
         }
 
         errEl.textContent = errMsg;
@@ -10596,6 +10796,7 @@
         const isLockedRO = Boolean(active && active.cls && (active.cls.resultLocked || ((active.cls.entriesLocked || active.cls.isLocked) && !isExamManagerSession())));
         const summary = computeEntrySummary();
         el.statEntered.textContent = summary.entered + '/' + summary.total;
+        if (el.statEnteredCompact) el.statEnteredCompact.textContent = summary.entered + '/' + summary.total;
         el.statAbsent.textContent = String(summary.absent);
         el.filterMissingCount.textContent = '(' + summary.blank + ')';
         if (el.marksProgressFill) {
@@ -10680,14 +10881,79 @@
         updateEntryStatsAndFooter();
       });
 
+      // Mobile Keyboard Focus Mode: hides fixed bottom Submit bar while typing & keeps 4-5 rows comfortably visible!
+      let marksTypingBlurTimer = null;
+      function setMarksMobileTypingMode(isTyping) {
+        const isMobile = window.innerWidth < 640;
+        if (el.marksSubmitFooter && !state.editStudentsMode) {
+          el.marksSubmitFooter.classList.toggle('hidden', Boolean(isTyping && isMobile));
+        }
+        if (el.marksKeyboardDoneBtn) {
+          el.marksKeyboardDoneBtn.classList.toggle('hidden', !(isTyping && isMobile));
+        }
+      }
+      if (el.marksKeyboardDoneBtn) {
+        el.marksKeyboardDoneBtn.addEventListener('click', function () {
+          if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          setMarksMobileTypingMode(false);
+        });
+      }
+      el.studentListContainer.addEventListener('focusin', function (e) {
+        const input = e.target.closest('.mark-input');
+        if (!input) return;
+        if (marksTypingBlurTimer) { clearTimeout(marksTypingBlurTimer); marksTypingBlurTimer = null; }
+        const rowNum = parseInt(input.getAttribute('data-mark-input'), 10);
+        if (!isNaN(rowNum)) updateRowVisual(rowNum);
+        setMarksMobileTypingMode(true);
+        const card = input.closest('[data-row-card]');
+        if (card && window.innerWidth < 640) {
+          setTimeout(function () {
+            try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) {}
+          }, 120);
+        }
+      });
+      el.studentListContainer.addEventListener('focusout', function (e) {
+        const input = e.target.closest('.mark-input');
+        if (!input) return;
+        const rowNum = parseInt(input.getAttribute('data-mark-input'), 10);
+        marksTypingBlurTimer = setTimeout(function () {
+          if (!isNaN(rowNum)) updateRowVisual(rowNum);
+          const stillInMarks = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('mark-input');
+          if (!stillInMarks) setMarksMobileTypingMode(false);
+        }, 120);
+      });
+
+      function focusNextEditableMarkInput(currentRowNum) {
+        const inputs = Array.prototype.slice.call(el.studentListContainer.querySelectorAll('.mark-input:not([readonly]):not([disabled])'));
+        const curEl = el.studentListContainer.querySelector('[data-mark-input="' + currentRowNum + '"]');
+        let nextInput = null;
+        if (curEl) {
+          const allInputs = Array.prototype.slice.call(el.studentListContainer.querySelectorAll('.mark-input'));
+          const startPos = allInputs.indexOf(curEl);
+          for (let i = startPos + 1; i < allInputs.length; i++) {
+            if (!allInputs[i].readOnly && !allInputs[i].disabled) { nextInput = allInputs[i]; break; }
+          }
+        } else if (inputs.length > 0) {
+          nextInput = inputs[0];
+        }
+        if (nextInput) {
+          nextInput.focus();
+          try { nextInput.select(); } catch (e) {}
+          return true;
+        }
+        return false;
+      }
+
       el.studentListContainer.addEventListener('keydown', function (e) {
         if (e.key !== 'Enter') return;
         const input = e.target.closest('.mark-input');
         if (!input) return;
         e.preventDefault();
-        const inputs = Array.prototype.slice.call(el.studentListContainer.querySelectorAll('.mark-input:not([readonly])'));
-        const idx = inputs.indexOf(input);
-        if (idx !== -1 && idx + 1 < inputs.length) { inputs[idx + 1].focus(); inputs[idx + 1].select(); } else input.blur();
+        const rowNum = parseInt(input.getAttribute('data-mark-input'), 10);
+        if (!focusNextEditableMarkInput(rowNum)) {
+          input.blur();
+          setMarksMobileTypingMode(false);
+        }
       });
 
       el.studentListContainer.addEventListener('change', function (e) {
@@ -10809,6 +11075,8 @@
           if (inp) inp.focus();
         } else {
           state.workingMarks[rowNum] = 'A'; delete state.validationErrors[rowNum]; updateRowVisual(rowNum);
+          // Rapid-entry flow: auto-advance focus to next student after marking Absent
+          focusNextEditableMarkInput(rowNum);
         }
         persistWorkingDraft(); updateEntryStatsAndFooter();
       });
@@ -11727,7 +11995,7 @@
                     '</div>' +
                   '</div>' +
                   '<div class="flex items-center gap-1.5 shrink-0">' +
-                    (isAdm && t.url ? '<a href="' + escapeHtml(t.url) + '" target="_blank" rel="noopener noreferrer" class="min-h-[28px] px-2.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-600 inline-flex items-center">Sheet ↗</a>' : '') +
+                    (isAdm && state.session.spreadsheetUrl && t.url ? '<a href="' + escapeHtml(t.url) + '" target="_blank" rel="noopener noreferrer" class="min-h-[28px] px-2.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-600 inline-flex items-center">Sheet ↗</a>' : '') +
                     (isAdm && !isActive ? '<button type="button" data-term-action="switch" data-term-id="' + escapeHtml(t.workbookId) + '" class="term-row-btn min-h-[28px] px-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold transition">Switch Active</button>' : '') +
                     (isAdm && !isActive && t.status !== 'Archived' ? '<button type="button" data-term-action="archive" data-term-id="' + escapeHtml(t.workbookId) + '" class="term-row-btn min-h-[28px] px-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-600 transition">Archive</button>' : '') +
                     (isAdm && !isActive && !t.isMaster ? '<button type="button" data-term-action="removeEntry" data-term-id="' + escapeHtml(t.workbookId) + '" title="Remove from list (Google Drive file stays safe)" class="term-row-btn w-7 h-7 rounded-lg bg-white hover:bg-rose-50 border border-slate-200 text-slate-400 hover:text-rose-600 text-xs font-bold transition">×</button>' : '') +
@@ -11735,6 +12003,32 @@
                 '</div>'
               );
             }).join('');
+          }
+        }
+
+        if (el.termPendingRequestsBox) {
+          const pendReqs = Array.isArray(reg.pendingRequests) ? reg.pendingRequests : [];
+          if (pendReqs.length === 0) {
+            el.termPendingRequestsBox.classList.add('hidden');
+            el.termPendingRequestsBox.innerHTML = '';
+          } else {
+            const supWa = normalizeClientPhone((state.session.schoolContext && state.session.schoolContext.supportWhatsApp) || '');
+            el.termPendingRequestsBox.classList.remove('hidden');
+            el.termPendingRequestsBox.innerHTML =
+              '<div class="text-[11px] font-bold uppercase tracking-wider text-amber-800">⏳ Pending Platform Admin Approval (' + pendReqs.length + ')</div>' +
+              pendReqs.map(function (rq) {
+                const waText = 'Assalam-o-Alaikum, we requested a new ' + (rq.requestType === 'session' ? 'Session' : 'Exam Term') + ' "' + rq.termName + '" (' + rq.session + ') for ' + (rq.schoolName || rq.schoolCode) + ' (' + rq.schoolCode + ') on ExamSuite. Please approve in Platform Console.';
+                const waHref = (supWa ? ('https://wa.me/' + supWa + '?text=') : 'https://wa.me/?text=') + encodeURIComponent(waText);
+                return (
+                  '<div class="flex flex-wrap items-center justify-between gap-2 bg-white/80 rounded-lg border border-amber-200/80 px-3 py-2">' +
+                    '<div class="min-w-0">' +
+                      '<div class="text-xs font-bold text-slate-900">' + escapeHtml(rq.termName) + ' <span class="text-slate-500 font-normal">· ' + escapeHtml(rq.session) + '</span></div>' +
+                      '<div class="text-[11px] text-amber-800">Requested by ' + escapeHtml(rq.requestedBy || 'Admin') + ' · Awaiting 1-click creation</div>' +
+                    '</div>' +
+                    '<a href="' + waHref + '" target="_blank" rel="noopener noreferrer" class="min-h-[28px] px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold inline-flex items-center shrink-0">Notify on WhatsApp</a>' +
+                  '</div>'
+                );
+              }).join('');
           }
         }
 
@@ -11845,7 +12139,7 @@
             return;
           }
           el.createTermWorkbookBtn.disabled = true;
-          el.createTermWorkbookBtn.textContent = 'Creating Workbook...';
+          el.createTermWorkbookBtn.textContent = 'Sending Request...';
           try {
             const res = await apiCreateTermWorkbook({
               teacherName: state.session.teacherName, pin: state.session.pin,
@@ -11854,18 +12148,24 @@
               clearStudents: clearStudents, setAsActive: setAsActive
             });
             if (!res || !res.ok) {
-              if (el.examTermsError) { el.examTermsError.textContent = (res && res.error) || 'Could not create term workbook.'; el.examTermsError.classList.remove('hidden'); }
+              if (el.examTermsError) { el.examTermsError.textContent = (res && res.error) || 'Could not submit term request.'; el.examTermsError.classList.remove('hidden'); }
               return;
             }
             if (el.newTermName) el.newTermName.value = '';
+            if (res.pendingRequest) {
+              if (res.examRegistry) state.session.examRegistry = res.examRegistry;
+              renderExamRegistryUI();
+              showToast('Request sent to Platform Admin for 1-click approval!', 'success');
+              return;
+            }
             applyWorkbookSwitchPayload(res);
             const carried = res.created && res.created.carryStats && res.created.carryStats.carriedStudents;
             showToast('Created "' + termName + '" (' + session + ')' + (carried ? (' · carried ' + carried + ' Spring totals!') : ' with blank marks!'), 'success');
           } catch (err) {
-            if (el.examTermsError) { el.examTermsError.textContent = 'Network error while creating workbook.'; el.examTermsError.classList.remove('hidden'); }
+            if (el.examTermsError) { el.examTermsError.textContent = 'Network error while sending request.'; el.examTermsError.classList.remove('hidden'); }
           } finally {
             el.createTermWorkbookBtn.disabled = false;
-            el.createTermWorkbookBtn.textContent = '+ Create Term Workbook';
+            el.createTermWorkbookBtn.textContent = 'Send Term Request';
           }
         });
       }
@@ -11888,7 +12188,7 @@
             return;
           }
           el.bootstrapSessionBtn.disabled = true;
-          el.bootstrapSessionBtn.textContent = 'Creating ' + terms.length + ' Workbooks...';
+          el.bootstrapSessionBtn.textContent = 'Sending Request...';
           try {
             const res = await apiBootstrapSession({
               teacherName: state.session.teacherName, pin: state.session.pin,
@@ -11896,16 +12196,22 @@
               clearStudents: clearStudents, setFirstActive: true
             });
             if (!res || !res.ok) {
-              if (el.examTermsError) { el.examTermsError.textContent = (res && res.error) || 'Could not bootstrap new session.'; el.examTermsError.classList.remove('hidden'); }
+              if (el.examTermsError) { el.examTermsError.textContent = (res && res.error) || 'Could not submit session request.'; el.examTermsError.classList.remove('hidden'); }
+              return;
+            }
+            if (res.pendingRequest) {
+              if (res.examRegistry) state.session.examRegistry = res.examRegistry;
+              renderExamRegistryUI();
+              showToast('New Session request sent to Platform Admin for 1-click approval!', 'success');
               return;
             }
             applyWorkbookSwitchPayload(res);
             showToast('Auto-created ' + (res.createdCount || terms.length) + ' blank term workbooks for Session ' + session + '!', 'success');
           } catch (err) {
-            if (el.examTermsError) { el.examTermsError.textContent = 'Network error while creating session workbooks.'; el.examTermsError.classList.remove('hidden'); }
+            if (el.examTermsError) { el.examTermsError.textContent = 'Network error while sending session request.'; el.examTermsError.classList.remove('hidden'); }
           } finally {
             el.bootstrapSessionBtn.disabled = false;
-            el.bootstrapSessionBtn.textContent = '⚡ Auto-Create Session Workbooks';
+            el.bootstrapSessionBtn.textContent = '⚡ Send Session Request';
           }
         });
       }
