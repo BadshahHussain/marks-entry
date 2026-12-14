@@ -460,6 +460,7 @@
             <p id="platHeaderUser" class="text-[11px] text-slate-400 mt-0.5">Super Admin</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
+            <a id="platRootFolderLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden min-h-[34px] px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-semibold text-slate-100 items-center transition">Drive Folder ↗</a>
             <a id="platMasterSheetLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex min-h-[34px] px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-semibold text-slate-100 items-center transition">Master Sheet ↗</a>
             <button id="platRefreshBtn" type="button" class="min-h-[34px] px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-semibold text-white transition">Sync</button>
             <button id="platLogoutBtn" type="button" class="min-h-[34px] px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-xs font-semibold text-rose-200 transition">Sign Out</button>
@@ -1820,9 +1821,17 @@
                 <div class="text-xs text-slate-500 leading-snug mt-0.5">Pre-create &amp; color-code all structured tabs (DateSheet, Rooms, Duties, Syllabus, Result Summary, Logs) without touching existing student data.</div>
               </div>
             </div>
-            <a href="https://docs.google.com/spreadsheets/d/1YdnLeWDBV7Ql13JW1qnPYzZZ6gpj9vu76ULrAki8TNo/edit" target="_blank" rel="noopener noreferrer" class="min-h-[38px] px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shrink-0 transition">
-              <span>Open Google Sheet ↗</span>
-            </a>
+            <div class="flex items-center gap-2 flex-wrap shrink-0">
+              <a id="schoolOpenExamSheetLink" href="#" target="_blank" rel="noopener noreferrer" class="min-h-[38px] px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shrink-0 transition">
+                <span>Open Exam Sheet ↗</span>
+              </a>
+              <a id="schoolOpenHubLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden min-h-[38px] px-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-700 text-xs font-semibold items-center justify-center gap-1.5 shrink-0 transition">
+                <span>Open School Hub ↗</span>
+              </a>
+              <a id="schoolOpenFolderLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden min-h-[38px] px-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-600 text-xs font-semibold items-center justify-center gap-1.5 shrink-0 transition">
+                <span>Drive Folder ↗</span>
+              </a>
+            </div>
           </div>
           <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
             <button id="schoolInitDbBtn" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-indigo-800 text-xs font-semibold transition disabled:opacity-50">⚡ Setup / Verify All Sheet Tabs</button>
@@ -3259,6 +3268,7 @@
         platLoginSpinner: document.getElementById('platLoginSpinner'),
         screenPlatformConsole: document.getElementById('screen-platform-console'),
         platHeaderUser: document.getElementById('platHeaderUser'),
+        platRootFolderLink: document.getElementById('platRootFolderLink'),
         platMasterSheetLink: document.getElementById('platMasterSheetLink'),
         platRefreshBtn: document.getElementById('platRefreshBtn'),
         platLogoutBtn: document.getElementById('platLogoutBtn'),
@@ -3447,6 +3457,9 @@
         openManageClassesBtn: document.getElementById('openManageClassesBtn'),
         openBulkMaxMarksBtn: document.getElementById('openBulkMaxMarksBtn'),
         openGoogleSheetLink: document.getElementById('openGoogleSheetLink'),
+        schoolOpenExamSheetLink: document.getElementById('schoolOpenExamSheetLink'),
+        schoolOpenHubLink: document.getElementById('schoolOpenHubLink'),
+        schoolOpenFolderLink: document.getElementById('schoolOpenFolderLink'),
         classFilterBox: document.getElementById('classFilterBox'),
         classFilterCount: document.getElementById('classFilterCount'),
         classFilterTabs: document.getElementById('classFilterTabs'),
@@ -8815,7 +8828,13 @@
                     ? '<button type="button" data-plat-approve="' + escapeHtml(s.schoolCode) + '" class="plat-approve-btn min-h-[32px] px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold shadow-2xs transition">✓ Approve &amp; Create Sheet</button>' +
                       '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="min-h-[32px] px-2.5 rounded-lg bg-white hover:bg-emerald-50 border border-slate-200 text-[11px] font-semibold text-emerald-700 inline-flex items-center">WhatsApp</a>' +
                       '<button type="button" data-plat-reject="' + escapeHtml(s.schoolCode) + '" class="plat-reject-btn min-h-[32px] px-2.5 rounded-lg bg-white hover:bg-rose-50 border border-rose-200 text-[11px] font-semibold text-rose-600 transition">× Reject</button>'
-                    : '<a href="' + escapeHtml(s.spreadsheetUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="min-h-[30px] px-2.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-700 inline-flex items-center">Sheet ↗</a>' +
+                    : (s.isTwoSheet && s.hubSheetUrl
+                        ? '<a href="' + escapeHtml(s.spreadsheetUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="min-h-[30px] px-2.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-700 inline-flex items-center">Exam Sheet ↗</a>' +
+                          '<a href="' + escapeHtml(s.hubSheetUrl) + '" target="_blank" rel="noopener noreferrer" class="min-h-[30px] px-2.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700 inline-flex items-center">Hub ↗</a>'
+                        : '<a href="' + escapeHtml(s.spreadsheetUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="min-h-[30px] px-2.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-700 inline-flex items-center">Sheet ↗</a>') +
+                      (s.folderUrl
+                        ? '<a href="' + escapeHtml(s.folderUrl) + '" target="_blank" rel="noopener noreferrer" class="min-h-[30px] px-2.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-600 inline-flex items-center">Folder ↗</a>'
+                        : '') +
                       '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="min-h-[30px] px-2.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[11px] font-semibold text-emerald-800 inline-flex items-center">WhatsApp</a>' +
                       '<button type="button" data-plat-open-school="' + escapeHtml(s.schoolCode) + '" class="plat-open-school-btn min-h-[30px] px-2.5 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200 text-[11px] font-semibold text-indigo-700 transition">Login ↗</button>' +
                       '<button type="button" data-plat-manage="' + escapeHtml(s.schoolCode) + '" class="plat-manage-btn min-h-[30px] px-2.5 rounded-lg text-[11px] font-semibold border transition ' + (isExp ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white hover:bg-slate-100 border-slate-200 text-slate-700') + '">' + (isExp ? 'Close' : 'Manage') + '</button>') +
@@ -8855,6 +8874,16 @@
         const k = d.kpis || {};
         if (el.platHeaderUser) el.platHeaderUser.textContent = (d.platformUser ? d.platformUser.userName : 'Platform Admin') + ' · Super Admin';
         if (el.platMasterSheetLink && d.masterSheetUrl) el.platMasterSheetLink.href = d.masterSheetUrl;
+        if (el.platRootFolderLink) {
+          if (d.rootFolderUrl) {
+            el.platRootFolderLink.href = d.rootFolderUrl;
+            el.platRootFolderLink.classList.remove('hidden');
+            el.platRootFolderLink.classList.add('sm:inline-flex');
+          } else {
+            el.platRootFolderLink.classList.add('hidden');
+            el.platRootFolderLink.classList.remove('sm:inline-flex');
+          }
+        }
         if (el.platTabSchoolsCount) el.platTabSchoolsCount.textContent = String(k.totalSchools || 0);
 
         // KPIs
@@ -9343,6 +9372,28 @@
       el.togglePinVisibilityBtn.addEventListener('click', function () { el.pinInput.type = el.pinInput.type === 'password' ? 'text' : 'password'; });
       el.retryTeachersBtn.addEventListener('click', loadTeachersList);
 
+      function syncSchoolSheetLinks() {
+        const s = state.session;
+        if (!s) return;
+        const examUrl = s.spreadsheetUrl || SPREADSHEET_URL;
+        const hubUrl = s.hubSheetUrl || (s.schoolContext && s.schoolContext.hubSheetUrl) || '';
+        const folderUrl = s.schoolFolderUrl || (s.schoolContext && s.schoolContext.folderUrl) || '';
+        if (el.openGoogleSheetLink) el.openGoogleSheetLink.href = examUrl;
+        if (el.schoolOpenExamSheetLink) el.schoolOpenExamSheetLink.href = examUrl;
+        if (el.schoolOpenHubLink) {
+          const showHub = Boolean(hubUrl && hubUrl !== examUrl);
+          el.schoolOpenHubLink.href = hubUrl || '#';
+          el.schoolOpenHubLink.classList.toggle('hidden', !showHub);
+          el.schoolOpenHubLink.classList.toggle('inline-flex', showHub);
+        }
+        if (el.schoolOpenFolderLink) {
+          const showFolder = Boolean(folderUrl);
+          el.schoolOpenFolderLink.href = folderUrl || '#';
+          el.schoolOpenFolderLink.classList.toggle('hidden', !showFolder);
+          el.schoolOpenFolderLink.classList.toggle('inline-flex', showFolder);
+        }
+      }
+
       function applyLoginResponse(res, pin) {
         const isAdmin = Boolean(res.isAdmin);
         const isExamManager = Boolean(res.isExamManager || isAdmin || res.role === 'Exam Incharge');
@@ -9355,6 +9406,8 @@
           allTeacherNames: Array.isArray(res.allTeacherNames) ? res.allTeacherNames : state.teachers.slice(),
           teacherPhones: (res.teacherPhones && typeof res.teacherPhones === 'object') ? res.teacherPhones : {},
           spreadsheetUrl: res.spreadsheetUrl || SPREADSHEET_URL,
+          hubSheetUrl: res.hubSheetUrl || (res.schoolContext && res.schoolContext.hubSheetUrl) || '',
+          schoolFolderUrl: res.schoolFolderUrl || (res.schoolContext && res.schoolContext.folderUrl) || '',
           activeWorkbookId: res.activeWorkbookId || '',
           schoolContext: res.schoolContext || state.schoolContext || null,
           examRegistry: res.examRegistry || (isDemoMode ? JSON.parse(JSON.stringify(DEMO_EXAM_REGISTRY)) : null),
@@ -9365,7 +9418,7 @@
           if (state.session.schoolContext.schoolCode) setActiveSchoolCode(state.session.schoolContext.schoolCode);
         }
         if (typeof renderSchoolSubscriptionUI === 'function') renderSchoolSubscriptionUI();
-        if (state.session.spreadsheetUrl && el.openGoogleSheetLink) el.openGoogleSheetLink.href = state.session.spreadsheetUrl;
+        syncSchoolSheetLinks();
         state.selectedClassFilter = 'ALL';
         if (res.sync && typeof recordSyncBaseline === 'function') recordSyncBaseline(res.sync);
         if (typeof startSyncWatcher === 'function') startSyncWatcher();
@@ -9412,6 +9465,7 @@
 
         el.adminControlsBar.classList.toggle('hidden', !isExamManagerSession());
         if (el.openGoogleSheetLink) el.openGoogleSheetLink.classList.toggle('hidden', !state.session.isAdmin);
+        syncSchoolSheetLinks();
         if (isExamManagerSession()) {
           el.dashHeading.textContent = 'Marks & Results';
           el.dashSubheading.textContent = 'Tap any subject to enter marks, or use Classes & Reports for full exam controls';
@@ -11718,7 +11772,7 @@
         if (res.activeWorkbookId) state.session.activeWorkbookId = res.activeWorkbookId;
         if (res.spreadsheetUrl) {
           state.session.spreadsheetUrl = res.spreadsheetUrl;
-          if (el.openGoogleSheetLink) el.openGoogleSheetLink.href = res.spreadsheetUrl;
+          syncSchoolSheetLinks();
         }
         if (res.basicData) state.session.basicData = res.basicData;
         if (res.examTitle) state.session.examTitle = res.examTitle;
