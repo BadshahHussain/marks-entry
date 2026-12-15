@@ -73,6 +73,16 @@
     ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.65); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    button:focus:not(:focus-visible),
+    a:focus:not(:focus-visible),
+    [role="button"]:focus:not(:focus-visible) {
+      outline: none;
+    }
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #6366f1;
+      outline-offset: 2px;
+    }
     .bottom-nav-pad { padding-bottom: calc(5.75rem + env(safe-area-inset-bottom)) !important; }
     @media (min-width: 768px) {
       .bottom-nav-pad { padding-bottom: 3rem !important; }
@@ -313,7 +323,7 @@
               <div class="flex flex-wrap items-center gap-4 pt-0.5 text-xs text-slate-600">
                 <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
                   <input id="regTwoSemRadio" type="radio" name="regTermFmt" value="two" checked class="accent-indigo-600" />
-                  <span class="font-medium">Two-Term (Spring 45% + Autumn 55%)</span>
+                  <span class="font-medium">Two-Term (Spring 45% + Fall 55%)</span>
                 </label>
                 <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
                   <input id="regOneSemRadio" type="radio" name="regTermFmt" value="one" class="accent-indigo-600" />
@@ -769,42 +779,36 @@
               <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </button>
 
-            <div id="accountMenuDropdown" class="hidden absolute right-0 top-full mt-2 w-60 rounded-2xl bg-white border border-slate-200/90 shadow-xl py-2 z-40 animate-fade-up">
-              <div class="px-3.5 py-2 border-b border-slate-100">
+            <div id="accountMenuDropdown" class="hidden absolute right-0 top-full mt-2 w-56 rounded-2xl bg-white border border-slate-200/90 shadow-lg py-1.5 z-40 animate-fade-up">
+              <div class="px-3.5 py-2.5 border-b border-slate-100">
                 <div id="accountMenuFullName" class="text-xs font-bold text-slate-900 break-words leading-snug">User</div>
                 <div class="mt-1">
                   <span id="dashRoleBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700">Teacher</span>
                 </div>
               </div>
               <div class="py-1">
-                <button id="toggleSoundAlertBtn" type="button" class="w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center justify-between gap-2 transition">
+                <button id="openAlertsSettingsBtn" type="button" class="w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center justify-between gap-2 transition">
                   <span class="flex items-center gap-2.5">
-                    <svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-                    <span>Alert Sound</span>
+                    <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                    <span>Alerts &amp; Sound</span>
                   </span>
-                  <span id="toggleSoundAlertBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">ON</span>
-                </button>
-                <button id="enableOsNotifBtn" type="button" class="hidden w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-indigo-50/70 hover:text-indigo-800 flex items-center justify-between gap-2 transition">
-                  <span class="flex items-center gap-2.5">
-                    <svg class="w-4 h-4 text-sky-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                    <span id="enableOsNotifLabel">Enable Phone Alerts</span>
+                  <span id="accountAlertsSummaryBadge" class="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-500">
+                    <span id="accountAlertsSummaryDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    <span id="accountAlertsSummaryText">ON</span>
                   </span>
-                  <span id="enableOsNotifBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200">OFF</span>
                 </button>
-                <button id="sendTestPushBtn" type="button" class="hidden w-full px-3.5 py-2 text-left text-xs font-medium text-emerald-700 hover:bg-emerald-50/70 flex items-center gap-2.5 transition">
-                  <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                  <span>Send Test Push Alert</span>
+                <button id="dashInstallAppBtn" type="button" class="hidden w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2.5 transition">
+                  <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                  <span>Install App</span>
                 </button>
-                <button id="dashInstallAppBtn" type="button" class="hidden w-full px-3.5 py-2 text-left text-xs font-medium text-indigo-700 hover:bg-indigo-50/80 flex items-center gap-2.5 transition">
-                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                  <span>Install App on Device</span>
-                </button>
-                <a id="openGoogleSheetLink" href="https://docs.google.com/spreadsheets/d/1YdnLeWDBV7Ql13JW1qnPYzZZ6gpj9vu76ULrAki8TNo/edit" target="_blank" rel="noopener noreferrer" class="hidden w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-emerald-50/70 hover:text-emerald-800 flex items-center gap-2.5 transition">
-                  <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <a id="openGoogleSheetLink" href="https://docs.google.com/spreadsheets/d/1YdnLeWDBV7Ql13JW1qnPYzZZ6gpj9vu76ULrAki8TNo/edit" target="_blank" rel="noopener noreferrer" class="hidden w-full px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2.5 transition">
+                  <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                   <span>Open Google Sheet ↗</span>
                 </a>
-                <button id="logoutBtn" type="button" class="w-full px-3.5 py-2 text-left text-xs font-medium text-rose-600 hover:bg-rose-50 flex items-center gap-2.5 transition">
-                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+              </div>
+              <div class="border-t border-slate-100 pt-1">
+                <button id="logoutBtn" type="button" class="w-full px-3.5 py-2 text-left text-xs font-medium text-rose-600 hover:bg-rose-50/70 flex items-center gap-2.5 transition">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
                   <span>Sign Out</span>
                 </button>
               </div>
@@ -1128,7 +1132,7 @@
           <div class="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto no-scrollbar shrink-0">
             <div id="classesFilterTabs" class="flex items-center gap-1.5 whitespace-nowrap">
               <button type="button" data-classes-filter="ALL" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">All</button>
-              <button type="button" data-classes-filter="TWO_SEM" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 transition">Spring + Autumn</button>
+              <button type="button" data-classes-filter="TWO_SEM" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 transition">Spring + Fall</button>
               <button type="button" data-classes-filter="ONE_SEM" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 transition">Single Term</button>
               <button type="button" data-classes-filter="PRIMARY" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 transition">Primary</button>
             </div>
@@ -1232,8 +1236,8 @@
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
                 </div>
                 <div class="min-w-0">
-                  <div class="font-semibold text-sm text-slate-900">Upgrade to Spring + Autumn</div>
-                  <div class="text-xs text-slate-500 mt-0.5">Add Spring (45%) &amp; Autumn (55%) weighted columns without losing marks</div>
+                  <div class="font-semibold text-sm text-slate-900">Upgrade to Spring + Fall</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Add Spring (45%) &amp; Fall (55%) weighted columns without losing marks</div>
                 </div>
               </button>
             </div>
@@ -1442,7 +1446,7 @@
               </div>
               <div>
                 <h3 class="text-sm font-bold text-slate-900">Student DMCs (2-Up A4 PDF)</h3>
-                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Official Detailed Marks Certificates formatted 2 per A4 sheet with Father Name, subject scaling, Spring/Autumn totals, grade, rank, dashed cut line &amp; signature lines.</p>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Official Detailed Marks Certificates formatted 2 per A4 sheet with Father Name, subject scaling, Spring/Fall totals, grade, rank, dashed cut line &amp; signature lines.</p>
               </div>
               <div>
                 <label for="repDmcStudentSelect" class="block text-[11px] font-semibold text-slate-500 mb-1">Scope</label>
@@ -1563,47 +1567,52 @@
     <!-- TAB 4: EXAM POLICY (FULL DEDICATED PAGE — ADMIN/HM)       -->
     <!-- ========================================================= -->
     <section id="screen-exam-policy" class="hidden flex-1 flex flex-col">
-      <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-4 bottom-nav-pad">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="min-w-0">
-            <h2 id="examPolicyHeading" class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-snug">Exams Management</h2>
-            <p class="text-xs text-slate-500 mt-0.5 leading-snug">DateSheet, Exam Rooms, Duty Roster, Syllabus, Terms &amp; Locks</p>
-          </div>
+      <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-3.5 sm:pt-5 space-y-3.5 bottom-nav-pad">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="examPolicyHeading" class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-snug">Exams</h2>
         </div>
-        <div id="examPolicySettingsSubtabs" class="flex items-center gap-1 border-b border-slate-200/80 overflow-x-auto no-scrollbar">
-          <button type="button" data-exams-jump="datesheet" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
+        <div id="examPolicySettingsSubtabs" class="flex items-center gap-0.5 border-b border-slate-200/80 overflow-x-auto no-scrollbar">
+          <button type="button" data-exams-jump="datesheet" class="px-3 py-2 text-xs font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
             <span>DateSheet</span>
-            <span id="policyDsCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 tabular-nums">0</span>
+            <span id="policyDsCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500 tabular-nums">0</span>
           </button>
-          <button type="button" data-exams-jump="rooms" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
-            <span>Exam Rooms</span>
-            <span id="policyRoomsCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 tabular-nums">0</span>
+          <button type="button" data-exams-jump="rooms" class="px-3 py-2 text-xs font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
+            <span>Rooms</span>
+            <span id="policyRoomsCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500 tabular-nums">0</span>
           </button>
-          <button type="button" data-exams-jump="duties" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
-            <span>Duty Roster</span>
-            <span id="policyDutiesCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 tabular-nums">0</span>
+          <button type="button" data-exams-jump="duties" class="px-3 py-2 text-xs font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
+            <span>Duties</span>
+            <span id="policyDutiesCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500 tabular-nums">0</span>
           </button>
-          <button type="button" data-exams-jump="syllabus" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
+          <button type="button" data-exams-jump="syllabus" class="px-3 py-2 text-xs font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
             <span>Syllabus</span>
           </button>
-          <button type="button" data-exams-jump="policy" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 flex items-center gap-1.5 whitespace-nowrap transition">
-            <span>Policy &amp; Locks</span>
+          <button type="button" data-exams-jump="policy" class="px-3 py-2 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 flex items-center gap-1.5 whitespace-nowrap transition">
+            <span>Policy</span>
           </button>
         </div>
 
-        <!-- Card 1 (Top Priority): Two-Stage Protection (Lock Entries vs Lock Result) -->
-        <div id="resultLocksPolicyCard" class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] p-5 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Two-Stage Exam Protection (Lock Entries &amp; Lock Result)</div>
-              <p class="text-xs text-slate-500 mt-0.5"><strong>Lock Entries</strong> freezes teachers after deadline (Exam Office can still moderate). <strong>Lock Result</strong> seals the final result as read-only for <em>everyone</em> — only <strong>Headmaster or Admin</strong> can unlock a sealed result.</p>
+        <!-- Card 1 (Top Priority): Clean Two-Stage Result Locks -->
+        <div id="resultLocksPolicyCard" class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.02)] p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="text-sm font-semibold text-slate-900">Result Locks</h3>
+                <span id="policyLockSummaryPill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 whitespace-nowrap">0 locked</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Freeze teacher entries after deadline or seal final official results.</p>
             </div>
-            <span id="policyLockSummaryPill" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 whitespace-nowrap shrink-0">0 locked</span>
+            <details class="relative shrink-0">
+              <summary class="list-none w-7 h-7 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center cursor-pointer text-xs font-bold select-none" title="How two-stage locks work">?</summary>
+              <div class="absolute right-0 mt-1.5 w-64 rounded-xl bg-white border border-slate-200 shadow-lg p-3 text-[11px] text-slate-600 leading-relaxed z-20">
+                <strong class="text-slate-900">Lock Entries</strong> freezes teachers while Exam Office can still review. <strong class="text-slate-900">Lock Result</strong> seals the class read-only for everyone — only Headmaster or Admin can unseal.
+              </div>
+            </details>
           </div>
-          <div class="flex flex-wrap items-center gap-2 pt-0.5">
-            <button id="lockAllClassesBtn" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">🔒 Lock All Entries</button>
-            <button id="unlockAllClassesBtn" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-700 text-xs font-semibold shadow-2xs transition disabled:opacity-50">🔓 Unlock All</button>
-            <button id="sealAllResultsBtn" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">🛡️ Seal All Official Results</button>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="lockAllClassesBtn" type="button" class="min-h-[34px] px-3 rounded-xl bg-white hover:bg-amber-50/80 border border-slate-200/90 hover:border-amber-200 text-slate-700 hover:text-amber-800 text-xs font-medium transition disabled:opacity-50">Lock All Entries</button>
+            <button id="unlockAllClassesBtn" type="button" class="min-h-[34px] px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-700 text-xs font-medium transition disabled:opacity-50">Unlock All</button>
+            <button id="sealAllResultsBtn" type="button" class="min-h-[34px] px-3 rounded-xl bg-white hover:bg-emerald-50/80 border border-slate-200/90 hover:border-emerald-200 text-slate-700 hover:text-emerald-800 text-xs font-medium transition disabled:opacity-50">Seal All Results</button>
           </div>
           <!-- Per-Class Inline Lock Controls -->
           <div id="policyPerClassLocksList" class="rounded-xl border border-slate-200/80 divide-y divide-slate-100 overflow-hidden"></div>
@@ -1612,72 +1621,89 @@
         <!-- Middle Row: Examination Rules & Bulk Paper Max (2-Column Desktop Grid) -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
           <!-- Card 2: Exam & Weighting Rules -->
-          <form id="examPolicyForm" class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] p-5 space-y-4">
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Examination &amp; Grading Rules</div>
+          <form id="examPolicyForm" class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.02)] p-4 sm:p-5 space-y-4">
+            <h3 class="text-sm font-semibold text-slate-900">Examination &amp; Grading Policy</h3>
 
             <div>
-              <label for="bdExamName" class="block text-xs font-semibold text-slate-600 mb-1">Exam Name</label>
-              <input id="bdExamName" type="text" placeholder="e.g. Autumn Examination" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+              <label for="bdExamName" class="block text-xs font-medium text-slate-600 mb-1">Exam Name</label>
+              <input id="bdExamName" type="text" placeholder="e.g. Fall Examination" class="w-full min-h-[40px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label for="bdSession" class="block text-xs font-semibold text-slate-600 mb-1">Academic Session</label>
-                <input id="bdSession" type="text" placeholder="e.g. 2025–2026" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+                <label for="bdSession" class="block text-xs font-medium text-slate-600 mb-1">Academic Session</label>
+                <input id="bdSession" type="text" placeholder="e.g. 2025–2026" class="w-full min-h-[40px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
               </div>
               <div>
-                <label for="bdResultDate" class="block text-xs font-semibold text-slate-600 mb-1">Result Date</label>
-                <input id="bdResultDate" type="date" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+                <label for="bdResultDate" class="block text-xs font-medium text-slate-600 mb-1">Result Date</label>
+                <input id="bdResultDate" type="date" class="w-full min-h-[40px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
               </div>
               <div>
-                <label for="bdPassPct" class="block text-xs font-semibold text-slate-600 mb-1">Pass Percentage (%)</label>
-                <input id="bdPassPct" type="text" inputmode="numeric" placeholder="33" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-bold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
+                <label for="bdPassPct" class="block text-xs font-medium text-slate-600 mb-1">Pass %</label>
+                <input id="bdPassPct" type="text" inputmode="numeric" placeholder="33" class="w-full min-h-[40px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-semibold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition" />
               </div>
             </div>
 
-            <div class="rounded-xl bg-sky-50/70 border border-sky-200/80 p-3.5 space-y-2.5">
+            <div class="rounded-xl bg-slate-50/80 border border-slate-200/80 p-3.5 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-sky-950 leading-snug">System-Wide Term Weighting (Spring + Autumn)</span>
-                <span id="policyWeightSumBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 tabular-nums whitespace-nowrap shrink-0">Total: 100%</span>
+                <span class="text-xs font-semibold text-slate-800 leading-snug">Term Weighting (Spring + Fall)</span>
+                <span id="policyWeightSumBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80 tabular-nums whitespace-nowrap shrink-0">Total: 100%</span>
               </div>
               <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label for="bdSem1Weight" class="block text-[11px] font-semibold text-sky-800 mb-1">Spring Weight (%)</label>
-                  <input id="bdSem1Weight" type="text" inputmode="numeric" placeholder="45" class="w-full min-h-[40px] px-3 rounded-xl border border-sky-200 bg-white text-sm font-bold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500" />
+                  <label for="bdSem1Weight" class="block text-[11px] font-medium text-slate-600 mb-1">Spring Weight (%)</label>
+                  <input id="bdSem1Weight" type="text" inputmode="numeric" placeholder="45" class="w-full min-h-[38px] px-3 rounded-xl border border-slate-200 bg-white text-sm font-semibold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
                 </div>
                 <div>
-                  <label for="bdSem2Weight" class="block text-[11px] font-semibold text-sky-800 mb-1">Autumn Weight (%)</label>
-                  <input id="bdSem2Weight" type="text" inputmode="numeric" placeholder="55" class="w-full min-h-[40px] px-3 rounded-xl border border-sky-200 bg-white text-sm font-bold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500" />
+                  <label for="bdSem2Weight" class="block text-[11px] font-medium text-slate-600 mb-1">Fall Weight (%)</label>
+                  <input id="bdSem2Weight" type="text" inputmode="numeric" placeholder="55" class="w-full min-h-[38px] px-3 rounded-xl border border-slate-200 bg-white text-sm font-semibold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
                 </div>
               </div>
-              <p class="text-[11px] text-sky-800/80">Teachers can enter raw paper marks out of any custom Paper Max — the sheet automatically scales marks to the Autumn policy weight.</p>
+              <p class="text-[11px] text-slate-500">Teachers may enter raw paper marks out of any custom Paper Max — the sheet auto-scales to the Fall policy weight.</p>
+            </div>
+
+            <!-- Prev Term Missing / New Admission Policy (Headmaster / Admin Configurable) -->
+            <div class="rounded-xl bg-slate-50/80 border border-slate-200/80 p-3.5 space-y-2.5">
+              <div>
+                <label for="bdPrevSemNaPolicy" class="block text-xs font-semibold text-slate-800 mb-1">New Admission / Not Enrolled in Spring (NA) Policy</label>
+                <select id="bdPrevSemNaPolicy" class="w-full min-h-[38px] px-3 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+                  <option value="prorate_equiv">Prorate from Fall Performance (Recommended · Full 100% Total)</option>
+                  <option value="exclude_denom">Evaluate on Fall Term Only (Percent out of Fall Max)</option>
+                  <option value="zero">Count as Zero (Strict — same as Absent)</option>
+                </select>
+                <p id="prevSemNaPolicyHint" class="text-[11px] text-slate-500 mt-1.5 leading-snug">Students marked NA in Spring receive equivalent Spring marks proportional to their Fall score so Total &amp; Positions stay fair out of 100%.</p>
+              </div>
+              <label class="flex items-center gap-2 pt-0.5 text-xs text-slate-600 cursor-pointer select-none">
+                <input id="bdPrevSemASameAsNa" type="checkbox" class="w-4 h-4 rounded accent-indigo-600 shrink-0" />
+                <span>Also apply this policy to Spring <strong>Absent (A)</strong> students</span>
+              </label>
             </div>
 
             <div id="examPolicyError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
 
             <div class="flex justify-end pt-1">
-              <button id="saveExamPolicyBtn" type="submit" class="w-full sm:w-auto min-h-[42px] px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-2xs flex items-center justify-center gap-2 transition disabled:opacity-60">
-                <span id="saveExamPolicyLabel">Save Exam Policy</span>
+              <button id="saveExamPolicyBtn" type="submit" class="w-full sm:w-auto min-h-[40px] px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-2xs flex items-center justify-center gap-2 transition disabled:opacity-60">
+                <span id="saveExamPolicyLabel">Save Policy</span>
                 <svg id="saveExamPolicySpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
               </button>
             </div>
           </form>
 
           <!-- Card 3: Bulk Paper Max Marks -->
-          <form id="bulkMaxForm" class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] p-5 space-y-4">
+          <form id="bulkMaxForm" class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.02)] p-4 sm:p-5 space-y-4">
             <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Bulk Paper Max Marks</div>
-              <p class="text-xs text-slate-500 mt-0.5">Set one Row 4 Paper Max Marks value across all subjects in one click without changing weighted formulas.</p>
+              <h3 class="text-sm font-semibold text-slate-900">Bulk Paper Max Marks</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Update Row 4 Paper Max Marks across classes without changing weighted formulas.</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-[1.5fr_1fr] gap-3">
               <div>
-                <label for="bulkMaxScope" class="block text-xs font-semibold text-slate-600 mb-1">Apply To</label>
-                <select id="bulkMaxScope" class="w-full min-h-[42px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"></select>
+                <label for="bulkMaxScope" class="block text-xs font-medium text-slate-600 mb-1">Apply To</label>
+                <select id="bulkMaxScope" class="w-full min-h-[40px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"></select>
               </div>
               <div>
-                <label for="bulkMaxInput" class="block text-xs font-semibold text-slate-600 mb-1">Paper Max Marks</label>
-                <input id="bulkMaxInput" type="text" inputmode="numeric" required placeholder="e.g. 55 or 100" class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-bold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+                <label for="bulkMaxInput" class="block text-xs font-medium text-slate-600 mb-1">Paper Max</label>
+                <input id="bulkMaxInput" type="text" inputmode="numeric" required placeholder="e.g. 55 or 100" class="w-full min-h-[40px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-semibold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
               </div>
             </div>
 
@@ -1685,7 +1711,7 @@
 
             <div class="flex justify-end">
               <button id="cancelBulkMaxBtn" type="button" class="hidden"></button>
-              <button id="saveBulkMaxBtn" type="submit" class="w-full sm:w-auto min-h-[42px] px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-2xs flex items-center justify-center gap-2 transition disabled:opacity-60">
+              <button id="saveBulkMaxBtn" type="submit" class="w-full sm:w-auto min-h-[40px] px-5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-2xs flex items-center justify-center gap-2 transition disabled:opacity-60">
                 <span id="saveBulkMaxLabel">Apply Max Marks</span>
                 <svg id="saveBulkMaxSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
               </button>
@@ -1728,7 +1754,7 @@
                 </div>
                 <div>
                   <label for="newTermName" class="block text-[11px] font-semibold text-slate-600 mb-1">Term / Exam Name</label>
-                  <input id="newTermName" type="text" placeholder="e.g. Autumn Exam" class="w-full min-h-[38px] px-2.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+                  <input id="newTermName" type="text" placeholder="e.g. Fall Exam" class="w-full min-h-[38px] px-2.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
                 </div>
                 <div>
                   <label for="newTermWeight" class="block text-[11px] font-semibold text-slate-600 mb-1">Weight (%)</label>
@@ -1885,7 +1911,7 @@
           <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-4 py-4 text-center space-y-1">
             <div id="pdfPreviewSchoolName" class="text-sm font-bold text-slate-900">Your School Name</div>
             <div id="pdfPreviewAddress" class="text-xs text-slate-500">Address / District · EMIS —</div>
-            <div id="pdfPreviewExam" class="text-xs font-semibold text-indigo-700 pt-0.5">Autumn Examination · Session —</div>
+            <div id="pdfPreviewExam" class="text-xs font-semibold text-indigo-700 pt-0.5">Fall Examination · Session —</div>
             <div id="pdfPreviewHeadmaster" class="text-[11px] text-slate-400 pt-1">Headmaster: —</div>
           </div>
         </div>
@@ -1927,154 +1953,157 @@
     <!-- DUTY ROSTER, SYLLABUS & MY EXAM SELF-VIEW)                -->
     <!-- ========================================================= -->
     <section id="screen-exam-ops" class="hidden flex-1 flex flex-col">
-      <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 space-y-4 bottom-nav-pad">
-        <!-- Header Row (Clean — uses single global header Sync button) -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-3.5 sm:pt-5 space-y-3.5 bottom-nav-pad">
+        <!-- Minimal Single-Row Header: Title + Inline Term Switcher -->
+        <div class="flex items-center justify-between gap-2.5">
           <div class="min-w-0">
-            <h2 id="examOpsTitle" class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-snug">Exams Management</h2>
-            <p id="examOpsSubtitle" class="text-xs text-slate-500 mt-0.5 leading-snug">DateSheet, Exam Rooms, Duty Roster, Syllabus, Terms &amp; Locks</p>
+            <h2 id="examOpsTitle" class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-snug">Exams</h2>
+            <p id="examOpsSubtitle" class="hidden"></p>
           </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <select id="examOpsTermHistorySelect" aria-label="View exam term history" class="hidden min-h-[36px] max-w-[230px] px-3 rounded-xl border border-slate-200/90 bg-white text-xs font-semibold text-slate-700 shadow-2xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20"></select>
-            <button id="examOpsDateSheetPdfBtn" type="button" class="min-h-[36px] px-3 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200/90 hover:border-indigo-200 text-slate-700 hover:text-indigo-700 text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition disabled:opacity-50">
-              <span>DateSheet PDF</span>
-            </button>
-            <button id="examOpsAllDutiesPdfBtn" type="button" class="hidden min-h-[36px] px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition disabled:opacity-50">
-              <span>All Days Duty PDF</span>
-            </button>
-          </div>
+          <select id="examOpsTermHistorySelect" aria-label="View exam term history" class="hidden min-h-[34px] max-w-[195px] sm:max-w-[230px] px-2.5 rounded-xl border border-slate-200/90 bg-white text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"></select>
         </div>
         <div id="examOpsHistoryBanner" class="hidden rounded-xl bg-amber-50 border border-amber-200/90 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900">
-          <span id="examOpsHistoryBannerText" class="font-medium">Viewing archived exam DateSheet, Duties &amp; Syllabus (Read-Only). Active exam for teachers is unaffected.</span>
-          <button id="examOpsHistoryBackBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-[11px] font-bold text-amber-900 shrink-0">Return to Active Term</button>
+          <span id="examOpsHistoryBannerText" class="font-medium">Viewing archived exam schedule (Read-Only).</span>
+          <button id="examOpsHistoryBackBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-[11px] font-semibold text-amber-900 shrink-0">Return to Active Term</button>
         </div>
 
-        <!-- Clean Sub-Tab Bar (Exam Manager: DateSheet · Rooms · Duties · Syllabus · Policy & Locks | Teacher: My Duties · DateSheet · Syllabus) -->
-        <div id="examOpsTabsBar" class="flex items-center gap-1 border-b border-slate-200/80 overflow-x-auto no-scrollbar">
-          <button id="opsTabMyDutiesBtn" type="button" data-ops-tab="my-duties" class="hidden px-3.5 py-2.5 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 flex items-center gap-1.5 whitespace-nowrap transition">
+        <!-- Subtle Underline Sub-Tab Bar -->
+        <div id="examOpsTabsBar" class="flex items-center gap-0.5 border-b border-slate-200/80 overflow-x-auto no-scrollbar">
+          <button id="opsTabMyDutiesBtn" type="button" data-ops-tab="my-duties" class="hidden px-3 py-2 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 flex items-center gap-1.5 whitespace-nowrap transition">
             <span>My Duties</span>
-            <span id="opsMyDutiesCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 tabular-nums">0</span>
+            <span id="opsMyDutiesCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 text-indigo-700 tabular-nums">0</span>
           </button>
-          <button id="opsTabDateSheetBtn" type="button" data-ops-tab="datesheet" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 flex items-center gap-1.5 whitespace-nowrap transition">
+          <button id="opsTabDateSheetBtn" type="button" data-ops-tab="datesheet" class="px-3 py-2 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 flex items-center gap-1.5 whitespace-nowrap transition">
             <span>DateSheet</span>
-            <span id="opsDateSheetCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 tabular-nums">0</span>
+            <span id="opsDateSheetCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500 tabular-nums">0</span>
           </button>
-          <button id="opsTabRoomsBtn" type="button" data-ops-tab="rooms" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
-            <span>Exam Rooms</span>
-            <span id="opsRoomsCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 tabular-nums">0</span>
+          <button id="opsTabRoomsBtn" type="button" data-ops-tab="rooms" class="px-3 py-2 text-xs font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
+            <span>Rooms</span>
+            <span id="opsRoomsCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500 tabular-nums">0</span>
           </button>
-          <button id="opsTabDutiesBtn" type="button" data-ops-tab="duties" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
-            <span>Duty Roster</span>
-            <span id="opsDutiesCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 tabular-nums">0</span>
+          <button id="opsTabDutiesBtn" type="button" data-ops-tab="duties" class="px-3 py-2 text-xs font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
+            <span>Duties</span>
+            <span id="opsDutiesCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500 tabular-nums">0</span>
           </button>
-          <button id="opsTabSyllabusBtn" type="button" data-ops-tab="syllabus" class="px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
+          <button id="opsTabSyllabusBtn" type="button" data-ops-tab="syllabus" class="px-3 py-2 text-xs font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
             <span>Syllabus</span>
           </button>
-          <button id="opsTabPolicyBtn" type="button" data-ops-tab="policy" class="hidden px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
-            <span>Policy &amp; Locks</span>
+          <button id="opsTabPolicyBtn" type="button" data-ops-tab="policy" class="hidden px-3 py-2 text-xs font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
+            <span>Policy</span>
           </button>
         </div>
 
-        <div id="examOpsLoadingBox" class="hidden bg-white rounded-2xl border border-slate-200/80 p-10 text-center text-xs font-medium text-slate-500">Loading Exam Schedule, Rooms, Duties &amp; Syllabus...</div>
+        <div id="examOpsLoadingBox" class="hidden bg-white rounded-2xl border border-slate-200/80 p-10 text-center text-xs font-medium text-slate-500">Loading exam data...</div>
         <div id="examOpsErrorBox" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs font-medium text-rose-700"></div>
 
-        <!-- PANEL 1: ZERO-MODAL INLINE DATESHEET MATRIX -->
+        <!-- PANEL 1: CALM DATESHEET MATRIX -->
         <div id="opsPanelDateSheet" class="space-y-3">
-          <!-- Inline Quick-Generate & Batch Save Strip (Exam Managers Only) -->
-          <div id="opsDateSheetMgrBar" class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] p-3.5 space-y-2.5">
-            <div class="flex flex-wrap items-end gap-2">
-              <div class="min-w-[130px]">
-                <label for="dsQuickStartDate" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Start Date</label>
-                <input id="dsQuickStartDate" type="date" class="w-full min-h-[36px] px-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-xs font-semibold text-slate-900" />
+          <div id="opsDateSheetMgrBar" class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.02)] p-3.5 space-y-3">
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-end gap-2">
+              <div class="col-span-1 sm:min-w-[136px]">
+                <label for="dsQuickStartDate" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Start Date</label>
+                <input id="dsQuickStartDate" type="date" class="w-full min-h-[36px] px-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-xs font-medium text-slate-900" />
               </div>
-              <div class="w-16">
-                <label for="dsQuickDays" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Days</label>
-                <input id="dsQuickDays" type="number" min="1" max="30" value="6" class="w-full min-h-[36px] px-2 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-xs font-bold text-center text-slate-900" />
+              <div class="col-span-1 sm:w-16">
+                <label for="dsQuickDays" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Days</label>
+                <input id="dsQuickDays" type="number" min="1" max="30" value="6" class="w-full min-h-[36px] px-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-xs font-semibold text-center text-slate-900" />
               </div>
-              <div class="w-24">
-                <label for="dsQuickStartTime" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Start</label>
-                <input id="dsQuickStartTime" type="text" value="08:30 AM" class="w-full min-h-[36px] px-2 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-xs text-slate-900" />
+              <div class="col-span-1 sm:w-24">
+                <label for="dsQuickStartTime" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Start</label>
+                <input id="dsQuickStartTime" type="text" value="08:30 AM" class="w-full min-h-[36px] px-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-xs text-slate-900" />
               </div>
-              <div class="w-24">
-                <label for="dsQuickEndTime" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">End</label>
-                <input id="dsQuickEndTime" type="text" value="11:30 AM" class="w-full min-h-[36px] px-2 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-xs text-slate-900" />
+              <div class="col-span-1 sm:w-24">
+                <label for="dsQuickEndTime" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">End</label>
+                <input id="dsQuickEndTime" type="text" value="11:30 AM" class="w-full min-h-[36px] px-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-xs text-slate-900" />
               </div>
-              <label class="inline-flex items-center gap-1.5 min-h-[36px] px-2 text-xs font-medium text-slate-600 cursor-pointer select-none">
+              <label class="col-span-2 sm:col-span-1 inline-flex items-center gap-1.5 min-h-[30px] sm:min-h-[36px] px-1 text-xs text-slate-600 cursor-pointer select-none">
                 <input id="dsQuickSkipSun" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-600" />
-                <span>Skip Sun</span>
+                <span>Skip Sundays</span>
               </label>
-              <button id="dsQuickGenerateBtn" type="button" class="min-h-[36px] px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-indigo-700 text-xs font-semibold transition">⚡ Generate Grid</button>
-              <button id="dsAddDayRowBtn" type="button" class="min-h-[36px] px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold transition">+ Add Day</button>
-              <div class="flex items-center gap-2 sm:ml-auto">
-                <span id="opsDsUnsavedPill" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">● Unsaved</span>
-                <button id="opsSaveDateSheetBtn" type="button" class="min-h-[36px] px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-2xs transition disabled:opacity-50">Save DateSheet</button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-100">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="dsQuickGenerateBtn" type="button" class="min-h-[34px] px-3 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-medium transition">Generate</button>
+                <button id="dsAddDayRowBtn" type="button" class="min-h-[34px] px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium transition">+ Day</button>
+                <button id="examOpsDateSheetPdfBtn" type="button" class="min-h-[34px] px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 text-xs font-medium transition disabled:opacity-45">PDF</button>
+              </div>
+              <div class="flex items-center gap-2 ml-auto">
+                <span id="opsDsUnsavedPill" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-semibold">Unsaved</span>
+                <button id="opsSaveDateSheetBtn" type="button" class="min-h-[34px] px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">Save</button>
               </div>
             </div>
             <datalist id="opsSubjectsDatalist"></datalist>
           </div>
 
-          <!-- Inline Matrix Table (Desktop) / Compact Inline Cards (Mobile) -->
-          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] overflow-x-auto">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.02)] overflow-x-auto">
             <div id="opsDateSheetMatrixWrap"></div>
           </div>
         </div>
 
-        <!-- PANEL 2: ZERO-MODAL INLINE EXAM ROOMS TABLE -->
+        <!-- PANEL 2: CALM EXAM ROOMS TABLE -->
         <div id="opsPanelRooms" class="hidden space-y-3">
-          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] p-3.5 flex flex-wrap items-center justify-between gap-2.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <button id="opsSeedRoomsBtn" type="button" class="min-h-[36px] px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/80 text-emerald-800 text-xs font-semibold transition">⚡ Auto-Seed from Classes</button>
-              <button id="opsAddRoomRowBtn" type="button" class="min-h-[36px] px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold transition">+ Add Room</button>
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.02)] p-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="opsSeedRoomsBtn" type="button" class="min-h-[34px] px-3 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-medium transition">Auto-Seed</button>
+              <button id="opsAddRoomRowBtn" type="button" class="min-h-[34px] px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium transition">+ Add Room</button>
             </div>
-            <div class="flex items-center gap-2">
-              <span id="opsRoomsUnsavedPill" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">● Unsaved</span>
-              <button id="opsSaveRoomsBtn" type="button" class="min-h-[36px] px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-2xs transition disabled:opacity-50">Save Rooms</button>
+            <div class="flex items-center gap-2 ml-auto">
+              <span id="opsRoomsUnsavedPill" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-semibold">Unsaved</span>
+              <button id="opsSaveRoomsBtn" type="button" class="min-h-[34px] px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">Save</button>
             </div>
           </div>
 
-          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] overflow-x-auto">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.02)] overflow-x-auto">
             <div id="opsRoomsInlineTable"></div>
           </div>
         </div>
 
-        <!-- PANEL 3: ZERO-MODAL INLINE DUTY ROSTER + FAIRNESS STRIP -->
+        <!-- PANEL 3: CALM DUTY ROSTER (COLLAPSIBLE AUTO-FILL DRAWER) -->
         <div id="opsPanelDuties" class="hidden space-y-3">
-          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] p-3.5 space-y-3">
-            <!-- Row 1: Day Selector + Inline Auto-Fill Controls -->
-            <div class="flex flex-wrap items-end gap-2">
-              <div class="flex-1 min-w-[210px] sm:max-w-xs">
-                <label for="opsDutyDateSelect" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Exam Day</label>
-                <select id="opsDutyDateSelect" class="w-full min-h-[36px] px-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-xs font-semibold text-slate-900"></select>
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.02)] p-3.5 space-y-3">
+            <!-- Row 1: Exam Day Selector + Quiet Auto-Fill Drawer Toggle -->
+            <div class="flex items-end gap-2">
+              <div class="flex-1 min-w-0">
+                <label for="opsDutyDateSelect" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Exam Day</label>
+                <select id="opsDutyDateSelect" class="w-full min-h-[36px] px-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-xs font-medium text-slate-900"></select>
               </div>
-              <div class="w-20">
-                <label for="opsInlineGenCount" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">General</label>
-                <input id="opsInlineGenCount" type="number" min="0" max="10" value="1" class="w-full min-h-[36px] px-2 rounded-xl border border-slate-200 bg-slate-50/70 text-xs font-bold text-center text-slate-900" />
-              </div>
-              <div class="w-20">
-                <label for="opsInlineMarkCount" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Marking</label>
-                <input id="opsInlineMarkCount" type="number" min="0" max="20" value="2" class="w-full min-h-[36px] px-2 rounded-xl border border-slate-200 bg-slate-50/70 text-xs font-bold text-center text-slate-900" />
-              </div>
-              <button id="opsTogglePermStaffBtn" type="button" class="min-h-[36px] px-3 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-semibold transition">⚙ General/Exempt ▾</button>
-              <button id="opsAutoFillAllBtn" type="button" class="min-h-[36px] px-3.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-indigo-700 text-xs font-semibold transition">✨ Auto-Fill All Days</button>
-              <button id="opsAutoFillDayBtn" type="button" class="min-h-[36px] px-3 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 text-slate-700 text-xs font-semibold transition">✨ Auto-Fill Day</button>
+              <button id="opsToggleAutoFillBtn" type="button" class="min-h-[36px] px-3 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-medium shrink-0 transition">Auto-Fill ▾</button>
             </div>
 
-            <!-- Collapsible Inline Permanent General-Duty Staff Selector -->
-            <div id="opsPermStaffWrap" class="hidden rounded-xl bg-slate-50/90 border border-slate-200/80 p-3 space-y-1.5">
-              <div class="text-[11px] font-semibold text-slate-600">Permanent General Duty / Exam Office Staff <span class="font-normal text-slate-400">(excluded from fixed room rotation)</span></div>
-              <div id="opsPermStaffList" class="flex flex-wrap gap-1.5"></div>
+            <!-- Collapsible Auto-Fill Settings Drawer (Hidden by default to keep UI calm!) -->
+            <div id="opsAutoFillDrawer" class="hidden rounded-xl bg-slate-50/90 border border-slate-200/80 p-3 space-y-2.5">
+              <div class="flex flex-wrap items-end gap-2">
+                <div class="w-20">
+                  <label for="opsInlineGenCount" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">General</label>
+                  <input id="opsInlineGenCount" type="number" min="0" max="10" value="1" class="w-full min-h-[34px] px-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-center text-slate-900" />
+                </div>
+                <div class="w-20">
+                  <label for="opsInlineMarkCount" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Marking</label>
+                  <input id="opsInlineMarkCount" type="number" min="0" max="20" value="2" class="w-full min-h-[34px] px-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-center text-slate-900" />
+                </div>
+                <button id="opsTogglePermStaffBtn" type="button" class="min-h-[34px] px-2.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-medium transition">Exempt Staff ▾</button>
+              </div>
+              <div id="opsPermStaffWrap" class="hidden rounded-lg bg-white border border-slate-200/80 p-2.5 space-y-1.5">
+                <div class="text-[11px] font-medium text-slate-600">Permanent General / Exam Office Staff <span class="text-slate-400">(excluded from room rotation)</span></div>
+                <div id="opsPermStaffList" class="flex flex-wrap gap-1.5"></div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                <button id="opsAutoFillAllBtn" type="button" class="min-h-[32px] px-3 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-indigo-700 text-xs font-semibold transition">Auto-Fill All Days</button>
+                <button id="opsAutoFillDayBtn" type="button" class="min-h-[32px] px-3 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-medium transition">Auto-Fill Day</button>
+              </div>
             </div>
 
-            <!-- Row 2: Add Row · Print · WhatsApp · Save -->
+            <!-- Row 2: Compact Actions + Save -->
             <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-              <div class="flex flex-wrap items-center gap-2">
-                <button id="opsAddDutyRowBtn" type="button" class="min-h-[34px] px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold transition">+ Add Duty Row</button>
-                <button id="opsDailyDutyPdfBtn" type="button" class="min-h-[34px] px-3 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-200 text-slate-700 hover:text-emerald-800 text-xs font-semibold transition disabled:opacity-50">🖨️ Day Signature PDF</button>
-                <button id="opsShareDayWaBtn" type="button" class="min-h-[34px] px-3 rounded-xl bg-[#25D366] hover:bg-[#1fb857] text-white text-xs font-semibold transition disabled:opacity-50">WhatsApp Day Roster</button>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="opsAddDutyRowBtn" type="button" class="min-h-[34px] px-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium transition">+ Row</button>
+                <button id="opsDailyDutyPdfBtn" type="button" class="min-h-[34px] px-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 text-xs font-medium transition disabled:opacity-45">Day PDF</button>
+                <button id="examOpsAllDutiesPdfBtn" type="button" class="hidden min-h-[34px] px-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 text-xs font-medium transition disabled:opacity-45">All PDF</button>
+                <button id="opsShareDayWaBtn" type="button" class="min-h-[34px] px-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/90 text-emerald-800 text-xs font-medium transition disabled:opacity-45">WhatsApp</button>
               </div>
-              <div class="flex items-center gap-2">
-                <span id="opsDutiesUnsavedPill" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">● Unsaved</span>
-                <button id="opsSaveDutiesBtn" type="button" class="min-h-[36px] px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-2xs transition disabled:opacity-50">Save Roster</button>
+              <div class="flex items-center gap-2 ml-auto">
+                <span id="opsDutiesUnsavedPill" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-semibold">Unsaved</span>
+                <button id="opsSaveDutiesBtn" type="button" class="min-h-[34px] px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">Save</button>
               </div>
             </div>
 
@@ -2083,32 +2112,35 @@
               <div id="opsDayPapersText" class="text-slate-700 leading-snug break-words"></div>
               <div id="opsDayDutyCounts" class="flex items-center gap-1.5 flex-wrap shrink-0"></div>
             </div>
-            <div id="opsDutyBalanceStrip" class="hidden rounded-xl bg-indigo-50/50 border border-indigo-100 px-3 py-2 text-[11px] text-slate-600 flex flex-wrap items-center gap-1.5"></div>
+            <div id="opsDutyBalanceStrip" class="hidden rounded-xl bg-slate-50 border border-slate-200/70 px-3 py-2 text-[11px] text-slate-600 flex flex-wrap items-center gap-1.5"></div>
             <datalist id="opsRoomsDatalist"></datalist>
           </div>
 
-          <!-- Inline Editable Duty Table -->
-          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] overflow-x-auto">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.02)] overflow-x-auto">
             <div id="opsDutiesInlineTable"></div>
           </div>
         </div>
 
-        <!-- PANEL 4: ZERO-MODAL INLINE SYLLABUS EDITOR + SYLLABUS PDF -->
+        <!-- PANEL 4: CALM SYLLABUS EDITOR (ZERO MOBILE OVERFLOW) -->
         <div id="opsPanelSyllabus" class="hidden space-y-3">
-          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] p-3.5 flex flex-wrap items-center justify-between gap-2.5">
-            <div class="flex items-center gap-2 flex-1 min-w-[200px]">
-              <label for="opsSyllabusClassSelect" class="text-xs font-semibold text-slate-500 shrink-0">Class:</label>
-              <select id="opsSyllabusClassSelect" class="flex-1 sm:max-w-xs min-h-[36px] px-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-xs sm:text-sm font-semibold text-slate-900"></select>
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.02)] p-3.5 space-y-2.5">
+            <div class="flex items-center gap-2.5">
+              <label for="opsSyllabusClassSelect" class="text-xs font-medium text-slate-500 shrink-0">Class</label>
+              <select id="opsSyllabusClassSelect" class="flex-1 sm:max-w-xs min-h-[36px] px-3 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-xs sm:text-sm font-medium text-slate-900"></select>
             </div>
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <button id="opsSyllabusPdfBtn" type="button" class="min-h-[36px] px-3 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 text-slate-700 hover:text-indigo-700 text-xs font-semibold transition">📄 Syllabus PDF</button>
-              <button id="opsSyllabusWaBtn" type="button" class="min-h-[36px] px-3 rounded-xl bg-[#25D366] hover:bg-[#1fb857] text-white text-xs font-semibold transition">WhatsApp Syllabus</button>
-              <span id="opsSylUnsavedPill" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">● Unsaved</span>
-              <button id="opsSaveSyllabusBtn" type="button" class="min-h-[36px] px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-2xs transition disabled:opacity-50">Save Syllabus</button>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="opsSyllabusPdfBtn" type="button" class="min-h-[34px] px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 text-xs font-medium transition">PDF</button>
+                <button id="opsSyllabusWaBtn" type="button" class="min-h-[34px] px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/90 text-emerald-800 text-xs font-medium transition">WhatsApp</button>
+              </div>
+              <div class="flex items-center gap-2 ml-auto">
+                <span id="opsSylUnsavedPill" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-semibold">Unsaved</span>
+                <button id="opsSaveSyllabusBtn" type="button" class="min-h-[34px] px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs transition disabled:opacity-50">Save</button>
+              </div>
             </div>
           </div>
 
-          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.025)] divide-y divide-slate-100 overflow-hidden" id="opsSyllabusList"></div>
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.02)] divide-y divide-slate-100 overflow-hidden" id="opsSyllabusList"></div>
         </div>
 
         <!-- PANEL 5: MY DUTIES (TEACHER & CLASS TEACHER SELF-VIEW) -->
@@ -2200,7 +2232,7 @@
             <label for="settingsMaxMarksInput" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Paper Max Marks (Row 4)</label>
             <input id="settingsMaxMarksInput" type="text" inputmode="numeric" required placeholder="55" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-base font-bold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
             <p id="settingsWeightHint" class="hidden text-[11px] text-sky-800 bg-sky-50/80 border border-sky-200/80 rounded-xl px-3 py-2 mt-2">
-              Keep 55 or set your paper's max marks (e.g. 75, 100) for easy entry — the sheet automatically scales marks to the <strong>Autumn policy weight</strong>.
+              Keep 55 or set your paper's max marks (e.g. 75, 100) for easy entry — the sheet automatically scales marks to the <strong>Fall policy weight</strong>.
             </p>
           </div>
 
@@ -2342,14 +2374,14 @@
 
             <div>
               <label for="wizExamTitle" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Exam Title Heading (Row 3)</label>
-              <input id="wizExamTitle" type="text" placeholder="e.g. Autumn Examination, 2026" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input id="wizExamTitle" type="text" placeholder="e.g. Fall Examination, 2026" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
 
             <!-- Options checkboxes -->
             <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2.5 text-xs">
               <label class="flex items-start gap-2.5 cursor-pointer">
                 <input id="wizEnableTwoSem" type="checkbox" checked class="w-4 h-4 mt-0.5 rounded accent-indigo-600 shrink-0" />
-                <span><strong class="text-slate-800">Spring + Autumn Auto-Weighting (45% Spring + 55% Autumn)</strong><br/><span class="text-slate-500">Adds Autumn (55% formula), Spring (45%), Total &amp; Percent columns.</span></span>
+                <span><strong class="text-slate-800">Spring + Fall Auto-Weighting (45% Spring + 55% Fall)</strong><br/><span class="text-slate-500">Adds Fall (55% formula), Spring (45%), Total &amp; Percent columns.</span></span>
               </label>
               <label class="flex items-start gap-2.5 cursor-pointer">
                 <input id="wizClearTeachers" type="checkbox" checked class="w-4 h-4 mt-0.5 rounded accent-indigo-600 shrink-0" />
@@ -2876,7 +2908,7 @@
 
           <div>
             <label for="editClassExamTitleInput" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Exam Title (Row 3)</label>
-            <input id="editClassExamTitleInput" type="text" placeholder="e.g. Autumn, 2026" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+            <input id="editClassExamTitleInput" type="text" placeholder="e.g. Fall, 2026" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
           </div>
 
           <div class="rounded-xl border border-slate-200/90 bg-slate-50/60 p-3 space-y-2.5">
@@ -2933,7 +2965,7 @@
             </div>
             <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
               <input id="promoteEnableTwoSemCb" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-600" />
-              <span>Use Spring + Autumn (45/55%) layout for new class</span>
+              <span>Use Spring + Fall (45/55%) layout for new class</span>
             </label>
           </div>
 
@@ -3017,6 +3049,44 @@
       </div>
     </div>
 
+    <!-- ========================================================= -->
+    <!-- MODAL 14: ALERTS & SOUND PREFERENCES (CLEAN BOTTOM SHEET) -->
+    <!-- ========================================================= -->
+    <div id="alertsSettingsModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/35 backdrop-blur-[3px] p-0 sm:p-4" role="dialog" aria-modal="true">
+      <div class="w-full max-w-sm bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-200/80 overflow-hidden animate-fade-up">
+        <div class="sm:hidden flex justify-center pt-2.5"><div class="w-9 h-1 rounded-full bg-slate-200"></div></div>
+        <div class="px-5 pt-4 pb-3 border-b border-slate-100 flex items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">Alerts &amp; Sound</h3>
+            <p class="text-[11px] text-slate-500 mt-0.5">Notification preferences for this device</p>
+          </div>
+          <button id="closeAlertsSettingsBtn" type="button" aria-label="Close alerts preferences" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="px-5 py-3 divide-y divide-slate-100">
+          <button id="toggleSoundAlertBtn" type="button" class="w-full py-3 text-left flex items-center justify-between gap-3 transition">
+            <div>
+              <div class="text-xs font-semibold text-slate-800">Alert Sound</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Play subtle chime on new updates</div>
+            </div>
+            <span id="toggleSoundAlertBadge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">ON</span>
+          </button>
+          <button id="enableOsNotifBtn" type="button" class="hidden w-full py-3 text-left flex items-center justify-between gap-3 transition">
+            <div>
+              <div id="enableOsNotifLabel" class="text-xs font-semibold text-slate-800">Background Phone Alerts</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Receive notifications even when app is closed</div>
+            </div>
+            <span id="enableOsNotifBadge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500 border border-slate-200 shrink-0">OFF</span>
+          </button>
+        </div>
+        <div class="px-5 pb-5 pt-2 safe-bottom flex items-center justify-between gap-2 border-t border-slate-100">
+          <button id="sendTestPushBtn" type="button" class="hidden text-xs font-medium text-slate-500 hover:text-indigo-700 underline underline-offset-2 transition disabled:opacity-50">Send Test Alert</button>
+          <button id="doneAlertsSettingsBtn" type="button" class="ml-auto min-h-[38px] px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Done</button>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <script>
@@ -3045,13 +3115,15 @@
         schoolName: 'Govt. High School Model Campus',
         schoolAddress: 'Peshawar, Khyber Pakhtunkhwa',
         emisCode: '41205',
-        examName: 'Autumn Examination',
+        examName: 'Fall Examination',
         academicSession: '2025–2026',
         resultDate: '2026-04-15',
         headmasterName: 'M. Tariq Khan',
         passPercentage: 33,
         sem1Weight: 45,
-        sem2Weight: 55
+        sem2Weight: 55,
+        prevSemNaPolicy: 'prorate_equiv',
+        prevSemASameAsNa: false
       };
 
       let DEMO_USERS = [
@@ -3082,7 +3154,7 @@
 
       let DEMO_SHEETS = [
         {
-          className: '7th-B', examTitle: 'Autumn Examination, 2026', isPrimary: false, primarySchoolName: '',
+          className: '7th-B', examTitle: 'Fall Examination, 2026', isPrimary: false, primarySchoolName: '',
           hasFatherName: true, isTwoSemester: true, sem1Weight: 45, sem2Weight: 55, sem1MaxMarks: 135,
           sem1Students: buildDemoStudents(5).map(function (s, idx) { return Object.assign({}, s, { mark: String(105 - idx * 8) }); }),
           subjects: [
@@ -3092,7 +3164,7 @@
           ]
         },
         {
-          className: '6th-A', examTitle: 'Autumn Examination, 2026', isPrimary: false, primarySchoolName: '',
+          className: '6th-A', examTitle: 'Fall Examination, 2026', isPrimary: false, primarySchoolName: '',
           hasFatherName: true, isTwoSemester: false, sem1Weight: 45, sem2Weight: 55, sem1MaxMarks: 0, sem1Students: null,
           subjects: [
             { subjectName: 'English', colIndex: 4, colLetter: 'D', maxMarks: 55, assignedTeacher: 'Fazal Ghaffar', students: buildDemoStudents(5) },
@@ -3297,12 +3369,20 @@
         shellPrimaryTitle: document.getElementById('shellPrimaryTitle'),
         accountMenuBtn: document.getElementById('accountMenuBtn'),
         accountMenuDropdown: document.getElementById('accountMenuDropdown'),
+        openAlertsSettingsBtn: document.getElementById('openAlertsSettingsBtn'),
+        accountAlertsSummaryDot: document.getElementById('accountAlertsSummaryDot'),
+        accountAlertsSummaryText: document.getElementById('accountAlertsSummaryText'),
+        alertsSettingsModal: document.getElementById('alertsSettingsModal'),
+        closeAlertsSettingsBtn: document.getElementById('closeAlertsSettingsBtn'),
+        doneAlertsSettingsBtn: document.getElementById('doneAlertsSettingsBtn'),
         toggleSoundAlertBtn: document.getElementById('toggleSoundAlertBtn'),
         toggleSoundAlertBadge: document.getElementById('toggleSoundAlertBadge'),
         enableOsNotifBtn: document.getElementById('enableOsNotifBtn'),
         enableOsNotifLabel: document.getElementById('enableOsNotifLabel'),
         enableOsNotifBadge: document.getElementById('enableOsNotifBadge'),
         sendTestPushBtn: document.getElementById('sendTestPushBtn'),
+        opsToggleAutoFillBtn: document.getElementById('opsToggleAutoFillBtn'),
+        opsAutoFillDrawer: document.getElementById('opsAutoFillDrawer'),
         dashUserInitial: document.getElementById('dashUserInitial'),
         accountMenuFullName: document.getElementById('accountMenuFullName'),
         desktopTabBar: document.getElementById('desktopTabBar'),
@@ -3939,6 +4019,9 @@
         bdHeadmaster: document.getElementById('bdHeadmaster'),
         bdSem1Weight: document.getElementById('bdSem1Weight'),
         bdSem2Weight: document.getElementById('bdSem2Weight'),
+        bdPrevSemNaPolicy: document.getElementById('bdPrevSemNaPolicy'),
+        prevSemNaPolicyHint: document.getElementById('prevSemNaPolicyHint'),
+        bdPrevSemASameAsNa: document.getElementById('bdPrevSemASameAsNa'),
         basicDataError: document.getElementById('basicDataError'),
 
         addSubjectModal: document.getElementById('addSubjectModal'),
@@ -4381,6 +4464,24 @@
           }
         });
       }
+      if (el.openAlertsSettingsBtn && el.alertsSettingsModal) {
+        el.openAlertsSettingsBtn.addEventListener('click', function () {
+          if (el.accountMenuDropdown) el.accountMenuDropdown.classList.add('hidden');
+          if (el.accountMenuBtn) el.accountMenuBtn.setAttribute('aria-expanded', 'false');
+          updateSoundAndNotifMenuUI();
+          el.alertsSettingsModal.classList.remove('hidden');
+        });
+        function closeAlertsSettingsModal() { el.alertsSettingsModal.classList.add('hidden'); }
+        if (el.closeAlertsSettingsBtn) el.closeAlertsSettingsBtn.addEventListener('click', closeAlertsSettingsModal);
+        if (el.doneAlertsSettingsBtn) el.doneAlertsSettingsBtn.addEventListener('click', closeAlertsSettingsModal);
+        el.alertsSettingsModal.addEventListener('click', function (e) { if (e.target === el.alertsSettingsModal) closeAlertsSettingsModal(); });
+      }
+      if (el.opsToggleAutoFillBtn && el.opsAutoFillDrawer) {
+        el.opsToggleAutoFillBtn.addEventListener('click', function () {
+          const isHidden = el.opsAutoFillDrawer.classList.toggle('hidden');
+          el.opsToggleAutoFillBtn.textContent = isHidden ? 'Auto-Fill ▾' : 'Auto-Fill ▴';
+        });
+      }
 
       function navigateFromHash(rawHash) {
         if (!state.session) return;
@@ -4516,11 +4617,15 @@
         });
       }
 
-      function validateSingleMark(value, maxMarks, allowAbsent) {
+      function validateSingleMark(value, maxMarks, allowAbsent, allowNA) {
         const trimmed = String(value === null || value === undefined ? '' : value).trim();
         if (trimmed === '') return { valid: true, normalized: '' };
-        if (allowAbsent && trimmed.toUpperCase() === 'A') return { valid: true, normalized: 'A' };
-        if (!/^\d+(\.\d+)?$/.test(trimmed)) return { valid: false, error: allowAbsent ? 'Numbers only or A' : 'Numbers only' };
+        const up = trimmed.toUpperCase();
+        if (allowAbsent && up === 'A') return { valid: true, normalized: 'A' };
+        if (allowNA && (up === 'NA' || up === 'N/A')) return { valid: true, normalized: 'NA' };
+        if (!/^\d+(\.\d+)?$/.test(trimmed)) {
+          return { valid: false, error: allowNA ? 'Numbers, A, or NA' : (allowAbsent ? 'Numbers only or A' : 'Numbers only') };
+        }
         const num = Number(trimmed);
         if (isNaN(num) || num < 0) return { valid: false, error: 'Min is 0' };
         if (num > maxMarks) return { valid: false, error: 'Max is ' + maxMarks };
@@ -5181,15 +5286,40 @@
               return m;
             });
             const sem2Val = entered > 0 ? Math.round(s2 * 10) / 10 : null;
-            const s1Raw = cls.isTwoSemester && cls.sem1Students && cls.sem1Students[idx] ? cls.sem1Students[idx].mark : '';
-            const sem1Val = s1Raw !== '' ? Math.round(Number(s1Raw) * 10) / 10 : null;
-            const tot = (sem2Val !== null || sem1Val !== null) ? Math.round(((sem2Val || 0) + (sem1Val || 0)) * 10) / 10 : null;
-            const pct = tot !== null && totalMax > 0 ? Math.round((tot / totalMax) * 1000) / 10 : null;
+            const s1Raw = cls.isTwoSemester && cls.sem1Students && cls.sem1Students[idx] ? String(cls.sem1Students[idx].mark || '').trim() : '';
+            const upS1 = s1Raw.toUpperCase();
+            const sem1Status = upS1 === 'A' ? 'A' : ((upS1 === 'NA' || upS1 === 'N/A') ? 'NA' : '');
+            const sem1Val = (!sem1Status && s1Raw !== '' && !isNaN(Number(s1Raw))) ? Math.round(Number(s1Raw) * 10) / 10 : null;
+            const sem1Display = sem1Status || (sem1Val !== null ? String(sem1Val) : '');
+            const naPolicy = DEMO_BASIC_DATA.prevSemNaPolicy || 'prorate_equiv';
+            const aSameAsNa = Boolean(DEMO_BASIC_DATA.prevSemASameAsNa);
+            const isSpecialPrev = (sem1Status === 'NA') || (aSameAsNa && sem1Status === 'A');
+            let tot = null;
+            let effMax = totalMax;
+            let sem1Prorated = false;
+            if (cls.isTwoSemester && isSpecialPrev) {
+              if (sem2Val !== null) {
+                if (naPolicy === 'prorate_equiv') {
+                  tot = Math.round(sem2Val * (sem2Max > 0 ? (totalMax / sem2Max) : 1) * 10) / 10;
+                  sem1Prorated = true;
+                } else if (naPolicy === 'exclude_denom') {
+                  tot = Math.round(sem2Val * 10) / 10;
+                  effMax = sem2Max > 0 ? sem2Max : totalMax;
+                } else {
+                  tot = Math.round(sem2Val * 10) / 10;
+                }
+              }
+            } else if (sem2Val !== null || sem1Val !== null || sem1Status === 'A') {
+              tot = (sem2Val !== null || sem1Val !== null) ? Math.round(((sem2Val || 0) + (sem1Val || 0)) * 10) / 10 : 0;
+            }
+            const pct = tot !== null && effMax > 0 ? Math.round((tot / effMax) * 1000) / 10 : null;
             const status = tot === null ? '—' : (pct >= DEMO_BASIC_DATA.passPercentage ? 'Pass' : 'Fail');
             return {
               rollNo: st.rollNo, name: st.name, fatherName: st.fatherName || '',
               marks: marks, subjectMarks: subjectMarks, failedSubjects: failedSubjects,
-              sem2Total: sem2Val, sem1Total: sem1Val, total: tot, percent: pct,
+              sem2Total: sem2Val, sem1Total: sem1Val, sem1Status: sem1Status, sem1Display: sem1Display,
+              sem1Prorated: sem1Prorated, effectiveTotalMax: effMax,
+              total: tot, percent: pct,
               grade: computeDemoGrade(pct, status), status: status, position: idx === 0 && status === 'Pass' ? '1st' : ''
             };
           });
@@ -5307,7 +5437,7 @@
         activeWorkbookId: 'DEMO_MASTER',
         masterWorkbookId: 'DEMO_MASTER',
         terms: [
-          { workbookId: 'DEMO_MASTER', session: '2025-2026', termName: 'Autumn Examination', weightPct: '55', status: 'Active', url: SPREADSHEET_URL, carryFromId: '', createdAt: '2026-01-15T08:00:00Z', createdBy: 'Admin', isActive: true, isMaster: true }
+          { workbookId: 'DEMO_MASTER', session: '2025-2026', termName: 'Fall Examination', weightPct: '55', status: 'Active', url: SPREADSHEET_URL, carryFromId: '', createdAt: '2026-01-15T08:00:00Z', createdBy: 'Admin', isActive: true, isMaster: true }
         ]
       };
 
@@ -5607,6 +5737,11 @@
         }
         if (el.sendTestPushBtn) {
           el.sendTestPushBtn.classList.toggle('hidden', !Boolean(state.pushSubscribed && state.session && state.session.vapidPublicKey && !isDemoMode));
+        }
+        if (el.accountAlertsSummaryDot && el.accountAlertsSummaryText) {
+          const alertsActive = !muted || Boolean(state.pushSubscribed);
+          el.accountAlertsSummaryDot.className = 'w-1.5 h-1.5 rounded-full ' + (alertsActive ? 'bg-emerald-500' : 'bg-slate-300');
+          el.accountAlertsSummaryText.textContent = alertsActive ? 'ON' : 'Muted';
         }
       }
 
@@ -6011,8 +6146,8 @@
             const t = btn.getAttribute('data-ops-tab');
             const hide = (!isMgr && (t === 'duties' || t === 'rooms' || t === 'policy')) || (isMgr && t === 'my-duties');
             const active = t === state.examOps.activeTab;
-            btn.className = (hide ? 'hidden ' : '') + 'px-3.5 py-2.5 text-xs font-semibold border-b-2 flex items-center gap-1.5 whitespace-nowrap transition ' +
-              (active ? 'border-indigo-600 text-indigo-700' : 'border-transparent text-slate-500 hover:text-slate-800');
+            btn.className = (hide ? 'hidden ' : '') + 'px-3 py-2 text-xs border-b-2 flex items-center gap-1.5 whitespace-nowrap transition ' +
+              (active ? 'font-semibold border-indigo-600 text-indigo-700' : 'font-medium border-transparent text-slate-500 hover:text-slate-800');
           });
         }
       }
@@ -7398,15 +7533,16 @@
 
         const headRow6 = (showFather ? ['Roll No.', 'Student Name', 'Father Name'] : ['Roll No.', 'Student Name'])
           .concat(subjects.map(function (s) { return s.subjectName; }))
-          .concat(is2Term ? ['Autumn', 'Spring', 'Total', 'Percent', 'Grd', 'Status', 'Pos'] : ['Total', 'Percent', 'Grd', 'Status', 'Pos']);
+          .concat(is2Term ? ['Fall', 'Spring', 'Total', 'Percent', 'Grd', 'Status', 'Pos'] : ['Total', 'Percent', 'Grd', 'Status', 'Pos']);
 
         const bodyRows = (data.students || []).map(function (st) {
           const lead = showFather ? [st.rollNo || '—', st.name || '', st.fatherName || ''] : [st.rollNo || '—', st.name || ''];
           const grd = getStudentGradeSafe(st);
+          const sem1Disp = st.sem1Display || (st.sem1Total !== null && st.sem1Total !== undefined ? String(st.sem1Total) : '');
           const tail = is2Term
             ? [
                 st.sem2Total !== null && st.sem2Total !== undefined ? String(st.sem2Total) : '',
-                st.sem1Total !== null && st.sem1Total !== undefined ? String(st.sem1Total) : '',
+                sem1Disp,
                 st.total !== null && st.total !== undefined ? String(st.total) : '',
                 st.percent !== null && st.percent !== undefined ? st.percent + '%' : '',
                 grd, st.status || '—', st.position || ''
@@ -7636,7 +7772,7 @@
         if (showFather) ws.getCell(6, 3).value = 'Father Name';
         subjects.forEach(function (s, idx) { ws.getCell(6, subjStartCol + idx).value = s.subjectName; });
         if (is2Term) {
-          ws.getCell(6, autCol).value = 'Autumn';
+          ws.getCell(6, autCol).value = 'Fall';
           ws.getCell(6, sprCol).value = 'Spring';
         }
         ws.getCell(6, totCol).value = 'Total';
@@ -7690,15 +7826,33 @@
             const autTerms = subjLetters.map(function (L) { return 'IF(ISNUMBER(' + L + r + '),IF($' + L + '$4>0,(' + L + r + '/$' + L + '$4)*' + w2 + ',0),0)'; });
             const autFormula = 'IF(COUNTA(' + firstSubjL + r + ':' + lastSubjL + r + ')=0,"",ROUND(' + (autTerms.length ? autTerms.join('+') : '0') + ',1))';
             ws.getCell(r, autCol).value = { formula: autFormula, result: st.sem2Total !== null ? st.sem2Total : '' };
-            ws.getCell(r, sprCol).value = (st.sem1Total !== null && st.sem1Total !== undefined) ? Number(st.sem1Total) : null;
+            if (st.sem1Status === 'A' || st.sem1Status === 'NA') {
+              ws.getCell(r, sprCol).value = st.sem1Status;
+            } else {
+              ws.getCell(r, sprCol).value = (st.sem1Total !== null && st.sem1Total !== undefined) ? Number(st.sem1Total) : null;
+            }
             const autL = colIndexToAlpha(autCol);
             const sprL = colIndexToAlpha(sprCol);
-            ws.getCell(r, totCol).value = { formula: 'IF(AND(' + autL + r + '="",' + sprL + r + '=""),"",ROUND(N(' + autL + r + ')+N(' + sprL + r + '),1))', result: st.total !== null ? st.total : '' };
+            const xlNaPolicy = (bd && bd.prevSemNaPolicy) || 'prorate_equiv';
+            const xlASame = Boolean(bd && bd.prevSemASameAsNa);
+            const xlSpExpr = xlASame
+              ? ('OR(UPPER(TRIM(' + sprL + r + '))="NA",UPPER(TRIM(' + sprL + r + '))="N/A",UPPER(TRIM(' + sprL + r + '))="A")')
+              : ('OR(UPPER(TRIM(' + sprL + r + '))="NA",UPPER(TRIM(' + sprL + r + '))="N/A")');
+            if (xlNaPolicy === 'prorate_equiv') {
+              ws.getCell(r, totCol).value = { formula: 'IF(AND(' + autL + r + '="",' + sprL + r + '=""),"",IF(' + xlSpExpr + ',IF(' + autL + r + '="","",ROUND(N(' + autL + r + ')*IFERROR($' + totL + '$4/$' + autL + '$4,1),1)),ROUND(N(' + autL + r + ')+N(' + sprL + r + '),1)))', result: st.total !== null ? st.total : '' };
+              ws.getCell(r, pctCol).value = { formula: 'IF(' + totL + r + '="","",IFERROR(ROUND(' + totL + r + '/$' + totL + '$4*100,1),0))', result: st.percent !== null ? st.percent : '' };
+            } else if (xlNaPolicy === 'exclude_denom') {
+              ws.getCell(r, totCol).value = { formula: 'IF(AND(' + autL + r + '="",' + sprL + r + '=""),"",IF(' + xlSpExpr + ',IF(' + autL + r + '="","",ROUND(N(' + autL + r + '),1)),ROUND(N(' + autL + r + ')+N(' + sprL + r + '),1)))', result: st.total !== null ? st.total : '' };
+              ws.getCell(r, pctCol).value = { formula: 'IF(' + totL + r + '="","",IF(' + xlSpExpr + ',IFERROR(ROUND(N(' + autL + r + ')/$' + autL + '$4*100,1),0),IFERROR(ROUND(' + totL + r + '/$' + totL + '$4*100,1),0)))', result: st.percent !== null ? st.percent : '' };
+            } else {
+              ws.getCell(r, totCol).value = { formula: 'IF(AND(' + autL + r + '="",' + sprL + r + '=""),"",ROUND(N(' + autL + r + ')+N(' + sprL + r + '),1))', result: st.total !== null ? st.total : '' };
+              ws.getCell(r, pctCol).value = { formula: 'IF(' + totL + r + '="","",IFERROR(ROUND(' + totL + r + '/$' + totL + '$4*100,1),0))', result: st.percent !== null ? st.percent : '' };
+            }
           } else {
             ws.getCell(r, totCol).value = { formula: 'IF(COUNTA(' + firstSubjL + r + ':' + lastSubjL + r + ')=0,"",SUM(' + firstSubjL + r + ':' + lastSubjL + r + '))', result: st.total !== null ? st.total : '' };
+            ws.getCell(r, pctCol).value = { formula: 'IF(' + totL + r + '="","",IFERROR(ROUND(' + totL + r + '/$' + totL + '$4*100,1),0))', result: st.percent !== null ? st.percent : '' };
           }
 
-          ws.getCell(r, pctCol).value = { formula: 'IF(' + totL + r + '="","",IFERROR(ROUND(' + totL + r + '/$' + totL + '$4*100,1),0))', result: st.percent !== null ? st.percent : '' };
           ws.getCell(r, grdCol).value = getStudentGradeSafe(st);
           ws.getCell(r, statusCol).value = { formula: 'IF(' + pctL + r + '="","—",IF(' + pctL + r + '>=' + passPct + ',"Pass","Fail"))', result: st.status || '—' };
           ws.getCell(r, posCol).value = st.position || '';
@@ -7827,7 +7981,7 @@
 
         const hdrTitles = (showFather ? ['Roll', 'Student Name', 'Father Name'] : ['Roll', 'Student Name'])
           .concat(subjects.map(function (s) { return s.subjectName; }))
-          .concat(is2Term ? ['Autumn', 'Spring', 'Total', '%', 'Grd', 'Status', 'Pos'] : ['Total', '%', 'Grd', 'Status', 'Pos']);
+          .concat(is2Term ? ['Fall', 'Spring', 'Total', '%', 'Grd', 'Status', 'Pos'] : ['Total', '%', 'Grd', 'Status', 'Pos']);
         const sumStart = leadSpan + subjects.length;
         const sumEnd = is2Term ? (sumStart + 3) : (sumStart + 1);
         const row6Cells = hdrTitles.map(function (t, ci) {
@@ -7843,7 +7997,8 @@
           });
           if (is2Term) {
             cells.push(mkCell(st.sem2Total !== null ? st.sem2Total : '', { fill: 'D9EAD3' }));
-            cells.push(mkCell(st.sem1Total !== null ? st.sem1Total : '', { fill: 'D9EAD3' }));
+            const s1d = st.sem1Display || (st.sem1Total !== null ? st.sem1Total : '');
+            cells.push(mkCell(s1d, { fill: 'D9EAD3' }));
           }
           cells.push(mkCell(st.total !== null ? st.total : '', { fill: 'D9EAD3', bold: true }));
           cells.push(mkCell(st.percent !== null ? (st.percent + '%') : '', { fill: 'D9EAD3', bold: true }));
@@ -7971,7 +8126,7 @@
 
           doc.autoTable({
             startY: tableStartY,
-            head: [is2Term ? ['Subject', 'Paper Max', 'Obtained', 'Autumn (' + w2 + '%)', 'Status'] : ['Subject', 'Max Marks', 'Obtained', 'Status']],
+            head: [is2Term ? ['Subject', 'Paper Max', 'Obtained', 'Fall (' + w2 + '%)', 'Status'] : ['Subject', 'Max Marks', 'Obtained', 'Status']],
             body: subjRows,
             theme: 'grid',
             margin: { left: 14, right: 14 },
@@ -7990,9 +8145,13 @@
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(8);
           doc.setTextColor(15, 23, 42);
+          const dmcSprLabel = st.sem1Status === 'NA'
+            ? (st.sem1Prorated ? 'NA (Prorated)' : 'NA')
+            : (st.sem1Status === 'A' ? 'Absent' : ((st.sem1Total !== null && st.sem1Total !== undefined) ? (st.sem1Total + '/' + (data.sem1MaxMarks || 0)) : '—'));
+          const dmcTotMax = st.effectiveTotalMax || data.totalMaxMarks || 0;
           doc.text(
             is2Term
-              ? ('Autumn (' + w2 + '%): ' + (st.sem2Total ?? '—') + '/' + (data.sem2MaxMarks || 0) + '   |   Spring (' + w1 + '%): ' + (st.sem1Total ?? '—') + '/' + (data.sem1MaxMarks || 0) + '   |   Total: ' + (st.total ?? '—') + '/' + (data.totalMaxMarks || 0) + '   |   %: ' + (st.percent !== null ? st.percent + '%' : '—'))
+              ? ('Fall (' + w2 + '%): ' + (st.sem2Total ?? '—') + '/' + (data.sem2MaxMarks || 0) + '   |   Spring (' + w1 + '%): ' + dmcSprLabel + '   |   Total: ' + (st.total ?? '—') + '/' + dmcTotMax + '   |   %: ' + (st.percent !== null ? st.percent + '%' : '—'))
               : ('Total: ' + (st.total ?? '—') + '/' + (data.totalMaxMarks || 0) + '   |   Percentage: ' + (st.percent !== null ? st.percent + '%' : '—')),
             17, sumY + 1
           );
@@ -8282,7 +8441,7 @@
                 (showFather ? '<th class="border border-slate-300 px-2 py-1.5 text-left">Father Name</th>' : '') +
                 subjects.map(function (subj) { return '<th class="border border-slate-300 px-1.5 py-1.5 text-center">' + escapeHtml(subj.subjectName) + '</th>'; }).join('') +
                 (is2Term
-                  ? '<th class="border border-slate-300 px-1.5 py-1.5 text-center bg-[#D9EAD3]">Autumn</th>' +
+                  ? '<th class="border border-slate-300 px-1.5 py-1.5 text-center bg-[#D9EAD3]">Fall</th>' +
                     '<th class="border border-slate-300 px-1.5 py-1.5 text-center bg-[#D9EAD3]">Spring</th>'
                   : '') +
                 '<th class="border border-slate-300 px-1.5 py-1.5 text-center bg-[#D9EAD3]">Total</th>' +
@@ -8309,7 +8468,7 @@
                         }).join('') +
                         (is2Term
                           ? '<td class="border border-slate-300 px-1.5 py-1.5 text-center bg-[#D9EAD3]/80">' + escapeHtml(st.sem2Total !== null ? st.sem2Total : '') + '</td>' +
-                            '<td class="border border-slate-300 px-1.5 py-1.5 text-center bg-[#D9EAD3]/80">' + escapeHtml(st.sem1Total !== null ? st.sem1Total : '') + '</td>'
+                            '<td class="border border-slate-300 px-1.5 py-1.5 text-center ' + (st.sem1Status === 'A' ? 'bg-[#FEF3C7] text-amber-800 font-bold' : (st.sem1Status === 'NA' ? 'bg-sky-50 text-sky-800 font-semibold' : 'bg-[#D9EAD3]/80')) + '">' + escapeHtml(st.sem1Display || (st.sem1Total !== null ? st.sem1Total : '')) + '</td>'
                           : '') +
                         '<td class="border border-slate-300 px-1.5 py-1.5 text-center bg-[#D9EAD3]/80 font-bold">' + escapeHtml(st.total !== null ? st.total : '') + '</td>' +
                         '<td class="border border-slate-300 px-1.5 py-1.5 text-center bg-[#D9EAD3]/80 font-bold">' + escapeHtml(st.percent !== null ? (st.percent + '%') : '') + '</td>' +
@@ -11573,10 +11732,12 @@
         el.entryMaxMarksBtn.disabled = !canEditMax;
         el.entryMaxEditIcon.classList.toggle('hidden', !canEditMax);
 
-        // Hide Absent column/stats when editing Sem-I Total
-        el.absentColLabel.classList.toggle('hidden', isSem1);
-        el.statAbsentDivider.classList.toggle('hidden', isSem1);
-        el.statAbsentWrap.classList.toggle('hidden', isSem1);
+        // Keep Absent / NA column & stats visible on BOTH regular subjects and Spring (SEM1)
+        el.absentColLabel.classList.remove('hidden');
+        el.absentColLabel.textContent = isSem1 ? 'A / NA' : 'Abs';
+        el.absentColLabel.className = isSem1 ? 'w-[80px] sm:w-[98px] text-center' : 'w-[42px] sm:w-[52px] text-center';
+        el.statAbsentDivider.classList.remove('hidden');
+        el.statAbsentWrap.classList.remove('hidden');
 
         // Show 55% live scaling info banner when 2-Semester subject Paper Max != 55
         const targetWeight = cls.sem2Weight || 55;
@@ -11598,7 +11759,7 @@
             val = String(draft.marks[st.rowNumber] === null || draft.marks[st.rowNumber] === undefined ? '' : draft.marks[st.rowNumber]).trim();
           }
           working[st.rowNumber] = val;
-          const check = validateSingleMark(val, subj.maxMarks, !isSem1);
+          const check = validateSingleMark(val, subj.maxMarks, true, isSem1);
           if (!check.valid) errors[st.rowNumber] = check.error;
         });
 
@@ -12015,17 +12176,22 @@
 
         el.studentListContainer.innerHTML = visibleStudents.map(function (st) {
           const val = state.workingMarks[st.rowNumber] !== undefined ? state.workingMarks[st.rowNumber] : '';
-          const isAbsent = !isSem1 && val.toUpperCase() === 'A';
+          const upVal = val.toUpperCase();
+          const isAbsent = upVal === 'A';
+          const isNA = isSem1 && (upVal === 'NA' || upVal === 'N/A');
+          const isSpecialStatus = isAbsent || isNA;
           const errMsg = state.validationErrors[st.rowNumber] || '';
           const scaledText = showScalingChip && !errMsg ? computeScaledPreview(val, subj.maxMarks, targetWeight) : '';
 
           const inputClasses = isLockedRO ? 'border-slate-200 bg-slate-100 text-slate-600 cursor-not-allowed'
             : isAbsent ? 'border-amber-300 bg-amber-50 text-amber-800'
+            : isNA ? 'border-sky-300 bg-sky-50 text-sky-800'
             : errMsg ? 'border-rose-500 bg-rose-50 text-rose-800 ring-1 ring-rose-400'
             : val !== '' ? 'border-emerald-300 bg-emerald-50/40 text-slate-900'
             : 'border-slate-300 bg-white text-slate-900';
 
           const absentBtnClasses = isAbsent ? 'bg-amber-500 text-white border-amber-600 shadow-xs' : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-amber-50 hover:text-amber-800 hover:border-amber-200';
+          const naBtnClasses = isNA ? 'bg-sky-600 text-white border-sky-700 shadow-xs' : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-sky-50 hover:text-sky-800 hover:border-sky-200';
 
           return (
             '<div data-row-card="' + st.rowNumber + '" class="bg-white rounded-xl sm:rounded-2xl border ' + (errMsg ? 'border-rose-300' : 'border-slate-200/80 hover:border-slate-300/90') + ' px-2.5 py-1.5 sm:px-3.5 sm:py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.02)] transition">' +
@@ -12038,10 +12204,11 @@
                   '<p data-row-error="' + st.rowNumber + '" class="' + (errMsg ? '' : 'hidden ') + 'text-[11px] font-semibold text-rose-600 mt-0.5 pl-1">' + escapeHtml(errMsg) + '</p>' +
                   '<p data-row-scaled="' + st.rowNumber + '" class="' + (scaledText ? '' : 'hidden ') + 'text-[10px] sm:text-[11px] font-medium text-sky-700 mt-0.5 pl-1 tabular-nums">' + escapeHtml(scaledText) + '</p>' +
                 '</div>' +
-                '<div class="flex items-center gap-1.5 sm:gap-2 shrink-0">' +
-                  '<input type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-form-type="other" data-lpignore="true" name="mk_' + st.rowNumber + '" data-mark-input="' + st.rowNumber + '" value="' + escapeHtml(val) + '" ' + ((isAbsent || isLockedRO) ? 'readonly ' : '') + (isLockedRO ? 'disabled ' : '') + 'placeholder="0–' + escapeHtml(subj.maxMarks) + '" class="mark-input w-[76px] sm:w-[84px] min-h-[38px] sm:min-h-[44px] px-1.5 sm:px-2 rounded-lg sm:rounded-xl border text-center text-sm sm:text-base font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-indigo-500 transition ' + inputClasses + '" />' +
-                  (!isSem1
-                    ? '<button type="button" tabindex="-1" data-absent-btn="' + st.rowNumber + '" ' + (isLockedRO ? 'disabled ' : '') + 'aria-pressed="' + isAbsent + '" class="absent-btn w-[42px] sm:w-[52px] min-h-[38px] sm:min-h-[44px] rounded-lg sm:rounded-xl border text-xs font-bold flex flex-col items-center justify-center leading-none transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed ' + absentBtnClasses + '"><span>A</span><span class="hidden sm:inline text-[9px] font-semibold opacity-75 mt-0.5">' + (isAbsent ? 'ABS' : 'Abs') + '</span></button>'
+                '<div class="flex items-center gap-1 sm:gap-1.5 shrink-0">' +
+                  '<input type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-form-type="other" data-lpignore="true" name="mk_' + st.rowNumber + '" data-mark-input="' + st.rowNumber + '" value="' + escapeHtml(val) + '" ' + ((isSpecialStatus || isLockedRO) ? 'readonly ' : '') + (isLockedRO ? 'disabled ' : '') + 'placeholder="0–' + escapeHtml(subj.maxMarks) + '" class="mark-input ' + (isSem1 ? 'w-[68px] sm:w-[80px]' : 'w-[76px] sm:w-[84px]') + ' min-h-[38px] sm:min-h-[44px] px-1.5 sm:px-2 rounded-lg sm:rounded-xl border text-center text-sm sm:text-base font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-indigo-500 transition ' + inputClasses + '" />' +
+                  '<button type="button" tabindex="-1" data-absent-btn="' + st.rowNumber + '" ' + (isLockedRO ? 'disabled ' : '') + 'aria-pressed="' + isAbsent + '" title="Mark Absent (A)" class="absent-btn ' + (isSem1 ? 'w-[38px] sm:w-[46px]' : 'w-[42px] sm:w-[52px]') + ' min-h-[38px] sm:min-h-[44px] rounded-lg sm:rounded-xl border text-xs font-bold flex flex-col items-center justify-center leading-none transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed ' + absentBtnClasses + '"><span>A</span><span class="hidden sm:inline text-[9px] font-semibold opacity-75 mt-0.5">' + (isAbsent ? 'ABS' : 'Abs') + '</span></button>' +
+                  (isSem1
+                    ? '<button type="button" tabindex="-1" data-na-btn="' + st.rowNumber + '" ' + (isLockedRO ? 'disabled ' : '') + 'aria-pressed="' + isNA + '" title="Not Admitted / Exempt in Spring (NA)" class="na-btn w-[38px] sm:w-[48px] min-h-[38px] sm:min-h-[44px] rounded-lg sm:rounded-xl border text-[11px] font-bold flex flex-col items-center justify-center leading-none transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed ' + naBtnClasses + '"><span>NA</span><span class="hidden sm:inline text-[8.5px] font-semibold opacity-75 mt-0.5">New</span></button>'
                     : '') +
                 '</div>' +
               '</div>' +
@@ -12053,32 +12220,43 @@
       function updateRowVisual(rowNumber) {
         const active = getActiveClassAndTarget();
         if (!active) return;
+        const isSem1 = active.isSem1Mode;
         const card = el.studentListContainer.querySelector('[data-row-card="' + rowNumber + '"]');
         const input = el.studentListContainer.querySelector('[data-mark-input="' + rowNumber + '"]');
         const absBtn = el.studentListContainer.querySelector('[data-absent-btn="' + rowNumber + '"]');
+        const naBtn = el.studentListContainer.querySelector('[data-na-btn="' + rowNumber + '"]');
         const errEl = el.studentListContainer.querySelector('[data-row-error="' + rowNumber + '"]');
         const scaledEl = el.studentListContainer.querySelector('[data-row-scaled="' + rowNumber + '"]');
         if (!card || !input || !errEl) return;
 
         const val = state.workingMarks[rowNumber] !== undefined ? state.workingMarks[rowNumber] : '';
-        const isAbsent = !active.isSem1Mode && val.toUpperCase() === 'A';
+        const upVal = val.toUpperCase();
+        const isAbsent = upVal === 'A';
+        const isNA = isSem1 && (upVal === 'NA' || upVal === 'N/A');
         const errMsg = state.validationErrors[rowNumber] || '';
 
         const isFocused = document.activeElement === input;
         card.className = (isFocused ? 'bg-indigo-50/50 border-indigo-300 ' : (errMsg ? 'bg-white border-rose-300 ' : 'bg-white border-slate-200/80 hover:border-slate-300/90 ')) + 'rounded-xl sm:rounded-2xl border px-2.5 py-1.5 sm:px-3.5 sm:py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.02)] transition';
-        input.readOnly = isAbsent;
+        input.readOnly = isAbsent || isNA;
         if (input.value !== val) input.value = val;
-        input.className = 'mark-input w-[76px] sm:w-[84px] min-h-[38px] sm:min-h-[44px] px-1.5 sm:px-2 rounded-lg sm:rounded-xl border text-center text-sm sm:text-base font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-indigo-500 transition ' +
+        input.className = 'mark-input ' + (isSem1 ? 'w-[68px] sm:w-[80px]' : 'w-[76px] sm:w-[84px]') + ' min-h-[38px] sm:min-h-[44px] px-1.5 sm:px-2 rounded-lg sm:rounded-xl border text-center text-sm sm:text-base font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-indigo-500 transition ' +
           (isAbsent ? 'border-amber-300 bg-amber-50 text-amber-800'
+            : isNA ? 'border-sky-300 bg-sky-50 text-sky-800'
             : errMsg ? 'border-rose-500 bg-rose-50 text-rose-800 ring-1 ring-rose-400'
             : val !== '' ? 'border-emerald-300 bg-emerald-50/40 text-slate-900'
             : 'border-slate-300 bg-white text-slate-900');
 
         if (absBtn) {
           absBtn.setAttribute('aria-pressed', String(isAbsent));
-          absBtn.className = 'absent-btn w-[42px] sm:w-[52px] min-h-[38px] sm:min-h-[44px] rounded-lg sm:rounded-xl border text-xs font-bold flex flex-col items-center justify-center leading-none transition active:scale-95 ' +
+          absBtn.className = 'absent-btn ' + (isSem1 ? 'w-[38px] sm:w-[46px]' : 'w-[42px] sm:w-[52px]') + ' min-h-[38px] sm:min-h-[44px] rounded-lg sm:rounded-xl border text-xs font-bold flex flex-col items-center justify-center leading-none transition active:scale-95 ' +
             (isAbsent ? 'bg-amber-500 text-white border-amber-600 shadow-xs' : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-amber-50 hover:text-amber-800 hover:border-amber-200');
           absBtn.innerHTML = '<span>A</span><span class="hidden sm:inline text-[9px] font-semibold opacity-75 mt-0.5">' + (isAbsent ? 'ABS' : 'Abs') + '</span>';
+        }
+        if (naBtn) {
+          naBtn.setAttribute('aria-pressed', String(isNA));
+          naBtn.className = 'na-btn w-[38px] sm:w-[48px] min-h-[38px] sm:min-h-[44px] rounded-lg sm:rounded-xl border text-[11px] font-bold flex flex-col items-center justify-center leading-none transition active:scale-95 ' +
+            (isNA ? 'bg-sky-600 text-white border-sky-700 shadow-xs' : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-sky-50 hover:text-sky-800 hover:border-sky-200');
+          naBtn.innerHTML = '<span>NA</span><span class="hidden sm:inline text-[8.5px] font-semibold opacity-75 mt-0.5">New</span>';
         }
 
         errEl.textContent = errMsg;
@@ -12095,17 +12273,19 @@
 
       function computeEntrySummary() {
         const active = getActiveClassAndTarget();
-        if (!active) return { total: 0, entered: 0, numeric: 0, absent: 0, blank: 0, errors: 0 };
+        if (!active) return { total: 0, entered: 0, numeric: 0, absent: 0, na: 0, blank: 0, errors: 0 };
         const students = active.subj.students;
-        let numeric = 0; let absent = 0; let blank = 0;
+        let numeric = 0; let absent = 0; let na = 0; let blank = 0;
         students.forEach(function (st) {
           const val = String(state.workingMarks[st.rowNumber] || '').trim();
+          const up = val.toUpperCase();
           if (val === '') blank++;
-          else if (!active.isSem1Mode && val.toUpperCase() === 'A') absent++;
+          else if (up === 'A') absent++;
+          else if (active.isSem1Mode && (up === 'NA' || up === 'N/A')) na++;
           else numeric++;
         });
         const errorRows = Object.keys(state.validationErrors);
-        return { total: students.length, entered: numeric + absent, numeric: numeric, absent: absent, blank: blank, errors: errorRows.length, firstErrorRow: errorRows[0] || null };
+        return { total: students.length, entered: numeric + absent + na, numeric: numeric, absent: absent, na: na, blank: blank, errors: errorRows.length, firstErrorRow: errorRows[0] || null };
       }
 
       function updateEntryStatsAndFooter() {
@@ -12114,7 +12294,9 @@
         const summary = computeEntrySummary();
         el.statEntered.textContent = summary.entered + '/' + summary.total;
         if (el.statEnteredCompact) el.statEnteredCompact.textContent = summary.entered + '/' + summary.total;
-        el.statAbsent.textContent = String(summary.absent);
+        el.statAbsent.textContent = (active && active.isSem1Mode && summary.na > 0)
+          ? (summary.absent + ' · NA ' + summary.na)
+          : String(summary.absent);
         el.filterMissingCount.textContent = '(' + summary.blank + ')';
         if (el.marksProgressFill) {
           const pct = summary.total > 0 ? Math.round((summary.entered / summary.total) * 100) : 0;
@@ -12189,7 +12371,7 @@
         if (input.value !== cleaned) input.value = cleaned;
 
         state.workingMarks[rowNum] = cleaned;
-        const check = validateSingleMark(cleaned, active.subj.maxMarks, !active.isSem1Mode);
+        const check = validateSingleMark(cleaned, active.subj.maxMarks, true, active.isSem1Mode);
         if (check.valid) delete state.validationErrors[rowNum];
         else state.validationErrors[rowNum] = check.error;
 
@@ -12381,10 +12563,28 @@
           syncEditStudentsModeUI(); renderStudentRows(); updateStudentsSaveButton(); return;
         }
 
+        const naBtn = e.target.closest('.na-btn');
+        if (naBtn) {
+          const active = getActiveClassAndTarget();
+          if (!active || !active.isSem1Mode) return;
+          const rowNum = parseInt(naBtn.getAttribute('data-na-btn'), 10);
+          const curUp = String(state.workingMarks[rowNum] || '').trim().toUpperCase();
+          if (curUp === 'NA' || curUp === 'N/A') {
+            state.workingMarks[rowNum] = ''; delete state.validationErrors[rowNum]; updateRowVisual(rowNum);
+            const inp = el.studentListContainer.querySelector('[data-mark-input="' + rowNum + '"]');
+            if (inp) inp.focus();
+          } else {
+            state.workingMarks[rowNum] = 'NA'; delete state.validationErrors[rowNum]; updateRowVisual(rowNum);
+            focusNextEditableMarkInput(rowNum);
+          }
+          persistWorkingDraft(); updateEntryStatsAndFooter();
+          return;
+        }
+
         const btn = e.target.closest('.absent-btn');
         if (!btn) return;
         const active = getActiveClassAndTarget();
-        if (!active || active.isSem1Mode) return;
+        if (!active) return;
         const rowNum = parseInt(btn.getAttribute('data-absent-btn'), 10);
         if (String(state.workingMarks[rowNum] || '').trim().toUpperCase() === 'A') {
           state.workingMarks[rowNum] = ''; delete state.validationErrors[rowNum]; updateRowVisual(rowNum);
@@ -12480,7 +12680,8 @@
             '<div><strong>Class:</strong> ' + escapeHtml(active.cls.className) + '</div>' +
             '<div><strong>Subject:</strong> ' + escapeHtml(active.subj.subjectName) + '</div>' +
             '<div><strong>Will Clear:</strong> ' + summary.numeric + ' numeric mark' + (summary.numeric === 1 ? '' : 's') +
-            (!active.isSem1Mode ? (' + ' + summary.absent + ' absent') : '') + '</div>',
+            (summary.absent > 0 ? (' + ' + summary.absent + ' absent') : '') +
+            (summary.na > 0 ? (' + ' + summary.na + ' NA') : '') + '</div>',
           confirmLabel: 'Yes, Clear All Marks',
           onConfirm: async function () {
             const cls = active.cls;
@@ -12525,7 +12726,7 @@
         el.modalTeacher.textContent = state.session.teacherName + ' (' + state.session.role + ')';
         el.modalEnteredCount.textContent = summary.entered + ' of ' + summary.total + ' students';
         el.modalNumericCount.textContent = String(summary.numeric);
-        el.modalAbsentCount.textContent = String(summary.absent);
+        el.modalAbsentCount.textContent = summary.na > 0 ? (summary.absent + ' Abs · ' + summary.na + ' NA') : String(summary.absent);
         el.modalBlankCount.textContent = String(summary.blank);
         if (summary.blank > 0) {
           el.modalBlankWarningText.textContent = summary.blank + (summary.blank === 1 ? ' student has no mark entered' : ' students have no marks entered') + ' and will remain blank in the sheet.';
@@ -12547,7 +12748,9 @@
         const cls = active.cls; const subj = active.subj;
         const marksPayload = subj.students.map(function (st) {
           const val = String(state.workingMarks[st.rowNumber] || '').trim();
-          return { rowNumber: st.rowNumber, rollNo: st.rollNo, value: (!active.isSem1Mode && val.toUpperCase() === 'A') ? 'A' : val };
+          const up = val.toUpperCase();
+          const norm = up === 'A' ? 'A' : (active.isSem1Mode && (up === 'NA' || up === 'N/A') ? 'NA' : val);
+          return { rowNumber: st.rowNumber, rollNo: st.rollNo, value: norm };
         });
 
         el.confirmSubmitBtn.disabled = true; el.cancelModalBtn.disabled = true; el.confirmSubmitLabel.textContent = 'Saving...'; el.confirmSubmitSpinner.classList.remove('hidden'); el.modalSubmitError.classList.add('hidden');
@@ -13086,6 +13289,18 @@
         if (el.pdfPreviewHeadmaster) el.pdfPreviewHeadmaster.textContent = 'Headmaster: ' + sHm;
       }
 
+      function updatePrevSemNaPolicyHint() {
+        if (!el.bdPrevSemNaPolicy || !el.prevSemNaPolicyHint) return;
+        const p = el.bdPrevSemNaPolicy.value || 'prorate_equiv';
+        if (p === 'prorate_equiv') {
+          el.prevSemNaPolicyHint.textContent = 'Students marked NA in Spring receive equivalent Spring marks proportional to their Fall score so Total & Positions stay fair out of 100%.';
+        } else if (p === 'exclude_denom') {
+          el.prevSemNaPolicyHint.textContent = 'Students marked NA are evaluated strictly on Fall performance (Percent = Fall / Fall Max) and ranked fairly by Percentage.';
+        } else {
+          el.prevSemNaPolicyHint.textContent = 'Strict policy: students marked NA receive 0 in Spring (same as Absent).';
+        }
+      }
+
       function syncBasicDataInputsFromState() {
         const bd = (state.session && state.session.basicData) || {};
         el.bdSchoolName.value = bd.schoolName || '';
@@ -13101,7 +13316,10 @@
         el.bdPassPct.value = String(bd.passPercentage || 33);
         el.bdSem1Weight.value = String(bd.sem1Weight || 45);
         el.bdSem2Weight.value = String(bd.sem2Weight || 55);
+        if (el.bdPrevSemNaPolicy) el.bdPrevSemNaPolicy.value = bd.prevSemNaPolicy || 'prorate_equiv';
+        if (el.bdPrevSemASameAsNa) el.bdPrevSemASameAsNa.checked = Boolean(bd.prevSemASameAsNa);
         updatePolicyWeightSum();
+        updatePrevSemNaPolicyHint();
         updatePdfHeaderPreview();
       }
 
@@ -13111,13 +13329,13 @@
         const entriesCount = assignments.filter(function (c) { return Boolean(c.entriesLocked || c.isLocked); }).length;
         const resultCount = assignments.filter(function (c) { return Boolean(c.resultLocked); }).length;
         if (el.unlockAllClassesBtn) {
-          el.unlockAllClassesBtn.textContent = isAdm ? '🔓 Unlock All' : '🔓 Unlock Entries';
+          el.unlockAllClassesBtn.textContent = isAdm ? 'Unlock All' : 'Unlock Entries';
           el.unlockAllClassesBtn.title = isAdm ? 'Unlock Entries and Official Result Seals across all classes' : 'Unlock Entries on unsealed classes (only Headmaster/Admin can unseal Results)';
         }
         if (el.policyLockSummaryPill) {
-          el.policyLockSummaryPill.textContent = entriesCount + ' entries locked · ' + resultCount + ' results sealed';
-          el.policyLockSummaryPill.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap shrink-0 ' +
-            (resultCount > 0 ? 'bg-emerald-50 border border-emerald-200/80 text-emerald-800' : (entriesCount > 0 ? 'bg-amber-50 border border-amber-200/80 text-amber-800' : 'bg-slate-100 text-slate-700'));
+          el.policyLockSummaryPill.textContent = entriesCount + ' locked · ' + resultCount + ' sealed';
+          el.policyLockSummaryPill.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium whitespace-nowrap shrink-0 ' +
+            (resultCount > 0 ? 'bg-emerald-50 text-emerald-700' : (entriesCount > 0 ? 'bg-amber-50 text-amber-800' : 'bg-slate-100 text-slate-600'));
         }
         if (el.policyPerClassLocksList) {
           if (assignments.length === 0) {
@@ -13131,20 +13349,20 @@
               return (
                 '<div class="px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-white hover:bg-slate-50/70 transition">' +
                   '<div class="min-w-0">' +
-                    '<div class="text-xs font-bold text-slate-900">Class ' + escapeHtml(cls.className) + '</div>' +
+                    '<div class="text-xs font-semibold text-slate-900">Class ' + escapeHtml(cls.className) + '</div>' +
                     '<div class="text-[11px] text-slate-500">' +
-                      (rLock ? '🛡️ Official Result Sealed (Read-Only for everyone)' : (eLock ? '🔒 Entries Frozen (Teachers read-only · Exam Office can moderate)' : 'Open for Marks Entry')) +
-                      (cls.lockedBy ? (' · by ' + escapeHtml(cls.lockedBy)) : '') +
+                      (rLock ? 'Official Result Sealed (Read-Only)' : (eLock ? 'Entries Locked (Teachers read-only)' : 'Open for entries')) +
+                      (cls.lockedBy ? (' · ' + escapeHtml(cls.lockedBy)) : '') +
                     '</div>' +
                   '</div>' +
                   '<div class="flex items-center gap-1.5 shrink-0">' +
-                    '<button type="button" data-policy-lock-cls="' + escapeHtml(cls.className) + '" data-policy-lock-type="entries" data-policy-lock-next="' + (!eLock) + '" ' + (entriesBtnDisabled ? 'disabled title="Unseal Official Result first" ' : '') + 'class="policy-class-lock-btn min-h-[30px] px-2.5 rounded-lg text-[11px] font-semibold border transition disabled:opacity-50 disabled:cursor-not-allowed ' +
-                      (eLock ? 'bg-amber-50 border-amber-300 text-amber-900 hover:bg-amber-100' : 'bg-white border-slate-200 text-slate-600 hover:bg-amber-50') + '">' +
-                      (rLock ? '🔒 Frozen by Seal' : (eLock ? '🔒 Entries Locked' : 'Lock Entries')) +
+                    '<button type="button" data-policy-lock-cls="' + escapeHtml(cls.className) + '" data-policy-lock-type="entries" data-policy-lock-next="' + (!eLock) + '" ' + (entriesBtnDisabled ? 'disabled title="Unseal Official Result first" ' : '') + 'class="policy-class-lock-btn min-h-[30px] px-2.5 rounded-lg text-[11px] font-medium border transition disabled:opacity-45 disabled:cursor-not-allowed ' +
+                      (eLock ? 'bg-amber-50 border-amber-200 text-amber-800 hover:bg-amber-100' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50') + '">' +
+                      (rLock ? 'Frozen' : (eLock ? 'Entries Locked' : 'Lock Entries')) +
                     '</button>' +
-                    '<button type="button" data-policy-lock-cls="' + escapeHtml(cls.className) + '" data-policy-lock-type="result" data-policy-lock-next="' + (!rLock) + '" ' + (resultBtnDisabled ? 'disabled title="Only Headmaster or Admin can unlock a sealed Official Result" ' : '') + 'class="policy-class-lock-btn min-h-[30px] px-2.5 rounded-lg text-[11px] font-semibold border transition disabled:opacity-55 disabled:cursor-not-allowed ' +
-                      (rLock ? 'bg-emerald-50 border-emerald-300 text-emerald-900 hover:bg-emerald-100' : 'bg-white border-slate-200 text-slate-600 hover:bg-emerald-50') + '">' +
-                      (rLock ? (isAdm ? '🛡️ Result Sealed · Unlock' : '🛡️ Sealed (HM/Admin)') : 'Lock Result') +
+                    '<button type="button" data-policy-lock-cls="' + escapeHtml(cls.className) + '" data-policy-lock-type="result" data-policy-lock-next="' + (!rLock) + '" ' + (resultBtnDisabled ? 'disabled title="Only Headmaster or Admin can unlock a sealed Official Result" ' : '') + 'class="policy-class-lock-btn min-h-[30px] px-2.5 rounded-lg text-[11px] font-medium border transition disabled:opacity-45 disabled:cursor-not-allowed ' +
+                      (rLock ? 'bg-emerald-50 border-emerald-200 text-emerald-800 hover:bg-emerald-100' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50') + '">' +
+                      (rLock ? (isAdm ? 'Sealed · Unlock' : 'Sealed') : 'Lock Result') +
                     '</button>' +
                   '</div>' +
                 '</div>'
@@ -13235,7 +13453,7 @@
         mode: 'single',
         bootTerms: [
           { termName: 'Spring Exam', weightPct: 45 },
-          { termName: 'Autumn Exam', weightPct: 55 }
+          { termName: 'Fall Exam', weightPct: 55 }
         ]
       };
 
@@ -13455,7 +13673,7 @@
           const setAsActive = el.newTermSetActiveCb ? el.newTermSetActiveCb.checked : true;
 
           if (!session || !termName) {
-            if (el.examTermsError) { el.examTermsError.textContent = 'Enter both Session (e.g. 2026-2027) and Term Name (e.g. Autumn Exam).'; el.examTermsError.classList.remove('hidden'); }
+            if (el.examTermsError) { el.examTermsError.textContent = 'Enter both Session (e.g. 2026-2027) and Term Name (e.g. Fall Exam).'; el.examTermsError.classList.remove('hidden'); }
             return;
           }
           el.createTermWorkbookBtn.disabled = true;
@@ -13678,6 +13896,7 @@
       el.bdPassPct.addEventListener('input', function () { el.bdPassPct.value = el.bdPassPct.value.replace(/[^0-9.]/g, ''); });
       el.bdSem1Weight.addEventListener('input', function () { el.bdSem1Weight.value = el.bdSem1Weight.value.replace(/[^0-9.]/g, ''); updatePolicyWeightSum(); });
       el.bdSem2Weight.addEventListener('input', function () { el.bdSem2Weight.value = el.bdSem2Weight.value.replace(/[^0-9.]/g, ''); updatePolicyWeightSum(); });
+      if (el.bdPrevSemNaPolicy) el.bdPrevSemNaPolicy.addEventListener('change', updatePrevSemNaPolicyHint);
       el.bulkMaxInput.addEventListener('input', function () { el.bulkMaxInput.value = el.bulkMaxInput.value.replace(/[^0-9.]/g, ''); });
       [el.bdSchoolName, el.bdSchoolAddress, el.bdEmisCode, el.bdHeadmaster, el.bdExamName, el.bdSession].forEach(function (inp) {
         if (inp) inp.addEventListener('input', updatePdfHeaderPreview);
@@ -13699,7 +13918,9 @@
           resultDate: el.bdResultDate.value.trim(),
           passPercentage: el.bdPassPct.value.trim() || String(bd.passPercentage || 33),
           sem1Weight: el.bdSem1Weight.value.trim() || String(bd.sem1Weight || 45),
-          sem2Weight: el.bdSem2Weight.value.trim() || String(bd.sem2Weight || 55)
+          sem2Weight: el.bdSem2Weight.value.trim() || String(bd.sem2Weight || 55),
+          prevSemNaPolicy: el.bdPrevSemNaPolicy ? el.bdPrevSemNaPolicy.value : (bd.prevSemNaPolicy || 'prorate_equiv'),
+          prevSemASameAsNa: el.bdPrevSemASameAsNa ? Boolean(el.bdPrevSemASameAsNa.checked) : Boolean(bd.prevSemASameAsNa)
         };
       }
 
@@ -14014,7 +14235,7 @@
           state.session.classTabs = res.classTabs || state.session.classTabs;
           state.session.assignments = res.assignments || state.session.assignments;
           renderDashboard(); syncClassesAndDetailViews();
-          showToast('Upgraded Class ' + targetClass + ' to Spring + Autumn (45/55%)!', 'success');
+          showToast('Upgraded Class ' + targetClass + ' to Spring + Fall (45/55%)!', 'success');
         } catch (err) {
           showToast('Network error during upgrade.', 'error');
         }
@@ -14253,7 +14474,7 @@
         // Header (no redundant breadcrumbs; Back button shown only for Exam Manager drilling in from Classes)
         if (el.backFromClassDetailBtn) el.backFromClassDetailBtn.classList.toggle('hidden', !isExamManager);
         el.detailClassTitle.textContent = 'Class ' + cls.className;
-        el.detailFormatBadge.textContent = cls.isTwoSemester ? ('Spring ' + (cls.sem1Weight || 45) + '% / Autumn ' + (cls.sem2Weight || 55) + '%') : 'Single Term';
+        el.detailFormatBadge.textContent = cls.isTwoSemester ? ('Spring ' + (cls.sem1Weight || 45) + '% / Fall ' + (cls.sem2Weight || 55) + '%') : 'Single Term';
         el.detailFormatBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold whitespace-nowrap ' +
           (cls.isTwoSemester ? 'bg-sky-50 border border-sky-200/80 text-sky-700' : 'bg-slate-100 text-slate-600');
         el.detailClassSubtitle.textContent = stats.studentCount + ' students · ' + stats.subjectCount + ' subjects' + (cls.examTitle ? ' · ' + cls.examTitle : '');
@@ -14287,7 +14508,7 @@
         el.detailStatStudents.textContent = String(stats.studentCount);
         el.detailStatSubjects.textContent = String(stats.subjectCount);
         el.detailStatPct.textContent = stats.pct + '%';
-        el.detailStatFormat.textContent = cls.isTwoSemester ? 'Spring + Autumn (' + (cls.sem1Weight || 45) + '/' + (cls.sem2Weight || 55) + '%)' : 'Single Term';
+        el.detailStatFormat.textContent = cls.isTwoSemester ? 'Spring + Fall (' + (cls.sem1Weight || 45) + '/' + (cls.sem2Weight || 55) + '%)' : 'Single Term';
 
         el.detailClassTeacherValue.textContent = cls.classTeacherName || (cls.isClassTeacherHere ? state.session.teacherName : 'Unassigned');
         el.detailClassTeacherValue.className = 'text-sm font-bold mt-0.5 leading-snug break-words ' + ((cls.classTeacherName || cls.isClassTeacherHere) ? 'text-slate-900' : 'text-slate-400 italic');
@@ -16573,7 +16794,7 @@
         const isComplete = state.voice.phase === 'complete';
 
         el.voiceModalSubtitle.textContent = active.cls.className + ' · ' + active.subj.subjectName + ' · Max: ' + active.subj.maxMarks;
-        el.voiceAbsentBtn.classList.toggle('hidden', active.isSem1Mode);
+        el.voiceAbsentBtn.classList.remove('hidden');
         el.voiceEntryControls.classList.toggle('hidden', isComplete);
         el.voiceCompleteControls.classList.toggle('hidden', !isComplete);
 
@@ -16614,7 +16835,7 @@
         const active = getActiveClassAndTarget();
         if (!active || !st) return;
         state.workingMarks[st.rowNumber] = valueStr;
-        const check = validateSingleMark(valueStr, active.subj.maxMarks, !active.isSem1Mode);
+        const check = validateSingleMark(valueStr, active.subj.maxMarks, true, active.isSem1Mode);
         if (check.valid) delete state.validationErrors[st.rowNumber];
         else state.validationErrors[st.rowNumber] = check.error;
 
@@ -16694,7 +16915,7 @@
         }
 
         state.voice.retries = 0;
-        const parsed = parseVoiceInput(heard.alternatives, active.subj.maxMarks, !active.isSem1Mode, 'entry');
+        const parsed = parseVoiceInput(heard.alternatives, active.subj.maxMarks, true, 'entry');
 
         if (parsed.type === 'mark' || parsed.type === 'absent') {
           const finalVal = parsed.type === 'absent' ? 'A' : parsed.value;
@@ -16819,7 +17040,7 @@
           return;
         }
 
-        const parsed = parseVoiceInput(heard.alternatives, active.subj.maxMarks, !active.isSem1Mode, 'complete');
+        const parsed = parseVoiceInput(heard.alternatives, active.subj.maxMarks, true, 'complete');
         el.voiceTranscriptLine.textContent = 'Heard: "' + (parsed.transcript || '') + '"';
 
         if (parsed.type === 'accept') {
@@ -16872,7 +17093,7 @@
           if (state.voice.runId !== myRun || !state.voice.open) return;
           const st = students[i];
           const val = String(state.workingMarks[st.rowNumber] || '').trim();
-          const spokenVal = val === '' ? (useUrTts ? 'خالی' : 'blank') : (val.toUpperCase() === 'A' ? (useUrTts ? 'غائب' : 'Absent') : val);
+          const spokenVal = val === '' ? (useUrTts ? 'خالی' : 'blank') : (val.toUpperCase() === 'A' ? (useUrTts ? 'غائب' : 'Absent') : (val.toUpperCase() === 'NA' ? 'Not Admitted' : val));
 
           el.voiceProgressBadge.textContent = 'Review ' + (i + 1) + ' / ' + students.length;
           el.voiceStudentRoll.textContent = 'Roll No. ' + (st.rollNo || '—');
@@ -17023,7 +17244,7 @@
       });
       el.voiceAbsentBtn.addEventListener('click', function () {
         const active = getActiveClassAndTarget();
-        if (!active || active.isSem1Mode) return;
+        if (!active) return;
         const st = active.subj.students[state.voice.index];
         if (!st) return;
         recordVoiceMarkForStudent(st, 'A');
